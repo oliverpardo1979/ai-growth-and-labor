@@ -2,14 +2,13 @@
 \label{sec:rewrite-labor-heterogeneity}
 
 Does the wage-growth result require all workers to have the same relation
-to AI? I consider two activities, one in which labor and AI are complements
+to AI? I first consider two activities, one in which labor and AI are complements
 and another in which they are substitutes. Both produce the same final good,
 so their outputs are perfect substitutes. This assumption allows aggregate
 production to expand without requiring both activities to expand together.
-The growth and wage results below therefore need not extend to imperfect
-substitution or complementarity between the two products.
-I characterize long-run outcomes conditional on an equilibrium with the
-stated limiting properties, rather than establish a new existence result.
+The wage results below are conditional on equilibria with the stated limiting
+properties. Section~\ref{subsec:rewrite-complementary-goods} considers distinct
+intermediate goods and derives a bound on aggregate growth.
 
 For $j\in\{S,C\}$, production is
 \begin{align}
@@ -134,5 +133,47 @@ With free reallocation, accelerated wage growth is not restricted to workers
 initially employed in $S$. They all eventually work there, and the
 single-activity growth and wage formulas are recovered. This conclusion
 uses both labor mobility and perfect substitution between the products.
-If the product of $C$ were essential to final production, the economy could
-not abandon that activity in this way.
+
+\subsection{Complementary intermediate goods}
+\label{subsec:rewrite-complementary-goods}
+
+For a CES aggregate of $J$ intermediate goods with fixed positive weights
+summing to one and elasticity $0<\varepsilon<1$,
+\[
+ Y=\left(\sum_{j=1}^{J}\lambda_jY_j^r\right)^{1/r}
+ \leq \lambda_h^{1/r}Y_h,\qquad r=(\varepsilon-1)/\varepsilon<0.
+\]
+The inequality also holds when $Y_h$ and any composite of the other
+$J-1$ goods enter a CES with elasticity $\varepsilon$ and weight
+$\lambda_h$ on good $h$.
+
+\begin{proposition}[Output growth with a complementary intermediate good]
+\label{prop:rewrite-complementary-goods}
+Let $Y=F(Y_1,\ldots,Y_J)$ for any finite number $J\geq2$ of intermediate
+goods, where $F$ is nondecreasing and homogeneous of degree one.
+Suppose that for some activity $h$ and some finite constant $b_h>0$,
+$F(\mathbf y)\leq b_h$ for every $\mathbf y\geq0$ with $y_h=1$.
+Activity $h$ produces
+\[
+ Y_h=K_h^\alpha\big[\omega(AL_h)^s+(1-\omega)X_h^s\big]^{(1-\alpha)/s},
+ \qquad s=(\sigma_h-1)/\sigma_h,\quad 0<\sigma_h<1,
+\]
+where $K_h$, $L_h$, and $X_h$ denote capital, labor, and AI services,
+and $0<\alpha,\omega<1$. Let labor-augmenting technology $A$ and
+population $N$ grow at constant rates $\gamma>0$ and $n\geq0$.
+Let $K$ be aggregate capital and $\delta\geq0$ its depreciation rate.
+On every infinite-horizon path with positive output, $K_h\leq K$,
+$L_h\leq N$, and gross investment $\dot K+\delta K\leq Y$,
+long-run average growth in output per worker satisfies
+\[
+ \limsup_{t\to\infty}\frac{1}{t}
+ \log\!\left(\frac{Y_t/N_t}{Y_0/N_0}\right)\leq\gamma .
+\]
+\end{proposition}
+\begin{proof}
+See Appendix~\ref{proof:rewrite-complementary-goods}.
+\end{proof}
+
+The single-activity bound in Appendix~\ref{subsec:rewrite-uncapped-complements}
+therefore holds even with full automation in the other $J-1$ activities
+and arbitrarily high AI efficiency.

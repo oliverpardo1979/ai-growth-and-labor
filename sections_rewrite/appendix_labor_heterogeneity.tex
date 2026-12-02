@@ -161,3 +161,24 @@ This identifies dated allocations and limiting rates along the assumed
 equilibrium. It does not transfer an existence theorem or a global
 research-verification argument from the original model.
 \end{proof}
+
+\paragraph{Complementary intermediate goods.}
+\begin{proof}[Proof of Proposition~\ref{prop:rewrite-complementary-goods}]
+\phantomsection
+\label{proof:rewrite-complementary-goods}
+For $Y_h>0$, homogeneity gives
+$Y=Y_hF(\mathbf Y/Y_h)\leq b_hY_h$. At $Y_h=0$, monotonicity gives
+$Y\leq b_h u$ for every $u>0$, so the bound also holds there.
+Since $s<0$, dropping the AI term from the sectoral CES gives
+$Y_h\leq\omega^{(1-\alpha)/s}K_h^\alpha(AL_h)^{1-\alpha}$. Hence
+\[
+ Y\leq D K^\alpha(AN)^{1-\alpha},\qquad
+ D=b_h\omega^{(1-\alpha)/s}.
+\]
+For $k=K/(AN)$, the resource constraint implies
+$\dot k\leq Dk^\alpha-(\delta+n+\gamma)k$.
+The right-hand side is negative for
+$k>[D/(\delta+n+\gamma)]^{1/(1-\alpha)}$, so $k$ is bounded.
+It follows that $Y/N\leq Dk^\alpha A$. Since $A_t=A_0e^{\gamma t}$,
+the long-run average growth rate of $Y/N$ is at most $\gamma$.
+\end{proof}
