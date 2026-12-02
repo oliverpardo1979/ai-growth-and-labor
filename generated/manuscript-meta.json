@@ -144,6 +144,12 @@
       "number": "6.2"
     },
     {
+      "id": "subsec:rewrite-complementary-goods",
+      "title": "Complementary intermediate goods",
+      "level": 2,
+      "number": "6.3"
+    },
+    {
       "id": "sec:rewrite-quantitative",
       "title": "Numerical simulations",
       "level": 1,
@@ -224,6 +230,12 @@
     {
       "id": "a-finite-supply-threshold-for-mobile-labor.",
       "title": "A finite supply threshold for mobile labor.",
+      "level": 4,
+      "number": ""
+    },
+    {
+      "id": "complementary-intermediate-goods.",
+      "title": "Complementary intermediate goods.",
       "level": 4,
       "number": ""
     },
@@ -372,7 +384,7 @@
       "number": "S5.2"
     }
   ],
-  "source_sha256": "0c7cccfb99cd2108e63deac53ed4f8142f5d91900ee5945f105a1a857bac66c0",
+  "source_sha256": "fbade15d8a19b463b8441b2c635daa192e99bc40165ad3154ee50a107100c2bb",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "edc5ba3fa27bcb3555e81c43a741996b199e82400f07c31b36dba1f06e8bfbc3",
@@ -391,7 +403,7 @@
     ],
     "build_inputs": {
       "aux": "222171e0198e63524ef2801c961200e3221303b8affb85cb4fde4fdc6e0b48b9",
-      "pdf": "4d0cadea360dbeb2eaa32fc36e99a36822fa54b9270a1ed0757306491f6ce2ca"
+      "pdf": "610d14f38573ce94688aa0ea57b1a7cc5a820c6bf302be54dd3d4da4250b91f5"
     }
   },
   "source_files": [
@@ -615,9 +627,9 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 263,
+    "labels": 266,
     "numbered_equation_rows": 153,
-    "display_math": 203,
+    "display_math": 207,
     "figures": 23,
     "tables": 7,
     "bibliography_entries": 43,
@@ -629,13 +641,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 24833,
+    "visible_text_tokens_verified": 25020,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "3d672cc8a8a9e4b404e5e30ba43758d020f5adcae24ff22d96f9db1c64e868f6",
+    "aux": "517f81993820ad68591941428fec2ec63d888390bbf6c9cb3da8744d7a652590",
     "bbl": "a447a18be4f2c97a25283d4c1f71db301f94af5449154926f4f6e7dbe63f53bb",
-    "pdf": "a1b4f18db24d423ad1c9afd7326a10dff59edabec91ee7ac005fbb5ae6be8bb4"
+    "pdf": "15afc64a784e2b6d614c3ab96de3e3c3a2f6afd335a84ec538918ce063d0021f"
   }
 }
