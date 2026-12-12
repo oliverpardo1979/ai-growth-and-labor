@@ -384,7 +384,7 @@
       "number": "S5.2"
     }
   ],
-  "source_sha256": "fbade15d8a19b463b8441b2c635daa192e99bc40165ad3154ee50a107100c2bb",
+  "source_sha256": "63a498a0e64c7f7a0553cbd410423891de3f596f202f06f926bb7d43e1e83756",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "edc5ba3fa27bcb3555e81c43a741996b199e82400f07c31b36dba1f06e8bfbc3",
@@ -403,7 +403,7 @@
     ],
     "build_inputs": {
       "aux": "222171e0198e63524ef2801c961200e3221303b8affb85cb4fde4fdc6e0b48b9",
-      "pdf": "610d14f38573ce94688aa0ea57b1a7cc5a820c6bf302be54dd3d4da4250b91f5"
+      "pdf": "30ee6911fb0058a6e1ff6ef78548680915ba39d7ffa77133052fe3b434e22105"
     }
   },
   "source_files": [
@@ -438,12 +438,12 @@
       "number": "1",
       "asset": "generated/assets/fig-rewrite-model-flow.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 9,
+      "pdf_page": 8,
       "crop": [
         104.12882995605469,
-        66.69200897216797,
+        412.9385986328125,
         507.8712158203125,
-        223.73477172851562
+        569.9813842773438
       ]
     },
     {
@@ -454,9 +454,9 @@
       "pdf_page": 9,
       "crop": [
         132.209716796875,
-        413.79168701171875,
+        193.8806915283203,
         479.688720703125,
-        522.0515747070312
+        302.1405334472656
       ]
     },
     {
@@ -467,9 +467,9 @@
       "pdf_page": 17,
       "crop": [
         85.77465057373047,
-        164.36788940429688,
+        73.06316375732422,
         525.7593994140625,
-        405.9649658203125
+        314.6602478027344
       ]
     },
     {
@@ -641,13 +641,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 25020,
+    "visible_text_tokens_verified": 24853,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "517f81993820ad68591941428fec2ec63d888390bbf6c9cb3da8744d7a652590",
+    "aux": "79c89c0b4f051293bd97e268d235e0d7e865bd6ffefa40fda069c2852a885a10",
     "bbl": "a447a18be4f2c97a25283d4c1f71db301f94af5449154926f4f6e7dbe63f53bb",
-    "pdf": "15afc64a784e2b6d614c3ab96de3e3c3a2f6afd335a84ec538918ce063d0021f"
+    "pdf": "98e9bb8010824d8a77ffe492129d2666778470beebdaa8a383f5fbe1419a677b"
   }
 }
