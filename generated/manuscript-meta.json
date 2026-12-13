@@ -12,166 +12,160 @@
       "number": "1"
     },
     {
-      "id": "sec:rewrite-literature",
-      "title": "Related literature",
-      "level": 1,
-      "number": "2"
-    },
-    {
       "id": "sec:rewrite-model",
       "title": "Model",
       "level": 1,
-      "number": "3"
+      "number": "2"
     },
     {
       "id": "subsec:rewrite-population",
       "title": "Population and labor-augmenting technology",
       "level": 2,
-      "number": "3.1"
+      "number": "2.1"
     },
     {
       "id": "subsec:rewrite-household",
       "title": "Household",
       "level": 2,
-      "number": "3.2"
+      "number": "2.2"
     },
     {
       "id": "subsec:rewrite-final-production",
       "title": "Final-good production",
       "level": 2,
-      "number": "3.3"
+      "number": "2.3"
     },
     {
       "id": "subsec:rewrite-developer",
       "title": "The AI developer",
       "level": 2,
-      "number": "3.4"
+      "number": "2.4"
     },
     {
       "id": "subsubsec:rewrite-ai-services",
       "title": "Effective AI production and research services",
       "level": 3,
-      "number": "3.4.1"
+      "number": "2.4.1"
     },
     {
       "id": "subsubsec:rewrite-capability",
       "title": "RSI technology",
       "level": 3,
-      "number": "3.4.2"
+      "number": "2.4.2"
     },
     {
       "id": "subsubsec:rewrite-market-structure",
       "title": "Supply of effective AI production services",
       "level": 3,
-      "number": "3.4.3"
+      "number": "2.4.3"
     },
     {
       "id": "subsubsec:rewrite-dynamic-developer",
       "title": "The dynamic problem",
       "level": 3,
-      "number": "3.4.4"
+      "number": "2.4.4"
     },
     {
       "id": "subsec:rewrite-equilibrium",
       "title": "Equilibrium",
       "level": 2,
-      "number": "3.5"
+      "number": "2.5"
     },
     {
       "id": "sec:rewrite-regimes",
       "title": "Equilibrium characterization",
       "level": 1,
-      "number": "4"
+      "number": "3"
     },
     {
       "id": "subsec:rewrite-return-threshold",
       "title": "The return to capital and the efficiency threshold",
       "level": 2,
-      "number": "4.1"
+      "number": "3.1"
     },
     {
       "id": "subsec:rewrite-equilibrium-existence",
       "title": "Equilibrium existence and long-run regimes",
       "level": 2,
-      "number": "4.2"
+      "number": "3.2"
     },
     {
       "id": "subsec:rewrite-substitution-wage-growth",
       "title": "Substitution and wage growth",
       "level": 2,
-      "number": "4.3"
+      "number": "3.3"
     },
     {
       "id": "sec:rewrite-competition",
       "title": "Competitive Equilibrium",
       "level": 1,
-      "number": "5"
+      "number": "4"
     },
     {
       "id": "subsec:rewrite-competitive-equilibrium",
       "title": "Characterization",
       "level": 2,
-      "number": "5.1"
+      "number": "4.1"
     },
     {
       "id": "subsec:rewrite-monopoly-threshold",
       "title": "Comparison with monopoly",
       "level": 2,
-      "number": "5.2"
+      "number": "4.2"
     },
     {
       "id": "subsec:rewrite-competition-policy",
       "title": "Research incentives and policy",
       "level": 2,
-      "number": "5.3"
+      "number": "4.3"
     },
     {
       "id": "sec:rewrite-quantitative",
       "title": "Numerical simulations",
       "level": 1,
-      "number": "6"
+      "number": "5"
     },
     {
       "id": "subsec:rewrite-rsi-activation",
       "title": "Parameters and initial conditions",
       "level": 2,
-      "number": "6.1"
+      "number": "5.1"
     },
     {
       "id": "subsec:rewrite-rsi-half-decline",
       "title": "Fast takeoff",
       "level": 2,
-      "number": "6.2"
+      "number": "5.2"
     },
     {
       "id": "subsec:rewrite-rsi-research-share",
       "title": "Slow takeoff",
       "level": 2,
-      "number": "6.3"
+      "number": "5.3"
     },
     {
       "id": "subsec:rewrite-competitive-transition",
       "title": "From competition to monopoly",
       "level": 2,
-      "number": "6.4"
+      "number": "5.4"
     },
     {
       "id": "subsec:rewrite-welfare",
       "title": "Welfare comparison",
       "level": 2,
-      "number": "6.5"
+      "number": "5.5"
     },
     {
       "id": "sec:rewrite-discussion",
       "title": "Discussion",
       "level": 1,
-      "number": "7"
+      "number": "6"
     },
     {
       "id": "sec:rewrite-conclusion",
       "title": "Conclusion",
       "level": 1,
-      "number": "8"
+      "number": "7"
     },
     {
       "id": "app:rewrite-proofs",
@@ -420,7 +414,7 @@
       "number": "S5.2"
     }
   ],
-  "source_sha256": "f9817f73160f68dbd4a6db5929de1a02a68f61dd9cde53907b69f6a90cc8d63e",
+  "source_sha256": "ebdc09da5d2cd6002e52d1c2af9133e78f0c1756285e016c0088020ba7ee3d59",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "edc5ba3fa27bcb3555e81c43a741996b199e82400f07c31b36dba1f06e8bfbc3",
@@ -439,13 +433,12 @@
     ],
     "build_inputs": {
       "aux": "222171e0198e63524ef2801c961200e3221303b8affb85cb4fde4fdc6e0b48b9",
-      "pdf": "4a4c78e98dc0513027b87b35189793c03de68986994a68c09d0ff0e2ce5e655a"
+      "pdf": "577b2177d033205d3f7ef21058f55e7048ec750427114aec999f9e65a7751437"
     }
   },
   "source_files": [
     "main_rewrite.tex",
     "sections_rewrite/01_introduction.tex",
-    "sections_rewrite/02_literature.tex",
     "sections_rewrite/03_model.tex",
     "sections_rewrite/04_equilibrium_regimes.tex",
     "sections_rewrite/05_competitive_equilibrium.tex",
@@ -475,12 +468,12 @@
       "number": "1",
       "asset": "generated/assets/fig-rewrite-model-flow.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 9,
+      "pdf_page": 7,
       "crop": [
         104.12882995605469,
-        152.30612182617188,
+        333.09259033203125,
         507.8712158203125,
-        309.348876953125
+        490.1353759765625
       ]
     },
     {
@@ -488,12 +481,12 @@
       "number": "2",
       "asset": "generated/assets/fig-rewrite-capability-flow.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 9,
+      "pdf_page": 8,
       "crop": [
         132.209716796875,
-        499.4057922363281,
+        66.7005615234375,
         479.688720703125,
-        607.6656494140625
+        174.96041870117188
       ]
     },
     {
@@ -501,7 +494,7 @@
       "number": "3",
       "asset": "generated/assets/fig-rewrite-frontier-regimes.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 18,
+      "pdf_page": 16,
       "crop": [
         85.77465057373047,
         73.06316375732422,
@@ -514,12 +507,12 @@
       "number": "4",
       "asset": "generated/assets/fig-rewrite-competitive-thresholds.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 22,
+      "pdf_page": 20,
       "crop": [
         85.364013671875,
-        70.1702880859375,
+        145.124755859375,
         526.2105102539062,
-        322.0142822265625
+        396.96875
       ]
     },
     {
@@ -664,13 +657,13 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 274,
+    "labels": 273,
     "numbered_equation_rows": 153,
     "display_math": 226,
     "figures": 23,
     "tables": 7,
-    "bibliography_entries": 47,
-    "citation_keys": 47
+    "bibliography_entries": 43,
+    "citation_keys": 43
   },
   "validation": {
     "all_active_labels_present": true,
@@ -678,13 +671,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 27124,
+    "visible_text_tokens_verified": 26491,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "0bd2f8b13b8521f980c7a8e50fb9b386a8adeb5bf0027b4ac42b4cc8ff6216e8",
-    "bbl": "019e488dd0d40334c78a32710f4580d8db9ad78f98f7c65b9c85cf2ef8503c50",
-    "pdf": "9a0936144dcccabe6818fd41842564cdd1398e5efc60404f3eb7a7c373d1e8d0"
+    "aux": "136199f6728e100118e2f785b69cab213968f9294240794eb84b68b9533a5f0e",
+    "bbl": "491cd2e15832116360e98074510c71e6da2bda59282f3a2a4fd9406f1d072606",
+    "pdf": "3ba85d8b26f8ae41107db97c9b8168a05618e513d4181f97b711ba005b09b468"
   }
 }
