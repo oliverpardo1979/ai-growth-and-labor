@@ -1,8 +1,8 @@
 {
   "title": "The Upside of Being Replaceable:\nAI, Market Structure, and Growth",
   "author": "Oliver Pardo\nDepartamento de Administración\nPontificia Universidad Javeriana\npardoo@javeriana.edu.co",
-  "date": "September 2026",
-  "abstract": "I develop an endogenous-growth model in which a monopolistic AI developer supplies AI services and invests in recursive AI self-improvement. I characterize two long-run regimes under an upper bound on AI efficiency—the quantity of AI services produced per unit of compute. Complementarity between AI and labor, or a sufficiently low upper bound on AI efficiency, can leave labor as a production bottleneck. In this regime, output per worker and wages eventually grow at the exogenous rate of labor-augmenting technological progress. Instead, when AI and labor are substitutes and the upper bound is sufficiently high, an AI-dominated regime sustains permanently faster wage growth and a higher long-run return to capital. Output per worker grows faster than wages, so labor’s income share vanishes while AI-industry revenue increases as a share of output. Replacing monopoly with perfect competition eliminates private research incentives. Nevertheless, if AI is already sufficiently efficient, the competitive economy can sustain AI-dominated growth through capital accumulation and expanding AI use. By contrast, monopoly rewards research but restricts AI use through its markup. It may therefore produce more efficient AI yet slower long-run growth than competition. Numerical simulations show that early output-per-worker growth can remain moderate and similar across economies approaching different long-run regimes.",
+  "date": "Januaru 2027",
+  "abstract": "I develop an endogenous-growth model in which a monopolistic AI developer supplies AI services and invests in recursive AI self-improvement. I characterize two long-run regimes under an upper bound on AI efficiency—the quantity of AI services produced per unit of compute. Complementarity between AI and labor, or a sufficiently low upper bound on AI efficiency, can leave labor as a production bottleneck. In this regime, output per worker and wages eventually grow at the exogenous rate of labor-augmenting technological progress. Instead, when AI and labor are substitutes and the upper bound is sufficiently high, an AI-dominated regime sustains permanently faster wage growth and a higher long-run return to capital. Output per worker grows faster than wages, so labor’s income share vanishes while AI-industry revenue increases as a share of output. Replacing monopoly with perfect competition eliminates private research incentives. Nevertheless, if AI is already sufficiently efficient, the competitive economy can sustain AI-dominated growth through capital accumulation and expanding AI use. By contrast, monopoly rewards research but restricts AI use through its markup. It may therefore produce more efficient AI yet slower long-run growth than competition.",
   "schema_version": 2,
   "sections": [
     {
@@ -79,7 +79,7 @@
     },
     {
       "id": "sec:rewrite-regimes",
-      "title": "Equilibrium with an upper bound on AI efficiency",
+      "title": "Equilibrium characterization",
       "level": 1,
       "number": "4"
     },
@@ -126,70 +126,46 @@
       "number": "5.3"
     },
     {
-      "id": "sec:rewrite-labor-heterogeneity",
-      "title": "Labor heterogeneity and reallocation",
-      "level": 1,
-      "number": "6"
-    },
-    {
-      "id": "subsec:rewrite-sector-specific-labor",
-      "title": "Sector-specific labor",
-      "level": 2,
-      "number": "6.1"
-    },
-    {
-      "id": "subsec:rewrite-mobile-labor",
-      "title": "Mobile labor",
-      "level": 2,
-      "number": "6.2"
-    },
-    {
-      "id": "subsec:rewrite-complementary-goods",
-      "title": "Essential and complementary intermediate goods",
-      "level": 2,
-      "number": "6.3"
-    },
-    {
-      "id": "subsec:rewrite-essential-growth",
-      "title": "Faster growth when labor is essential",
-      "level": 2,
-      "number": "6.4"
-    },
-    {
       "id": "sec:rewrite-quantitative",
       "title": "Numerical simulations",
       "level": 1,
-      "number": "7"
+      "number": "6"
     },
     {
       "id": "subsec:rewrite-rsi-activation",
       "title": "Parameters and initial conditions",
       "level": 2,
-      "number": "7.1"
+      "number": "6.1"
     },
     {
       "id": "subsec:rewrite-rsi-half-decline",
       "title": "Fast takeoff",
       "level": 2,
-      "number": "7.2"
+      "number": "6.2"
     },
     {
       "id": "subsec:rewrite-rsi-research-share",
       "title": "Slow takeoff",
       "level": 2,
-      "number": "7.3"
+      "number": "6.3"
     },
     {
       "id": "subsec:rewrite-competitive-transition",
       "title": "From competition to monopoly",
       "level": 2,
-      "number": "7.4"
+      "number": "6.4"
     },
     {
       "id": "subsec:rewrite-welfare",
       "title": "Welfare comparison",
       "level": 2,
-      "number": "7.5"
+      "number": "6.5"
+    },
+    {
+      "id": "sec:rewrite-discussion",
+      "title": "Discussion",
+      "level": 1,
+      "number": "7"
     },
     {
       "id": "sec:rewrite-conclusion",
@@ -223,7 +199,7 @@
     },
     {
       "id": "app:rewrite-labor-heterogeneity",
-      "title": "Labor heterogeneity and reallocation",
+      "title": "Labor mobility and intermediate goods",
       "level": 2,
       "number": "A.4"
     },
@@ -288,28 +264,70 @@
       "number": ""
     },
     {
-      "id": "sec:rewrite-uncapped",
-      "title": "Equilibrium without an upper bound on AI efficiency",
+      "id": "app:rewrite-extensions",
+      "title": "Extensions",
       "level": 1,
       "number": "C"
     },
     {
-      "id": "subsec:rewrite-uncapped-complements",
-      "title": "Complementarity",
+      "id": "sec:rewrite-uncapped",
+      "title": "Unbounded AI efficiency",
       "level": 2,
       "number": "C.1"
     },
     {
+      "id": "subsec:rewrite-uncapped-complements",
+      "title": "Complementarity",
+      "level": 3,
+      "number": "C.1.1"
+    },
+    {
       "id": "subsec:rewrite-uncapped-unit-bgp",
       "title": "Unit elasticity",
-      "level": 2,
-      "number": "C.2"
+      "level": 3,
+      "number": "C.1.2"
     },
     {
       "id": "subsec:rewrite-uncapped",
       "title": "Substitution",
+      "level": 3,
+      "number": "C.1.3"
+    },
+    {
+      "id": "sec:rewrite-labor-heterogeneity",
+      "title": "Labor heterogeneity and reallocation",
+      "level": 2,
+      "number": "C.2"
+    },
+    {
+      "id": "subsec:rewrite-sector-specific-labor",
+      "title": "Sector-specific labor",
+      "level": 3,
+      "number": "C.2.1"
+    },
+    {
+      "id": "subsec:rewrite-mobile-labor",
+      "title": "Mobile labor",
+      "level": 3,
+      "number": "C.2.2"
+    },
+    {
+      "id": "app:rewrite-intermediate-goods",
+      "title": "Essential intermediate goods",
       "level": 2,
       "number": "C.3"
+    },
+    {
+      "id": "subsec:rewrite-complementary-goods",
+      "title": "Complementarity across intermediate goods",
+      "level": 3,
+      "number": "C.3.1"
+    },
+    {
+      "id": "subsec:rewrite-essential-growth",
+      "title": "Cobb–Douglas aggregation",
+      "level": 3,
+      "number": "C.3.2"
     },
     {
       "id": "declaration-of-ai-use",
@@ -402,7 +420,7 @@
       "number": "S5.2"
     }
   ],
-  "source_sha256": "1a96b8addc793447fc475f4e1cb78d89bc843acdf0a4c3f0e82b4c1e27395746",
+  "source_sha256": "05dc69d80e4c15473a4773060ce0a96754267e8729f00efe27973f75beb9c11d",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "edc5ba3fa27bcb3555e81c43a741996b199e82400f07c31b36dba1f06e8bfbc3",
@@ -421,7 +439,7 @@
     ],
     "build_inputs": {
       "aux": "222171e0198e63524ef2801c961200e3221303b8affb85cb4fde4fdc6e0b48b9",
-      "pdf": "282895eccf5bc8ba9876fd9881aad7a6206c845a8913c7cad25f220a19562c30"
+      "pdf": "913ee1147c6dabbbf58717f984d487a3d6672dc36c643fa4ea83361a0c200d90"
     }
   },
   "source_files": [
@@ -432,7 +450,6 @@
     "sections_rewrite/04_equilibrium_regimes.tex",
     "sections_rewrite/05_competitive_equilibrium.tex",
     "sections_rewrite/competitive_threshold_figure.tex",
-    "sections_rewrite/07_labor_heterogeneity.tex",
     "sections_rewrite/08_rsi_design.tex",
     "sections_rewrite/rsi_parameters.tex",
     "sections_rewrite/growth_sensitivity.tex",
@@ -441,13 +458,15 @@
     "sections_rewrite/14_competitive_to_monopoly.tex",
     "sections_rewrite/16_welfare.tex",
     "sections_rewrite/welfare_table.tex",
+    "sections_rewrite/17_discussion.tex",
     "sections_rewrite/06_conclusion.tex",
     "sections_rewrite/appendix.tex",
     "sections_rewrite/appendix_finite_frontier.tex",
     "sections_rewrite/appendix_competitive_equilibrium.tex",
     "sections_rewrite/appendix_labor_heterogeneity.tex",
     "sections_rewrite/appendix_rsi_illustrative.tex",
-    "sections_rewrite/05_uncapped_equilibria.tex"
+    "sections_rewrite/05_uncapped_equilibria.tex",
+    "sections_rewrite/07_labor_heterogeneity.tex"
   ],
   "source": "main_rewrite.tex",
   "figures": [
@@ -456,12 +475,12 @@
       "number": "1",
       "asset": "generated/assets/fig-rewrite-model-flow.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 9,
+      "pdf_page": 8,
       "crop": [
         104.12882995605469,
-        66.69200897216797,
+        412.9385986328125,
         507.8712158203125,
-        223.73477172851562
+        569.9813842773438
       ]
     },
     {
@@ -472,9 +491,9 @@
       "pdf_page": 9,
       "crop": [
         132.209716796875,
-        413.79168701171875,
+        193.8806915283203,
         479.688720703125,
-        522.0515747070312
+        302.1405334472656
       ]
     },
     {
@@ -485,9 +504,9 @@
       "pdf_page": 17,
       "crop": [
         85.77465057373047,
-        164.36788940429688,
+        73.06316375732422,
         525.7593994140625,
-        405.9649658203125
+        314.6602478027344
       ]
     },
     {
@@ -645,7 +664,7 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 271,
+    "labels": 274,
     "numbered_equation_rows": 153,
     "display_math": 226,
     "figures": 23,
@@ -659,13 +678,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 26352,
+    "visible_text_tokens_verified": 26750,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "5d1a03a2e25dd821ff7f2e229d144cb414ede7d5209279b6f1564dd67cd45310",
+    "aux": "e521817fe506d85c38f39081c3dd9f59c32ab16e32930a8787ee683913406ae8",
     "bbl": "be676a11733a5e19ebdfc381b8f71cec617a7f6cf7803e2a1c417908c28ca215",
-    "pdf": "260894303def353adc96cb80a5447bce1e3a20c08bdc9038f35112d2f3495531"
+    "pdf": "0261bb987bec7e7f59562bc7c7acac09577077ba571fec729fadcdbc925966ba"
   }
 }
