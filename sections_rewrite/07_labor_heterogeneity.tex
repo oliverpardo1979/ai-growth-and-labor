@@ -1,18 +1,14 @@
-\section{Labor heterogeneity and reallocation}
+\subsection{Labor heterogeneity and reallocation}
 \label{sec:rewrite-labor-heterogeneity}
 
-Does the wage-growth result require all workers to have the same relation
-to AI? I first consider two activities, one in which labor and AI are complements
-and another in which they are substitutes. Both produce the same final good,
-so their outputs are perfect substitutes. This assumption allows aggregate
-production to expand without requiring both activities to expand together.
-The wage results in Sections~\ref{subsec:rewrite-sector-specific-labor}
+I return to the model with a finite upper bound on AI efficiency.
+I consider two activities, one in which labor and AI are complements
+and another in which they are substitutes. Both produce the same final
+good, so their outputs are perfect substitutes. The economy can
+therefore grow even if only one activity expands. The wage results in
+Appendices~\ref{subsec:rewrite-sector-specific-labor}
 and~\ref{subsec:rewrite-mobile-labor} are conditional on equilibria
 with the stated limiting properties.
-Sections~\ref{subsec:rewrite-complementary-goods}
-and~\ref{subsec:rewrite-essential-growth} examine whether growth can
-accelerate when final production requires an intermediate good that
-cannot be produced without labor.
 
 For $j\in\{S,C\}$, production is
 \begin{align}
@@ -53,7 +49,7 @@ with either sector's demand elasticity in place of the joint elasticity.
 Appendix~\ref{app:rewrite-labor-heterogeneity} derives the joint demand
 and the limiting global supply choice.
 
-\subsection{Sector-specific labor}
+\subsubsection{Sector-specific labor}
 \label{subsec:rewrite-sector-specific-labor}
 
 First, let $L_j=\ell_jN$, where the positive shares $\ell_S$ and $\ell_C$
@@ -107,7 +103,7 @@ expressions apply to an equilibrium with these limiting properties, using
 the marginal-cost return obtained by replacing $(1-\alpha)^2$ in
 equation~\eqref{eq:rewrite-heterogeneous-return} with $1-\alpha$.
 
-\subsection{Mobile labor}
+\subsubsection{Mobile labor}
 \label{subsec:rewrite-mobile-labor}
 
 Now let workers be identical and freely mobile, with $L_S+L_C=N$.
@@ -138,10 +134,10 @@ initially employed in $S$. They all eventually work there, and the
 single-activity growth and wage formulas are recovered. This conclusion
 uses both labor mobility and perfect substitution between the products.
 
-\subsection{Essential and complementary intermediate goods}
-\label{subsec:rewrite-complementary-goods}
+\subsection{Essential intermediate goods}
+\label{app:rewrite-intermediate-goods}
 
-In Section~\ref{subsec:rewrite-mobile-labor} the economy can dispense
+In Appendix~\ref{subsec:rewrite-mobile-labor} the economy can dispense
 with activity $C$ because each unit of output from $S$ replaces one unit
 of output from $C$. I now consider a final good produced from any
 fixed, finite number $J\geq 2$ of distinct intermediate goods.
@@ -187,10 +183,12 @@ See Appendix~\ref{proof:rewrite-essential-good}.
 When AI efficiency is bounded, the cost of inference limits the amount
 of AI services firms can purchase per unit of final output. The growth
 bound then holds even if both production functions are Cobb--Douglas.
-What limits growth if the monopolist can improve AI efficiency without
-bound?
 
-Let a single elasticity $\varepsilon$ govern substitution among all
+\subsubsection{Complementarity across intermediate goods}
+\label{subsec:rewrite-complementary-goods}
+
+What limits growth if the monopolist can improve AI efficiency without
+bound? Let a single elasticity $\varepsilon$ govern substitution among all
 $J$ intermediate goods. In activity $h$, let $\sigma_h$ govern
 substitution between labor and AI. The two technologies are
 \begin{align*}
@@ -238,7 +236,7 @@ which AI can replace labor in all $J-1$ other activities.
 As $\varepsilon$ approaches one from below, the minimum amount of
 good $h$ per unit of final output approaches zero.
 
-\subsection{Faster growth when labor is essential}
+\subsubsection{Cobb--Douglas aggregation}
 \label{subsec:rewrite-essential-growth}
 
 Can wages grow permanently faster than $\gamma$ if the economy cannot

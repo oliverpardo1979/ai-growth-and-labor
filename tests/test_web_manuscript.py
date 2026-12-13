@@ -421,8 +421,9 @@ class GeneratedManuscriptTests(unittest.TestCase):
         headings = {item["id"]: item for item in self.meta["sections"]}
         for key, number in {
             "sec:rewrite-competition": "5",
-            "sec:rewrite-quantitative": "7",
-            "subsec:rewrite-competitive-transition": "7.4",
+            "sec:rewrite-quantitative": "6",
+            "subsec:rewrite-competitive-transition": "6.4",
+            "sec:rewrite-discussion": "7",
             "subsec:rewrite-monopoly-growth-reversal": "S2",
             "sec:rewrite-conclusion": "8",
             "app:rewrite-competitive-transition": "S1",
@@ -440,7 +441,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
 
     def test_welfare_comparison_is_in_the_reader(self):
         headings = {item["id"]: item for item in self.meta["sections"]}
-        self.assertEqual(headings["subsec:rewrite-welfare"]["number"], "7.5")
+        self.assertEqual(headings["subsec:rewrite-welfare"]["number"], "6.5")
         self.assertEqual(headings["app:rewrite-welfare-numerics"]["number"], "B.3")
         for label in ("eq:rewrite-welfare-equivalent", "tab:rewrite-welfare",
                       "app:rewrite-welfare-numerics"):
@@ -450,20 +451,44 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn("-60.7", self.content)
         self.assertIn("-65.0", self.content)
 
-    def test_uncapped_results_are_in_main_appendix_c(self):
+    def test_discussion_and_extensions(self):
+        headings = {item["id"]: item for item in self.meta["sections"]}
+        for key, number, title in (
+            ("subsec:rewrite-equilibrium", "3.5", "Equilibrium"),
+            ("sec:rewrite-regimes", "4", "Equilibrium characterization"),
+            ("sec:rewrite-discussion", "7", "Discussion"),
+            ("app:rewrite-extensions", "C", "Extensions"),
+        ):
+            with self.subTest(key=key):
+                self.assertEqual(headings[key]["number"], number)
+                self.assertEqual(headings[key]["title"], title)
+        discussion = self.content.split('id="sec:rewrite-discussion"', 1)[1].split(
+            'id="sec:rewrite-conclusion"', 1)[0]
+        for anchor in ("sec:rewrite-uncapped", "sec:rewrite-labor-heterogeneity",
+                       "app:rewrite-intermediate-goods"):
+            self.assertIn(f'href="#{anchor}"', discussion)
+
+    def test_extension_results_are_in_main_appendix_c(self):
         headings = {item["id"]: item for item in self.meta["sections"]}
         for key, number in {
-            "sec:rewrite-uncapped": "C",
-            "subsec:rewrite-uncapped-complements": "C.1",
-            "subsec:rewrite-uncapped-unit-bgp": "C.2",
-            "subsec:rewrite-uncapped": "C.3",
+            "sec:rewrite-uncapped": "C.1",
+            "subsec:rewrite-uncapped-complements": "C.1.1",
+            "subsec:rewrite-uncapped-unit-bgp": "C.1.2",
+            "subsec:rewrite-uncapped": "C.1.3",
+            "sec:rewrite-labor-heterogeneity": "C.2",
+            "subsec:rewrite-sector-specific-labor": "C.2.1",
+            "subsec:rewrite-mobile-labor": "C.2.2",
+            "app:rewrite-intermediate-goods": "C.3",
+            "subsec:rewrite-complementary-goods": "C.3.1",
+            "subsec:rewrite-essential-growth": "C.3.2",
         }.items():
             with self.subTest(key=key):
                 self.assertEqual(headings[key]["number"], number)
         appendix = self.content.index('id="sec:rewrite-uncapped"')
         self.assertGreater(appendix, self.content.index('id="app:rewrite-algorithm"'))
         self.assertLess(appendix, self.content.index('id="additional-results"'))
-        for label in ("uncapped-complements-bounds", "uncapped-unit-bgp", "research-scale"):
+        for label in ("uncapped-complements-bounds", "uncapped-unit-bgp", "research-scale",
+                      "heterogeneous-wages", "essential-good", "complementary-goods", "essential-growth"):
             with self.subTest(result=label):
                 self.assertGreater(self.content.index(f'id="prop:rewrite-{label}"'), appendix)
                 self.assertLess(self.content.index(f'id="prop:rewrite-{label}"'),
