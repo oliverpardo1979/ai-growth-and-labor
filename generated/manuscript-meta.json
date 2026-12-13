@@ -1,7 +1,7 @@
 {
   "title": "The Upside of Being Replaceable:\nAI, Market Structure, and Growth",
-  "author": "Oliver Pardo\nDepartamento de Administración\nPontificia Universidad Javeriana\npardoo@javeriana.edu.co",
-  "date": "Januaru 2027",
+  "author": "Oliver Pardo\nDepartamento de Administración\nPontificia Universidad Javeriana",
+  "date": "January 2027",
   "abstract": "I develop an endogenous-growth model in which a monopolistic AI developer supplies AI services and invests in recursive AI self-improvement. I characterize two long-run regimes under an upper bound on AI efficiency—the quantity of AI services produced per unit of compute. Complementarity between AI and labor, or a sufficiently low upper bound on AI efficiency, can leave labor as a production bottleneck. In this regime, output per worker and wages eventually grow at the exogenous rate of labor-augmenting technological progress. Instead, when AI and labor are substitutes and the upper bound is sufficiently high, an AI-dominated regime sustains permanently faster wage growth and a higher long-run return to capital. Output per worker grows faster than wages, so labor’s income share vanishes while AI-industry revenue increases as a share of output. Replacing monopoly with perfect competition eliminates private research incentives. Nevertheless, if AI is already sufficiently efficient, the competitive economy can sustain AI-dominated growth through capital accumulation and expanding AI use. By contrast, monopoly rewards research but restricts AI use through its markup. It may therefore produce more efficient AI yet slower long-run growth than competition.",
   "schema_version": 2,
   "sections": [
@@ -420,7 +420,7 @@
       "number": "S5.2"
     }
   ],
-  "source_sha256": "05dc69d80e4c15473a4773060ce0a96754267e8729f00efe27973f75beb9c11d",
+  "source_sha256": "f31c2987eb03613063e3f5af36fd69b479de8deb94a9c95e36cb7719882ac840",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "edc5ba3fa27bcb3555e81c43a741996b199e82400f07c31b36dba1f06e8bfbc3",
@@ -439,7 +439,7 @@
     ],
     "build_inputs": {
       "aux": "222171e0198e63524ef2801c961200e3221303b8affb85cb4fde4fdc6e0b48b9",
-      "pdf": "913ee1147c6dabbbf58717f984d487a3d6672dc36c643fa4ea83361a0c200d90"
+      "pdf": "a6a1fd6356717aedf22a5dd27c38e50d892659f8c30064984614b592a6d58549"
     }
   },
   "source_files": [
@@ -475,12 +475,12 @@
       "number": "1",
       "asset": "generated/assets/fig-rewrite-model-flow.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 8,
+      "pdf_page": 9,
       "crop": [
         104.12882995605469,
-        412.9385986328125,
+        66.69200897216797,
         507.8712158203125,
-        569.9813842773438
+        223.73477172851562
       ]
     },
     {
@@ -491,9 +491,9 @@
       "pdf_page": 9,
       "crop": [
         132.209716796875,
-        193.8806915283203,
+        413.79168701171875,
         479.688720703125,
-        302.1405334472656
+        522.0515747070312
       ]
     },
     {
@@ -504,9 +504,9 @@
       "pdf_page": 17,
       "crop": [
         85.77465057373047,
-        73.06316375732422,
+        164.36788940429688,
         525.7593994140625,
-        314.6602478027344
+        405.9649658203125
       ]
     },
     {
@@ -678,13 +678,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 26750,
+    "visible_text_tokens_verified": 26837,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "e521817fe506d85c38f39081c3dd9f59c32ab16e32930a8787ee683913406ae8",
+    "aux": "94b28fbbe88f4f830e5552bec3c9633a1d4f09e3822cacaea9a0344927662289",
     "bbl": "be676a11733a5e19ebdfc381b8f71cec617a7f6cf7803e2a1c417908c28ca215",
-    "pdf": "0261bb987bec7e7f59562bc7c7acac09577077ba571fec729fadcdbc925966ba"
+    "pdf": "5e8b193e57234beb6f63abbd9b3aa24291f400ce282db81682c8bf835b247b47"
   }
 }
