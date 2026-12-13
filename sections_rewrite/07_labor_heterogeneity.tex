@@ -6,9 +6,13 @@ to AI? I first consider two activities, one in which labor and AI are complement
 and another in which they are substitutes. Both produce the same final good,
 so their outputs are perfect substitutes. This assumption allows aggregate
 production to expand without requiring both activities to expand together.
-The wage results below are conditional on equilibria with the stated limiting
-properties. Section~\ref{subsec:rewrite-complementary-goods} considers distinct
-intermediate goods and derives a bound on aggregate growth.
+The wage results in Sections~\ref{subsec:rewrite-sector-specific-labor}
+and~\ref{subsec:rewrite-mobile-labor} are conditional on equilibria
+with the stated limiting properties.
+Sections~\ref{subsec:rewrite-complementary-goods}
+and~\ref{subsec:rewrite-essential-growth} examine whether growth can
+accelerate when final production requires an intermediate good that
+cannot be produced without labor.
 
 For $j\in\{S,C\}$, production is
 \begin{align}
@@ -134,46 +138,188 @@ initially employed in $S$. They all eventually work there, and the
 single-activity growth and wage formulas are recovered. This conclusion
 uses both labor mobility and perfect substitution between the products.
 
-\subsection{Complementary intermediate goods}
+\subsection{Essential and complementary intermediate goods}
 \label{subsec:rewrite-complementary-goods}
 
-For a CES aggregate of $J$ intermediate goods with fixed positive weights
-summing to one and elasticity $0<\varepsilon<1$,
+In Section~\ref{subsec:rewrite-mobile-labor} the economy can dispense
+with activity $C$ because each unit of output from $S$ replaces one unit
+of output from $C$. I now consider a final good produced from any
+fixed, finite number $J\geq 2$ of distinct intermediate goods.
+Competitive firms produce the final and intermediate goods according to
 \[
- Y=\left(\sum_{j=1}^{J}\lambda_jY_j^r\right)^{1/r}
- \leq \lambda_h^{1/r}Y_h,\qquad r=(\varepsilon-1)/\varepsilon<0.
+ Y=F(Y_1,\ldots,Y_J),\qquad Y_j=T_j(K_j,AL_j,X_j),\qquad X_j=BU_j.
 \]
-The inequality also holds when $Y_h$ and any composite of the other
-$J-1$ goods enter a CES with elasticity $\varepsilon$ and weight
-$\lambda_h$ on good $h$.
+The functions $F$ and $T_j$ are time invariant, continuous, nondecreasing,
+and homogeneous of degree one. Population $N$ and labor-augmenting technology $A$
+grow at rates $n\geq 0$ and $\gamma>0$ as in Section~\ref{sec:rewrite-model}. With inference
+compute $U_j$ in activity $j$, research compute $M$, and depreciation
+rate $\delta\geq 0$, feasibility requires
+\[
+ \sum_{j=1}^J K_j=K,\qquad \sum_{j=1}^J L_j=N,\qquad
+ U=\sum_{j=1}^J U_j,\qquad C+\dot K+\delta K+U+M=Y.
+\]
+The monopolist charges a common price for AI services and chooses research
+expenditure as in Section~\ref{sec:rewrite-model}. Under competition,
+suppliers have free access to AI models and their improvements as in
+Section~\ref{sec:rewrite-competition}.
 
-\begin{proposition}[Output growth with a complementary intermediate good]
-\label{prop:rewrite-complementary-goods}
-Let $Y=F(Y_1,\ldots,Y_J)$ for any finite number $J\geq2$ of intermediate
-goods, where $F$ is nondecreasing and homogeneous of degree one.
-Suppose that for some activity $h$ and some finite constant $b_h>0$,
-$F(\mathbf y)\leq b_h$ for every $\mathbf y\geq0$ with $y_h=1$.
-Activity $h$ produces
-\[
- Y_h=K_h^\alpha\big[\omega(AL_h)^s+(1-\omega)X_h^s\big]^{(1-\alpha)/s},
- \qquad s=(\sigma_h-1)/\sigma_h,\quad 0<\sigma_h<1,
-\]
-where $K_h$, $L_h$, and $X_h$ denote capital, labor, and AI services,
-and $0<\alpha,\omega<1$. Let labor-augmenting technology $A$ and
-population $N$ grow at constant rates $\gamma>0$ and $n\geq0$.
-Let $K$ be aggregate capital and $\delta\geq0$ its depreciation rate.
-On every infinite-horizon path with positive output, $K_h\leq K$,
-$L_h\leq N$, and gross investment $\dot K+\delta K\leq Y$,
-long-run average growth in output per worker satisfies
+Good $h$ is \emph{essential} if $F(\mathbf z)=0$ for every nonnegative
+input vector $\mathbf z$ with $z_h=0$. Labor is essential in $h$ if
+$T_h(K_h,0,X_h)=0$ for all $K_h,X_h\geq 0$.
+
+\Needspace{10\baselineskip}
+\begin{proposition}[Growth with an essential intermediate good]
+\label{prop:rewrite-essential-good}
+Let good $h$ be essential for final production and labor essential in $h$.
+Both $K/(AN)$ and $Y/(AN)$ are bounded in every competitive equilibrium
+and in every monopoly equilibrium with a finite upper bound $\overline B$
+on AI efficiency. For positive output, long-run average growth in output
+per worker satisfies
 \[
  \limsup_{t\to\infty}\frac{1}{t}
  \log\!\left(\frac{Y_t/N_t}{Y_0/N_0}\right)\leq\gamma .
 \]
 \end{proposition}
 \begin{proof}
+See Appendix~\ref{proof:rewrite-essential-good}.
+\end{proof}
+
+When AI efficiency is bounded, the cost of inference limits the amount
+of AI services firms can purchase per unit of final output. The growth
+bound then holds even if both production functions are Cobb--Douglas.
+What limits growth if the monopolist can improve AI efficiency without
+bound?
+
+Let a single elasticity $\varepsilon$ govern substitution among all
+$J$ intermediate goods. In activity $h$, let $\sigma_h$ govern
+substitution between labor and AI. The two technologies are
+\begin{align*}
+ Y&=\left[\sum_{j=1}^J\lambda_j
+ \left(\frac{Y_j}{\lambda_j}\right)^u\right]^{1/u},
+ &u&=\frac{\varepsilon-1}{\varepsilon},\\
+ Y_h&=K_h^\alpha
+ \big[\omega_{Lh}(AL_h)^v+\omega_{Xh}X_h^v\big]^{(1-\alpha)/v},
+ &v&=\frac{\sigma_h-1}{\sigma_h}.
+\end{align*}
+Here $0<\alpha<1$. The weights in each CES are fixed, positive, and
+sum to one. Dividing $Y_j$ by $\lambda_j$ normalizes units. At unit
+elasticity I take the Cobb--Douglas limit.
+
+\Needspace{12\baselineskip}
+\begin{proposition}[Complementary intermediate goods]
+\label{prop:rewrite-complementary-goods}
+Suppose the intermediate goods are complements ($0<\varepsilon<1$)
+and labor and AI are complements in at least one activity $h$
+($0<\sigma_h<1$). Along every feasible path, even with no upper bound
+on AI efficiency,
+\[
+ Y_j\geq\lambda_j^{1/(1-\varepsilon)}Y
+ \qquad (j=1,\ldots,J).
+\]
+Both $K/(AN)$ and $Y/(AN)$ are bounded. Long-run average growth in
+output per worker is at most $\gamma$. In equilibrium with mobile
+labor, the same bound applies to growth in the common wage.
+\end{proposition}
+\begin{proof}
 See Appendix~\ref{proof:rewrite-complementary-goods}.
 \end{proof}
 
-The single-activity bound in Appendix~\ref{subsec:rewrite-uncapped-complements}
-therefore holds even with full automation in the other $J-1$ activities
-and arbitrarily high AI efficiency.
+For example, if $\varepsilon=\lambda_h=1/2$, each unit of final output
+requires at least a quarter of a unit of good $h$, however abundant
+the other goods become. Within $h$, additional AI services can raise
+output only up to a finite level for given capital and labor. More
+capital raises this ceiling, but the ceiling grows less than
+proportionally with capital. At sufficiently high levels of capital per unit
+of effective labor, even investing all output would fail to maintain
+that ratio. These two complementarities extend the growth bound in
+Appendix~\ref{subsec:rewrite-uncapped-complements} to an economy in
+which AI can replace labor in all $J-1$ other activities.
+
+As $\varepsilon$ approaches one from below, the minimum amount of
+good $h$ per unit of final output approaches zero.
+
+\subsection{Faster growth when labor is essential}
+\label{subsec:rewrite-essential-growth}
+
+Can wages grow permanently faster than $\gamma$ if the economy cannot
+dispense with the good that requires labor? I keep AI efficiency unbounded
+and set the elasticity of substitution across goods equal to one.
+The final good is now produced according to
+\[
+ Y=\prod_{j=1}^J\left(\frac{Y_j}{\lambda_j}\right)^{\lambda_j},
+ \qquad \lambda_j>0,\qquad \sum_{j=1}^J\lambda_j=1,\qquad
+ \lambda_h=\frac12 .
+\]
+The final producer spends half its revenue on good $h$ and the other half on the remaining $J-1$
+goods. Every good is essential.
+
+Each activity produces $Y_j=K_j^\alpha Z_j^{1-\alpha}$, where $Z_j$
+combines effective labor and AI services as in
+equation~\eqref{eq:rewrite-heterogeneous-ces} with
+$\omega_{Lj}=\omega_{Xj}=1/2$.
+Labor and AI are complements in $h$ and substitutes in every other
+activity. I set $\sigma_h=1/2$ and $\sigma_j=3/2$ for $j\ne h$.
+These elasticities and expenditure shares yield an exact solution for
+any $J\geq 2$.
+
+\Needspace{14\baselineskip}
+\begin{proposition}[Growth and wages when labor is essential]
+\label{prop:rewrite-essential-growth}
+In the economy just described, let capital and labor be freely mobile
+across activities. Suppose a monopolist supplies AI services and
+improves AI efficiency according to $\dot B=\chi(BM)^\eta$, with
+$\chi>0$ and $0<\eta<1/2$. For suitable initial stocks $K_0,B_0>0$,
+there exists a monopoly equilibrium in which
+\[
+ g_{Y/N}=g_w=g\equiv\gamma+\frac{\eta}{1-2\eta}(n+\gamma)>\gamma,
+ \qquad \frac{wN}{Y}=\frac{1-\alpha}{2},\qquad
+ \frac{L_h}{N}\longrightarrow 1.
+\]
+Let $p_h$ denote the price of good $h$ in units of the final good.
+The long-run growth rates of this price and the wage in units of good
+$h$ satisfy
+\[
+ g_{p_h}=(1-\alpha)(g-\gamma)>0,\qquad
+ g_{w/p_h}=\gamma+\alpha(g-\gamma)>\gamma.
+\]
+\end{proposition}
+\begin{proof}
+See Appendix~\ref{proof:rewrite-essential-growth}.
+\end{proof}
+
+How much of good $h$ does a unit of final output require? In
+Proposition~\ref{prop:rewrite-complementary-goods}, the ratio
+$Y_h/Y$ is bounded away from zero. Here the final producer can use
+the other goods in ever larger proportions. Although good $h$ remains
+essential and accounts for half of expenditure, its quantity per unit
+of final output satisfies $Y_h/Y=1/(2p_h)\to0$.
+
+As AI efficiency improves, AI services become cheaper relative to
+effective labor. In $h$, a one percent fall in their relative price
+raises AI services per unit of effective labor by about half a percent.
+Spending on AI services therefore falls relative to the wage bill.
+In the other activities, the same price change raises AI services per
+unit of effective labor by about one and a half percent, so spending on
+AI rises relative to the wage bill. Eventually, almost all workers
+produce good $h$, and they earn nearly all its revenue net of capital
+costs.
+
+The relative price of good $h$ rises as in \citet{baumol1967}.
+All firms pay the same wage, but output per worker in $h$ grows more
+slowly than the wage. Why does the wage still buy more of this good?
+Activity $h$ receives half the capital stock. As its employment share
+approaches one, capital per worker in $h$ grows at rate $g$. This
+capital deepening allows output per worker in $h$ to grow faster than
+$\gamma$. Since $p_hY_h=Y/2$ and $wN=(1-\alpha)Y/2$,
+\[
+ \frac{w}{p_h}=(1-\alpha)\frac{Y_h}{N}.
+\]
+The wage in units of good $h$ thus grows faster than $\gamma$ even
+as the good becomes more expensive relative to the final good.
+
+For example, take $\alpha=0.33$, $\eta=0.20$, $n=0.003$, and
+$\gamma=0.01$ from Table~\ref{tab:rewrite-rsi-parameters}, retaining
+the sectoral weights and elasticities of this example. In the long run,
+the wage grows by $1.43\%$ per year in units of the final good.
+The relative price of good $h$ rises by $0.29\%$ per year, leaving
+annual wage growth of $1.14\%$ in units of that good.

@@ -162,23 +162,166 @@ equilibrium. It does not transfer an existence theorem or a global
 research-verification argument from the original model.
 \end{proof}
 
+\paragraph{Essential intermediate goods.}
+\begin{proof}[Proof of Proposition~\ref{prop:rewrite-essential-good}]
+\phantomsection
+\label{proof:rewrite-essential-good}
+Let $H=AN$, $k=K/H$, $y=Y/H$, and $d=\delta+n+\gamma>0$. The resource
+constraint gives
+\[
+ \dot k=y-dk-\frac{C+U+M}{H}\leq y-dk .
+\]
+When $Y<dK$, even investing all output would leave less capital per unit
+of effective labor. It therefore suffices to bound $y$ at dates when
+$Y\geq dK$. If $y\leq m$ at all such dates, then $\dot k<0$ whenever
+$k>m/d$. It follows that
+\[
+ k_t\leq\max\{k_0,m/d\},\qquad y_t\leq\max\{m,dk_t\}.
+\]
+
+Let $p_j$ be the price of intermediate good $j$ in units of the final
+good and let $X=\sum_j X_j$. In equilibrium,
+\[
+ U\leq p_X X\leq\sum_{j=1}^J p_jY_j\leq Y .
+\]
+Under competition $p_X=1/B$, so $p_X X=U$. Under monopoly,
+sales do not enter the law of motion of $B$. The developer can supply
+zero services in
+problem~\eqref{eq:rewrite-service-choice}, so its maximized operating
+profit $p_X X-U$ is nonnegative before research expenditure. The other
+inequalities follow because intermediate and final producers can shut down and face nonnegative
+input prices.
+
+Under competition $B=B_0$ because suppliers cannot appropriate the
+returns to research. Under monopoly with a finite frontier, the research
+technology implies $B\leq\overline B$. Let $B^*$ denote $B_0$ in the
+first case and $\overline B$ in the second. Then $X=BU\leq B^*Y$.
+At any date with $Y>0$ and $Y\geq dK$, nonnegative input allocations give
+\[
+ \frac{K_j}{Y}\leq\frac{1}{d},\qquad
+ \frac{AL_j}{Y}\leq\frac{1}{y},\qquad
+ \frac{X_j}{Y}\leq B^* .
+\]
+Homogeneity and monotonicity of the production functions then give
+\[
+ 1=F\!\left(\frac{Y_1}{Y},\ldots,\frac{Y_J}{Y}\right)
+ \leq
+ F\!\left(T_1(1/d,1/y,B^*),\ldots,T_J(1/d,1/y,B^*)\right).
+\]
+As $y\to\infty$, the $h$th argument on the right tends to zero because
+labor is essential in $h$. The other arguments have finite limits.
+Continuity of $F$ and essentiality of good $h$ imply that the right-hand
+side tends to zero. Hence $y$ is bounded at these dates. The capital bound
+above then applies, and $Y_t/N_t=A_0e^{\gamma t}y_t$ gives the stated
+growth bound.
+\end{proof}
+
 \paragraph{Complementary intermediate goods.}
 \begin{proof}[Proof of Proposition~\ref{prop:rewrite-complementary-goods}]
 \phantomsection
 \label{proof:rewrite-complementary-goods}
-For $Y_h>0$, homogeneity gives
-$Y=Y_hF(\mathbf Y/Y_h)\leq b_hY_h$. At $Y_h=0$, monotonicity gives
-$Y\leq b_h u$ for every $u>0$, so the bound also holds there.
-Since $s<0$, dropping the AI term from the sectoral CES gives
-$Y_h\leq\omega^{(1-\alpha)/s}K_h^\alpha(AL_h)^{1-\alpha}$. Hence
+Let $H=AN$, $k=K/H$, $y=Y/H$, and $d=\delta+n+\gamma$ as above.
+For positive inputs, keeping only term $j$ in the CES sum and using
+$u<0$ gives
 \[
- Y\leq D K^\alpha(AN)^{1-\alpha},\qquad
- D=b_h\omega^{(1-\alpha)/s}.
+ Y\leq\left[\lambda_j(Y_j/\lambda_j)^u\right]^{1/u}
+ =\lambda_j^{-1/(1-\varepsilon)}Y_j.
 \]
-For $k=K/(AN)$, the resource constraint implies
-$\dot k\leq Dk^\alpha-(\delta+n+\gamma)k$.
-The right-hand side is negative for
-$k>[D/(\delta+n+\gamma)]^{1/(1-\alpha)}$, so $k$ is bounded.
-It follows that $Y/N\leq Dk^\alpha A$. Since $A_t=A_0e^{\gamma t}$,
-the long-run average growth rate of $Y/N$ is at most $\gamma$.
+This proves the lower bound on each intermediate input. In activity
+$h$, keeping only the labor term and using $v<0$ gives
+\[
+ Y_h\leq\omega_{Lh}^{(1-\alpha)/v}K_h^\alpha(AL_h)^{1-\alpha}.
+\]
+Both inequalities extend to zero inputs by continuity. Since $K_h\leq K$
+and $L_h\leq N$, they imply
+\[
+ y\leq D k^\alpha,\qquad
+ D=\lambda_h^{-1/(1-\varepsilon)}\omega_{Lh}^{(1-\alpha)/v}.
+\]
+Feasibility gives $\dot k\leq D k^\alpha-dk$, so
+$k_t\leq\max\{k_0,(D/d)^{1/(1-\alpha)}\}$. Thus $y_t$ is bounded
+as well. In equilibrium with mobile labor, competitive producers
+pay a common wage and $wN\leq\sum_j p_jY_j\leq Y$. Hence both
+$Y/N$ and $w$ are bounded above by a constant times $A$, giving
+the claimed long-run average growth bounds for positive output and wages.
+
+Only the inequality for $j=h$ is needed for the growth bounds.
+They therefore also hold if the other $J-1$ terms in the final CES
+sum are replaced by $(1-\lambda_h)[Q_{-h}/(1-\lambda_h)]^u$,
+where $Q_{-h}$ is any composite of the remaining goods, including
+a sum of perfect substitutes.
+\end{proof}
+
+\paragraph{Cobb--Douglas aggregation with an essential intermediate good.}
+\begin{proof}[Proof of Proposition~\ref{prop:rewrite-essential-growth}]
+\phantomsection
+\label{proof:rewrite-essential-growth}
+Write $H=AN$, $H_j=AL_j$, $X=\sum_j X_j$, and $a=w/A$ for the price
+of a unit of effective labor. At common prices $a,p_X>0$, the unit cost
+of the CES composite $Z_j$ with equal weights is
+\[
+ c_j(a,p_X)=
+ \left[2^{-\sigma_j}\big(a^{1-\sigma_j}+p_X^{1-\sigma_j}\big)
+ \right]^{1/(1-\sigma_j)} .
+\]
+At the specified elasticities, these unit costs are
+\[
+ c_h=\frac{(\sqrt a+\sqrt{p_X})^2}{2},\qquad
+ c_j=\frac{8ap_X}{(\sqrt a+\sqrt{p_X})^2}\quad (j\ne h).
+\]
+Since $\sum_{j\ne h}\lambda_j=\lambda_h=1/2$, the geometric mean
+$\prod_j c_j^{\lambda_j}$ equals $2\sqrt{ap_X}$. Let $R$ denote the
+rental price of capital. The unit cost of producing the final good is
+\[
+ \prod_{j=1}^J\left[
+ \left(\frac{R}{\alpha}\right)^\alpha
+ \left(\frac{c_j}{1-\alpha}\right)^{1-\alpha}
+ \right]^{\lambda_j}
+ =
+ \left(\frac{R}{\alpha}\right)^\alpha
+ \left(\frac{2\sqrt{ap_X}}{1-\alpha}\right)^{1-\alpha}.
+\]
+This is the unit cost of the constant-returns technology
+\[
+ Y=K^\alpha(HX)^{(1-\alpha)/2}.
+\]
+The identity holds at all positive factor prices. By cost duality the
+two technologies have the same aggregate production frontier, so they
+generate the same inverse demand at every positive AI supply for given
+$K$ and $H$. In particular, with $\beta=(1-\alpha)/2$,
+$p_X X=\beta Y$ and $wN=\beta Y$. The monopolist maximizes
+$\beta K^\alpha(HX)^\beta-X/B$ over $X\geq 0$, giving $U=\beta^2 Y$.
+
+The household faces the same wages, capital returns, and profits as
+in Appendix~\ref{subsec:rewrite-uncapped-unit-bgp} with
+$\omega_X=\omega_L=1/2$. The developer faces the same operating profit
+function for every $B$ and the same research technology. Since
+$\eta+1/2<1$, Proposition~\ref{prop:rewrite-uncapped-unit-bgp} supplies
+a balanced-growth equilibrium for the aggregates, including optimal
+saving and research. Cost minimization implements these aggregates
+across activities. Along this equilibrium $K/Y$ is constant,
+$g_{Y/N}=g_w=g$ as stated, and $g_B=g-\gamma>0$.
+
+To recover sectoral employment, note that the final producer spends
+$p_hY_h=Y/2$ on good $h$. Hence $K_h=K/2$ and expenditure on $Z_h$ is
+$(1-\alpha)Y/2=wN$. The labor share of this expenditure equals the
+elasticity of $c_h$ with respect to $a$. Thus
+\[
+ \frac{L_h}{N}
+ =\frac{\sqrt a}{\sqrt a+\sqrt{p_X}}
+ =\frac{\sqrt X}{\sqrt H+\sqrt X},
+ \qquad
+ \frac{X_h}{H_h}=\sqrt{\frac{X}{H}},
+\]
+where $aH=p_X X$. Since $X/H=\beta^2 BY/H$ grows at rate
+$2(g-\gamma)>0$, $L_h/N\to1$ and $X_h/H_h\to\infty$.
+The sectoral composite $Z_h=2H_hX_h/(H_h+X_h)$ therefore satisfies
+$Z_h/H\to2$. It follows that
+\[
+ \frac{Y_h}{N}=\left(\frac{K}{2N}\right)^\alpha
+ \left(\frac{Z_h}{N}\right)^{1-\alpha},\qquad
+ g_{Y_h/N}=\alpha g+(1-\alpha)\gamma .
+\]
+Finally, $p_h=Y/(2Y_h)$ and $w/p_h=(1-\alpha)Y_h/N$ give both
+growth rates in the second display of the proposition.
 \end{proof}
