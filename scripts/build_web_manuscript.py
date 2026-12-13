@@ -899,11 +899,17 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
         raise ConversionError(f"Active labels absent from compiled AUX: {missing}")
     pandoc = Pandoc(find_pandoc(args.pandoc), root)
     meta: dict[str, Any] = {}
+    author_note = ""
     for field in ("title", "author", "date"):
         match = re.search(r"\\" + field + r"\s*", source)
         if not match:
             raise ConversionError(f"Missing manuscript {field}")
         value, _ = group(source, match.end())
+        if field == "author":
+            thanks = re.search(r"\\thanks\s*", value)
+            if thanks:
+                author_note, end = group(value, thanks.end())
+                value = value[:thanks.start()] + value[end:]
         meta[field] = pandoc.plain(value)
     abstract_match = re.search(r"\\begin\{abstract\}", source)
     if not abstract_match:
@@ -945,8 +951,17 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
         raise ConversionError(f"Compiled bibliography/citation mismatch: missing {sorted(cited - bibkeys)}, extra {sorted(bibkeys - cited)}")
     bib_html = "\n".join('<div class="csl-entry" id="ref-' + html.escape(key, quote=True) + '">'
                          + pandoc.fragment(entry) + "</div>" for key, entry in bibliography)
-    result = ('<section class="manuscript-abstract" id="abstract"><h2>Abstract</h2>\n'
-              + abstract_html + "\n</section>\n" + fragment
+    byline = note_html = ""
+    if author_note:
+        author = html.escape(meta["author"].splitlines()[0])
+        byline = (f'<p id="author-byline">{author}<sup><a href="#author-note" '
+                  'role="doc-noteref" aria-label="Author note">*</a></sup></p>\n')
+        note = pandoc.fragment(author_note).strip().removeprefix("<p>").removesuffix("</p>")
+        note_html = ('<p id="author-note" role="doc-footnote"><small>'
+                     '<a href="#author-byline" aria-label="Back to author">*</a> '
+                     + note + '</small></p>\n')
+    result = ('<section class="manuscript-abstract" id="abstract">' + byline + '<h2>Abstract</h2>\n'
+              + abstract_html + "\n" + note_html + "</section>\n" + fragment
               + '<section class="manuscript-references" id="references"><h1>References</h1>\n'
               + bib_html + "\n</section>\n"
               + '<section class="supplementary-results" id="additional-results"><h1>Additional proofs and simulations</h1>'

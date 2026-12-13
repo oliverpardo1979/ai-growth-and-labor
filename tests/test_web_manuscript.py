@@ -552,6 +552,22 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertEqual(len(rows), 8)
         self.assertTrue(all(line.count(" & ") == 4 for line in rows))
 
+    def test_author_note_is_linked_and_distinct_from_ai_declaration(self):
+        byline = self.content.index('id="author-byline">Oliver Pardo<sup>')
+        self.assertIn('href="#author-note"', self.content)
+        note = self.content.index('id="author-note" role="doc-footnote"')
+        intro = self.content.index('Advances in artificial intelligence')
+        self.assertLess(byline, note)
+        self.assertLess(note, intro)
+        self.assertEqual(self.content.count('href="mailto:pardoo@javeriana.edu.co"'), 1)
+        for text in ("Work in Progress Seminar", "two anonymous referees", "solely responsible"):
+            self.assertIn(text, self.content[note:intro])
+        declaration = self.content.index("Declaration of AI use")
+        references = self.content.index('id="references"')
+        self.assertLess(self.content.index('id="app:rewrite-intermediate-goods"'), declaration)
+        for text in ("OpenAI Codex", "Anthropic", "Claude"):
+            self.assertIn(text, self.content[declaration:references])
+
     def test_textual_endpoints_and_replication_are_retained(self):
         for text in ("Advances in artificial intelligence", "Declaration of AI use",
                      "Accuracy and equilibrium checks", "Replication files", "Step 4. Reconstruction of nearby equilibria."):
