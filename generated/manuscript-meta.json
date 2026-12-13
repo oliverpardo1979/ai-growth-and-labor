@@ -145,9 +145,15 @@
     },
     {
       "id": "subsec:rewrite-complementary-goods",
-      "title": "Complementary intermediate goods",
+      "title": "Essential and complementary intermediate goods",
       "level": 2,
       "number": "6.3"
+    },
+    {
+      "id": "subsec:rewrite-essential-growth",
+      "title": "Faster growth when labor is essential",
+      "level": 2,
+      "number": "6.4"
     },
     {
       "id": "sec:rewrite-quantitative",
@@ -234,8 +240,20 @@
       "number": ""
     },
     {
+      "id": "essential-intermediate-goods.",
+      "title": "Essential intermediate goods.",
+      "level": 4,
+      "number": ""
+    },
+    {
       "id": "complementary-intermediate-goods.",
       "title": "Complementary intermediate goods.",
+      "level": 4,
+      "number": ""
+    },
+    {
+      "id": "cobbdouglas-aggregation-with-an-essential-intermediate-good.",
+      "title": "Cobb–Douglas aggregation with an essential intermediate good.",
       "level": 4,
       "number": ""
     },
@@ -384,7 +402,7 @@
       "number": "S5.2"
     }
   ],
-  "source_sha256": "3d4c2a59f7d763e122dd9a38148e26555b134ee2f6c026353ed2302a35e4b98b",
+  "source_sha256": "1a96b8addc793447fc475f4e1cb78d89bc843acdf0a4c3f0e82b4c1e27395746",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "edc5ba3fa27bcb3555e81c43a741996b199e82400f07c31b36dba1f06e8bfbc3",
@@ -403,7 +421,7 @@
     ],
     "build_inputs": {
       "aux": "222171e0198e63524ef2801c961200e3221303b8affb85cb4fde4fdc6e0b48b9",
-      "pdf": "e979430fb139d843729e1a764d32b70f6fc7737ed1ecf818b9441d2021193036"
+      "pdf": "282895eccf5bc8ba9876fd9881aad7a6206c845a8913c7cad25f220a19562c30"
     }
   },
   "source_files": [
@@ -438,12 +456,12 @@
       "number": "1",
       "asset": "generated/assets/fig-rewrite-model-flow.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 8,
+      "pdf_page": 9,
       "crop": [
         104.12882995605469,
-        412.9385986328125,
+        66.69200897216797,
         507.8712158203125,
-        569.9813842773438
+        223.73477172851562
       ]
     },
     {
@@ -454,9 +472,9 @@
       "pdf_page": 9,
       "crop": [
         132.209716796875,
-        193.8806915283203,
+        413.79168701171875,
         479.688720703125,
-        302.1405334472656
+        522.0515747070312
       ]
     },
     {
@@ -467,9 +485,9 @@
       "pdf_page": 17,
       "crop": [
         85.77465057373047,
-        73.06316375732422,
+        164.36788940429688,
         525.7593994140625,
-        314.6602478027344
+        405.9649658203125
       ]
     },
     {
@@ -627,13 +645,13 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 266,
+    "labels": 271,
     "numbered_equation_rows": 153,
-    "display_math": 207,
+    "display_math": 226,
     "figures": 23,
     "tables": 7,
-    "bibliography_entries": 43,
-    "citation_keys": 43
+    "bibliography_entries": 44,
+    "citation_keys": 44
   },
   "validation": {
     "all_active_labels_present": true,
@@ -641,13 +659,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 24878,
+    "visible_text_tokens_verified": 26352,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "127c1d3fb9032601e084d649bb68d65a1a706824d30f1a897a95f5b0c1eb3d14",
-    "bbl": "a447a18be4f2c97a25283d4c1f71db301f94af5449154926f4f6e7dbe63f53bb",
-    "pdf": "19d230b72906838d01744dbfa5f799ea01584e059a67e34057429bfa7a030abb"
+    "aux": "5d1a03a2e25dd821ff7f2e229d144cb414ede7d5209279b6f1564dd67cd45310",
+    "bbl": "be676a11733a5e19ebdfc381b8f71cec617a7f6cf7803e2a1c417908c28ca215",
+    "pdf": "260894303def353adc96cb80a5447bce1e3a20c08bdc9038f35112d2f3495531"
   }
 }
