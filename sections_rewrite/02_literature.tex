@@ -1,45 +1,53 @@
 \section{Related literature}
 \label{sec:rewrite-literature}
 
-\citet{davidsonetal2026} study how improvements in AI software raise the productivity of research on the software itself.
-They take as given the shares of output invested in compute and conventional capital.
-\citet{jonestonetti2026} also fix investment rates, but firms decide which tasks to automate based on the relative costs of machines and labor.
-The saving rate can affect growth even along a given technology path.
-In the calibration of \citet{fernandezvillaverde2026}, output grows faster under optimal saving than under a fixed saving rate of 23\%.
-\citet{erdiletal2025gate} let a social planner choose how much to invest and how to allocate compute between training and running AI models.
-In my model, the representative household chooses how much to save, and a monopolistic AI developer chooses research spending to maximize the present value of profits.
-%They let a social planner choose investment and compute allocation. I, in contrast, study a decentralized economy in which households choose saving, competitive firms choose production inputs, and a monopolistic AI developer chooses research investment to maximize discounted net profit. The resources devoted to improving AI therefore respond to private profit opportunities and compete with consumption and physical-capital accumulation.
+Automating research need not eliminate labor as a constraint on long-run growth.
+In \citet{davidsonetal2026}, improvements in AI software raise the productivity of research on the software itself.
+In \citet{galor2026}, once AI can perform every indispensable research task, it can improve its own capabilities and advance general technological knowledge without human input.
+I assume that AI research is autonomous from the outset.
+It raises AI efficiency, while labor-augmenting technology grows exogenously.
 
-Can automation permanently raise the growth rate of output per worker?
-In \citet{aghionjonesjones2019} and \citet{jonestonetti2026}, tasks that still require human labor can constrain growth when automated tasks are poor substitutes for them.
-\citet{palivoskaragiannis2010} identify a condition under which capital accumulation alone can sustain growth.
-If the elasticity of substitution between capital and labor converges to a value above one as capital per worker increases, the marginal product of capital stays bounded away from zero.
-In \citet{restrepo2025agi}, once AI can perform all the tasks that constrain growth, an exogenous expansion of compute can sustain output growth.
+When tasks are poor substitutes, those still performed by workers can constrain aggregate growth \citep{aghionjonesjones2019,jonestonetti2026}.
+In Appendix~\ref{app:rewrite-intermediate-goods}, I distinguish substitution across intermediate goods from substitution between labor and AI within each industry.
+Suppose intermediate goods are complements and labor and AI are complements in the production of just one of them.
+Then long-run average growth in output per worker cannot exceed the rate of labor-augmenting technological progress, even if AI efficiency is unbounded.
 %I hold the aggregate production weights fixed and characterize how substitution between labor and AI services, together with an upper bound on AI efficiency, determines the long-run regime.
 
-\citet{galor2026} shows that once AI can perform every indispensable research task, it can improve its own capabilities and advance general technological knowledge without human input.
-In my model, AI research is autonomous from the outset and improves only AI efficiency.
-Labor-augmenting technology grows exogenously.
-When AI and labor are substitutes, I derive a threshold for the upper bound on AI efficiency.
-If the bound exceeds this threshold, capital and compute can expand together and sustain a growth rate of output per worker above that of labor-augmenting technology.
+The growth effects of automation also depend on how much households save.
+\citet{davidsonetal2026} and \citet{jonestonetti2026} take investment rates as given.
+In the calibration of \citet{fernandezvillaverde2026}, the same technology path yields faster output growth under optimal saving than under a fixed saving rate of 23\%.
+\citet{erdiletal2025gate} let a social planner choose investment and allocate compute between training and running AI models.
+In the decentralized equilibrium I study, the household's Euler equation links growth in consumption per capita to the return on capital.
+The monopolist chooses how much to invest in AI research to maximize the present value of profits.
+%They let a social planner choose investment and compute allocation. I, in contrast, study a decentralized economy in which households choose saving, competitive firms choose production inputs, and a monopolistic AI developer chooses research investment to maximize discounted net profit. The resources devoted to improving AI therefore respond to private profit opportunities and compete with consumption and physical-capital accumulation.
+
+\citet{restrepo2025agi} shows that once all bottleneck tasks are automated, the exogenous expansion of compute drives output growth.
+In my model, expenditure on compute competes with consumption and physical investment for current output.
+The cost of AI services in turn affects the return to capital.
+\citet{palivoskaragiannis2010} show that the marginal product of capital remains bounded away from zero if the limiting elasticity of substitution between capital and labor exceeds one.
+Here the relevant elasticity is between labor and AI services.
+When this elasticity exceeds one, I derive a threshold for AI efficiency.
+If the upper bound on AI efficiency exceeds this threshold, capital accumulation can sustain a growth rate of output per worker above that of labor-augmenting technology.
 %When AI and labor are substitutes, I identify an efficiency threshold above which AI-dominated equilibria exist even though AI efficiency approaches an upper bound.
 
-\citet{acemoglurestrepo2018} show that, along an interior balanced growth path, a permanent increase in automation can raise the long-run wage through capital accumulation even as labor's share falls.
-In the benchmark model of \citet{bergbuffiezanna2018}, higher robot productivity can have the same effect if the elasticity of substitution between robots and labor is finite and exceeds one.
-These comparisons concern wage levels.
-I ask how much of a permanent increase in the growth rate of output per worker translates into faster wage growth.
-As in \citet{raymookherjee2022}, wages can rise without bound even as labor's share tends to zero.
-In the AI-dominated equilibria of Section~\ref{sec:rewrite-regimes}, wages grow faster than labor-augmenting technology but more slowly than output per worker.
+In the interior balanced growth equilibrium of \citet{acemoglurestrepo2018}, a permanent increase in automation induces capital accumulation, raising the long-run wage even as labor's share falls.
+In the benchmark model of \citet{bergbuffiezanna2018}, higher robot productivity can have the same effect when the elasticity of substitution between robots and labor is finite and exceeds one.
+These comparative statics concern wage levels.
+As in \citet{raymookherjee2022}, wages in my model can rise without bound as labor's share converges to zero.
+In the AI-dominated equilibria of Section~\ref{sec:rewrite-regimes}, long-run wage growth is a weighted average of the growth rates of output per worker and labor-augmenting technology.
+The weight on growth in output per worker is the reciprocal of the elasticity of substitution between labor and AI services.
 
-\citet{hemousolsen2022} show that, in the long run, high-skill wages grow at the same rate as output, while low-skill wages grow more slowly.
-My baseline model has a single type of labor.
-In Appendix~\ref{sec:rewrite-labor-heterogeneity}, I allow the ease of substitution between AI and labor to vary across activities.
+\citet{hemousolsen2022} show that high-skill wages grow at the same rate as output in the long run, while low-skill wages grow more slowly.
+In Appendix~\ref{sec:rewrite-labor-heterogeneity}, I examine the role of labor mobility.
+When workers cannot switch activities, wages can grow faster where AI substitutes for labor than where it complements labor.
 %I characterize these outcomes under private investment in RSI. In the AI-dominated equilibria with an upper bound on AI efficiency, wage growth permanently exceeds the exogenous rate of labor-augmenting technological progress, but output per worker grows even faster. An exact relationship links this wage-growth premium to the substitution elasticity and the rate at which labor's share declines. Separating AI revenue from compute expenditure and net profit also shows how the industry's growing share of output is distributed between its resource costs and its owners' income.
 
-How does market power affect innovation and growth?
-In \citet{korinekng2019}, a firm with market power can retain the gains from a small reduction in marginal cost without cutting its price.
-In \citet{gans2025aiknowledge}, monopoly pricing can discourage researchers from exploring questions far from existing knowledge when the AI supplier sets a uniform price ex post.
-\citet{liuwan2026} study firms that adapt a general-purpose AI model to specialized applications.
-In their standard decentralized equilibrium, a higher markup on the general-purpose model raises growth.
-I compare monopoly and competition to determine when the gains in AI efficiency from the monopolist's research more than offset the adverse effect of its markup on growth.
+Market power affects both the incentive to innovate and the use of existing technologies.
+In \citet{korinekng2019}, a firm with market power need not pass on a small reduction in marginal cost to consumers.
+\citet{gans2025aiknowledge} shows that monopoly pricing can discourage exploratory research when the AI supplier sets a uniform price ex post.
+\citet{liuwan2026} find that a higher markup on general-purpose AI raises growth in their standard decentralized equilibrium.
+In my competitive equilibrium, free access to innovations eliminates the private return to AI research.
+A monopolist can appropriate part of this return.
+At given levels of capital, effective labor, and AI efficiency, its markup reduces AI use and hence the marginal product of capital.
+Monopoly can therefore yield more efficient AI and slower long-run growth than competition.
 %I distinguish the AI developer's profits from income earned by supplying physical capital. \citet{korinekng2019} make this distinction in a model where digital innovation can increase monopoly profits as a share of income while reducing the shares paid to labor and physical capital. This also relates to \citet{korinekstiglitz2019}, who distinguish innovators' gains from redistribution through changes in factor prices. In my model, the long-run return to physical capital is higher in the AI-dominated regime than in the labor-bottleneck regime. This connects to \citet{mollrachelrestrepo2022}, who show how automation can raise returns to wealth and increase income and wealth inequality. My representative household owns both physical capital and the AI developer, so I examine how AI changes the composition of income, rather than how unequal asset ownership distributes its gains across households.
