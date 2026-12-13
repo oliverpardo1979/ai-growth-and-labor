@@ -17,7 +17,7 @@ material, and uses the compiled AUX and bibliography to retain equation,
 proposition, section, figure, table, and citation references. The four TikZ
 diagrams are extracted from the compiled paper; simulation figures in the main
 text and appendices use the existing figure PDFs. No simulation is rerun by the web build.
-Section 7 discusses the extensions developed in Appendix C. Results without an
+Section 6 discusses the extensions developed in Appendix C. Results without an
 upper bound on AI efficiency appear in C.1, with proofs in supplementary
 section S4. Labor mobility and essential intermediate goods appear in C.2
 and C.3, with proofs in A.4.

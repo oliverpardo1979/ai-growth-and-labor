@@ -16,7 +16,7 @@ Before date zero, AI technology is publicly accessible. AI services are priced
 at marginal cost, B is constant, and the economy follows its competitive
 labor-bottleneck BGP. Research technology is available: chi is positive, not
 zero. Research expenditure is zero because improvements cannot be appropriated
-under the competitive benchmark described in Section 5.
+under the competitive benchmark described in Section 4.
 
 At date zero, an unexpected, permanent exclusive right is granted over both
 the existing AI technology and all subsequent improvements. Continued supply

@@ -376,6 +376,9 @@ class GeneratedManuscriptTests(unittest.TestCase):
     def test_headings_keep_numbers_separate_from_titles(self):
         headings = self.meta["sections"]
         self.assertEqual(headings[0], {"id": "sec:rewrite-introduction", "title": "Introduction", "level": 1, "number": "1"})
+        self.assertEqual(headings[1], {"id": "sec:rewrite-model", "title": "Model", "level": 1, "number": "2"})
+        self.assertNotIn("sections_rewrite/02_literature.tex", self.meta["source_files"])
+        self.assertNotIn('id="sec:rewrite-literature"', self.content)
         numerical_subsections = [h["number"] for h in headings
                                  if h["level"] == 2 and h["number"].startswith("B.")]
         self.assertEqual(numerical_subsections, ["B.1", "B.2", "B.3"])
@@ -420,12 +423,12 @@ class GeneratedManuscriptTests(unittest.TestCase):
     def test_competitive_section_exercises_and_appendix_are_present(self):
         headings = {item["id"]: item for item in self.meta["sections"]}
         for key, number in {
-            "sec:rewrite-competition": "5",
-            "sec:rewrite-quantitative": "6",
-            "subsec:rewrite-competitive-transition": "6.4",
-            "sec:rewrite-discussion": "7",
+            "sec:rewrite-competition": "4",
+            "sec:rewrite-quantitative": "5",
+            "subsec:rewrite-competitive-transition": "5.4",
+            "sec:rewrite-discussion": "6",
             "subsec:rewrite-monopoly-growth-reversal": "S2",
-            "sec:rewrite-conclusion": "8",
+            "sec:rewrite-conclusion": "7",
             "app:rewrite-competitive-transition": "S1",
         }.items():
             with self.subTest(key=key):
@@ -441,7 +444,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
 
     def test_welfare_comparison_is_in_the_reader(self):
         headings = {item["id"]: item for item in self.meta["sections"]}
-        self.assertEqual(headings["subsec:rewrite-welfare"]["number"], "6.5")
+        self.assertEqual(headings["subsec:rewrite-welfare"]["number"], "5.5")
         self.assertEqual(headings["app:rewrite-welfare-numerics"]["number"], "B.3")
         for label in ("eq:rewrite-welfare-equivalent", "tab:rewrite-welfare",
                       "app:rewrite-welfare-numerics"):
@@ -454,9 +457,9 @@ class GeneratedManuscriptTests(unittest.TestCase):
     def test_discussion_and_extensions(self):
         headings = {item["id"]: item for item in self.meta["sections"]}
         for key, number, title in (
-            ("subsec:rewrite-equilibrium", "3.5", "Equilibrium"),
-            ("sec:rewrite-regimes", "4", "Equilibrium characterization"),
-            ("sec:rewrite-discussion", "7", "Discussion"),
+            ("subsec:rewrite-equilibrium", "2.5", "Equilibrium"),
+            ("sec:rewrite-regimes", "3", "Equilibrium characterization"),
+            ("sec:rewrite-discussion", "6", "Discussion"),
             ("app:rewrite-extensions", "C", "Extensions"),
         ):
             with self.subTest(key=key):
