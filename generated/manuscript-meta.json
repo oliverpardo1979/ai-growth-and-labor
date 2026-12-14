@@ -138,28 +138,22 @@
       "number": "5.2"
     },
     {
-      "id": "subsec:rewrite-rsi-half-decline",
-      "title": "Fast takeoff",
+      "id": "subsec:rewrite-rsi-dynamics",
+      "title": "Research productivity and transitional dynamics",
       "level": 2,
       "number": "5.3"
     },
     {
-      "id": "subsec:rewrite-rsi-research-share",
-      "title": "Slow takeoff",
+      "id": "subsec:rewrite-competitive-transition",
+      "title": "Market structure and growth",
       "level": 2,
       "number": "5.4"
-    },
-    {
-      "id": "subsec:rewrite-competitive-transition",
-      "title": "From competition to monopoly",
-      "level": 2,
-      "number": "5.5"
     },
     {
       "id": "subsec:rewrite-welfare",
       "title": "Welfare comparison",
       "level": 2,
-      "number": "5.6"
+      "number": "5.5"
     },
     {
       "id": "sec:rewrite-discussion",
@@ -424,12 +418,30 @@
       "title": "Residuals and horizon checks",
       "level": 2,
       "number": "S5.2"
+    },
+    {
+      "id": "app:rewrite-rsi-paths",
+      "title": "RSI under an existing monopoly",
+      "level": 1,
+      "number": "S6"
+    },
+    {
+      "id": "subsec:rewrite-rsi-half-decline",
+      "title": "Higher research productivity",
+      "level": 2,
+      "number": "S6.1"
+    },
+    {
+      "id": "subsec:rewrite-rsi-research-share",
+      "title": "Lower research productivity",
+      "level": 2,
+      "number": "S6.2"
     }
   ],
-  "source_sha256": "7e1c30615adfdc48640c6ba215800471a1a5d9d473d7bb93daff03b23dc6175b",
+  "source_sha256": "27e5841dc1fb8a98c15728f7ba54a7f69f2e6b021bde27a70620bcf6a402c885",
   "supplement": {
     "source": "online_appendix.tex",
-    "source_sha256": "edc5ba3fa27bcb3555e81c43a741996b199e82400f07c31b36dba1f06e8bfbc3",
+    "source_sha256": "d667afdc13c202484d712b3aebf6966fc197e25f78de2c7e489ddd7a33988462",
     "source_files": [
       "online_appendix.tex",
       "sections_rewrite/appendix_competitive_transition.tex",
@@ -441,11 +453,12 @@
       "sections_rewrite/appendix_uncapped_complements_proofs.tex",
       "sections_rewrite/appendix_uncapped_unit_proofs.tex",
       "sections_rewrite/supplement_numerical_details.tex",
-      "sections_rewrite/rsi_illustrative_accuracy.tex"
+      "sections_rewrite/rsi_illustrative_accuracy.tex",
+      "sections_rewrite/supplement_rsi_paths.tex"
     ],
     "build_inputs": {
-      "aux": "222171e0198e63524ef2801c961200e3221303b8affb85cb4fde4fdc6e0b48b9",
-      "pdf": "97237ebc6e4f46051b5cba36d2e7fbe27f20bc7f6771a150ebf2f7e478aa6888"
+      "aux": "8472e167239ecac092a8ef950842978fe58d4298bc90d542488aef8067ec6469",
+      "pdf": "a5cb118e8ba8da12ef2a4e8c1b12d2df108d9ca85590c5aeff77b90b457dc815"
     }
   },
   "source_files": [
@@ -455,14 +468,10 @@
     "sections_rewrite/04_equilibrium_regimes.tex",
     "sections_rewrite/05_competitive_equilibrium.tex",
     "sections_rewrite/competitive_threshold_figure.tex",
-    "sections_rewrite/08_rsi_design.tex",
+    "sections_rewrite/numerical_simulations.tex",
     "sections_rewrite/rsi_parameters.tex",
     "sections_rewrite/growth_sensitivity.tex",
-    "sections_rewrite/12_rsi_high_productivity.tex",
-    "sections_rewrite/13_rsi_low_productivity.tex",
     "sections_rewrite/first_decade_growth.tex",
-    "sections_rewrite/14_competitive_to_monopoly.tex",
-    "sections_rewrite/16_welfare.tex",
     "sections_rewrite/welfare_table.tex",
     "sections_rewrite/17_discussion.tex",
     "sections_rewrite/06_conclusion.tex",
@@ -537,64 +546,36 @@
       "source": "figures_rewrite/growth_sensitivity.pdf"
     },
     {
-      "id": "fig:rewrite-rsi-half-accumulation",
+      "id": "fig:rewrite-rsi-growth-comparison",
       "number": "6",
-      "asset": "generated/assets/fig-rewrite-rsi-half-accumulation.svg",
+      "asset": "generated/assets/fig-rewrite-rsi-growth-comparison.svg",
       "kind": "pdf-figure",
-      "source": "figures_rewrite/equilibrium_rsi_chi_7_5_accumulation_growth_windows.pdf"
-    },
-    {
-      "id": "fig:rewrite-rsi-half-prices",
-      "number": "7",
-      "asset": "generated/assets/fig-rewrite-rsi-half-prices.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/equilibrium_rsi_chi_7_5_growth_returns_windows.pdf"
-    },
-    {
-      "id": "fig:rewrite-rsi-half-distribution",
-      "number": "8",
-      "asset": "generated/assets/fig-rewrite-rsi-half-distribution.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/equilibrium_rsi_chi_7_5_ai_distribution_windows.pdf"
-    },
-    {
-      "id": "fig:rewrite-rsi-research-accumulation",
-      "number": "9",
-      "asset": "generated/assets/fig-rewrite-rsi-research-accumulation.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/equilibrium_rsi_chi_1_5_accumulation_growth_windows.pdf"
-    },
-    {
-      "id": "fig:rewrite-rsi-research-prices",
-      "number": "10",
-      "asset": "generated/assets/fig-rewrite-rsi-research-prices.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/equilibrium_rsi_chi_1_5_growth_returns_windows.pdf"
-    },
-    {
-      "id": "fig:rewrite-rsi-research-distribution",
-      "number": "11",
-      "asset": "generated/assets/fig-rewrite-rsi-research-distribution.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/equilibrium_rsi_chi_1_5_ai_distribution_windows.pdf"
+      "source": "figures_rewrite/rsi_growth_comparison.pdf"
     },
     {
       "id": "fig:rewrite-competitive-sigma15-levels",
-      "number": "12",
+      "number": "7",
       "asset": "generated/assets/fig-rewrite-competitive-sigma15-levels.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_sigma_1_5_levels.pdf"
     },
     {
+      "id": "fig:rewrite-welfare-consumption",
+      "number": "8",
+      "asset": "generated/assets/fig-rewrite-welfare-consumption.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/welfare_consumption_comparison.pdf"
+    },
+    {
       "id": "fig:rewrite-welfare-grid",
-      "number": "13",
+      "number": "9",
       "asset": "generated/assets/fig-rewrite-welfare-grid.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/welfare_grid/welfare_heatmap.pdf"
     },
     {
       "id": "fig:rewrite-ces-sensitivity",
-      "number": "14",
+      "number": "10",
       "asset": "generated/assets/fig-rewrite-ces-sensitivity.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/ces_sensitivity.pdf"
@@ -675,6 +656,48 @@
       "asset": "generated/assets/fig-rewrite-monopoly-growth-reversal-technology.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/monopoly_growth_reversal_burnin/monopoly_growth_reversal_technology.pdf"
+    },
+    {
+      "id": "fig:rewrite-rsi-half-accumulation",
+      "number": "S12",
+      "asset": "generated/assets/fig-rewrite-rsi-half-accumulation.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/equilibrium_rsi_chi_7_5_accumulation_growth_windows.pdf"
+    },
+    {
+      "id": "fig:rewrite-rsi-half-prices",
+      "number": "S13",
+      "asset": "generated/assets/fig-rewrite-rsi-half-prices.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/equilibrium_rsi_chi_7_5_growth_returns_windows.pdf"
+    },
+    {
+      "id": "fig:rewrite-rsi-half-distribution",
+      "number": "S14",
+      "asset": "generated/assets/fig-rewrite-rsi-half-distribution.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/equilibrium_rsi_chi_7_5_ai_distribution_windows.pdf"
+    },
+    {
+      "id": "fig:rewrite-rsi-research-accumulation",
+      "number": "S15",
+      "asset": "generated/assets/fig-rewrite-rsi-research-accumulation.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/equilibrium_rsi_chi_1_5_accumulation_growth_windows.pdf"
+    },
+    {
+      "id": "fig:rewrite-rsi-research-prices",
+      "number": "S16",
+      "asset": "generated/assets/fig-rewrite-rsi-research-prices.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/equilibrium_rsi_chi_1_5_growth_returns_windows.pdf"
+    },
+    {
+      "id": "fig:rewrite-rsi-research-distribution",
+      "number": "S17",
+      "asset": "generated/assets/fig-rewrite-rsi-research-distribution.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/equilibrium_rsi_chi_1_5_ai_distribution_windows.pdf"
     }
   ],
   "mathjax": {
@@ -685,11 +708,11 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 279,
+    "labels": 284,
     "numbered_equation_rows": 154,
     "display_math": 227,
-    "figures": 25,
-    "tables": 8,
+    "figures": 27,
+    "tables": 9,
     "bibliography_entries": 43,
     "citation_keys": 43
   },
@@ -699,13 +722,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 27367,
+    "visible_text_tokens_verified": 25933,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "b863369450db6943f50ffba82a4e9ea2ed81bc8bfb8cddda2059c2c9447e7ad7",
+    "aux": "3f27c4d52b7d0cb21d9a88e71beedf07f61fc42c4c19d0aecb12c1ee05b97590",
     "bbl": "491cd2e15832116360e98074510c71e6da2bda59282f3a2a4fd9406f1d072606",
-    "pdf": "b79bfdaaa2e9a97728fe1fcf056f84ba952d6e20a7feb9c9ba55cc5dd036cfa8"
+    "pdf": "f2c8b25559cd11ad426c20a4f8ad48f0c5386ea517d0280cafb7a9e19258b8f6"
   }
 }
