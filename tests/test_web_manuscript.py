@@ -381,7 +381,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertNotIn('id="sec:rewrite-literature"', self.content)
         numerical_subsections = [h["number"] for h in headings
                                  if h["level"] == 2 and h["number"].startswith("B.")]
-        self.assertEqual(numerical_subsections, ["B.1", "B.2", "B.3"])
+        self.assertEqual(numerical_subsections, ["B.1", "B.2", "B.3", "B.4"])
 
     def test_uncapped_unit_construction_is_integrated_into_its_proof(self):
         self.assertNotIn("sections_rewrite/appendix_uncapped_unit.tex", self.meta["source_files"])
@@ -425,7 +425,11 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for key, number in {
             "sec:rewrite-competition": "4",
             "sec:rewrite-quantitative": "5",
-            "subsec:rewrite-competitive-transition": "5.4",
+            "subsec:rewrite-long-run-growth": "5.2",
+            "subsec:rewrite-rsi-half-decline": "5.3",
+            "subsec:rewrite-rsi-research-share": "5.4",
+            "subsec:rewrite-competitive-transition": "5.5",
+            "app:rewrite-ces-sensitivity": "B.4",
             "sec:rewrite-discussion": "6",
             "subsec:rewrite-monopoly-growth-reversal": "S2",
             "sec:rewrite-conclusion": "7",
@@ -434,7 +438,10 @@ class GeneratedManuscriptTests(unittest.TestCase):
             with self.subTest(key=key):
                 self.assertEqual(headings[key]["number"], number)
         figure_ids = {item["id"] for item in self.meta["figures"]}
-        for key in ("fig:rewrite-competitive-sigma15-levels",
+        self.assertIn('id="tab:rewrite-first-decade"', self.content)
+        self.assertIn('id="eq:rewrite-normalized-ces"', self.content)
+        for key in ("fig:rewrite-growth-sensitivity", "fig:rewrite-ces-sensitivity",
+                    "fig:rewrite-competitive-sigma15-levels",
                     "fig:rewrite-monopoly-growth-reversal-growth",
                     "fig:rewrite-monopoly-growth-reversal-technology",
                     "fig:rewrite-competitive-high-levels",
@@ -444,7 +451,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
 
     def test_welfare_comparison_is_in_the_reader(self):
         headings = {item["id"]: item for item in self.meta["sections"]}
-        self.assertEqual(headings["subsec:rewrite-welfare"]["number"], "5.5")
+        self.assertEqual(headings["subsec:rewrite-welfare"]["number"], "5.6")
         self.assertEqual(headings["app:rewrite-welfare-numerics"]["number"], "B.3")
         for label in ("eq:rewrite-welfare-equivalent", "tab:rewrite-welfare",
                       "app:rewrite-welfare-numerics"):

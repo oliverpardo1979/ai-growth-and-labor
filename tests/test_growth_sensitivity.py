@@ -23,8 +23,35 @@ class GrowthSensitivityTests(unittest.TestCase):
         for row in rows:
             rates = [cell['growth'] for cell in row['cells']]
             self.assertEqual(rates, sorted(rates))
-        self.assertEqual((ROOT / 'sections_rewrite/growth_sensitivity.tex').read_text(
+        self.assertEqual((ROOT / 'sections_rewrite/first_decade_growth.tex').read_text(
             encoding='utf-8'), reporter.render(report))
+
+    def test_decade_averages_and_limits(self):
+        cases = reporter.build()['first_decade']
+        self.assertEqual([(v['sigma'], v['chi']) for v in cases],
+                         [(1.1, 1.5), (1.1, 7.5), (1.5, 1.5), (1.5, 7.5)])
+        self.assertEqual([round(v['output_decade'] * 100, 2) for v in cases],
+                         [1.34, 2.36, 1.61, 4.42])
+        self.assertEqual([round(v['wage_decade'] * 100, 2) for v in cases],
+                         [1.29, 2.19, 1.32, 2.88])
+        self.assertGreater(cases[1]['output_decade'], cases[2]['output_decade'])
+        self.assertLess(cases[1]['output_limit'], cases[2]['output_limit'])
+        self.assertAlmostEqual(cases[-1]['wage_limit'], 0.02423331720923099)
+
+    def test_normalization_and_inverted_growth_rates(self):
+        report = reporter.build()
+        p, b, ref = report['parameters'], report['bounds'][1], report['reference']
+        self.assertAlmostEqual(reporter.limit(p, 1.5, b)['growth'],
+                               reporter.limit(p, 1.5, b, reference=ref)['growth'])
+        for cut in report['cutoffs']:
+            for k, anchor in [('sigma', None), ('normalized_sigma', ref)]:
+                rate = reporter.limit(p, cut[k], b, reference=anchor)
+                self.assertAlmostEqual(rate['growth'], cut['target'])
+                if cut['target'] == p['labor_productivity_growth']:
+                    self.assertAlmostEqual(rate['threshold'], b)
+            weight = reporter.limit(p, 1.5, b, weight=cut['weight_at_sigma_1_5'])
+            self.assertAlmostEqual(weight['growth'], cut['target'])
+        self.assertAlmostEqual(report['cutoffs'][1]['normalized_sigma'], 1.5224761563809115)
 
 
 if __name__ == '__main__':

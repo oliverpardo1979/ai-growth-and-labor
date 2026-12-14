@@ -39,6 +39,22 @@ python -m unittest discover -s tests -v
 The regression suite additionally checks the underlying equations, analytical
 Jacobians, limiting regimes, and selected boundary-value solutions.
 
+To regenerate the two analytical sensitivity figures, the table of first-decade
+growth rates, and the supporting results in `numerical_rewrite/growth_sensitivity/`,
+run the following from the repository root.
+
+```sh
+python scripts/report_rewrite_growth_sensitivity.py
+python -m unittest discover -s tests -p "test_growth_sensitivity.py"
+```
+
+The first-decade averages use the log change between the stored observations
+at years 0 and 10, divided by ten. For each series measured per unit of
+effective labor, the script adds the growth rate of labor efficiency to recover
+growth in output per worker and in the real wage. The CES normalization uses
+the pre-RSI input bundle for the elasticity of 1.50. The script evaluates the
+long-run formulas without solving new transition paths.
+
 ## 3. Solve the model again
 
 ```sh

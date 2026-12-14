@@ -1,71 +1,211 @@
-"""Report analytical growth sensitivity without solving transition paths.
-
-Reads the stored illustrative scenario and checks the direct return formula
-against its logarithmic form and the regime threshold. No simulation inputs
-or existing results are changed.
-"""
+"""Report monopoly growth limits and first-decade log changes from stored paths."""
+import csv
 import json
 import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / 'numerical_rewrite'
+SOURCE = 'rsi_chi_7_5'
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def ces_reference(p):
+    """Match Z and both marginal products at the original sigma=1.5 bundle."""
+    base = read_json(DATA / SOURCE / 'pre_rsi_reference.json')['scenarios']['sigma_1_50']
+    a = p['alpha']
+    x = base['ai_services']
+    h = p['initial_labor_productivity'] * p['initial_population']
+    z = (base['output'] / base['capital']**a)**(1 / (1 - a))
+    s = base['ai_revenue_output_share'] / (1 - a)
+    w = p['omega_x']
+    assert math.isclose(z, ((1 - w) * h**(1/3) + w * x**(1/3))**3)
+    assert math.isclose(s, w * (x / z)**(1/3))
+    return dict(H=h, X=x, Z=z, s=s)
+
+
+def limit(p, sigma, bound, weight=None, reference=None):
+    """Analytical rates for sigma > 1, with continuity used only to draw the boundary."""
+    if sigma <= 1:
+        raise ValueError('This comparison requires substitutes.')
+    a = p['alpha']
+    gamma, cost = p['labor_productivity_growth'], p['discount'] + p['depreciation']
+    theta = (1 - a) / a
+    w = p['omega_x'] if weight is None else weight
+    scale = 1.0
+    if reference is not None:
+        scale = reference['Z'] / reference['X']
+        w = reference['s']
+    z_over_x = scale * w**(sigma / (sigma - 1))
+    threshold = ((cost + gamma) / a)**(1 / theta) / ((1 - a)**2 * z_over_x)
+    gross = a * ((1 - a)**2 * bound * z_over_x)**theta
+    # Independent check using distance to the critical efficiency level.
+    assert math.isclose(gross, (cost + gamma) * (bound / threshold)**theta, rel_tol=1e-12)
+    premium = max(0.0, gross - cost - gamma)
+    return dict(bound=bound, threshold=threshold, growth=gamma + premium,
+                wage_growth=gamma + premium / sigma,
+                regime='AI-dominated' if bound > threshold else
+                       'labor-bottleneck' if bound < threshold else 'boundary')
+
+
+def cutoffs(p, bound, target, ref):
+    """Invert the zero-labor-share return at the boundary or a higher annual rate."""
+    a = p['alpha']
+    z_over_x = ((p['discount'] + p['depreciation'] + target) / a)**(a / (1 - a))
+    z_over_x /= (1 - a)**2 * bound
+
+    def elasticity(w, scale):
+        return 1 + math.log(w) / math.log(z_over_x / (scale * w))
+
+    return dict(target=target, sigma=elasticity(p['omega_x'], 1.0),
+                normalized_sigma=elasticity(ref['s'], ref['Z'] / ref['X']),
+                weight_at_sigma_1_5=z_over_x**(1/3))
+
+
+def decade(p, bound):
+    """Read the two endpoints, expressed per unit of effective labor."""
+    result = []
+    gamma = p['labor_productivity_growth']
+    for directory in ['rsi_chi_1_5', SOURCE]:
+        design = read_json(DATA / directory / 'scenario.json')
+        chi = design['parameters']['chi']
+        assert design['parameters'] == dict(p, chi=chi) and design['frontier'] == bound
+        with (DATA / directory / 'equilibrium_paths.csv').open(newline='') as f:
+            endpoints = {(float(r['sigma']), float(r['time'])): r for r in csv.DictReader(f)
+                         if float(r['time']) in (0, 10)}
+        for sigma in (1.1, 1.5):
+            first, last = endpoints[sigma, 0], endpoints[sigma, 10]
+
+            def change(key):
+                return math.log(float(last[key]) / float(first[key])) / 10
+
+            y = gamma + change('output_effective_labor')
+            wage = gamma + change('wage_productivity')
+            assert math.isclose(wage - y, change('labor_income_share'), abs_tol=1e-12)
+            rates = limit(p, sigma, bound)
+            result.append(dict(sigma=sigma, chi=chi, output_decade=y, wage_decade=wage,
+                               output_limit=rates['growth'], wage_limit=rates['wage_growth'],
+                               ai_share=[float(r['ai_revenue_output_share']) for r in (first, last)],
+                               labor_share=[float(r['labor_income_share']) for r in (first, last)]))
+    return sorted(result, key=lambda row: (row['sigma'], row['chi']))
 
 
 def build():
-    scenario = json.loads((ROOT / 'numerical_rewrite/rsi_chi_7_5/scenario.json').read_text())
-    p = scenario['parameters']
-    alpha, omega = p['alpha'], p['omega_x']
-    rho, delta, gamma = p['discount'], p['depreciation'], p['labor_productivity_growth']
-    theta = (1 - alpha) / alpha
-    bounds = [1000.0, scenario['frontier'], 1500.0, 2000.0]
-    sigmas = [1.45, 1.50, 1.55, 1.60, 2.00]
+    source = DATA / SOURCE / 'scenario.json'
+    scenario = read_json(source)
+    p, bound = scenario['parameters'], scenario['frontier']
+    ref = ces_reference(p)
+    bounds = [1000.0, bound, 1500.0, 2000.0]
     rows = []
-    for sigma in sigmas:
-        threshold = ((rho + gamma + delta) / alpha) ** (1 / theta) / (
-            (1 - alpha) ** 2 * omega ** (sigma / (sigma - 1)))
-        cells = []
-        for bound in bounds:
-            gross_return = alpha * ((1 - alpha) ** 2 * bound * omega ** (
-                sigma / (sigma - 1))) ** theta
-            log_return = math.log(alpha) + theta * (
-                2 * math.log1p(-alpha) + math.log(bound)
-                + sigma / (sigma - 1) * math.log(omega))
-            assert math.isclose(gross_return, math.exp(log_return), rel_tol=1e-12)
-            ai_dominated = bound > threshold
-            assert ai_dominated == (gross_return - delta - rho > gamma)
-            growth = gross_return - delta - rho if ai_dominated else gamma
-            cells.append(dict(bound=bound, growth=growth,
-                              regime='AI-dominated' if ai_dominated else 'labor-bottleneck'))
-        rows.append(dict(sigma=sigma, threshold=threshold, cells=cells))
-    # The stored design deliberately places sigma=1.5 ten percent above its threshold.
-    assert math.isclose(bounds[1] / rows[1]['threshold'], 1.1, rel_tol=1e-12)
-    return dict(source='numerical_rewrite/rsi_chi_7_5/scenario.json',
-                parameters=p, bounds=bounds, rows=rows,
-                units='100 times the continuous-time annual growth rate',
-                scope='Analytical regime limits, not transition solutions or global existence claims')
+    for sigma in (1.45, 1.50, 1.55, 1.60, 2.00):
+        cells = [limit(p, sigma, b) for b in bounds]
+        rows.append(dict(sigma=sigma, threshold=cells[0]['threshold'], cells=cells))
+    assert math.isclose(bound / rows[1]['threshold'], 1.1)
+    return dict(source=source.relative_to(ROOT).as_posix(), parameters=p, bounds=bounds,
+                rows=rows, reference=ref, first_decade=decade(p, bound),
+                cutoffs=[cutoffs(p, bound, g, ref) for g in (p['labor_productivity_growth'], .10)],
+                units='Annual continuous-time rates in fractions. Multiply by 100 for percent.',
+                scope='Analytical regime limits and log changes on existing equilibrium paths.')
 
 
 def render(report):
     lines = [r'% Generated by scripts/report_rewrite_growth_sensitivity.py.',
              r'\begin{table}[htbp]', r'\centering',
-             r'\caption{Sensitivity of long-run output-per-worker growth}',
-             r'\label{tab:rewrite-growth-sensitivity}',
-             r'\small\setstretch{1.0}', r'\begin{tabular}{lrrrr}',
-             r'\toprule', r'& \multicolumn{4}{c}{AI-efficiency upper bound $\overline B$}\\',
-             r'$\sigma$ & 1,000 & 1,361 & 1,500 & 2,000\\', r'\midrule']
-    for row in report['rows']:
-        values = [f"{100 * c['growth']:,.1f}" for c in row['cells']]
-        lines.append(f"{row['sigma']:.2f} & " + ' & '.join(values) + r'\\')
+             r'\caption{Annual growth of output per worker and wages under monopoly (percent)}',
+             r'\label{tab:rewrite-first-decade}', r'\small\setstretch{1.0}',
+             r'\begin{tabular}{cccccc}', r'\toprule',
+             r'& & \multicolumn{2}{c}{First ten years} & \multicolumn{2}{c}{Long run}\\',
+             r'$\sigma$ & $\chi$ & Output per worker & Wage & Output per worker & Wage\\', r'\midrule']
+    for row in report['first_decade']:
+        values = [f"{row['sigma']:.2f}", f"{row['chi']:.1f}"]
+        values.extend(f"{100 * row[k]:.2f}" for k in
+                      ('output_decade', 'wage_decade', 'output_limit', 'wage_limit'))
+        lines.append(' & '.join(values) + r'\\')
     lines += [r'\bottomrule', r'\end{tabular}', r'\par\vspace{4pt}',
-              r'\parbox{0.95\textwidth}{\footnotesize\emph{Notes:} Entries are annual continuous-time growth rates in percent. I use $\gamma$ in the labor-bottleneck regime and $\mathcal R(\overline B)-\rho$ in the AI-dominated regime, as characterized in Proposition~\ref{prop:rewrite-equilibrium-regimes}. All other parameters retain the values in Table~\ref{tab:rewrite-rsi-parameters}, including the CES weights. The column labeled 1,361 uses the unrounded simulation bound, $1.10\mathcal B(1.50)$. These are analytical long-run rates, not additional simulated transitions.}',
+              r'\parbox{0.92\textwidth}{\footnotesize\emph{Notes.} '
+              r'The first two growth rates are the log changes in output per worker and the real wage '
+              r'over the ten years following RSI activation, divided by ten and multiplied by 100. '
+              r'The last two are the annual limits in Proposition~\ref{prop:rewrite-equilibrium-regimes}, '
+              r'also in percent. All four paths use the upper bound in Table~\ref{tab:rewrite-rsi-parameters}.}',
               r'\end{table}', '']
     return '\n'.join(lines)
 
 
+def plot(report):
+    import matplotlib.pyplot as plt
+    import numpy as np
+
+    p, ref = report['parameters'], report['reference']
+    base = report['bounds'][1]
+    sigmas = np.linspace(1.44, 1.60, 801)
+    colors = ['#25588C', '#006F60', '#B44918', '#764678']
+    styles = ['--', '-', (0, (1.2, 1.5)), '-.']
+    plt.rcParams.update({'font.size': 10, 'axes.spines.top': False, 'axes.spines.right': False,
+                         'pdf.fonttype': 42, 'mathtext.fontset': 'dejavusans'})
+
+    def pair():
+        fig, axes = plt.subplots(1, 2, figsize=(7.5, 3.4))
+        fig.subplots_adjust(left=.086, bottom=.18, right=.979, top=.76, wspace=.29)
+        for ax in axes:
+            ax.set_yscale('log')
+            ax.set_yticks([1, 2, 5, 10, 20, 50, 100], ['1', '2', '5', '10', '20', '50', '100'])
+            ax.set_ylim(.84, 134)
+            ax.set_xticks([1.45, 1.50, 1.55, 1.60], ['1.45', '1.50', '1.55', '1.60'])
+            ax.set_xlim(sigmas[0], sigmas[-1])
+            ax.minorticks_off()
+            ax.grid(axis='y', color='#D8DEE3', linewidth=.6)
+            ax.set_axisbelow(True)
+            ax.tick_params(width=.65, length=3)
+            ax.set_xlabel(r'Elasticity of substitution ($\sigma$)')
+        axes[0].set_ylabel('Annual growth (%)')
+        return fig, axes
+
+    def mark(ax, x, y):
+        ax.scatter(x, y * 100, c='#142A3C', edgecolors='white', s=35, linewidths=.8, zorder=6)
+
+    def save(fig, name):
+        path = ROOT / 'figures_rewrite' / (name + '.pdf')
+        fig.savefig(path, metadata={'CreationDate': None, 'ModDate': None})
+        plt.close(fig)
+
+    fig, axes = pair()
+    for ax, k, title in zip(axes, ('growth', 'wage_growth'), ('A. Output per worker', 'B. Real wage')):
+        ax.set_title(title, size=11)
+        for i, b in enumerate(report['bounds']):
+            ys = [100 * limit(p, s, b)[k] for s in sigmas]
+            ax.plot(sigmas, ys, color=colors[i], ls=styles[i], lw=2 if i == 1 else 1.65,
+                    label=r'$\overline{B}$ = ' + f'{b:,.0f}')
+        mark(ax, 1.5, limit(p, 1.5, base)[k])
+    fig.legend(*axes[0].get_legend_handles_labels(), ncol=4, loc='upper center', frameon=False)
+    save(fig, 'growth_sensitivity')
+
+    fig, (left, right) = pair()
+    weights = np.linspace(.08, .13, 501)
+    left.set_title('A. AI weight at ' + r'$\sigma=1.50$', size=11)
+    left.set_xticks([.08, .09, .10, .11, .12, .13], ['.08', '.09', '.10', '.11', '.12', '.13'])
+    left.set_xlim(weights[0], weights[-1])
+    left.set_xlabel(r'Weight on AI services ($\omega_X$)')
+    left.plot(weights, [100 * limit(p, 1.5, base, weight=w)['growth'] for w in weights],
+              color=colors[1], lw=2)
+    right.set_title('B. Elasticity of substitution', size=11)
+    for i, label, anchor in [(1, 'Original CES', None), (2, 'Normalized CES', ref)]:
+        right.plot(sigmas, [100 * limit(p, s, base, reference=anchor)['growth'] for s in sigmas],
+                   color=colors[i], ls='-' if i == 1 else '--', label=label, lw=1.85)
+    for ax, x in [(left, p['omega_x']), (right, 1.5)]:
+        mark(ax, x, limit(p, 1.5, base)['growth'])
+    fig.legend(*right.get_legend_handles_labels(), ncol=2, loc='upper center', frameon=False)
+    save(fig, 'ces_sensitivity')
+
+
 if __name__ == '__main__':
     report = build()
-    output = ROOT / 'numerical_rewrite/growth_sensitivity'
+    output = DATA / 'growth_sensitivity'
     output.mkdir(parents=True, exist_ok=True)
-    (output / 'analytical_rates.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
-    (ROOT / 'sections_rewrite/growth_sensitivity.tex').write_text(render(report), encoding='utf-8')
-    print(json.dumps(report, indent=2))
+    (output / 'analytical_rates.json').write_text(json.dumps(report, indent=2) + '\n',
+                                                  encoding='utf-8', newline='\n')
+    (ROOT / 'sections_rewrite/first_decade_growth.tex').write_text(
+        render(report), encoding='utf-8', newline='\n')
+    plot(report)

@@ -21,135 +21,261 @@
   "rows": [
     {
       "sigma": 1.45,
-      "threshold": 2063.883380539912,
+      "threshold": 2063.8833805399117,
       "cells": [
         {
           "bound": 1000.0,
+          "threshold": 2063.8833805399117,
           "growth": 0.01,
+          "wage_growth": 0.01,
           "regime": "labor-bottleneck"
         },
         {
           "bound": 1360.9921392415592,
+          "threshold": 2063.8833805399117,
           "growth": 0.01,
+          "wage_growth": 0.01,
           "regime": "labor-bottleneck"
         },
         {
           "bound": 1500.0,
+          "threshold": 2063.8833805399117,
           "growth": 0.01,
+          "wage_growth": 0.01,
           "regime": "labor-bottleneck"
         },
         {
           "bound": 2000.0,
+          "threshold": 2063.8833805399117,
           "growth": 0.01,
+          "wage_growth": 0.01,
           "regime": "labor-bottleneck"
         }
       ]
     },
     {
       "sigma": 1.5,
-      "threshold": 1237.2655811286904,
+      "threshold": 1237.2655811286902,
       "cells": [
         {
           "bound": 1000.0,
+          "threshold": 1237.2655811286902,
           "growth": 0.01,
+          "wage_growth": 0.01,
           "regime": "labor-bottleneck"
         },
         {
           "bound": 1360.9921392415592,
-          "growth": 0.03134997581384653,
+          "threshold": 1237.2655811286902,
+          "growth": 0.031349975813846534,
+          "wage_growth": 0.024233317209231022,
           "regime": "AI-dominated"
         },
         {
           "bound": 1500.0,
-          "growth": 0.05783962303512876,
+          "threshold": 1237.2655811286902,
+          "growth": 0.05783962303512877,
+          "wage_growth": 0.04189308202341918,
           "regime": "AI-dominated"
         },
         {
           "bound": 2000.0,
+          "threshold": 1237.2655811286902,
           "growth": 0.17512723465564226,
+          "wage_growth": 0.12008482310376149,
           "regime": "AI-dominated"
         }
       ]
     },
     {
       "sigma": 1.55,
-      "threshold": 814.0381335498187,
+      "threshold": 814.0381335498184,
       "cells": [
         {
           "bound": 1000.0,
-          "growth": 0.06185120240355287,
+          "threshold": 814.0381335498184,
+          "growth": 0.06185120240355288,
+          "wage_growth": 0.04345238864745347,
           "regime": "AI-dominated"
         },
         {
           "bound": 1360.9921392415592,
+          "threshold": 814.0381335498184,
           "growth": 0.19391327513635478,
+          "wage_growth": 0.12865372589442242,
           "regime": "AI-dominated"
         },
         {
           "bound": 1500.0,
+          "threshold": 814.0381335498184,
           "growth": 0.2558890806473332,
+          "wage_growth": 0.16863811654666658,
           "regime": "AI-dominated"
         },
         {
           "bound": 2000.0,
-          "growth": 0.5302979523819508,
+          "threshold": 814.0381335498184,
+          "growth": 0.5302979523819509,
+          "wage_growth": 0.34567609831093604,
           "regime": "AI-dominated"
         }
       ]
     },
     {
       "sigma": 1.6,
-      "threshold": 574.2878105580354,
+      "threshold": 574.2878105580353,
       "cells": [
         {
           "bound": 1000.0,
+          "threshold": 574.2878105580353,
           "growth": 0.21834712708789142,
+          "wage_growth": 0.14021695442993212,
           "regime": "AI-dominated"
         },
         {
           "bound": 1360.9921392415592,
-          "growth": 0.48651069826735055,
+          "threshold": 574.2878105580353,
+          "growth": 0.4865106982673506,
+          "wage_growth": 0.3078191864170941,
           "regime": "AI-dominated"
         },
         {
           "bound": 1500.0,
-          "growth": 0.6123579834767363,
+          "threshold": 574.2878105580353,
+          "growth": 0.6123579834767364,
+          "wage_growth": 0.3864737396729602,
           "regime": "AI-dominated"
         },
         {
           "bound": 2000.0,
+          "threshold": 574.2878105580353,
           "growth": 1.169569160652238,
+          "wage_growth": 0.7347307254076487,
           "regime": "AI-dominated"
         }
       ]
     },
     {
       "sigma": 2.0,
-      "threshold": 123.72655811286906,
+      "threshold": 123.72655811286903,
       "cells": [
         {
           "bound": 1000.0,
+          "threshold": 123.72655811286903,
           "growth": 6.869455463298364,
+          "wage_growth": 3.439727731649182,
           "regime": "AI-dominated"
         },
         {
           "bound": 1360.9921392415592,
+          "threshold": 123.72655811286903,
           "growth": 12.921960145693298,
+          "wage_growth": 6.465980072846649,
           "regime": "AI-dominated"
         },
         {
           "bound": 1500.0,
+          "threshold": 123.72655811286903,
           "growth": 15.76235818949307,
+          "wage_growth": 7.886179094746535,
           "regime": "AI-dominated"
         },
         {
           "bound": 2000.0,
+          "threshold": 123.72655811286903,
           "growth": 28.338724338348424,
+          "wage_growth": 14.174362169174211,
           "regime": "AI-dominated"
         }
       ]
     }
   ],
-  "units": "100 times the continuous-time annual growth rate",
-  "scope": "Analytical regime limits, not transition solutions or global existence claims"
+  "reference": {
+    "H": 1.0,
+    "X": 0.41955322861794603,
+    "Z": 0.9264663291847358,
+    "s": 0.0767925594159173
+  },
+  "first_decade": [
+    {
+      "sigma": 1.1,
+      "chi": 1.5,
+      "output_decade": 0.0133636489703346,
+      "wage_decade": 0.012927778556273261,
+      "output_limit": 0.01,
+      "wage_limit": 0.01,
+      "ai_share": [
+        0.05787725707387687,
+        0.06053951280064258
+      ],
+      "labor_share": [
+        0.6121227429261231,
+        0.6094604871993573
+      ]
+    },
+    {
+      "sigma": 1.1,
+      "chi": 7.5,
+      "output_decade": 0.023572478249644632,
+      "wage_decade": 0.021922708608481528,
+      "output_limit": 0.01,
+      "wage_limit": 0.01,
+      "ai_share": [
+        0.05787725707387687,
+        0.06789302652318036
+      ],
+      "labor_share": [
+        0.6121227429261231,
+        0.6021069734768196
+      ]
+    },
+    {
+      "sigma": 1.5,
+      "chi": 1.5,
+      "output_decade": 0.01605673495814161,
+      "wage_decade": 0.013232306907299601,
+      "output_limit": 0.031349975813846534,
+      "wage_limit": 0.024233317209231022,
+      "ai_share": [
+        0.05145101480866461,
+        0.06867707191664814
+      ],
+      "labor_share": [
+        0.6185489851913353,
+        0.6013229280833517
+      ]
+    },
+    {
+      "sigma": 1.5,
+      "chi": 7.5,
+      "output_decade": 0.044241503182795,
+      "wage_decade": 0.028796179643524704,
+      "output_limit": 0.031349975813846534,
+      "wage_limit": 0.024233317209231022,
+      "ai_share": [
+        0.05145101480866461,
+        0.13997554166160786
+      ],
+      "labor_share": [
+        0.6185489851913353,
+        0.5300244583383921
+      ]
+    }
+  ],
+  "cutoffs": [
+    {
+      "target": 0.01,
+      "sigma": 1.4898616553642112,
+      "normalized_sigma": 1.4908856974686155,
+      "weight_at_sigma_1_5": 0.09687293061514646
+    },
+    {
+      "target": 0.1,
+      "sigma": 1.5251835668325882,
+      "normalized_sigma": 1.5224761563809115,
+      "weight_at_sigma_1_5": 0.10763857877730916
+    }
+  ],
+  "units": "Annual continuous-time rates in fractions. Multiply by 100 for percent.",
+  "scope": "Analytical regime limits and log changes on existing equilibrium paths."
 }

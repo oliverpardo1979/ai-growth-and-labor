@@ -15,7 +15,7 @@ describes the algorithm used to find the equilibrium and presents the links to r
 \subsection{Parameters and initial conditions}
 \label{subsec:rewrite-rsi-activation}
 
-In the next two subsections, I compare the transitional dynamics across four parameter configurations corresponding to the cases in Proposition~\ref{prop:rewrite-equilibrium-regimes}. I study an unanticipated activation of RSI at date zero, retaining monopoly pricing before and after the event. Before date zero, the economy already uses AI production services, but AI efficiency is fixed at $B_0$. For the chosen value of $B_0$, each economy starts on a labor-bottleneck balanced growth path. I compute this path with the research productivity parameter $\chi$ equal to zero to obtain the corresponding initial capital stock $K_0$ for each parameter configuration. Setting $\chi=0$ rules out improvements in AI efficiency, not the expansion of AI services through inference compute $U$. By treating activation as unanticipated, I exclude the advance adjustment of consumption and saving emphasized in the technology-news literature reviewed by \citet{beaudryportier2014}.
+In Sections~\ref{subsec:rewrite-rsi-half-decline} and~\ref{subsec:rewrite-rsi-research-share}, I compare transitions to the four long-run outcomes in Proposition~\ref{prop:rewrite-equilibrium-regimes}. I study an unanticipated activation of RSI at date zero, retaining monopoly pricing before and after the event. Before date zero, the economy already uses AI production services, but AI efficiency is fixed at $B_0$. For the chosen value of $B_0$, each economy starts on a labor-bottleneck balanced growth path. I compute this path with the research productivity parameter $\chi$ equal to zero to obtain the corresponding initial capital stock $K_0$ for each parameter configuration. Setting $\chi=0$ rules out improvements in AI efficiency, not the expansion of AI services through inference compute $U$. By treating activation as unanticipated, I exclude the advance adjustment of consumption and saving emphasized in the technology-news literature reviewed by \citet{beaudryportier2014}.
 
 I compare four economies with $\sigma=0.9,1.0,1.1,1.5$, holding all other parameters and the initial values $A_0$, $N_0$, and $B_0$ fixed. For each economy, I choose $K_0$ to place it on its pre-RSI balanced growth path. In particular, for each elasticity, I choose the pre-event capital stock to satisfy
 \begin{equation}
@@ -35,17 +35,6 @@ The common upper bound on AI efficiency satisfies $\mathcal B(1.5)<\overline B<\
 %In Equation~\eqref{eq:rewrite-rsi-initial-ratio}, $Y_0$ is obtained from the production and monopoly conditions with AI already present. Thus $K_0$ differs across elasticities, while the initial capital--output ratio and interest rate are common. With $A_0=N_0=1$ and the common $B_0$, the four capital stocks are approximately $3.434$, $4.649$, $5.037$, and $5.505$. These are calibrated alternative economies, not different outcomes of introducing AI into one economy with the same capital stock. The ratio is a theoretical BGP reference, not an exact empirical fit: the PWT 11.0 comparison yields a 2023 current-price capital--output ratio of about $3.61$ for the covered world sample and $3.42$ for the United States, with capital definitions that differ from the one-good model \citep{pwt110}.
 
 \input{sections_rewrite/rsi_parameters}
-
-The numerical exercises illustrate mechanisms rather than provide calibrated
-forecasts. Long-run growth in the AI-dominated regime is highly sensitive
-to attainable AI efficiency and the elasticity of substitution.
-Table~\ref{tab:rewrite-growth-sensitivity} varies both parameters, holding
-the remaining parameters fixed. Even modest increases in the upper bound
-can imply very large growth rates, particularly at higher elasticities.
-I choose the bound used in the simulations to illustrate a moderate growth
-acceleration, not because the model identifies this outcome as more likely.
-The transition exercises therefore do not establish plausible magnitudes
-for long-run growth.
 
 \input{sections_rewrite/growth_sensitivity}
 
