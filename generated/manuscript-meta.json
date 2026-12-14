@@ -132,28 +132,34 @@
       "number": "5.1"
     },
     {
+      "id": "subsec:rewrite-long-run-growth",
+      "title": "Long-run growth rates",
+      "level": 2,
+      "number": "5.2"
+    },
+    {
       "id": "subsec:rewrite-rsi-half-decline",
       "title": "Fast takeoff",
       "level": 2,
-      "number": "5.2"
+      "number": "5.3"
     },
     {
       "id": "subsec:rewrite-rsi-research-share",
       "title": "Slow takeoff",
       "level": 2,
-      "number": "5.3"
+      "number": "5.4"
     },
     {
       "id": "subsec:rewrite-competitive-transition",
       "title": "From competition to monopoly",
       "level": 2,
-      "number": "5.4"
+      "number": "5.5"
     },
     {
       "id": "subsec:rewrite-welfare",
       "title": "Welfare comparison",
       "level": 2,
-      "number": "5.5"
+      "number": "5.6"
     },
     {
       "id": "sec:rewrite-discussion",
@@ -256,6 +262,12 @@
       "title": "Replication files.",
       "level": 4,
       "number": ""
+    },
+    {
+      "id": "app:rewrite-ces-sensitivity",
+      "title": "Sensitivity to the CES specification",
+      "level": 2,
+      "number": "B.4"
     },
     {
       "id": "app:rewrite-extensions",
@@ -414,7 +426,7 @@
       "number": "S5.2"
     }
   ],
-  "source_sha256": "aa51df17c08e881ceebd089fbc383f939ceea8f0c8eea3950cd1361808e09c53",
+  "source_sha256": "aa7f862dd1fd4cfc6ec6534add5fa1afaaf98463f4425c8ee8e7bd3c2522fb17",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "edc5ba3fa27bcb3555e81c43a741996b199e82400f07c31b36dba1f06e8bfbc3",
@@ -433,7 +445,7 @@
     ],
     "build_inputs": {
       "aux": "222171e0198e63524ef2801c961200e3221303b8affb85cb4fde4fdc6e0b48b9",
-      "pdf": "7446902df7a88dc15d0f2ab48c672e7aae685f2254ef610401f080a59cbd67b2"
+      "pdf": "2126ce69e94483911072e37ee544c229c76afcb92b83f52f8ae482fd1dc27b5e"
     }
   },
   "source_files": [
@@ -448,6 +460,7 @@
     "sections_rewrite/growth_sensitivity.tex",
     "sections_rewrite/12_rsi_high_productivity.tex",
     "sections_rewrite/13_rsi_low_productivity.tex",
+    "sections_rewrite/first_decade_growth.tex",
     "sections_rewrite/14_competitive_to_monopoly.tex",
     "sections_rewrite/16_welfare.tex",
     "sections_rewrite/welfare_table.tex",
@@ -458,6 +471,7 @@
     "sections_rewrite/appendix_competitive_equilibrium.tex",
     "sections_rewrite/appendix_labor_heterogeneity.tex",
     "sections_rewrite/appendix_rsi_illustrative.tex",
+    "sections_rewrite/appendix_ces_sensitivity.tex",
     "sections_rewrite/05_uncapped_equilibria.tex",
     "sections_rewrite/07_labor_heterogeneity.tex"
   ],
@@ -516,60 +530,74 @@
       ]
     },
     {
-      "id": "fig:rewrite-rsi-half-accumulation",
+      "id": "fig:rewrite-growth-sensitivity",
       "number": "5",
+      "asset": "generated/assets/fig-rewrite-growth-sensitivity.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/growth_sensitivity.pdf"
+    },
+    {
+      "id": "fig:rewrite-rsi-half-accumulation",
+      "number": "6",
       "asset": "generated/assets/fig-rewrite-rsi-half-accumulation.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/equilibrium_rsi_chi_7_5_accumulation_growth_windows.pdf"
     },
     {
       "id": "fig:rewrite-rsi-half-prices",
-      "number": "6",
+      "number": "7",
       "asset": "generated/assets/fig-rewrite-rsi-half-prices.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/equilibrium_rsi_chi_7_5_growth_returns_windows.pdf"
     },
     {
       "id": "fig:rewrite-rsi-half-distribution",
-      "number": "7",
+      "number": "8",
       "asset": "generated/assets/fig-rewrite-rsi-half-distribution.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/equilibrium_rsi_chi_7_5_ai_distribution_windows.pdf"
     },
     {
       "id": "fig:rewrite-rsi-research-accumulation",
-      "number": "8",
+      "number": "9",
       "asset": "generated/assets/fig-rewrite-rsi-research-accumulation.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/equilibrium_rsi_chi_1_5_accumulation_growth_windows.pdf"
     },
     {
       "id": "fig:rewrite-rsi-research-prices",
-      "number": "9",
+      "number": "10",
       "asset": "generated/assets/fig-rewrite-rsi-research-prices.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/equilibrium_rsi_chi_1_5_growth_returns_windows.pdf"
     },
     {
       "id": "fig:rewrite-rsi-research-distribution",
-      "number": "10",
+      "number": "11",
       "asset": "generated/assets/fig-rewrite-rsi-research-distribution.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/equilibrium_rsi_chi_1_5_ai_distribution_windows.pdf"
     },
     {
       "id": "fig:rewrite-competitive-sigma15-levels",
-      "number": "11",
+      "number": "12",
       "asset": "generated/assets/fig-rewrite-competitive-sigma15-levels.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_sigma_1_5_levels.pdf"
     },
     {
       "id": "fig:rewrite-welfare-grid",
-      "number": "12",
+      "number": "13",
       "asset": "generated/assets/fig-rewrite-welfare-grid.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/welfare_grid/welfare_heatmap.pdf"
+    },
+    {
+      "id": "fig:rewrite-ces-sensitivity",
+      "number": "14",
+      "asset": "generated/assets/fig-rewrite-ces-sensitivity.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/ces_sensitivity.pdf"
     },
     {
       "id": "fig:rewrite-competitive-sigma15-revenue",
@@ -657,10 +685,10 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 273,
-    "numbered_equation_rows": 153,
-    "display_math": 226,
-    "figures": 23,
+    "labels": 278,
+    "numbered_equation_rows": 154,
+    "display_math": 227,
+    "figures": 25,
     "tables": 7,
     "bibliography_entries": 43,
     "citation_keys": 43
@@ -671,13 +699,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 26480,
+    "visible_text_tokens_verified": 27307,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "f01478201de5427616137d62a60c9fbfbb8bd09011dce4d60188e7cb45dcfe1d",
+    "aux": "5bb51dccb0ba3c9f4f1f392547ac5ecde61da4e60501cd37f3b5b64e7ee79e0c",
     "bbl": "491cd2e15832116360e98074510c71e6da2bda59282f3a2a4fd9406f1d072606",
-    "pdf": "2d0abc8c56e7e7568bef734d0c811e69618ae654d0cfbf116d2be16d85185341"
+    "pdf": "5b2e7cd60e4f80aa6dba2dceae9f6b5cda516d12aa2bdefb37386b5faddd2a64"
   }
 }
