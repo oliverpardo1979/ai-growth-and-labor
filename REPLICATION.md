@@ -55,6 +55,24 @@ growth in output per worker and in the real wage. The CES normalization uses
 the pre-RSI input bundle for the elasticity of 1.50. The script evaluates the
 long-run formulas without solving new transition paths.
 
+### Comparing transitions and welfare in Section 5
+
+Run the following command in the same environment to rebuild the two
+comparative figures directly from the stored paths.
+
+```sh
+python scripts/report_section5_comparisons.py
+```
+
+The first figure uses annual growth in output per worker and real wages at
+substitution elasticities 1.10 and 1.50 in the two RSI activation experiments.
+The second shows the percentage difference in consumption per person between
+monopoly and continued competition at elasticity 1.10 in Experiment A.
+The script checks the growth paths against their manifests and the consumption
+ratios against the final splines used in the welfare calculation. The dotted
+line in the long panel uses the terminal log ratio from the verified welfare
+results, well beyond year 500. The figure windows do not truncate utility.
+
 ## 3. Solve the model again
 
 ```sh

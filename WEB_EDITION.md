@@ -25,7 +25,8 @@ and C.3, with proofs in A.4.
 `online_appendix.tex` and its active inputs supply supplementary material in the
 HTML reader: S1/S2 contain the additional simulations, S3 the bounded-efficiency
 results outside the main existence construction, S4 the proofs without an
-efficiency bound, and S5 the numerical implementation details and accuracy table.
+efficiency bound, S5 the numerical implementation details and accuracy table,
+and S6 the full set of RSI activation figures for both research productivities.
 These follow the main paper and its references, retain their S-section numbering,
 and link back to the main paper's results. A PDF download remains
 available, but links from the paper lead directly to the relevant HTML section.

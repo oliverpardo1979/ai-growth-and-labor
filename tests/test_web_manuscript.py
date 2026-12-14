@@ -426,9 +426,11 @@ class GeneratedManuscriptTests(unittest.TestCase):
             "sec:rewrite-competition": "4",
             "sec:rewrite-quantitative": "5",
             "subsec:rewrite-long-run-growth": "5.2",
-            "subsec:rewrite-rsi-half-decline": "5.3",
-            "subsec:rewrite-rsi-research-share": "5.4",
-            "subsec:rewrite-competitive-transition": "5.5",
+            "subsec:rewrite-rsi-dynamics": "5.3",
+            "subsec:rewrite-competitive-transition": "5.4",
+            "app:rewrite-rsi-paths": "S6",
+            "subsec:rewrite-rsi-half-decline": "S6.1",
+            "subsec:rewrite-rsi-research-share": "S6.2",
             "app:rewrite-ces-sensitivity": "B.4",
             "sec:rewrite-discussion": "6",
             "subsec:rewrite-monopoly-growth-reversal": "S2",
@@ -449,9 +451,32 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(key, figure_ids)
         self.assertEqual(self.content.count('class="theorem corollary"'), 3)
 
+    def test_transition_and_welfare_figures_are_in_the_right_experiments(self):
+        start = self.content.index('id="subsec:rewrite-rsi-dynamics"')
+        market = self.content.index('id="subsec:rewrite-competitive-transition"')
+        welfare = self.content.index('id="subsec:rewrite-welfare"')
+        discussion = self.content.index('id="sec:rewrite-discussion"')
+        self.assertIn('id="fig:rewrite-rsi-growth-comparison"', self.content[start:market])
+        self.assertIn('id="tab:rewrite-first-decade"', self.content[start:market])
+        self.assertIn('id="tab:rewrite-market-growth"', self.content[market:welfare])
+        self.assertIn('id="fig:rewrite-welfare-consumption"', self.content[welfare:discussion])
+        self.assertIn('65.8', self.content[welfare:discussion])
+        self.assertIn('id="fig:rewrite-welfare-grid"', self.content[welfare:discussion])
+        main = self.meta["source_files"]
+        self.assertIn("sections_rewrite/numerical_simulations.tex", main)
+        for name in ("08_rsi_design", "12_rsi_high_productivity", "13_rsi_low_productivity",
+                     "14_competitive_to_monopoly", "16_welfare"):
+            self.assertNotIn(f"sections_rewrite/{name}.tex", main)
+        supplement = self.content.index('id="app:rewrite-rsi-paths"')
+        for regime in ("half", "research"):
+            for variable in ("accumulation", "prices", "distribution"):
+                key = f'id="fig:rewrite-rsi-{regime}-{variable}"'
+                self.assertGreater(self.content.index(key), supplement)
+                self.assertEqual(self.content.count(key), 1)
+
     def test_welfare_comparison_is_in_the_reader(self):
         headings = {item["id"]: item for item in self.meta["sections"]}
-        self.assertEqual(headings["subsec:rewrite-welfare"]["number"], "5.6")
+        self.assertEqual(headings["subsec:rewrite-welfare"]["number"], "5.5")
         self.assertEqual(headings["app:rewrite-welfare-numerics"]["number"], "B.3")
         for label in ("eq:rewrite-welfare-equivalent", "tab:rewrite-welfare",
                       "app:rewrite-welfare-numerics"):
@@ -514,7 +539,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('id="additional-results"', self.content)
         self.assertIn('href="paper/online-appendix.pdf"', self.content)
         self.assertNotIn('href="#paper-', self.content)
-        self.assertEqual(len([f for f in self.meta["figures"] if str(f["number"]).startswith("S")]), 11)
+        self.assertEqual(len([f for f in self.meta["figures"] if str(f["number"]).startswith("S")]), 17)
         self.assertIn('id="fig:rewrite-competitive-sigma15-revenue"', self.content)
 
     def test_relocated_proofs_and_numerical_details_are_supplementary(self):

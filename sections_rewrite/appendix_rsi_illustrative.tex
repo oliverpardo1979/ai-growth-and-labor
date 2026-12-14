@@ -4,7 +4,7 @@
 \subsection{Numerical solution}
 
 For the RSI-activation comparisons in
-Sections~\ref{subsec:rewrite-rsi-half-decline} and~\ref{subsec:rewrite-rsi-research-share},
+Section~\ref{sec:rewrite-quantitative},
 I compute numerical approximations to equilibrium trajectories by solving
 a boundary-value problem (BVP). Initial capital $K_0$ and AI efficiency
 $B_0$ are given, whereas initial consumption $C_0$ and the developer's
@@ -17,7 +17,7 @@ to construct terminal conditions.
 \phantomsection\label{app:rewrite-competitive-transition-numerics}
 For each $\sigma$, I obtain the pre-RSI capital stock from
 Equation~\eqref{eq:rewrite-rsi-initial-ratio} under monopoly pricing with
-efficiency fixed at $B_0$. For the competitive-to-monopoly comparison in
+efficiency fixed at $B_0$. For Experiment A in
 Section~\ref{subsec:rewrite-competitive-transition}, I instead impose
 $r=\rho+\gamma$ with marginal-cost pricing $p_X=1/B_0$, giving
 $K_0=6.535$ at $\sigma=1.5$. In both cases, the resource constraint
@@ -117,8 +117,8 @@ per initial person is approximated by
  \left[\frac{\ell_T}{\rho-n}
  +\frac{\Delta g}{(\rho-n)^2}\right].
 \]
-This continuation is applied at the solved endpoint, not at the end of
-the 50-year window shown in the main-text figure.
+I apply this continuation at the end of the solved interval, well beyond
+the horizons shown in the figures.
 
 I compare quadrature with 8 and 16 nodes per interval and check the
 result with a separate adaptive integration routine. I also recompute
