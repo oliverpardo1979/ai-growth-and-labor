@@ -150,6 +150,18 @@
       "number": "5.3"
     },
     {
+      "id": "subsubsec:rewrite-rsi-complements",
+      "title": "Complementarity and unit elasticity",
+      "level": 3,
+      "number": "5.3.1"
+    },
+    {
+      "id": "subsubsec:rewrite-rsi-substitutes",
+      "title": "Substitutability",
+      "level": 3,
+      "number": "5.3.2"
+    },
+    {
       "id": "subsec:rewrite-competitive-transition",
       "title": "Market structure and growth",
       "level": 2,
@@ -444,7 +456,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "14201772e41ec09dc4b8bfcbb2687454c855ba8aee0af377e843e297a777403b",
+  "source_sha256": "ca2cee5c81f15afb4e7b197ef6bc8af28d31f6bdac86a1d633b708599beed373",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "d667afdc13c202484d712b3aebf6966fc197e25f78de2c7e489ddd7a33988462",
@@ -464,7 +476,7 @@
     ],
     "build_inputs": {
       "aux": "8472e167239ecac092a8ef950842978fe58d4298bc90d542488aef8067ec6469",
-      "pdf": "03d4d8fe9fa01f2dc9719b86c53387acb87497c4543d16b043de6f5a94ec9b5a"
+      "pdf": "0bac7226d3a58db0f64bd5b3d3a3d750f2f560a61f3d984268308bdacb35a006"
     }
   },
   "source_files": [
@@ -552,36 +564,43 @@
       "source": "figures_rewrite/growth_sensitivity.pdf"
     },
     {
-      "id": "fig:rewrite-rsi-growth-comparison",
+      "id": "fig:rewrite-rsi-growth-complements",
       "number": "6",
+      "asset": "generated/assets/fig-rewrite-rsi-growth-complements.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/rsi_growth_complements.pdf"
+    },
+    {
+      "id": "fig:rewrite-rsi-growth-comparison",
+      "number": "7",
       "asset": "generated/assets/fig-rewrite-rsi-growth-comparison.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/rsi_growth_comparison.pdf"
     },
     {
       "id": "fig:rewrite-competitive-sigma15-levels",
-      "number": "7",
+      "number": "8",
       "asset": "generated/assets/fig-rewrite-competitive-sigma15-levels.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_sigma_1_5_levels.pdf"
     },
     {
       "id": "fig:rewrite-welfare-consumption",
-      "number": "8",
+      "number": "9",
       "asset": "generated/assets/fig-rewrite-welfare-consumption.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/welfare_consumption_comparison.pdf"
     },
     {
       "id": "fig:rewrite-welfare-grid",
-      "number": "9",
+      "number": "10",
       "asset": "generated/assets/fig-rewrite-welfare-grid.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/welfare_grid/welfare_heatmap.pdf"
     },
     {
       "id": "fig:rewrite-ces-sensitivity",
-      "number": "10",
+      "number": "11",
       "asset": "generated/assets/fig-rewrite-ces-sensitivity.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/ces_sensitivity.pdf"
@@ -714,10 +733,10 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 289,
+    "labels": 292,
     "numbered_equation_rows": 154,
     "display_math": 246,
-    "figures": 27,
+    "figures": 28,
     "tables": 9,
     "bibliography_entries": 42,
     "citation_keys": 42
@@ -728,13 +747,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 27104,
+    "visible_text_tokens_verified": 27457,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "b40f9cd7cd032b1c222becb24bbdc7c63312b5cd56eb438b16b7aa9b71dcfa11",
+    "aux": "3813540de0cf4bc36290b0dfb30cc834df43761be2810381a3ead00406ba7bb8",
     "bbl": "c5318e2f71c2650e2eec009374cf040c949d9b7a916b465852d0ae19d3bf6bf2",
-    "pdf": "7fb7ed234b0930353476a67e74fe6fa9408a92321b7c67a66c13d27d84b108b1"
+    "pdf": "a50ea71bf70932a9e819c4545f0657738100b4ba689d7513928e1ba4171660f5"
   }
 }
