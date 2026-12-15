@@ -138,26 +138,26 @@
       "number": "5.1"
     },
     {
-      "id": "subsec:rewrite-long-run-growth",
-      "title": "Long-run growth rates",
-      "level": 2,
-      "number": "5.2"
-    },
-    {
       "id": "subsec:rewrite-rsi-dynamics",
       "title": "Research productivity and transitional dynamics",
       "level": 2,
-      "number": "5.3"
+      "number": "5.2"
     },
     {
       "id": "subsec:rewrite-competitive-transition",
       "title": "Market structure and growth",
       "level": 2,
-      "number": "5.4"
+      "number": "5.3"
     },
     {
       "id": "subsec:rewrite-welfare",
       "title": "Welfare comparison",
+      "level": 2,
+      "number": "5.4"
+    },
+    {
+      "id": "subsec:rewrite-long-run-growth",
+      "title": "Sensitivity of long-run growth rates",
       "level": 2,
       "number": "5.5"
     },
@@ -444,7 +444,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "3e01009753eef5222a3e3485e7af4f342b3a5a413696bcdf7e00fe74e031a356",
+  "source_sha256": "ad9d111d56cdd6c8153a83ac4d7e28e2874c5679f48a01267563d9514d50bc03",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "d667afdc13c202484d712b3aebf6966fc197e25f78de2c7e489ddd7a33988462",
@@ -464,7 +464,7 @@
     ],
     "build_inputs": {
       "aux": "8472e167239ecac092a8ef950842978fe58d4298bc90d542488aef8067ec6469",
-      "pdf": "2aaef0fcdad510fe32266b13e5816378e3f4fd181edc159fe984de8a40288223"
+      "pdf": "3297031edd1297fd9099986f1643b5bfd8ba55e015d04150c6e93b54e62ea003"
     }
   },
   "source_files": [
@@ -476,9 +476,9 @@
     "sections_rewrite/competitive_threshold_figure.tex",
     "sections_rewrite/numerical_simulations.tex",
     "sections_rewrite/rsi_parameters.tex",
-    "sections_rewrite/growth_sensitivity.tex",
     "sections_rewrite/first_decade_growth.tex",
     "sections_rewrite/welfare_table.tex",
+    "sections_rewrite/growth_sensitivity.tex",
     "sections_rewrite/17_discussion.tex",
     "sections_rewrite/06_conclusion.tex",
     "sections_rewrite/appendix.tex",
@@ -545,46 +545,46 @@
       ]
     },
     {
-      "id": "fig:rewrite-growth-sensitivity",
-      "number": "5",
-      "asset": "generated/assets/fig-rewrite-growth-sensitivity.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/growth_sensitivity.pdf"
-    },
-    {
       "id": "fig:rewrite-rsi-growth-complements",
-      "number": "6",
+      "number": "5",
       "asset": "generated/assets/fig-rewrite-rsi-growth-complements.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/rsi_growth_complements.pdf"
     },
     {
       "id": "fig:rewrite-rsi-growth-comparison",
-      "number": "7",
+      "number": "6",
       "asset": "generated/assets/fig-rewrite-rsi-growth-comparison.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/rsi_growth_comparison.pdf"
     },
     {
       "id": "fig:rewrite-competitive-sigma15-levels",
-      "number": "8",
+      "number": "7",
       "asset": "generated/assets/fig-rewrite-competitive-sigma15-levels.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_sigma_1_5_levels.pdf"
     },
     {
       "id": "fig:rewrite-welfare-consumption",
-      "number": "9",
+      "number": "8",
       "asset": "generated/assets/fig-rewrite-welfare-consumption.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/welfare_consumption_comparison.pdf"
     },
     {
       "id": "fig:rewrite-welfare-grid",
-      "number": "10",
+      "number": "9",
       "asset": "generated/assets/fig-rewrite-welfare-grid.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/welfare_grid/welfare_heatmap.pdf"
+    },
+    {
+      "id": "fig:rewrite-growth-sensitivity",
+      "number": "10",
+      "asset": "generated/assets/fig-rewrite-growth-sensitivity.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/growth_sensitivity.pdf"
     },
     {
       "id": "fig:rewrite-ces-sensitivity",
@@ -735,13 +735,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 27366,
+    "visible_text_tokens_verified": 27398,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "889e10647d2b9998074a12df3d29c2be120a265867da19036f72a74e5aa1a608",
+    "aux": "24f4446fcbe529e43570b56abb170726ab21c0463b3cc8b966a2234c75b05076",
     "bbl": "c5318e2f71c2650e2eec009374cf040c949d9b7a916b465852d0ae19d3bf6bf2",
-    "pdf": "59ece7c70727f4a7541e40edd62b053c22b87deed4228a2b3ca40be7c5ce2269"
+    "pdf": "49f615c64df08b0a03986fd5eed50b1f389001b05ece0e6b83d339584e560658"
   }
 }
