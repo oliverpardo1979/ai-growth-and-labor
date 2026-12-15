@@ -59,7 +59,7 @@ long-run formulas without solving new transition paths.
 
 ### Comparing transitions and welfare in Section 5
 
-Run the following command in the same environment to rebuild the five
+Run the following command in the same environment to rebuild the three
 comparative figures directly from the stored paths.
 
 ```sh
@@ -68,7 +68,9 @@ python scripts/report_section5_comparisons.py
 
 Section 5.2 pairs the growth of output per worker and wages with the real
 interest rate and gross physical investment as a share of output. The first
-pair covers elasticities 0.90 and 1.00, the second 1.10 and 1.50. Both use
+figure covers elasticities 0.90 and 1.00, the second 1.10 and 1.50. Each
+row compares the first decade with years 10 to 500. Only the longer-horizon
+growth panels (B and D) use a logarithmic vertical axis. Both figures use
 the two stored research productivities. The script verifies the CSV hashes
 and uses `pre_rsi_reference.json` for the balanced path before date zero.
 It computes investment as `1 - C/Y - U/Y - M/Y` and checks it against
@@ -78,7 +80,15 @@ the pre-RSI share, and verifies that output and inference do not jump.
 For long-run output growth per worker `g`, the dotted lines use
 `r = rho + g` and `I/Y = (n + g + delta) * alpha / (r + delta)`.
 
-The fifth figure shows the percentage difference in consumption per person between
+For the ten-year real yield at date zero, the script uses the Euler equation
+and independently averages the instantaneous real rate over the first ten
+years by trapezoidal integration. Consumption growth starts at the first
+post-news observation. The script adds labor productivity growth to convert
+growth per unit of effective labor to growth per person. It reports the
+initial consumption jump separately and checks the AI price paths in units
+of the final good and relative to the cost of effective labor.
+
+The third figure shows the percentage difference in consumption per person between
 monopoly and continued competition at elasticity 1.10 in Experiment A.
 The script checks the ratios against the final splines used in the welfare calculation. The dotted
 line in the long panel uses the terminal log ratio from the verified welfare

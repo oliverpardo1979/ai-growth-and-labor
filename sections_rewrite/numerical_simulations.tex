@@ -58,73 +58,40 @@ I compare the eight economies described in Section~\ref{subsec:rewrite-rsi-activ
 Table~\ref{tab:rewrite-first-decade} reports how output per worker, real wages, and labor's income share respond to the introduction of RSI.
 Section~S6 of the \href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#app:rewrite-rsi-paths}{online appendix} reports additional results on capital accumulation, AI use, prices, and research expenditure.
 
-Gross investment in physical capital, $\dot K+\delta K$, falls on impact in all eight economies (Figures~\ref{fig:rewrite-rsi-investment-complements} and~\ref{fig:rewrite-rsi-investment-comparison}).
-Capital and AI efficiency are predetermined at date zero.
-Since the monopolist's pricing rule is unchanged, neither output nor expenditure on inference can jump.
-It follows from the resource constraint~\eqref{eq:rewrite-resource} that the fall in investment equals the increase in consumption plus the developer's expenditure on research.
-In each economy, the household increases consumption by more than the developer spends on research.
-Each economy starts on a balanced growth path, so capital per unit of effective labor initially falls in all eight.
+In all eight economies, the household increases consumption on impact even though its current income falls.
+Capital and AI efficiency are predetermined, and the monopolist's pricing rule is unchanged.
+Output, wages, interest income, and inference expenditure therefore remain unchanged on impact, while research spending reduces the profits that accrue to the household.
+Anticipating higher future income, the household saves less to smooth consumption over time.
+
+Both the increase in consumption and the developer's research expenditure come at the expense of gross investment in physical capital, $\dot K+\delta K$ (panel G of Figures~\ref{fig:rewrite-rsi-growth-complements} and~\ref{fig:rewrite-rsi-growth-comparison}).
+Using the resource constraint~\eqref{eq:rewrite-resource}, I find that higher consumption accounts for more than half of the decline in investment in every economy.
+Since each economy starts on a balanced growth path, capital per unit of effective labor initially falls in all eight.
 
 At $\sigma=1.50$, research initially absorbs $0.6\%$ of output with $\chi=1.5$ and $3.1\%$ with $\chi=7.5$.
 In the latter economy, gross investment falls from $20.79\%$ to $13.89\%$ of output.
 Higher consumption accounts for $56\%$ of the decline and research for the remaining $44\%$.
 This is the only economy in which gross investment initially falls short of depreciation ($16.50\%$ of output) and hence the only one in which the aggregate capital stock declines.
 
-The real interest rate, $r=\alpha Y/K-\delta$, remains at $5\%$ on impact.
+The instantaneous real interest rate, $r=\alpha Y/K-\delta$, remains at $5\%$ on impact.
 As research raises AI efficiency, output initially grows faster than capital.
-The resulting increase in $Y/K$ raises the interest rate, and investment recovers.
+The return to capital rises and investment recovers.
 By year 10, the investment share exceeds its pre-RSI value in all eight economies.
-At $\sigma=1.50$ and $\chi=7.5$, it reaches $23.41\%$ and the interest rate reaches $7.78\%$.
-The higher interest rate also raises consumption growth through the Euler equation~\eqref{eq:rewrite-euler}.
-\citet{chowhalperinmazlish2026} likewise link faster expected consumption growth to higher long-term real interest rates.
+At $\sigma=1.50$ and $\chi=7.5$, it reaches $23.41\%$ and the instantaneous rate reaches $7.78\%$.
+
+The ten-year real interest rate rises as soon as the household learns that RSI is available.
+The faster the household expects consumption per person to grow, the higher the return it requires to postpone consumption \citep{chowhalperinmazlish2026}.
+Let $c_t=C_t/N_t$ and let $c_{0^+}$ denote consumption per person just after the news.
+Under perfect foresight, the Euler equation~\eqref{eq:rewrite-euler} implies that the continuously compounded annual yield over the next ten years is
+\[
+ R_{0,10}=\frac{1}{10}\int_0^{10} r_t\,\mathrm{d}t
+ =\rho+\frac{1}{10}\log\!\left(\frac{c_{10}}{c_{0^+}}\right).
+\]
+A one-time increase in consumption followed by growth at the pre-RSI rate of $1\%$ would leave the ten-year rate at $5\%$.
+In all eight economies, consumption per person grows faster than $1\%$ per year on average from its new, higher level.
+At $\sigma=1.50$ and $\chi=7.5$, consumption per person jumps by $4.97\%$ and then grows at $2.74\%$ per year over the first decade.
+The ten-year real rate therefore rises from $5\%$ to $6.74\%$ when RSI becomes available.
 
 \input{sections_rewrite/first_decade_growth}
-
-Figures~\ref{fig:rewrite-rsi-growth-complements} and~\ref{fig:rewrite-rsi-growth-comparison} show how the timing of gains in output per worker and wages depends on research productivity.
-At $\sigma=1$, raising $\chi$ from $1.5$ to $7.5$ increases average annual growth in both wages and output per worker from $1.29\%$ to $2.14\%$ during the first decade.
-At $\sigma=1.50$, growth in output per worker peaks after roughly a century with $\chi=7.5$ and more than four centuries with $\chi=1.5$.
-In the latter case, output per worker still grows at $4.21\%$ in year 500, above its limiting rate of $3.13\%$.
-A delayed acceleration also appears in \citet{jones2026future}, drawing on \citet{jonestonetti2026}.
-
-\begingroup
-\setlength{\intextsep}{4pt}
-\setlength{\abovecaptionskip}{4pt}
-\begin{figure}[H]
- \centering\small
- \includegraphics[width=0.83\textwidth]{figures_rewrite/rsi_growth_complements.pdf}
- \caption{Annual growth of output per worker and real wages after RSI begins under monopoly ($\sigma=0.90$ and $1.00$).
- The vertical axes are linear in panels A and B (years 0--10) and logarithmic in panels C and D (years 10--500).
- Dotted lines mark the common long-run rate of $1\%$ per year, the same as before RSI.}
- \label{fig:rewrite-rsi-growth-complements}
-\end{figure}
-
-\begin{figure}[H]
- \centering\small
- \includegraphics[width=0.83\textwidth]{figures_rewrite/rsi_investment_complements.pdf}
- \caption{Net real interest rate and gross physical investment as a share of output ($\sigma=0.90$ and $1.00$).
- In B, the open circle and colored dots mark the investment share just before and just after RSI begins.
- Dotted lines mark pre-RSI values in A and B and long-run values in C and D.}
- \label{fig:rewrite-rsi-investment-complements}
-\end{figure}
-
-\begin{figure}[H]
- \centering\small
- \includegraphics[width=0.83\textwidth]{figures_rewrite/rsi_growth_comparison.pdf}
- \caption{Annual growth of output per worker and real wages after RSI begins under monopoly ($\sigma=1.10$ and $1.50$).
- The vertical axes are linear in panels A and B (years 0--10) and logarithmic in panels C and D (years 10--500).
- Dotted lines mark long-run rates. Both variables grew at $1\%$ per year before RSI.}
- \label{fig:rewrite-rsi-growth-comparison}
-\end{figure}
-
-\begin{figure}[H]
- \centering\small
- \includegraphics[width=0.83\textwidth]{figures_rewrite/rsi_investment_comparison.pdf}
- \caption{Net real interest rate and gross physical investment as a share of output ($\sigma=1.10$ and $1.50$).
- In B, the open circle and colored dots mark the investment share just before and just after RSI begins.
- Dotted lines mark pre-RSI values in A and B and long-run values in C and D.}
- \label{fig:rewrite-rsi-investment-comparison}
-\end{figure}
-\endgroup
 
 In all eight economies, wages and output per worker grow faster during the first decade of RSI than they did before it.
 Which of the two grows faster depends on the elasticity of substitution.
@@ -134,11 +101,47 @@ At $\sigma=1$, both grow at $2.14\%$.
 At $\sigma=1.10$, wages grow more slowly than output per worker ($2.19\%$ versus $2.36\%$).
 In all three economies, both growth rates eventually return to $1\%$.
 
-In all eight economies, the price of AI services falls relative to the cost of a unit of effective labor.
+The price of AI services is unchanged on impact.
+As research raises AI efficiency, the developer needs less compute per unit of service, so marginal cost falls.
+In the two economies in which labor and AI are complements, the fall in marginal cost more than offsets the rise in the monopoly markup.
+In all eight economies, the price of AI services in units of the final good falls steadily.
+
+The price of AI services also falls relative to the cost of a unit of effective labor.
 A $1\%$ decline in this relative price raises the ratio of AI services to effective labor by approximately $\sigma$ percent.
 Expenditure on AI services relative to the wage bill therefore falls when $\sigma<1$, remains constant when $\sigma=1$, and rises when $\sigma>1$.
 Since capital's share is fixed, labor's share rises, remains constant, or falls, respectively.
-In the three economies just considered, the corresponding changes over the first decade are $+0.34$, $0$, and $-1.00$ percentage points.
+With $\chi=7.5$, labor's share rises by $0.34$ percentage points at $\sigma=0.90$, remains constant at $\sigma=1$, and falls by one percentage point at $\sigma=1.10$ over the first decade.
+
+Figures~\ref{fig:rewrite-rsi-growth-complements} and~\ref{fig:rewrite-rsi-growth-comparison} show how the timing of gains in output per worker and wages depends on research productivity.
+At $\sigma=1$, raising $\chi$ from $1.5$ to $7.5$ increases average annual growth in both wages and output per worker from $1.29\%$ to $2.14\%$ during the first decade.
+At $\sigma=1.50$, growth in output per worker peaks after roughly a century with $\chi=7.5$ and more than four centuries with $\chi=1.5$.
+In the latter case, output per worker still grows at $4.21\%$ in year 500, above its limiting rate of $3.13\%$.
+A delayed acceleration also appears in \citet{jones2026future}, drawing on \citet{jonestonetti2026}.
+
+\begingroup
+\setlength{\intextsep}{6pt}
+\begin{figure}[H]
+ \centering\small
+ \includegraphics[width=0.98\textwidth]{figures_rewrite/rsi_growth_complements.pdf}
+ \caption{The introduction of RSI under monopoly ($\sigma=0.90$ and $1.00$).
+ Growth and interest rates are annual. Panels E and F show the instantaneous real rate. Investment is gross physical capital formation as a share of output.
+ Only panels B and D have logarithmic vertical axes.
+ In A, C, and G, open circles mark values just before RSI begins and colored dots mark values immediately afterward.
+ Dotted lines mark pre-RSI values on the left and long-run values on the right.}
+ \label{fig:rewrite-rsi-growth-complements}
+\end{figure}
+
+\begin{figure}[H]
+ \centering\small
+ \includegraphics[width=0.98\textwidth]{figures_rewrite/rsi_growth_comparison.pdf}
+ \caption{The introduction of RSI under monopoly ($\sigma=1.10$ and $1.50$).
+ Growth and interest rates are annual. Panels E and F show the instantaneous real rate. Investment is gross physical capital formation as a share of output.
+ Only panels B and D have logarithmic vertical axes.
+ In A, C, and G, open circles mark values just before RSI begins and colored dots mark values immediately afterward.
+ Dotted lines mark pre-RSI values on the left and long-run values on the right.}
+ \label{fig:rewrite-rsi-growth-comparison}
+\end{figure}
+\endgroup
 
 How much can we infer from the first decade?
 With $\sigma=1.10$ and $\chi=7.5$, output per worker grows by $2.36\%$ per year and labor's share falls by one percentage point.

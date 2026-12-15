@@ -1,4 +1,4 @@
-"""Create the five comparative figures in Section 5 from the published paths.
+"""Create the three comparative figures in Section 5 from the published paths.
 
 Run from the repository root with the environment in requirements-rewrite.txt.
 No equilibrium is solved. Both the level comparisons and the welfare measure
@@ -84,11 +84,29 @@ def investment_series(rows, p, before, growth):
     np.testing.assert_allclose(decline, consumption_gain + m[0], atol=1e-10, rtol=0)
     assert consumption_gain > m[0] > 0 and gk[0] < n + gamma
     assert (gk[0] < 0) == (before["sigma"] == 1.50 and p["chi"] == 7.5)
-    year10, = np.flatnonzero(column(rows, "time") == 10)
+    t = column(rows, "time")
+    year10, = np.flatnonzero(t == 10)
     assert share[year10] > i0
+
+    # c is per effective unit of labor. The jump at date zero precedes the ten-year interval.
+    jump = c[0] / before["consumption"] - 1
+    consumption_growth = gamma + math.log(c[year10] / c[0]) / 10
+    yield10 = p["discount"] + consumption_growth
+    decade = t <= 10
+    np.testing.assert_allclose(yield10, np.trapezoid(r[decade], t[decade]) / 10, atol=1e-8, rtol=0)
+    assert jump > 0 and yield10 > r0
+    price = column(rows, "ai_service_price")
+    relative_price = price / column(rows, "wage_productivity")
+    np.testing.assert_allclose(price[0], before["ai_service_price"], atol=1e-10, rtol=0)
+    assert np.all(np.diff(price) < 0) and np.all(np.diff(relative_price) < 0)
+    if before["sigma"] < 1:
+        markup = column(rows, "ai_revenue_output_share") / u
+        assert np.all(np.diff(markup) > 0)
     print(f"sigma={before['sigma']:.2f}, chi={p['chi']}: I/Y {i0:.2%} -> {share[0]:.2%}, "
           f"consumption {consumption_gain / decline:.2%} and research {m[0] / decline:.2%} "
-          f"of the drop, year 10 I/Y={share[year10]:.2%}, r={r[year10]:.2%}")
+          f"of the drop, year 10 I/Y={share[year10]:.2%}, r={r[year10]:.2%}, "
+          f"consumption jump={jump:.2%}, annual per capita growth={consumption_growth:.2%}, "
+          f"ten-year real yield at date zero={yield10:.2%}")
 
     # On a balanced path, K grows at n + growth and K/Y = alpha/(r + delta).
     r_inf = p["discount"] + growth
@@ -122,6 +140,7 @@ def activation_paths(sigmas):
             assert limits.setdefault(sigma, pair) == pair
             series, base, long_run = investment_series(rows, p, before[sigma], pair[0])
             investment[sigma, chi] = (t, *series)
+            base = (gamma, gamma, *base)
             if initial is None:
                 initial = base
             np.testing.assert_allclose(initial, base, rtol=0, atol=1e-10)
@@ -178,55 +197,17 @@ def save(fig, name):
     plt.close(fig)
 
 
-def plot_activation(sigmas, filename, paths, limits):
-    fig, axes = plt.subplots(2, 2, figsize=(8.6, 5.9))
-    fig.subplots_adjust(left=.082, right=.979, bottom=.104, top=.827, wspace=.215, hspace=.52)
-    for row, ticks in enumerate(([0, 2, 4, 6, 8, 10], [10, 100, 200, 300, 400, 500])):
-        for col, name in enumerate(("Output per worker", "Real wage")):
-            ax = axes[row, col]
-            letter = "ABCD"[2 * row + col]
-            format_axes(ax, f"{letter}. {name}", ticks)
-            ax.set_title("Log scale" if row else "Linear scale", loc="right",
-                         fontsize=9, fontstyle="italic", color="#4a5053", pad=8)
-            if row:
-                ax.set_yscale("log")
-                ax.yaxis.set_minor_locator(NullLocator())
-            if sigmas == COMPLEMENTS_AND_UNIT:
-                levels = [1, 1.1, 1.25, 1.5, 1.75, 2] if row else [1, 1.5, 2, 2.5]
-                bounds = (.00945, .0205) if row else (.009, .028)
-            else:
-                if row:
-                    levels = [1, 1.5, 2, 3, 4, 5, 7] if col == 0 else [1, 1.5, 2, 3, 4, 5]
-                else:
-                    levels = range(1, (5, 4)[col] + 1)
-                bounds = (.007, ((.051, .041), (.071, .051))[row][col])
-            ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{100*y:g}%"))
-            ax.set_yticks(np.array(levels) / 100)
-            ax.set_ylim(*bounds)
-            if row:
-                for value in sorted({limits[sigma][col] for sigma in sigmas}):
-                    ax.axhline(value, color=REF, lw=1.15, ls=":")
-                ax.set_xlabel("Years since RSI began", fontsize=10)
-            for sigma in reversed(sigmas):
-                for chi in CHIS:
-                    data = paths[sigma, chi]
-                    t = data[0]
-                    chosen = (t >= ticks[0]) & (t <= ticks[-1])
-                    growth = data[1+col][chosen]
-                    if row and np.any(growth <= 0):
-                        raise ValueError(f"Panel {letter} requires positive growth on a log scale.")
-                    ax.plot(t[chosen], growth, color=COLORS[chi],
-                            lw=1.8, ls="-" if sigma == sigmas[-1] else DASH,
-                            label=rf"$\sigma={sigma:.2f},\ \chi={chi}$")
-    handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False,
-               fontsize=10, columnspacing=1.5, handlelength=2.6, handletextpad=.5)
-    save(fig, filename)
-
-
-def plot_investment(sigmas, filename, paths, limits, initial):
-    # Linear axes. The two upper panels include the year before RSI.
-    scales = {
+def plot_activation(sigmas, filename, paths, limits, investment, balance, initial):
+    """Rows are variables, columns are horizons. Only the two long-run growth panels use log axes."""
+    growth_scales = {
+        COMPLEMENTS_AND_UNIT: [
+            ([1, 1.5, 2, 2.5], (.9, 2.8)), ([1, 1.5, 2, 2.5], (.9, 2.8)),
+            ([1, 1.1, 1.25, 1.5, 1.75, 2], (.945, 2.05)), ([1, 1.1, 1.25, 1.5, 1.75, 2], (.945, 2.05))],
+        SUBSTITUTES: [
+            ([1, 2, 3, 4, 5], (.7, 5.1)), ([1, 2, 3, 4], (.7, 4.1)),
+            ([1, 1.5, 2, 3, 4, 5, 7], (.7, 7.1)), ([1, 1.5, 2, 3, 4, 5], (.7, 5.1))],
+    }
+    rate_scales = {
         COMPLEMENTS_AND_UNIT: [
             ([5, 5.2, 5.4, 5.6, 5.8], (4.96, 5.88)), ([18, 19, 20, 21, 22], (17.25, 22.37)),
             ([5, 5.2, 5.4, 5.6, 5.8], (4.96, 5.88)), ([20.8, 21.1, 21.4, 21.7, 22], (20.72, 22.22))],
@@ -234,44 +215,59 @@ def plot_investment(sigmas, filename, paths, limits, initial):
             ([5, 5.5, 6, 6.5, 7, 7.5, 8], (4.86, 8.05)), ([14, 16, 18, 20, 22, 24], (13.25, 24.15)),
             ([5, 6, 7, 8, 9, 10], (4.77, 10.55)), ([21, 22, 23, 24, 25, 26], (20.45, 26.25))],
     }
-    fig, axes = plt.subplots(2, 2, figsize=(8.6, 5.86))
-    fig.subplots_adjust(left=.087, right=.977, bottom=.110, top=.831, wspace=.235, hspace=.56)
-    for row, ticks in enumerate(([0, 2, 4, 6, 8, 10], [10, 100, 200, 300, 400, 500])):
-        for col, name in enumerate(("Net real interest rate", "Gross investment / output")):
+    fig, axes = plt.subplots(4, 2, figsize=(8.6, 9.85))
+    fig.subplots_adjust(left=.085, right=.98, bottom=.062, top=.875, wspace=.22, hspace=.57)
+    names = ("Growth in output per worker", "Real wage growth",
+             "Net real interest rate", "Gross investment / output")
+    for col, ticks in enumerate(([0, 2, 4, 6, 8, 10], [10, 100, 200, 300, 400, 500])):
+        top = axes[0, col].get_position()
+        fig.text((top.x0 + top.x1) / 2, .925, ("First decade", "Years 10–500")[col],
+                 ha="center", fontsize=12.5, fontweight="bold")
+        for row, name in enumerate(names):
             ax = axes[row, col]
-            panel = 2 * row + col
-            levels, bounds = scales[sigmas][panel]
-            format_axes(ax, f"{'ABCD'[panel]}. {name}", ticks)
+            letter = "ABCDEFGH"[2 * row + col]
+            format_axes(ax, f"{letter}. {name}", ticks)
+            variable = row % 2
+            data, ends, scales = ((paths, limits, growth_scales) if row < 2
+                                  else (investment, balance, rate_scales))
+            log_scale = col == 1 and row < 2
+            if log_scale:
+                ax.set_yscale("log")
+                ax.yaxis.set_minor_locator(NullLocator())
+                ax.set_title("Log scale", loc="right", fontsize=9, fontstyle="italic",
+                             color="#4a5053", pad=8)
+            levels, bounds = scales[sigmas][2 * col + variable]
             ax.set_yticks(np.array(levels) / 100)
             ax.set_ylim(np.array(bounds) / 100)
             ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{100*y:g}%"))
-            if row:
-                ax.set_xlabel("Years since RSI began", fontsize=10)
-                for value in sorted({limits[s][col] for s in sigmas}):
+            if row == 3:
+                ax.set_xlabel("Years since RSI began", fontsize=10.5)
+            if col:
+                for value in sorted({ends[s][variable] for s in sigmas}):
                     ax.axhline(value, color=REF, lw=1.2, ls=":")
             else:
+                # The left-hand segment shows the shared pre-RSI balanced growth path.
+                base = initial[row]
                 ax.set_xlim(-1, 10)
-                base = initial[col]
-                ax.axvline(0, color="#b9b9b9", lw=.8)
-                ax.plot([0, 10], [base, base], color=REF, lw=1.12, ls=":")
-                ax.plot([-1, 0], [base, base], color=REF, lw=1.6)
-                ax.plot(0, base, "o", ms=4.4 if col else 3.7, mec=REF,
-                        mfc="white" if col else REF, zorder=8)
+                ax.axvline(0, color="#bbb", lw=.8)
+                ax.plot([0, 10], [base, base], color=REF, lw=1.15, ls=":")
+                ax.plot([-1, 0], [base, base], color=REF, lw=1.7)
+                ax.plot(0, base, "o", ms=4.4, mec=REF, mfc=REF if row == 2 else "white", zorder=8)
             for sigma in reversed(sigmas):
                 for chi in CHIS:
-                    data = paths[sigma, chi]
-                    t = data[0]
+                    series = data[sigma, chi]
+                    t = series[0]
                     mask = (t >= ticks[0]) & (t <= ticks[-1])
-                    v = data[col + 1][mask]
-                    assert bounds[0] < 100 * v.min() and 100 * v.max() < bounds[1]
+                    v = series[1 + variable][mask]
+                    assert bounds[0] < 100 * v.min() and 100 * v.max() < bounds[1], letter
                     ax.plot(t[mask], v, color=COLORS[chi], lw=1.85,
                             ls="-" if sigma == sigmas[-1] else DASH,
                             label=rf"$\sigma={sigma:.2f},\ \chi={chi}$")
-                    if not row and col:
-                        ax.plot(0, v[0], "o", ms=4.7, mec="white", mew=.45, mfc=COLORS[chi], zorder=7)
+                    if not col and row != 2:
+                        ax.plot(0, v[0], "o", ms=4.5, mec="white", mew=.45, mfc=COLORS[chi], zorder=7)
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False,
-               fontsize=10.3, columnspacing=1.45, handlelength=2.45, handletextpad=.55)
+               fontsize=10.7, columnspacing=1.4, handlelength=2.45, handletextpad=.55)
     save(fig, filename)
 
 
@@ -305,6 +301,5 @@ if __name__ == "__main__":
                          "mathtext.fontset": "dejavuserif", "pdf.fonttype": 42})
     for sigmas, suffix in [(COMPLEMENTS_AND_UNIT, "complements"), (SUBSTITUTES, "comparison")]:
         paths, limits, investment, balance, initial = activation_paths(sigmas)
-        plot_activation(sigmas, "rsi_growth_" + suffix, paths, limits)
-        plot_investment(sigmas, "rsi_investment_" + suffix, investment, balance, initial)
+        plot_activation(sigmas, "rsi_growth_" + suffix, paths, limits, investment, balance, initial)
     plot_consumption()
