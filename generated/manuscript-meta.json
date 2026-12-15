@@ -114,10 +114,16 @@
       "number": "4.2"
     },
     {
+      "id": "subsec:rewrite-market-structure-complements",
+      "title": "Market structure under complementarity",
+      "level": 2,
+      "number": "4.3"
+    },
+    {
       "id": "subsec:rewrite-competition-policy",
       "title": "Research incentives and policy",
       "level": 2,
-      "number": "4.3"
+      "number": "4.4"
     },
     {
       "id": "sec:rewrite-quantitative",
@@ -438,7 +444,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "27e5841dc1fb8a98c15728f7ba54a7f69f2e6b021bde27a70620bcf6a402c885",
+  "source_sha256": "34cf15a817ae6b68da3fc23af4ee779ba1c94723ddbbf16783cb3135b0b4baa9",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "d667afdc13c202484d712b3aebf6966fc197e25f78de2c7e489ddd7a33988462",
@@ -458,7 +464,7 @@
     ],
     "build_inputs": {
       "aux": "8472e167239ecac092a8ef950842978fe58d4298bc90d542488aef8067ec6469",
-      "pdf": "a5cb118e8ba8da12ef2a4e8c1b12d2df108d9ca85590c5aeff77b90b457dc815"
+      "pdf": "a22397f779a999857e4af601678f6c6cf6242e6ac91bbcb72c42d9db8352b581"
     }
   },
   "source_files": [
@@ -708,9 +714,9 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 284,
+    "labels": 289,
     "numbered_equation_rows": 154,
-    "display_math": 227,
+    "display_math": 247,
     "figures": 27,
     "tables": 9,
     "bibliography_entries": 43,
@@ -722,13 +728,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 25933,
+    "visible_text_tokens_verified": 27064,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "3f27c4d52b7d0cb21d9a88e71beedf07f61fc42c4c19d0aecb12c1ee05b97590",
+    "aux": "3cad0e3b825cec22e1762e33908e22628daae358a1971aeb0e2c32479e903326",
     "bbl": "491cd2e15832116360e98074510c71e6da2bda59282f3a2a4fd9406f1d072606",
-    "pdf": "f2c8b25559cd11ad426c20a4f8ad48f0c5386ea517d0280cafb7a9e19258b8f6"
+    "pdf": "6194757a4e4f74f6bd75255fa50d75b3ac6b0a418b796470de2ba6e2a5a102d0"
   }
 }
