@@ -115,7 +115,7 @@
     },
     {
       "id": "subsec:rewrite-market-structure-complements",
-      "title": "Welfare when labor and AI are complements",
+      "title": "Market structure and welfare",
       "level": 2,
       "number": "4.3"
     },
@@ -444,7 +444,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "c938fdeec59e05279074d0daecd9602ccf8dc4d5b355423d01d463c73e0958a5",
+  "source_sha256": "2231683958c113d7c9235d518ee71347f4fd7df96492c250a7b5b56a52c4c47e",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "d667afdc13c202484d712b3aebf6966fc197e25f78de2c7e489ddd7a33988462",
@@ -464,7 +464,7 @@
     ],
     "build_inputs": {
       "aux": "8472e167239ecac092a8ef950842978fe58d4298bc90d542488aef8067ec6469",
-      "pdf": "e1cc36b23aeae3646b340511dd707f437d2a093973b6c9830ffb2422a99dfded"
+      "pdf": "83faf9709fc8fed077eca3ef23bc1f8c8281bf67f0688d31c9e54c981b75a1d7"
     }
   },
   "source_files": [
@@ -714,9 +714,9 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 287,
+    "labels": 289,
     "numbered_equation_rows": 154,
-    "display_math": 238,
+    "display_math": 246,
     "figures": 27,
     "tables": 9,
     "bibliography_entries": 43,
@@ -728,13 +728,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 26557,
+    "visible_text_tokens_verified": 26909,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "9484b2796ab4522624ca2c7158f2f8ecf8c39db068a099380cdc76822a4a9e36",
+    "aux": "fafd4440671be8a677634cc145bdcf1e643b219743abf6dc4e934b3ddb2c0af3",
     "bbl": "491cd2e15832116360e98074510c71e6da2bda59282f3a2a4fd9406f1d072606",
-    "pdf": "71aabbc15d57d9e92c5a59f1b199dbb4bb936729df464a337bf08ae6754956b7"
+    "pdf": "731cce994ca2756081c94ed6bd0583a9b793f658639b1f9be6d25f58de571c89"
   }
 }
