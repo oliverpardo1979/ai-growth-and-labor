@@ -207,6 +207,127 @@ shows what determines the ranking when both economies are AI-dominated.
 The relevant comparison is not efficiency alone, but whether monopoly's
 efficiency gains compensate for the reduction in AI use caused by its markup.
 
+\subsection{Market structure under complementarity}
+\label{subsec:rewrite-market-structure-complements}
+
+When labor and AI are complements, research can raise the long-run
+levels of output per worker and wages even if both continue to grow at
+rate $\gamma$. Can these gains compensate for the restriction on AI use
+that allows the developer to earn monopoly rents?
+
+Suppose $0<\sigma<1$ and $B_0<\overline B<\infty$. The economy initially
+follows a competitive balanced growth path with AI efficiency fixed at
+$B_0$. At date zero, a single developer unexpectedly receives perpetual
+exclusive rights to the existing AI technology and all subsequent
+improvements. I compare any resulting monopoly equilibrium with continued
+competition from the same initial stocks. Superscripts $M$ and $C$
+denote the two market structures.
+
+Let $s_c$ denote the share of AI services in the CES aggregate on the
+competitive path. At $r=\rho+\gamma$, the demands for capital and AI
+services imply
+\[
+ s_c=\omega_X^\sigma(vB_0)^{\sigma-1},
+ \qquad
+ v=(1-\alpha)
+ \left(\frac{\alpha}{\rho+\gamma+\delta}\right)^{\alpha/(1-\alpha)}.
+\]
+I consider an interior path, so $0<s_c<1$. By
+equation~\eqref{eq:rewrite-inverse-demand-elasticity}, marginal revenue
+as a fraction of the AI service price is
+\[
+ m(s)=1-\frac{1-s}{\sigma}-\alpha s.
+\]
+At the competitive quantity, the developer's marginal revenue is
+$m(s_c)/B_0$. If this is less than the limiting unit cost,
+$1/\overline B$, the developer would supply fewer AI services than
+competitive firms even at the upper bound on efficiency, holding
+capital fixed at its competitive level. Whether output per worker and
+wages remain lower throughout the transition also depends on capital
+accumulation.
+
+\Needspace{12\baselineskip}
+\begin{proposition}[Output per worker and wages under complementarity]
+\label{prop:rewrite-complements-levels}
+Suppose $0<\sigma<1$. If
+\[
+ \overline B\,m(s_c)\le B_0
+ \quad\mathrm{and}\quad
+ \frac{\eta\,[1+(\sigma^{-1}-\alpha)(\sigma^{-1}-1)]}{4(1-\eta)^2}
+ \left(1+\frac{\eta(n+\gamma)}{\rho-n}\right)<\alpha,
+\]
+then at every date $t\ge 0$ following the grant,
+\[
+ K_t^M\le K_t^C,\qquad
+ \frac{Y_t^M}{N_t}<\frac{Y_t^C}{N_t},\qquad w_t^M<w_t^C.
+\]
+\end{proposition}
+\begin{proof}
+See Appendix~\ref{app:rewrite-competitive-proofs},
+\hyperref[proof:rewrite-complements-levels]{Proof of
+Proposition~\ref*{prop:rewrite-complements-levels}}.
+\end{proof}
+
+Why does capital accumulation fail to offset the restriction on AI use?
+Consider a peak in capital per unit of effective labor above its
+competitive level. At that peak the return on capital would be below
+$\rho+\gamma$, so consumption per unit of effective labor would be
+falling. To bring capital accumulation per unit of effective labor to
+a halt, research spending would have to rise fast enough to absorb both
+the resources released by lower consumption and the gains from higher
+AI efficiency. Under the restriction involving $\eta$, the remaining
+gains in operating profit cannot justify such an increase in spending.
+
+The condition $\overline B\,m(s_c)\le B_0$ holds for every upper bound on AI efficiency if
+\[
+ s_c\le s_{\min}\equiv\frac{1-\sigma}{1-\alpha\sigma}.
+\]
+In this case, marginal revenue at the competitive quantity is
+nonpositive. As the marginal cost of supplying AI approaches zero, the
+monopolist's supply approaches the quantity that maximizes revenue for
+given capital and effective labor. Further efficiency gains then raise
+the markup with little effect on AI use.
+
+If $s_c>s_{\min}$, the upper bound matters. In the equilibria of
+Proposition~\ref{prop:rewrite-equilibrium-regimes}(i), the long-run
+ratios of output per worker and wages under monopoly to their
+competitive counterparts both exceed one if and only if
+$\overline B>B_0/m(s_c)$. At equality, both ratios converge to one.
+This long-run comparison does not require the restriction involving
+$\eta$ in Proposition~\ref{prop:rewrite-complements-levels}.
+
+The household receives monopoly profits as well as labor and capital
+income. Moreover, more efficient AI can free up resources for
+consumption by reducing expenditure on inference compute. Lower output
+and wages alone therefore do not establish that the household prefers
+competition.
+
+\Needspace{10\baselineskip}
+\begin{proposition}[Welfare under complementarity]
+\label{prop:rewrite-complements-welfare}
+Suppose $0<\sigma<1$. If the competitive share satisfies
+\[
+ s_c<1-\left(\frac{(1-\alpha)\sigma}{1-\alpha\sigma}\right)^\sigma,
+\]
+the household strictly prefers continued competition to the grant of
+monopoly rights for every finite $\overline B>B_0$ and every $\chi>0$
+for which a monopoly equilibrium exists.
+\end{proposition}
+\begin{proof}
+See Appendix~\ref{app:rewrite-competitive-proofs},
+\hyperref[proof:rewrite-complements-welfare]{Proof of
+Proposition~\ref*{prop:rewrite-complements-welfare}}.
+\end{proof}
+
+The welfare condition imposes a tighter upper bound on $s_c$ than
+$s_c\le s_{\min}$ but requires no additional restriction on the
+research technology. The proof allows the monopolist to supply the
+quantity that maximizes revenue and deducts no resources for inference
+or research. Even this upper bound on the present value of consumption
+falls short of the value of the competitive consumption path at the
+competitive interest rate. The household therefore prefers competition,
+although it may consume more under monopoly at some dates.
+
 \subsection{Research incentives and policy}
 \label{subsec:rewrite-competition-policy}
 
