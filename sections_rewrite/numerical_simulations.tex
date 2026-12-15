@@ -42,11 +42,11 @@ The household chooses consumption and the developer chooses research expenditure
 Table~\ref{tab:rewrite-rsi-parameters} reports the parameter values and initial stocks.
 Time is measured in years.
 The values of $\sigma$, $\omega_X$, $\eta$, and $\chi$ are illustrative.
-I choose $\mathcal B(1.50)<\overline B<\mathcal B(1.10)$ so that the simulations cover all four cases of Proposition~\ref{prop:rewrite-equilibrium-regimes}.
-In particular, labor and AI are substitutes at both $\sigma=1.10$ and $\sigma=1.50$, but only the latter economy escapes the labor bottleneck.
+I set the upper bound on AI efficiency $10\%$ above the critical level at $\sigma=1.50$ to illustrate a moderate acceleration in long-run growth.
+The resulting bound, $\overline B\simeq 1{,}361$, falls short of the critical level at $\sigma=1.10$.
+Although labor and AI are substitutes at both elasticities, only the economies with $\sigma=1.50$ escape the labor bottleneck.
+The simulations thus cover all four cases of Proposition~\ref{prop:rewrite-equilibrium-regimes}.
 Appendix~\ref{app:rewrite-algorithm} describes the numerical method and the checks on the computed paths.
-
-\input{sections_rewrite/growth_sensitivity}
 
 \subsection{Research productivity and transitional dynamics}
 \label{subsec:rewrite-rsi-dynamics}
@@ -268,3 +268,5 @@ The subsequent losses outweigh this initial gain.
 The household would be indifferent between the monopoly path and a permanent cut in competitive consumption of $60.7\%$ with $\chi=7.5$ or $65.0\%$ with $\chi=1.5$.
 These comparisons concern an unexpected, permanent grant covering existing and future technology.
 They do not establish that such a grant is optimal.
+
+\input{sections_rewrite/growth_sensitivity}

@@ -425,9 +425,9 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for key, number in {
             "sec:rewrite-competition": "4",
             "sec:rewrite-quantitative": "5",
-            "subsec:rewrite-long-run-growth": "5.2",
-            "subsec:rewrite-rsi-dynamics": "5.3",
-            "subsec:rewrite-competitive-transition": "5.4",
+            "subsec:rewrite-rsi-dynamics": "5.2",
+            "subsec:rewrite-competitive-transition": "5.3",
+            "subsec:rewrite-long-run-growth": "5.5",
             "app:rewrite-rsi-paths": "S6",
             "subsec:rewrite-rsi-half-decline": "S6.1",
             "subsec:rewrite-rsi-research-share": "S6.2",
@@ -455,6 +455,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         start = self.content.index('id="subsec:rewrite-rsi-dynamics"')
         market = self.content.index('id="subsec:rewrite-competitive-transition"')
         welfare = self.content.index('id="subsec:rewrite-welfare"')
+        sensitivity = self.content.index('id="subsec:rewrite-long-run-growth"')
         discussion = self.content.index('id="sec:rewrite-discussion"')
         transition = self.content[start:market]
         self.assertNotIn("<h3", transition)
@@ -464,9 +465,11 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertLess(table, first)
         self.assertLess(first, second)
         self.assertIn('id="tab:rewrite-market-growth"', self.content[market:welfare])
-        self.assertIn('id="fig:rewrite-welfare-consumption"', self.content[welfare:discussion])
-        self.assertIn('65.8', self.content[welfare:discussion])
-        self.assertIn('id="fig:rewrite-welfare-grid"', self.content[welfare:discussion])
+        self.assertIn('id="fig:rewrite-welfare-consumption"', self.content[welfare:sensitivity])
+        self.assertIn('65.8', self.content[welfare:sensitivity])
+        self.assertIn('id="fig:rewrite-welfare-grid"', self.content[welfare:sensitivity])
+        self.assertIn('id="fig:rewrite-growth-sensitivity"', self.content[sensitivity:discussion])
+        self.assertIn('href="#tab:rewrite-first-decade"', self.content[sensitivity:discussion])
         main = self.meta["source_files"]
         self.assertIn("sections_rewrite/numerical_simulations.tex", main)
         for name in ("08_rsi_design", "12_rsi_high_productivity", "13_rsi_low_productivity",
@@ -481,7 +484,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
 
     def test_welfare_comparison_is_in_the_reader(self):
         headings = {item["id"]: item for item in self.meta["sections"]}
-        self.assertEqual(headings["subsec:rewrite-welfare"]["number"], "5.5")
+        self.assertEqual(headings["subsec:rewrite-welfare"]["number"], "5.4")
         self.assertEqual(headings["app:rewrite-welfare-numerics"]["number"], "B.3")
         for label in ("eq:rewrite-welfare-equivalent", "tab:rewrite-welfare",
                       "app:rewrite-welfare-numerics"):
