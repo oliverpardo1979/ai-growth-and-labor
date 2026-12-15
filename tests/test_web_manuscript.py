@@ -427,6 +427,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
             "sec:rewrite-quantitative": "5",
             "subsec:rewrite-long-run-growth": "5.2",
             "subsec:rewrite-rsi-dynamics": "5.3",
+            "subsubsec:rewrite-rsi-complements": "5.3.1",
+            "subsubsec:rewrite-rsi-substitutes": "5.3.2",
             "subsec:rewrite-competitive-transition": "5.4",
             "app:rewrite-rsi-paths": "S6",
             "subsec:rewrite-rsi-half-decline": "S6.1",
@@ -456,7 +458,10 @@ class GeneratedManuscriptTests(unittest.TestCase):
         market = self.content.index('id="subsec:rewrite-competitive-transition"')
         welfare = self.content.index('id="subsec:rewrite-welfare"')
         discussion = self.content.index('id="sec:rewrite-discussion"')
-        self.assertIn('id="fig:rewrite-rsi-growth-comparison"', self.content[start:market])
+        first = self.content.index('id="subsubsec:rewrite-rsi-complements"', start, market)
+        second = self.content.index('id="subsubsec:rewrite-rsi-substitutes"', first, market)
+        self.assertIn('id="fig:rewrite-rsi-growth-complements"', self.content[first:second])
+        self.assertIn('id="fig:rewrite-rsi-growth-comparison"', self.content[second:market])
         self.assertIn('id="tab:rewrite-first-decade"', self.content[start:market])
         self.assertIn('id="tab:rewrite-market-growth"', self.content[market:welfare])
         self.assertIn('id="fig:rewrite-welfare-consumption"', self.content[welfare:discussion])

@@ -198,6 +198,74 @@
   },
   "first_decade": [
     {
+      "sigma": 0.9,
+      "chi": 1.5,
+      "output_decade": 0.011084359001660255,
+      "wage_decade": 0.011257076174740572,
+      "output_limit": 0.01,
+      "wage_limit": 0.01,
+      "ai_share": [
+        0.10264270747915416,
+        0.10166193726676762
+      ],
+      "labor_share": [
+        0.5673572925208458,
+        0.5683380627332323
+      ],
+      "labor_share_change_pp": 0.0980770212386517
+    },
+    {
+      "sigma": 0.9,
+      "chi": 7.5,
+      "output_decade": 0.014037494492833539,
+      "wage_decade": 0.014630415446409636,
+      "output_limit": 0.01,
+      "wage_limit": 0.01,
+      "ai_share": [
+        0.10264270747915416,
+        0.0992687345985443
+      ],
+      "labor_share": [
+        0.5673572925208458,
+        0.5707312654014557
+      ],
+      "labor_share_change_pp": 0.3373972880609921
+    },
+    {
+      "sigma": 1.0,
+      "chi": 1.5,
+      "output_decade": 0.012892101405944833,
+      "wage_decade": 0.012892101405944833,
+      "output_limit": 0.01,
+      "wage_limit": 0.01,
+      "ai_share": [
+        0.06700000000000002,
+        0.06700000000000002
+      ],
+      "labor_share": [
+        0.6029999999999999,
+        0.6029999999999999
+      ],
+      "labor_share_change_pp": 0.0
+    },
+    {
+      "sigma": 1.0,
+      "chi": 7.5,
+      "output_decade": 0.021424606294635447,
+      "wage_decade": 0.02142460629463543,
+      "output_limit": 0.01,
+      "wage_limit": 0.01,
+      "ai_share": [
+        0.06700000000000002,
+        0.06700000000000002
+      ],
+      "labor_share": [
+        0.6029999999999999,
+        0.6029999999999999
+      ],
+      "labor_share_change_pp": 0.0
+    },
+    {
       "sigma": 1.1,
       "chi": 1.5,
       "output_decade": 0.0133636489703346,
@@ -211,7 +279,8 @@
       "labor_share": [
         0.6121227429261231,
         0.6094604871993573
-      ]
+      ],
+      "labor_share_change_pp": -0.26622557267658165
     },
     {
       "sigma": 1.1,
@@ -227,7 +296,8 @@
       "labor_share": [
         0.6121227429261231,
         0.6021069734768196
-      ]
+      ],
+      "labor_share_change_pp": -1.001576944930349
     },
     {
       "sigma": 1.5,
@@ -243,7 +313,8 @@
       "labor_share": [
         0.6185489851913353,
         0.6013229280833517
-      ]
+      ],
+      "labor_share_change_pp": -1.7226057107983528
     },
     {
       "sigma": 1.5,
@@ -259,7 +330,8 @@
       "labor_share": [
         0.6185489851913353,
         0.5300244583383921
-      ]
+      ],
+      "labor_share_change_pp": -8.85245268529432
     }
   ],
   "cutoffs": [
@@ -276,6 +348,6 @@
       "weight_at_sigma_1_5": 0.10763857877730916
     }
   ],
-  "units": "Annual continuous-time rates in fractions. Multiply by 100 for percent.",
-  "scope": "Analytical regime limits and log changes on existing equilibrium paths."
+  "units": "Growth rates and shares are fractions. Labor share changes are in percentage points.",
+  "scope": "Analytical limits, log changes and labor share changes on the eight stored paths."
 }

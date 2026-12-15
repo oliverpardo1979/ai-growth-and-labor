@@ -1,5 +1,6 @@
 """Analytical sensitivity report stays tied to the saved design."""
 import importlib.util
+import json
 from pathlib import Path
 import unittest
 
@@ -13,6 +14,9 @@ spec.loader.exec_module(reporter)
 class GrowthSensitivityTests(unittest.TestCase):
     def test_rates_and_generated_table(self):
         report = reporter.build()
+        saved = ROOT / 'numerical_rewrite/growth_sensitivity/analytical_rates.json'
+        self.assertEqual(json.loads(saved.read_text(encoding='utf-8'))['first_decade'],
+                         report['first_decade'])
         rows = report['rows']
         self.assertEqual(len(rows), 5)
         self.assertEqual(sum(len(row['cells']) for row in rows), 20)
@@ -29,13 +33,22 @@ class GrowthSensitivityTests(unittest.TestCase):
     def test_decade_averages_and_limits(self):
         cases = reporter.build()['first_decade']
         self.assertEqual([(v['sigma'], v['chi']) for v in cases],
-                         [(1.1, 1.5), (1.1, 7.5), (1.5, 1.5), (1.5, 7.5)])
+                         [(s, c) for s in (0.9, 1., 1.1, 1.5) for c in (1.5, 7.5)])
         self.assertEqual([round(v['output_decade'] * 100, 2) for v in cases],
-                         [1.34, 2.36, 1.61, 4.42])
+                         [1.11, 1.40, 1.29, 2.14, 1.34, 2.36, 1.61, 4.42])
         self.assertEqual([round(v['wage_decade'] * 100, 2) for v in cases],
-                         [1.29, 2.19, 1.32, 2.88])
-        self.assertGreater(cases[1]['output_decade'], cases[2]['output_decade'])
-        self.assertLess(cases[1]['output_limit'], cases[2]['output_limit'])
+                         [1.13, 1.46, 1.29, 2.14, 1.29, 2.19, 1.32, 2.88])
+        self.assertEqual([round(v['labor_share_change_pp'], 2) for v in cases],
+                         [0.10, 0.34, 0., 0., -0.27, -1., -1.72, -8.85])
+        for case in cases:
+            start, end = case['ai_share']
+            self.assertAlmostEqual(case['labor_share_change_pp'], 100 * (start - end))
+            if case['sigma'] <= 1.1:
+                self.assertEqual((case['output_limit'], case['wage_limit']), (0.01, 0.01))
+        for case in cases[2:4]:
+            self.assertAlmostEqual(case['output_decade'], case['wage_decade'])
+        self.assertGreater(cases[5]['output_decade'], cases[6]['output_decade'])
+        self.assertLess(cases[5]['output_limit'], cases[6]['output_limit'])
         self.assertAlmostEqual(cases[-1]['wage_limit'], 0.02423331720923099)
 
     def test_normalization_and_inverted_growth_rates(self):

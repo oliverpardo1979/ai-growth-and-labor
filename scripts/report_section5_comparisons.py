@@ -1,4 +1,4 @@
-"""Create the two comparative figures in Section 5 from the published paths.
+"""Create the three comparative figures in Section 5 from the published paths.
 
 Run from the repository root with the environment in requirements-rewrite.txt.
 No equilibrium is solved. Both the level comparisons and the welfare measure
@@ -18,13 +18,12 @@ from matplotlib.ticker import FuncFormatter, NullLocator, PercentFormatter
 import numpy as np
 from scipy.interpolate import PPoly
 
-from report_rewrite_growth_sensitivity import limit
+from report_rewrite_growth_sensitivity import COMPLEMENTS_AND_UNIT, SUBSTITUTES, activation_limits
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "numerical_rewrite"
 FIG = ROOT / "figures_rewrite"
 CHIS = (7.5, 1.5)
-SIGMAS = (1.10, 1.50)
 COLORS = {7.5: "#24618c", 1.5: "#b36b0e"}
 DASH = (0, (4, 2.2))
 REF = "#555555"
@@ -58,7 +57,7 @@ def dates(rows):
     return t
 
 
-def activation_paths():
+def activation_paths(sigmas):
     paths, limits = {}, {}
     for chi in CHIS:
         directory = DATA / ("rsi_chi_" + str(chi).replace(".", "_"))
@@ -68,7 +67,7 @@ def activation_paths():
         p = manifest["parameters"]
         bound = read_json(directory / "scenario.json")["frontier"]
         assert p["chi"] == chi
-        for sigma in SIGMAS:
+        for sigma in sigmas:
             rows = read_rows(path, sigma)
             t = dates(rows)
             gy = column(rows, "output_per_person_growth")
@@ -77,8 +76,7 @@ def activation_paths():
             np.testing.assert_allclose(gy, gamma + column(rows, "output_effective_labor_growth"),
                                        rtol=0, atol=1e-12)
             paths[sigma, chi] = (t, gy, gw)
-            rates = limit(p, sigma, bound)
-            pair = (rates["growth"], rates["wage_growth"])
+            pair = activation_limits(p, sigma, bound)
             assert limits.setdefault(sigma, pair) == pair
     return paths, limits
 
@@ -132,8 +130,8 @@ def save(fig, name):
     plt.close(fig)
 
 
-def plot_activation():
-    paths, limits = activation_paths()
+def plot_activation(sigmas, filename):
+    paths, limits = activation_paths(sigmas)
     fig, axes = plt.subplots(2, 2, figsize=(8.6, 5.9))
     fig.subplots_adjust(left=.082, right=.979, bottom=.104, top=.827, wspace=.215, hspace=.52)
     for row, ticks in enumerate(([0, 2, 4, 6, 8, 10], [10, 100, 200, 300, 400, 500])):
@@ -145,18 +143,24 @@ def plot_activation():
                          fontsize=9, fontstyle="italic", color="#4a5053", pad=8)
             if row:
                 ax.set_yscale("log")
-                levels = [1, 1.5, 2, 3, 4, 5, 7] if col == 0 else [1, 1.5, 2, 3, 4, 5]
                 ax.yaxis.set_minor_locator(NullLocator())
-                ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{100*y:g}%"))
+            if sigmas == COMPLEMENTS_AND_UNIT:
+                levels = [1, 1.1, 1.25, 1.5, 1.75, 2] if row else [1, 1.5, 2, 2.5]
+                bounds = (.00945, .0205) if row else (.009, .028)
             else:
-                levels = range(1, (5, 4)[col] + 1)
+                if row:
+                    levels = [1, 1.5, 2, 3, 4, 5, 7] if col == 0 else [1, 1.5, 2, 3, 4, 5]
+                else:
+                    levels = range(1, (5, 4)[col] + 1)
+                bounds = (.007, ((.051, .041), (.071, .051))[row][col])
+            ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{100*y:g}%"))
             ax.set_yticks(np.array(levels) / 100)
-            ax.set_ylim(.007, ((.051, .041), (.071, .051))[row][col])
+            ax.set_ylim(*bounds)
             if row:
-                for sigma in SIGMAS:
-                    ax.axhline(limits[sigma][col], color=REF, lw=1.15, ls=":")
+                for value in sorted({limits[sigma][col] for sigma in sigmas}):
+                    ax.axhline(value, color=REF, lw=1.15, ls=":")
                 ax.set_xlabel("Years since RSI began", fontsize=10)
-            for sigma in reversed(SIGMAS):
+            for sigma in reversed(sigmas):
                 for chi in CHIS:
                     data = paths[sigma, chi]
                     t = data[0]
@@ -165,12 +169,12 @@ def plot_activation():
                     if row and np.any(growth <= 0):
                         raise ValueError(f"Panel {letter} requires positive growth on a log scale.")
                     ax.plot(t[chosen], growth, color=COLORS[chi],
-                            lw=1.8, ls="-" if sigma == 1.5 else DASH,
+                            lw=1.8, ls="-" if sigma == sigmas[-1] else DASH,
                             label=rf"$\sigma={sigma:.2f},\ \chi={chi}$")
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False,
                fontsize=10, columnspacing=1.5, handlelength=2.6, handletextpad=.5)
-    save(fig, "rsi_growth_comparison")
+    save(fig, filename)
 
 
 def plot_consumption():
@@ -201,5 +205,6 @@ def plot_consumption():
 if __name__ == "__main__":
     plt.rcParams.update({"font.family": "DejaVu Serif", "font.size": 10,
                          "mathtext.fontset": "dejavuserif", "pdf.fonttype": 42})
-    plot_activation()
+    plot_activation(COMPLEMENTS_AND_UNIT, "rsi_growth_complements")
+    plot_activation(SUBSTITUTES, "rsi_growth_comparison")
     plot_consumption()

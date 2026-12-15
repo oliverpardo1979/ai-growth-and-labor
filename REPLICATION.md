@@ -40,7 +40,7 @@ The regression suite additionally checks the underlying equations, analytical
 Jacobians, limiting regimes, and selected boundary-value solutions.
 
 To regenerate the two analytical sensitivity figures, the table of first-decade
-growth rates, and the supporting results in `numerical_rewrite/growth_sensitivity/`,
+growth rates and changes in the labor share, and the supporting results in `numerical_rewrite/growth_sensitivity/`,
 run the following from the repository root.
 
 ```sh
@@ -51,22 +51,25 @@ python -m unittest discover -s tests -p "test_growth_sensitivity.py"
 The first-decade averages use the log change between the stored observations
 at years 0 and 10, divided by ten. For each series measured per unit of
 effective labor, the script adds the growth rate of labor efficiency to recover
-growth in output per worker and in the real wage. The CES normalization uses
+growth in output per worker and in the real wage. For each of the eight paths,
+the change in labor’s share in percentage points is 100 times the difference
+between the shares at years 10 and 0. The CES normalization uses
 the pre-RSI input bundle for the elasticity of 1.50. The script evaluates the
 long-run formulas without solving new transition paths.
 
 ### Comparing transitions and welfare in Section 5
 
-Run the following command in the same environment to rebuild the two
+Run the following command in the same environment to rebuild the three
 comparative figures directly from the stored paths.
 
 ```sh
 python scripts/report_section5_comparisons.py
 ```
 
-The first figure uses annual growth in output per worker and real wages at
-substitution elasticities 1.10 and 1.50 in the two RSI activation experiments.
-The second shows the percentage difference in consumption per person between
+The first two figures show annual growth in output per worker and real wages
+at both research productivities after RSI begins. The first covers elasticities
+0.90 and 1.00, and the second covers 1.10 and 1.50.
+The third shows the percentage difference in consumption per person between
 monopoly and continued competition at elasticity 1.10 in Experiment A.
 The script checks the growth paths against their manifests and the consumption
 ratios against the final splines used in the welfare calculation. The dotted
