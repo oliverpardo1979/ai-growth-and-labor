@@ -150,18 +150,6 @@
       "number": "5.3"
     },
     {
-      "id": "subsubsec:rewrite-rsi-complements",
-      "title": "Complementarity and unit elasticity",
-      "level": 3,
-      "number": "5.3.1"
-    },
-    {
-      "id": "subsubsec:rewrite-rsi-substitutes",
-      "title": "Substitutability",
-      "level": 3,
-      "number": "5.3.2"
-    },
-    {
       "id": "subsec:rewrite-competitive-transition",
       "title": "Market structure and growth",
       "level": 2,
@@ -456,7 +444,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "ca2cee5c81f15afb4e7b197ef6bc8af28d31f6bdac86a1d633b708599beed373",
+  "source_sha256": "3e01009753eef5222a3e3485e7af4f342b3a5a413696bcdf7e00fe74e031a356",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "d667afdc13c202484d712b3aebf6966fc197e25f78de2c7e489ddd7a33988462",
@@ -476,7 +464,7 @@
     ],
     "build_inputs": {
       "aux": "8472e167239ecac092a8ef950842978fe58d4298bc90d542488aef8067ec6469",
-      "pdf": "0bac7226d3a58db0f64bd5b3d3a3d750f2f560a61f3d984268308bdacb35a006"
+      "pdf": "2aaef0fcdad510fe32266b13e5816378e3f4fd181edc159fe984de8a40288223"
     }
   },
   "source_files": [
@@ -733,7 +721,7 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 292,
+    "labels": 290,
     "numbered_equation_rows": 154,
     "display_math": 246,
     "figures": 28,
@@ -747,13 +735,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 27457,
+    "visible_text_tokens_verified": 27366,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "3813540de0cf4bc36290b0dfb30cc834df43761be2810381a3ead00406ba7bb8",
+    "aux": "889e10647d2b9998074a12df3d29c2be120a265867da19036f72a74e5aa1a608",
     "bbl": "c5318e2f71c2650e2eec009374cf040c949d9b7a916b465852d0ae19d3bf6bf2",
-    "pdf": "a50ea71bf70932a9e819c4545f0657738100b4ba689d7513928e1ba4171660f5"
+    "pdf": "59ece7c70727f4a7541e40edd62b053c22b87deed4228a2b3ca40be7c5ce2269"
   }
 }
