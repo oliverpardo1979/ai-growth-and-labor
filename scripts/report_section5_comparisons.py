@@ -14,7 +14,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.ticker import PercentFormatter
+from matplotlib.ticker import FuncFormatter, NullLocator, PercentFormatter
 import numpy as np
 from scipy.interpolate import PPoly
 
@@ -141,7 +141,16 @@ def plot_activation():
             ax = axes[row, col]
             letter = "ABCD"[2 * row + col]
             format_axes(ax, f"{letter}. {name}", ticks)
-            ax.set_yticks(np.arange(1, ((5, 4), (7, 5))[row][col]+1) / 100)
+            ax.set_title("Log scale" if row else "Linear scale", loc="right",
+                         fontsize=9, fontstyle="italic", color="#4a5053", pad=8)
+            if row:
+                ax.set_yscale("log")
+                levels = [1, 1.5, 2, 3, 4, 5, 7] if col == 0 else [1, 1.5, 2, 3, 4, 5]
+                ax.yaxis.set_minor_locator(NullLocator())
+                ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{100*y:g}%"))
+            else:
+                levels = range(1, (5, 4)[col] + 1)
+            ax.set_yticks(np.array(levels) / 100)
             ax.set_ylim(.007, ((.051, .041), (.071, .051))[row][col])
             if row:
                 for sigma in SIGMAS:
@@ -152,7 +161,10 @@ def plot_activation():
                     data = paths[sigma, chi]
                     t = data[0]
                     chosen = (t >= ticks[0]) & (t <= ticks[-1])
-                    ax.plot(t[chosen], data[1+col][chosen], color=COLORS[chi],
+                    growth = data[1+col][chosen]
+                    if row and np.any(growth <= 0):
+                        raise ValueError(f"Panel {letter} requires positive growth on a log scale.")
+                    ax.plot(t[chosen], growth, color=COLORS[chi],
                             lw=1.8, ls="-" if sigma == 1.5 else DASH,
                             label=rf"$\sigma={sigma:.2f},\ \chi={chi}$")
     handles, labels = axes[0, 0].get_legend_handles_labels()
