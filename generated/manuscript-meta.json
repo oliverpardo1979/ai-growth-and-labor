@@ -444,7 +444,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "f4e647c4210cd04cde58e5c080c6c54fec4fbe7b0e3d182b40e5f8f2fc22c141",
+  "source_sha256": "82a5405f81d40c201907a50519f6a240f6066dec156779902a2bced3fc5b7711",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "d667afdc13c202484d712b3aebf6966fc197e25f78de2c7e489ddd7a33988462",
@@ -464,7 +464,7 @@
     ],
     "build_inputs": {
       "aux": "8472e167239ecac092a8ef950842978fe58d4298bc90d542488aef8067ec6469",
-      "pdf": "ee4cc00b45ee84995cff58d54500816fa5e5537135f90f8669a7140e1ada7eaf"
+      "pdf": "0a257fe070c39c4460b2212b0bf00ed5e793dd00f30c814e0faa81300b7bdf48"
     }
   },
   "source_files": [
@@ -719,8 +719,8 @@
     "display_math": 246,
     "figures": 27,
     "tables": 9,
-    "bibliography_entries": 43,
-    "citation_keys": 43
+    "bibliography_entries": 42,
+    "citation_keys": 42
   },
   "validation": {
     "all_active_labels_present": true,
@@ -728,13 +728,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 26969,
+    "visible_text_tokens_verified": 26944,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "fafd4440671be8a677634cc145bdcf1e643b219743abf6dc4e934b3ddb2c0af3",
-    "bbl": "491cd2e15832116360e98074510c71e6da2bda59282f3a2a4fd9406f1d072606",
-    "pdf": "2e213ada60eee2dfa4ab66229ba8ddcb99ae7aba407c61e9e00c1e8b53cfbeb9"
+    "aux": "54f82ff278499a42ab7e6594c6783459d47a158d2258f3bd1e2c9e5bac2f9d05",
+    "bbl": "c5318e2f71c2650e2eec009374cf040c949d9b7a916b465852d0ae19d3bf6bf2",
+    "pdf": "549e25fd9e8b2037bb1b2a75a4a6095f3e9e46fdbfad97d23d303fb4b27de050"
   }
 }
