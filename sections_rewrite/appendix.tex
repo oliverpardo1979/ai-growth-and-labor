@@ -417,185 +417,225 @@ Since the parameters are common to both economies, the same ordering
 applies to both growth rates, including the equality case.
 \end{proof}
 
-\Needspace{7\baselineskip}
-\begin{proof}[Proof of the output and wage comparison under complementarity]
-\phantomsection
-\label{proof:rewrite-complements-levels}
-Write $H=AN$, $g=n+\gamma$, $\beta=\rho-n$ and $D=\delta+\rho+\gamma$.
-Let $k,y,z,x,u,c$ denote $K,Y,Z,X,U,C$ per unit of effective labor
-and let $j=M/H$. For the competitive balanced growth path use the
-subscript $c$. The share identity~\eqref{eq:rewrite-sx} gives
-\[
- z(s)=\left(\frac{1-s}{\omega_L}\right)^{\sigma/(1-\sigma)}.
-\]
-At $r=\rho+\gamma$, the capital demand condition gives
-$k/z=(\alpha/D)^{1/(1-\alpha)}$. Hence $(1-\alpha)y/z=v$.
-Setting $p_X=1/B_0$ in the demand for AI services yields
-$x_c/z_c=(vB_0\omega_X)^\sigma$ and
-$s_c=\omega_X^\sigma(vB_0)^{\sigma-1}$. For $0<s_c<1$,
-$z_c=z(s_c)$ and $k_c=(\alpha/D)^{1/(1-\alpha)}z_c$ are positive.
-Zero profits and the household budget give
-$c_c=\beta k_c+v(1-s_c)z_c>0$. These constant normalized quantities
-satisfy the resource constraint, the household's Euler equation and
-transversality condition, and the firms' optimality conditions.
-
-\emph{AI supply at given capital.}
-Write $f(k,x)=k^\alpha z^{1-\alpha}$, where $z$ is the CES aggregate
-of $1$ and $x$. Let $x(k,B)$ be the monopoly supply from
-Lemma~\ref{lem:rewrite-monopoly-choice}. Evaluated at that supply, let
-$y(k,B)=f(k,x(k,B))$, $u(k,B)=x(k,B)/B$,
-$P(k,B)=f_x x-u$ and $d(k,B)=\alpha y(k,B)/k=r+\delta$.
-With $s=s_X$ and $e=1-m(s)$, define
-\[
- Q=e(1-e)+(\sigma^{-1}-\alpha)(\sigma^{-1}-1)s(1-s),
- \qquad
- \Lambda_\sigma=\frac{1+(\sigma^{-1}-\alpha)(\sigma^{-1}-1)}{4}.
-\]
-By equation~\eqref{eq:rewrite-service-capability-elasticity},
-$\varepsilon_B=\partial\log x/\partial\log B=(1-e)/Q>0$.
-Since marginal revenue at given $x$ is proportional to $k^\alpha$,
-$\partial\log x/\partial\log k=\alpha\varepsilon_B$.
-As $Q\ge e(1-e)$ and $e>\alpha$, the elasticity of $z$ with respect
-to $k$ is $s\alpha\varepsilon_B<1$. Thus $d$ decreases strictly in $k$
-and increases strictly in $B$. Also, $u$ increases in $k$.
-The envelope condition $P_B=x/B^2$ and $f_x(1-e)=1/B$ imply
-\[
- \frac{P_B}{y_B}=\frac{1}{B f_x\varepsilon_B}=Q\le\Lambda_\sigma .
-\]
-
-At $(k_c,x_c)$, marginal revenue is $m(s_c)/B_0$. Under
-$\overline B m(s_c)\le B_0$, the unique monopoly optimum therefore
-satisfies $x(k_c,\overline B)\le x_c$ and $d(k_c,\overline B)\le D$.
-
-\emph{Consumption and research.}
-Set $F(k,B)=y-u-(\delta+g)k$ and $d_\eta=\delta+(1-\eta)g$.
-Then $F_B=(f_x-1/B)x_B+x/B^2>0$. The equilibrium conditions give
-\[
- \dot k=F-c-j,\qquad
- \dot c=(d-D)c,\qquad
- \dot j=\frac{d-d_\eta}{1-\eta}j-
-          \frac{\eta}{1-\eta}u\frac{\dot B}{B}.
-\]
-For the last identity, differentiate
-$M^{1-\eta}=q\chi\eta B^\eta\psi(B)$ and use
-equation~\eqref{eq:rewrite-costate} and $M/q=\eta\dot B$.
-
-The household's Euler equation, budget constraint and transversality
-condition imply
-\[
- \frac{C_t}{\beta}=K_t+\int_t^\infty
- \exp\left(-\int_t^v r_\ell\,\dd\ell\right)
- (w_vN_v+\Pi_v)\,\dd v .
-\]
-At any date the developer could cease research and continue
-selling AI services at the efficiency already attained. Its optimal
-continuation value is therefore nonnegative, even if current net
-profit is negative. It follows that $c_t\ge\beta k_t$.
-
-\emph{Bounding research expenditure.}
-Let $S=\sup_{t\ge0}k_t$. Positive marginal revenue implies
-$s_X>s_{\min}$ and $z<z(s_{\min})$. Thus
-$\dot k\le k^\alpha z(s_{\min})^{1-\alpha}-(\delta+g)k$, so $S$ is
-finite. Whenever $d(S,B_t)\ge d_\eta$, monotonicity gives
-$d(k_v,B_v)\ge d_\eta$ for all $v\ge t$. Integrating the equation for
-$j$ forward at such a date yields
-\begin{align*}
- j_t&=\frac{\eta}{1-\eta}\int_t^\infty
- \exp\left(-\int_t^v\frac{d(k_\ell,B_\ell)-d_\eta}{1-\eta}\,\dd\ell\right)
- u(k_v,B_v)\frac{\dot B_v}{B_v}\,\dd v\\
- &\le\frac{\eta}{1-\eta}\big[P(S,\overline B)-P(S,B_t)\big]\\
- &\le\frac{\eta\Lambda_\sigma}{1-\eta}
-       \big[y(S,\overline B)-y(S,B_t)\big].
-\end{align*}
-The terminal term vanishes because
-$\exp(-\int_t^v r_\ell\,\dd\ell)M_v^{1-\eta}\to0$ by
-\eqref{eq:rewrite-research-foc}, \eqref{eq:rewrite-developer-tvc}
-and $B_v\ge B_0>0$. The first bound uses $u(k_v,B_v)\le u(S,B_v)$,
-$\dot B_v\ge0$ and $P_B=u/B$. The second follows from the bound on
-$P_B/y_B$.
-
-\emph{Capital accumulation.}
-Suppose $S>k_c$. Then $d(S,\overline B)<D$. There is a sequence of
-interior local maxima at dates $t_i$ with $k_{t_i}\to S$. If the
-supremum is attained, repeat that date. Otherwise, for any
-$a\in(k_c,S)$ the path cannot stay above $a$ forever. There
-$d\le d(a,\overline B)<D$, so $c$ would tend to zero, contradicting
-$c\ge\beta k$. Since $k_0=k_c$, excursions above $a$ therefore have
-interior maxima arbitrarily close to $S$ as $a$ approaches $S$.
-
-At each maximum, $\dot k=0$ and
-\[
- 0\ge\ddot k=F_B\dot B-\dot c-\dot j
- \ge(D-d)c-\frac{d-d_\eta}{1-\eta}j.
-\]
-Pass to a subsequence with $B_{t_i}\to B^\circ$ and
-$d(k_{t_i},B_{t_i})\to d^\circ=d(S,B^\circ)<D$.
-Since $j\le F$ at these maxima, $j_{t_i}$ is bounded. If
-$d^\circ\le d_\eta$, the last inequality contradicts $c\ge\beta k$.
-Otherwise $d(S,B_{t_i})>d_\eta$ for large $i$. The bound on research
-expenditure and $y(S,\overline B)<DS/\alpha$ imply
-\[
- \limsup_i j_{t_i}\le
- \frac{\eta\Lambda_\sigma S}{(1-\eta)\alpha}(D-d^\circ).
-\]
-Using $d^\circ-d_\eta\le D-d_\eta=\beta+\eta g$ in the inequality
-at a maximum gives
-\[
- 0\ge (D-d^\circ)S
- \left[\beta-\frac{\eta\Lambda_\sigma(\beta+\eta g)}
-                        {\alpha(1-\eta)^2}\right]>0,
-\]
-a contradiction. Hence $k_t\le k_c$. At every finite date,
-$B_t<\overline B$ by \eqref{eq:rewrite-cap-gap}, so
-$x(k_t,B_t)<x_c$ and $z_t<z_c$. The production and wage equations give
-\[
- \frac{Y_t^M}{Y_t^C}=
- \left(\frac{k_t}{k_c}\right)^\alpha
- \left(\frac{z_t}{z_c}\right)^{1-\alpha},
- \qquad
- \frac{w_t^M}{w_t^C}=
- \left(\frac{k_t}{k_c}\right)^\alpha
- \left(\frac{z_t}{z_c}\right)^{1/\sigma-\alpha}.
-\]
-Both ratios are below one, and the population paths coincide.
-
-\emph{Long-run comparison.}
-Whenever $B_t\to\overline B$, $r_t\to\rho+\gamma$ and
-$s_{X,t}\to s_\infty\in(0,1)$, monopoly pricing and AI demand give
-\[
- s_\infty^{1/(1-\sigma)}m(s_\infty)
- =s_c^{1/(1-\sigma)}B_0/\overline B.
-\]
-The left side increases strictly on $(s_{\min},1)$. For $s_c>s_{\min}$,
-$s_\infty<s_c$ exactly when $\overline B m(s_c)>B_0$.
-Since $k_t/k_c\to z(s_\infty)/z_c$, the two ratios converge to
-$z(s_\infty)/z_c$ and $[z(s_\infty)/z_c]^{1/\sigma}$, respectively.
-Both exceed one precisely when $s_\infty<s_c$.
-\end{proof}
+% BEGIN PRESERVED PROOF OF THE OUTPUT AND WAGE COMPARISON (2026-12-15)
+% \Needspace{7\baselineskip}
+% \begin{proof}[Proof of the output and wage comparison under complementarity]
+% \phantomsection
+% \label{proof:rewrite-complements-levels}
+% Write $H=AN$, $g=n+\gamma$, $\beta=\rho-n$ and $D=\delta+\rho+\gamma$.
+% Let $k,y,z,x,u,c$ denote $K,Y,Z,X,U,C$ per unit of effective labor
+% and let $j=M/H$. For the competitive balanced growth path use the
+% subscript $c$. The share identity~\eqref{eq:rewrite-sx} gives
+% \[
+%  z(s)=\left(\frac{1-s}{\omega_L}\right)^{\sigma/(1-\sigma)}.
+% \]
+% At $r=\rho+\gamma$, the capital demand condition gives
+% $k/z=(\alpha/D)^{1/(1-\alpha)}$. Hence $(1-\alpha)y/z=v$.
+% Setting $p_X=1/B_0$ in the demand for AI services yields
+% $x_c/z_c=(vB_0\omega_X)^\sigma$ and
+% $s_c=\omega_X^\sigma(vB_0)^{\sigma-1}$. For $0<s_c<1$,
+% $z_c=z(s_c)$ and $k_c=(\alpha/D)^{1/(1-\alpha)}z_c$ are positive.
+% Zero profits and the household budget give
+% $c_c=\beta k_c+v(1-s_c)z_c>0$. These constant normalized quantities
+% satisfy the resource constraint, the household's Euler equation and
+% transversality condition, and the firms' optimality conditions.
+%
+% \emph{AI supply at given capital.}
+% Write $f(k,x)=k^\alpha z^{1-\alpha}$, where $z$ is the CES aggregate
+% of $1$ and $x$. Let $x(k,B)$ be the monopoly supply from
+% Lemma~\ref{lem:rewrite-monopoly-choice}. Evaluated at that supply, let
+% $y(k,B)=f(k,x(k,B))$, $u(k,B)=x(k,B)/B$,
+% $P(k,B)=f_x x-u$ and $d(k,B)=\alpha y(k,B)/k=r+\delta$.
+% With $s=s_X$ and $e=1-m(s)$, define
+% \[
+%  Q=e(1-e)+(\sigma^{-1}-\alpha)(\sigma^{-1}-1)s(1-s),
+%  \qquad
+%  \Lambda_\sigma=\frac{1+(\sigma^{-1}-\alpha)(\sigma^{-1}-1)}{4}.
+% \]
+% By equation~\eqref{eq:rewrite-service-capability-elasticity},
+% $\varepsilon_B=\partial\log x/\partial\log B=(1-e)/Q>0$.
+% Since marginal revenue at given $x$ is proportional to $k^\alpha$,
+% $\partial\log x/\partial\log k=\alpha\varepsilon_B$.
+% As $Q\ge e(1-e)$ and $e>\alpha$, the elasticity of $z$ with respect
+% to $k$ is $s\alpha\varepsilon_B<1$. Thus $d$ decreases strictly in $k$
+% and increases strictly in $B$. Also, $u$ increases in $k$.
+% The envelope condition $P_B=x/B^2$ and $f_x(1-e)=1/B$ imply
+% \[
+%  \frac{P_B}{y_B}=\frac{1}{B f_x\varepsilon_B}=Q\le\Lambda_\sigma .
+% \]
+%
+% At $(k_c,x_c)$, marginal revenue is $m(s_c)/B_0$. Under
+% $\overline B m(s_c)\le B_0$, the unique monopoly optimum therefore
+% satisfies $x(k_c,\overline B)\le x_c$ and $d(k_c,\overline B)\le D$.
+%
+% \emph{Consumption and research.}
+% Set $F(k,B)=y-u-(\delta+g)k$ and $d_\eta=\delta+(1-\eta)g$.
+% Then $F_B=(f_x-1/B)x_B+x/B^2>0$. The equilibrium conditions give
+% \[
+%  \dot k=F-c-j,\qquad
+%  \dot c=(d-D)c,\qquad
+%  \dot j=\frac{d-d_\eta}{1-\eta}j-
+%           \frac{\eta}{1-\eta}u\frac{\dot B}{B}.
+% \]
+% For the last identity, differentiate
+% $M^{1-\eta}=q\chi\eta B^\eta\psi(B)$ and use
+% equation~\eqref{eq:rewrite-costate} and $M/q=\eta\dot B$.
+%
+% The household's Euler equation, budget constraint and transversality
+% condition imply
+% \[
+%  \frac{C_t}{\beta}=K_t+\int_t^\infty
+%  \exp\left(-\int_t^v r_\ell\,\dd\ell\right)
+%  (w_vN_v+\Pi_v)\,\dd v .
+% \]
+% At any date the developer could cease research and continue
+% selling AI services at the efficiency already attained. Its optimal
+% continuation value is therefore nonnegative, even if current net
+% profit is negative. It follows that $c_t\ge\beta k_t$.
+%
+% \emph{Bounding research expenditure.}
+% Let $S=\sup_{t\ge0}k_t$. Positive marginal revenue implies
+% $s_X>s_{\min}$ and $z<z(s_{\min})$. Thus
+% $\dot k\le k^\alpha z(s_{\min})^{1-\alpha}-(\delta+g)k$, so $S$ is
+% finite. Whenever $d(S,B_t)\ge d_\eta$, monotonicity gives
+% $d(k_v,B_v)\ge d_\eta$ for all $v\ge t$. Integrating the equation for
+% $j$ forward at such a date yields
+% \begin{align*}
+%  j_t&=\frac{\eta}{1-\eta}\int_t^\infty
+%  \exp\left(-\int_t^v\frac{d(k_\ell,B_\ell)-d_\eta}{1-\eta}\,\dd\ell\right)
+%  u(k_v,B_v)\frac{\dot B_v}{B_v}\,\dd v\\
+%  &\le\frac{\eta}{1-\eta}\big[P(S,\overline B)-P(S,B_t)\big]\\
+%  &\le\frac{\eta\Lambda_\sigma}{1-\eta}
+%        \big[y(S,\overline B)-y(S,B_t)\big].
+% \end{align*}
+% The terminal term vanishes because
+% $\exp(-\int_t^v r_\ell\,\dd\ell)M_v^{1-\eta}\to0$ by
+% \eqref{eq:rewrite-research-foc}, \eqref{eq:rewrite-developer-tvc}
+% and $B_v\ge B_0>0$. The first bound uses $u(k_v,B_v)\le u(S,B_v)$,
+% $\dot B_v\ge0$ and $P_B=u/B$. The second follows from the bound on
+% $P_B/y_B$.
+%
+% \emph{Capital accumulation.}
+% Suppose $S>k_c$. Then $d(S,\overline B)<D$. There is a sequence of
+% interior local maxima at dates $t_i$ with $k_{t_i}\to S$. If the
+% supremum is attained, repeat that date. Otherwise, for any
+% $a\in(k_c,S)$ the path cannot stay above $a$ forever. There
+% $d\le d(a,\overline B)<D$, so $c$ would tend to zero, contradicting
+% $c\ge\beta k$. Since $k_0=k_c$, excursions above $a$ therefore have
+% interior maxima arbitrarily close to $S$ as $a$ approaches $S$.
+%
+% At each maximum, $\dot k=0$ and
+% \[
+%  0\ge\ddot k=F_B\dot B-\dot c-\dot j
+%  \ge(D-d)c-\frac{d-d_\eta}{1-\eta}j.
+% \]
+% Pass to a subsequence with $B_{t_i}\to B^\circ$ and
+% $d(k_{t_i},B_{t_i})\to d^\circ=d(S,B^\circ)<D$.
+% Since $j\le F$ at these maxima, $j_{t_i}$ is bounded. If
+% $d^\circ\le d_\eta$, the last inequality contradicts $c\ge\beta k$.
+% Otherwise $d(S,B_{t_i})>d_\eta$ for large $i$. The bound on research
+% expenditure and $y(S,\overline B)<DS/\alpha$ imply
+% \[
+%  \limsup_i j_{t_i}\le
+%  \frac{\eta\Lambda_\sigma S}{(1-\eta)\alpha}(D-d^\circ).
+% \]
+% Using $d^\circ-d_\eta\le D-d_\eta=\beta+\eta g$ in the inequality
+% at a maximum gives
+% \[
+%  0\ge (D-d^\circ)S
+%  \left[\beta-\frac{\eta\Lambda_\sigma(\beta+\eta g)}
+%                         {\alpha(1-\eta)^2}\right]>0,
+% \]
+% a contradiction. Hence $k_t\le k_c$. At every finite date,
+% $B_t<\overline B$ by \eqref{eq:rewrite-cap-gap}, so
+% $x(k_t,B_t)<x_c$ and $z_t<z_c$. The production and wage equations give
+% \[
+%  \frac{Y_t^M}{Y_t^C}=
+%  \left(\frac{k_t}{k_c}\right)^\alpha
+%  \left(\frac{z_t}{z_c}\right)^{1-\alpha},
+%  \qquad
+%  \frac{w_t^M}{w_t^C}=
+%  \left(\frac{k_t}{k_c}\right)^\alpha
+%  \left(\frac{z_t}{z_c}\right)^{1/\sigma-\alpha}.
+% \]
+% Both ratios are below one, and the population paths coincide.
+%
+% \emph{Long-run comparison.}
+% Whenever $B_t\to\overline B$, $r_t\to\rho+\gamma$ and
+% $s_{X,t}\to s_\infty\in(0,1)$, monopoly pricing and AI demand give
+% \[
+%  s_\infty^{1/(1-\sigma)}m(s_\infty)
+%  =s_c^{1/(1-\sigma)}B_0/\overline B.
+% \]
+% The left side increases strictly on $(s_{\min},1)$. For $s_c>s_{\min}$,
+% $s_\infty<s_c$ exactly when $\overline B m(s_c)>B_0$.
+% Since $k_t/k_c\to z(s_\infty)/z_c$, the two ratios converge to
+% $z(s_\infty)/z_c$ and $[z(s_\infty)/z_c]^{1/\sigma}$, respectively.
+% Both exceed one precisely when $s_\infty<s_c$.
+% \end{proof}
+% END PRESERVED PROOF OF THE OUTPUT AND WAGE COMPARISON
 
 \Needspace{7\baselineskip}
 \begin{proof}[Proof of the welfare comparison under complementarity]
 \phantomsection
 \label{proof:rewrite-complements-welfare}
-Let $z_*=z(s_{\min})$. Since positive marginal revenue requires
-$s_X>s_{\min}$, the CES aggregate satisfies $Z_t^M<z_*H_t$ at every
-date. It follows that
+% BEGIN PRESERVED WELFARE PROOF OPENING THAT USES THE PRECEDING COMPARISON (2026-12-15)
+% Let $z_*=z(s_{\min})$. Since positive marginal revenue requires
+% $s_X>s_{\min}$, the CES aggregate satisfies $Z_t^M<z_*H_t$ at every
+% date. It follows that
+% END PRESERVED WELFARE PROOF OPENING THAT USES THE PRECEDING COMPARISON
+Write $H=AN$, $g=n+\gamma$, $\beta=\rho-n$ and $D=\delta+\rho+\gamma$.
+Superscripts $C$ and $M$ denote competition and monopoly, respectively.
+By equation~\eqref{eq:rewrite-sx},
+\[
+ \frac{Z}{H}=z(s_X),\qquad
+ z(s)\equiv\left(\frac{1-s}{\omega_L}\right)^{\sigma/(1-\sigma)}.
+\]
+On the competitive balanced growth path, $r=\rho+\gamma$.
+Equation~\eqref{eq:rewrite-capital-return} gives
+$K^C/Z^C=(\alpha/D)^{1/(1-\alpha)}$, so $(1-\alpha)Y^C/Z^C=v$.
+Setting $p_X=1/B_0$ in equation~\eqref{eq:rewrite-ai-price} yields
+\[
+ \frac{X^C}{Z^C}=(vB_0\omega_X)^\sigma,\qquad
+ s_c\equiv s_X^C=\omega_X^\sigma(vB_0)^{\sigma-1},\qquad
+ \frac{U^C}{Y^C}=(1-\alpha)s_c.
+\]
+Let $z_c=z(s_c)$.
+
+Under monopoly, marginal revenue equals $1/B>0$. By
+equations~\eqref{eq:rewrite-monopoly-foc} and
+\eqref{eq:rewrite-inverse-demand-elasticity},
+\[
+ 1-\frac{1-s_X^M}{\sigma}-\alpha s_X^M>0
+ \quad\Longleftrightarrow\quad
+ s_X^M>s_{\min}\equiv\frac{1-\sigma}{1-\alpha\sigma}.
+\]
+Since $s_X$ decreases from one to zero as $X/H$ rises from zero to
+infinity, marginal revenue changes sign from positive to negative
+at $s_{\min}$. The corresponding ratio $X/H$ maximizes revenue for
+given $K$ and $H$. Since $z(s)$ is decreasing, $Z_t^M<z_*H_t$ at
+every date, where $z_*=z(s_{\min})$. It follows that
 \[
  Y_t^M-DK_t^M
  \le\max_{K\ge0}\left\{K^\alpha(z_*H_t)^{1-\alpha}-DK\right\}
  =v z_*H_t.
 \]
+
+\Needspace{5\baselineskip}
 Since inference and research compute are nonnegative, the resource
-constraint implies
-$C_t^M+\dot K_t^M-(\rho+\gamma)K_t^M\le v z_*H_t$.
+constraint~\eqref{eq:rewrite-resource} implies
+\[
+ C_t^M+\dot K_t^M-(\rho+\gamma)K_t^M\le v z_*H_t.
+\]
 Discount at the competitive interest rate $\rho+\gamma$ and use
 $K_t^M\ge0$ to obtain
 \[
  \int_0^\infty e^{-(\rho+\gamma)t}C_t^M\,\dd t
  \le K_0+\frac{v z_* H_0}{\beta}.
 \]
-Under continued competition, $C_t^C=C_0^C e^{gt}$ and
-$C_0^C=\beta K_0+v(1-s_c)z_c H_0$.
+Under continued competition, $C_t^C=C_0^C e^{gt}$. Since profits are
+zero and $w_0^C N_0=v(1-s_c)z_c H_0$, the household budget constraint
+and $\dot K_0^C=gK_0$ give $C_0^C=\beta K_0+v(1-s_c)z_c H_0$.
 The population paths coincide.
 Multiplying the utility gain from monopoly in
 \eqref{eq:rewrite-household-problem} by $\beta/N_0$ and applying
