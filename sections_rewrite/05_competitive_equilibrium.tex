@@ -302,16 +302,29 @@ consumption by reducing expenditure on inference compute. Lower output
 and wages alone therefore do not establish that the household prefers
 competition.
 
-\Needspace{10\baselineskip}
-\begin{proposition}[Welfare under complementarity]
-\label{prop:rewrite-complements-welfare}
-Suppose $0<\sigma<1$. If the competitive share satisfies
+\Needspace{20\baselineskip}
+Since $s_c$ decreases with $B_0$ when labor and AI are complements,
+I can express a sufficient condition for the household to prefer
+continued competition in terms of initial AI efficiency. Define
 \[
- s_c<1-\left(\frac{(1-\alpha)\sigma}{1-\alpha\sigma}\right)^\sigma,
+ \mathcal B^W(\sigma)\equiv\frac{1}{v}
+ \left[
+ \frac{\omega_X^\sigma}
+ {1-\left(\dfrac{(1-\alpha)\sigma}{1-\alpha\sigma}\right)^\sigma}
+ \right]^{1/(1-\sigma)}.
+\]
+
+\begin{proposition}[Initial AI efficiency and welfare under complementarity]
+\label{prop:rewrite-complements-welfare}
+Suppose $0<\sigma<1$ and the economy initially follows a competitive
+balanced growth path with AI efficiency $B_0$. If
+\[
+ B_0>\mathcal B^W(\sigma),
 \]
 the household strictly prefers continued competition to the grant of
-monopoly rights for every finite $\overline B>B_0$ and every $\chi>0$
-for which a monopoly equilibrium exists.
+perpetual monopoly rights over existing AI technology and all subsequent
+improvements, for every finite upper bound $\overline B>B_0$ and every
+research productivity $\chi>0$ for which a monopoly equilibrium exists.
 \end{proposition}
 \begin{proof}
 See Appendix~\ref{app:rewrite-competitive-proofs},
@@ -319,14 +332,14 @@ See Appendix~\ref{app:rewrite-competitive-proofs},
 Proposition~\ref*{prop:rewrite-complements-welfare}}.
 \end{proof}
 
-The welfare condition imposes a tighter upper bound on $s_c$ than
-$s_c\le s_{\min}$ but requires no additional restriction on the
-research technology. The proof allows the monopolist to supply the
-quantity that maximizes revenue and deducts no resources for inference
-or research. Even this upper bound on the present value of consumption
-falls short of the value of the competitive consumption path at the
-competitive interest rate. The household therefore prefers competition,
-although it may consume more under monopoly at some dates.
+Under competition, greater initial AI efficiency lowers the price of AI
+services and increases their use. Under monopoly, the incentive to
+restrict supply persists even as the marginal cost of providing AI
+services approaches zero. Once initial AI efficiency exceeds
+$\mathcal B^W(\sigma)$, even arbitrarily large improvements in efficiency
+cannot compensate the household for the resulting restriction on AI use.
+Below this threshold, the proposition leaves open which market structure
+the household prefers.
 
 \subsection{Research incentives and policy}
 \label{subsec:rewrite-competition-policy}
