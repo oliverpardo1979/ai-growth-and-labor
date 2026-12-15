@@ -444,7 +444,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "e8737f53a39fc4c44615d34c1e1f1675268cf781c805c0b2c2efc49b388b445c",
+  "source_sha256": "440f4329ce92b912644556902bb59a7b59ecf8b745f7656e5acf976c29e030b3",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "d667afdc13c202484d712b3aebf6966fc197e25f78de2c7e489ddd7a33988462",
@@ -464,7 +464,7 @@
     ],
     "build_inputs": {
       "aux": "8472e167239ecac092a8ef950842978fe58d4298bc90d542488aef8067ec6469",
-      "pdf": "639def7ffd5adca44c818802a8220ac360d02c5d4885943165b54b566abd84a4"
+      "pdf": "b14c575ec74f5712f5cd7f4f0c66e6ae7b10f5259ffa932cbdde4d97c780b1b8"
     }
   },
   "source_files": [
@@ -552,57 +552,43 @@
       "source": "figures_rewrite/rsi_growth_complements.pdf"
     },
     {
-      "id": "fig:rewrite-rsi-investment-complements",
-      "number": "6",
-      "asset": "generated/assets/fig-rewrite-rsi-investment-complements.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/rsi_investment_complements.pdf"
-    },
-    {
       "id": "fig:rewrite-rsi-growth-comparison",
-      "number": "7",
+      "number": "6",
       "asset": "generated/assets/fig-rewrite-rsi-growth-comparison.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/rsi_growth_comparison.pdf"
     },
     {
-      "id": "fig:rewrite-rsi-investment-comparison",
-      "number": "8",
-      "asset": "generated/assets/fig-rewrite-rsi-investment-comparison.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/rsi_investment_comparison.pdf"
-    },
-    {
       "id": "fig:rewrite-competitive-sigma15-levels",
-      "number": "9",
+      "number": "7",
       "asset": "generated/assets/fig-rewrite-competitive-sigma15-levels.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_sigma_1_5_levels.pdf"
     },
     {
       "id": "fig:rewrite-welfare-consumption",
-      "number": "10",
+      "number": "8",
       "asset": "generated/assets/fig-rewrite-welfare-consumption.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/welfare_consumption_comparison.pdf"
     },
     {
       "id": "fig:rewrite-welfare-grid",
-      "number": "11",
+      "number": "9",
       "asset": "generated/assets/fig-rewrite-welfare-grid.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/welfare_grid/welfare_heatmap.pdf"
     },
     {
       "id": "fig:rewrite-growth-sensitivity",
-      "number": "12",
+      "number": "10",
       "asset": "generated/assets/fig-rewrite-growth-sensitivity.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/growth_sensitivity.pdf"
     },
     {
       "id": "fig:rewrite-ces-sensitivity",
-      "number": "13",
+      "number": "11",
       "asset": "generated/assets/fig-rewrite-ces-sensitivity.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/ces_sensitivity.pdf"
@@ -735,10 +721,10 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 292,
+    "labels": 290,
     "numbered_equation_rows": 154,
-    "display_math": 246,
-    "figures": 30,
+    "display_math": 247,
+    "figures": 28,
     "tables": 9,
     "bibliography_entries": 42,
     "citation_keys": 42
@@ -749,13 +735,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 27627,
+    "visible_text_tokens_verified": 27790,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "bd497a31303db2522ce900a8685ddaac99022bb5c0aa20b64485b093f11b81a9",
+    "aux": "585b383068354897e30de10d25bce920f367ca270749e0c360bd2e4a5df30f60",
     "bbl": "c5318e2f71c2650e2eec009374cf040c949d9b7a916b465852d0ae19d3bf6bf2",
-    "pdf": "74c90efbb409a4158e8a6c4fdadee1c7dbaacb1e2cef4562b7afb4639096a8bb"
+    "pdf": "5849864ef053abcc01bddfbd30a90052eff65cf7fbda0b18b7651a0df7fc2177"
   }
 }
