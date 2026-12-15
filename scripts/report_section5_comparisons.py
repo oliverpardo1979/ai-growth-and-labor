@@ -1,4 +1,4 @@
-"""Create the three comparative figures in Section 5 from the published paths.
+"""Create the five comparative figures in Section 5 from the published paths.
 
 Run from the repository root with the environment in requirements-rewrite.txt.
 No equilibrium is solved. Both the level comparisons and the welfare measure
@@ -57,8 +57,48 @@ def dates(rows):
     return t
 
 
+def investment_series(rows, p, before, growth):
+    """Compute gross physical investment as a share of output and check the impact split."""
+    alpha, delta = p["alpha"], p["depreciation"]
+    n, gamma = p["population_growth"], p["labor_productivity_growth"]
+    y = column(rows, "output_effective_labor")
+    k = column(rows, "capital_effective_labor")
+    c = column(rows, "consumption_effective_labor")
+    u = column(rows, "inference_output_share")
+    m = column(rows, "research_output_share")
+    r = column(rows, "net_interest")
+    share = 1 - c / y - u - m
+    gk = column(rows, "capital_effective_labor_growth") + n + gamma
+    np.testing.assert_allclose(share, (gk + delta) * k / y, atol=1e-10, rtol=0)
+    np.testing.assert_allclose(r, alpha * y / k - delta, atol=1e-10, rtol=0)
+
+    # Stored balanced path at 0- and the first observation at 0+.
+    r0 = before["interest_rate"]
+    i0 = (n + gamma + delta) * before["capital_output_ratio"]
+    np.testing.assert_allclose(
+        [y[0], k[0], u[0], r[0], before["research_output_share"]],
+        [before["output"], before["capital"], before["inference_output_share"], r0, 0],
+        atol=1e-10, rtol=0)
+    consumption_gain = (c[0] - before["consumption"]) / y[0]
+    decline = i0 - share[0]
+    np.testing.assert_allclose(decline, consumption_gain + m[0], atol=1e-10, rtol=0)
+    assert consumption_gain > m[0] > 0 and gk[0] < n + gamma
+    assert (gk[0] < 0) == (before["sigma"] == 1.50 and p["chi"] == 7.5)
+    year10, = np.flatnonzero(column(rows, "time") == 10)
+    assert share[year10] > i0
+    print(f"sigma={before['sigma']:.2f}, chi={p['chi']}: I/Y {i0:.2%} -> {share[0]:.2%}, "
+          f"consumption {consumption_gain / decline:.2%} and research {m[0] / decline:.2%} "
+          f"of the drop, year 10 I/Y={share[year10]:.2%}, r={r[year10]:.2%}")
+
+    # On a balanced path, K grows at n + growth and K/Y = alpha/(r + delta).
+    r_inf = p["discount"] + growth
+    i_inf = (n + growth + delta) * alpha / (r_inf + delta)
+    return (r, share), (r0, i0), (r_inf, i_inf)
+
+
 def activation_paths(sigmas):
-    paths, limits = {}, {}
+    paths, limits, investment, balance = {}, {}, {}, {}
+    initial = None
     for chi in CHIS:
         directory = DATA / ("rsi_chi_" + str(chi).replace(".", "_"))
         manifest = read_json(directory / "paths_manifest.json")
@@ -67,6 +107,8 @@ def activation_paths(sigmas):
         p = manifest["parameters"]
         bound = read_json(directory / "scenario.json")["frontier"]
         assert p["chi"] == chi
+        refs = read_json(directory / "pre_rsi_reference.json")["scenarios"]
+        before = {v["sigma"]: v for v in refs.values()}
         for sigma in sigmas:
             rows = read_rows(path, sigma)
             t = dates(rows)
@@ -78,7 +120,13 @@ def activation_paths(sigmas):
             paths[sigma, chi] = (t, gy, gw)
             pair = activation_limits(p, sigma, bound)
             assert limits.setdefault(sigma, pair) == pair
-    return paths, limits
+            series, base, long_run = investment_series(rows, p, before[sigma], pair[0])
+            investment[sigma, chi] = (t, *series)
+            if initial is None:
+                initial = base
+            np.testing.assert_allclose(initial, base, rtol=0, atol=1e-10)
+            assert balance.setdefault(sigma, long_run) == long_run
+    return paths, limits, investment, balance, initial
 
 
 def consumption_paths():
@@ -130,8 +178,7 @@ def save(fig, name):
     plt.close(fig)
 
 
-def plot_activation(sigmas, filename):
-    paths, limits = activation_paths(sigmas)
+def plot_activation(sigmas, filename, paths, limits):
     fig, axes = plt.subplots(2, 2, figsize=(8.6, 5.9))
     fig.subplots_adjust(left=.082, right=.979, bottom=.104, top=.827, wspace=.215, hspace=.52)
     for row, ticks in enumerate(([0, 2, 4, 6, 8, 10], [10, 100, 200, 300, 400, 500])):
@@ -177,6 +224,57 @@ def plot_activation(sigmas, filename):
     save(fig, filename)
 
 
+def plot_investment(sigmas, filename, paths, limits, initial):
+    # Linear axes. The two upper panels include the year before RSI.
+    scales = {
+        COMPLEMENTS_AND_UNIT: [
+            ([5, 5.2, 5.4, 5.6, 5.8], (4.96, 5.88)), ([18, 19, 20, 21, 22], (17.25, 22.37)),
+            ([5, 5.2, 5.4, 5.6, 5.8], (4.96, 5.88)), ([20.8, 21.1, 21.4, 21.7, 22], (20.72, 22.22))],
+        SUBSTITUTES: [
+            ([5, 5.5, 6, 6.5, 7, 7.5, 8], (4.86, 8.05)), ([14, 16, 18, 20, 22, 24], (13.25, 24.15)),
+            ([5, 6, 7, 8, 9, 10], (4.77, 10.55)), ([21, 22, 23, 24, 25, 26], (20.45, 26.25))],
+    }
+    fig, axes = plt.subplots(2, 2, figsize=(8.6, 5.86))
+    fig.subplots_adjust(left=.087, right=.977, bottom=.110, top=.831, wspace=.235, hspace=.56)
+    for row, ticks in enumerate(([0, 2, 4, 6, 8, 10], [10, 100, 200, 300, 400, 500])):
+        for col, name in enumerate(("Net real interest rate", "Gross investment / output")):
+            ax = axes[row, col]
+            panel = 2 * row + col
+            levels, bounds = scales[sigmas][panel]
+            format_axes(ax, f"{'ABCD'[panel]}. {name}", ticks)
+            ax.set_yticks(np.array(levels) / 100)
+            ax.set_ylim(np.array(bounds) / 100)
+            ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{100*y:g}%"))
+            if row:
+                ax.set_xlabel("Years since RSI began", fontsize=10)
+                for value in sorted({limits[s][col] for s in sigmas}):
+                    ax.axhline(value, color=REF, lw=1.2, ls=":")
+            else:
+                ax.set_xlim(-1, 10)
+                base = initial[col]
+                ax.axvline(0, color="#b9b9b9", lw=.8)
+                ax.plot([0, 10], [base, base], color=REF, lw=1.12, ls=":")
+                ax.plot([-1, 0], [base, base], color=REF, lw=1.6)
+                ax.plot(0, base, "o", ms=4.4 if col else 3.7, mec=REF,
+                        mfc="white" if col else REF, zorder=8)
+            for sigma in reversed(sigmas):
+                for chi in CHIS:
+                    data = paths[sigma, chi]
+                    t = data[0]
+                    mask = (t >= ticks[0]) & (t <= ticks[-1])
+                    v = data[col + 1][mask]
+                    assert bounds[0] < 100 * v.min() and 100 * v.max() < bounds[1]
+                    ax.plot(t[mask], v, color=COLORS[chi], lw=1.85,
+                            ls="-" if sigma == sigmas[-1] else DASH,
+                            label=rf"$\sigma={sigma:.2f},\ \chi={chi}$")
+                    if not row and col:
+                        ax.plot(0, v[0], "o", ms=4.7, mec="white", mew=.45, mfc=COLORS[chi], zorder=7)
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False,
+               fontsize=10.3, columnspacing=1.45, handlelength=2.45, handletextpad=.55)
+    save(fig, filename)
+
+
 def plot_consumption():
     paths, limit_gap = consumption_paths()
     fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.48))
@@ -205,6 +303,8 @@ def plot_consumption():
 if __name__ == "__main__":
     plt.rcParams.update({"font.family": "DejaVu Serif", "font.size": 10,
                          "mathtext.fontset": "dejavuserif", "pdf.fonttype": 42})
-    plot_activation(COMPLEMENTS_AND_UNIT, "rsi_growth_complements")
-    plot_activation(SUBSTITUTES, "rsi_growth_comparison")
+    for sigmas, suffix in [(COMPLEMENTS_AND_UNIT, "complements"), (SUBSTITUTES, "comparison")]:
+        paths, limits, investment, balance, initial = activation_paths(sigmas)
+        plot_activation(sigmas, "rsi_growth_" + suffix, paths, limits)
+        plot_investment(sigmas, "rsi_investment_" + suffix, investment, balance, initial)
     plot_consumption()

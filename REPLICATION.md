@@ -59,20 +59,28 @@ long-run formulas without solving new transition paths.
 
 ### Comparing transitions and welfare in Section 5
 
-Run the following command in the same environment to rebuild the three
+Run the following command in the same environment to rebuild the five
 comparative figures directly from the stored paths.
 
 ```sh
 python scripts/report_section5_comparisons.py
 ```
 
-The first two figures show annual growth in output per worker and real wages
-at both research productivities after RSI begins. The first covers elasticities
-0.90 and 1.00, and the second covers 1.10 and 1.50.
-The third shows the percentage difference in consumption per person between
+Section 5.2 pairs the growth of output per worker and wages with the real
+interest rate and gross physical investment as a share of output. The first
+pair covers elasticities 0.90 and 1.00, the second 1.10 and 1.50. Both use
+the two stored research productivities. The script verifies the CSV hashes
+and uses `pre_rsi_reference.json` for the balanced path before date zero.
+It computes investment as `1 - C/Y - U/Y - M/Y` and checks it against
+`(growth of K/(AL) + n + gamma + delta) * K/Y` at every date. It reports
+the consumption and research contributions to the initial drop relative to
+the pre-RSI share, and verifies that output and inference do not jump.
+For long-run output growth per worker `g`, the dotted lines use
+`r = rho + g` and `I/Y = (n + g + delta) * alpha / (r + delta)`.
+
+The fifth figure shows the percentage difference in consumption per person between
 monopoly and continued competition at elasticity 1.10 in Experiment A.
-The script checks the growth paths against their manifests and the consumption
-ratios against the final splines used in the welfare calculation. The dotted
+The script checks the ratios against the final splines used in the welfare calculation. The dotted
 line in the long panel uses the terminal log ratio from the verified welfare
 results, well beyond year 500. The figure windows do not truncate utility.
 
