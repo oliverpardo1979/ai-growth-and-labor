@@ -1,7 +1,7 @@
 {
-  "snapshot_commit": "d5256e6c571b6baf06c7a91c75890c28004ca8d6",
+  "snapshot_commit": "8df0e6536138bbca8ab12cff74b27ae399e2adaf",
   "snapshot_branch": "codex/digital-edition",
-  "manuscript_commit": "50fa8d46a26e9b800925aac4dc1cf640f31dd419",
+  "manuscript_commit": "bd11187dcee877e01ed69e48d2339d71a0dddab8",
   "updated_on": "2026-12-15",
   "policy": "Refresh and validate the digital edition with every approved paper update, unless Oliver explicitly defers publication. Pin the new snapshot before the final main push; both public PDFs follow main."
 }
