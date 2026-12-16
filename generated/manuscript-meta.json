@@ -258,6 +258,12 @@
       "number": "B.3"
     },
     {
+      "id": "welfare-bound-under-complementarity.",
+      "title": "Welfare bound under complementarity.",
+      "level": 4,
+      "number": ""
+    },
+    {
       "id": "replication-files.",
       "title": "Replication files.",
       "level": 4,
@@ -450,7 +456,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "1e6923e48e1dd0befb2fc5fe42843e69af98af15c2c623be76c9a046152d1a94",
+  "source_sha256": "920cfcbf7c1b5c8004dfeec1f810edb9e495b68137f2ebdf977112c1cc935cc7",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "553d52734df396712a107a35cc8e378044275159843d60dfec36c9b7f579dea9",
@@ -471,7 +477,7 @@
     ],
     "build_inputs": {
       "aux": "0bcd2581696b289ed896669d4cd6f1c09e1e01584e0e4f103ae3b2c7e33f9369",
-      "pdf": "f56e7892eb5def09a04d5361bf3bdac8c4693d6dad74bee0b5099c7e86705990"
+      "pdf": "abf8cd134b86d52fa0b727e0777204f8b7d8e896cf07b9f267b626ff3fe2d300"
     }
   },
   "source_files": [
@@ -745,7 +751,7 @@
   "counts": {
     "labels": 293,
     "numbered_equation_rows": 154,
-    "display_math": 250,
+    "display_math": 253,
     "figures": 30,
     "tables": 10,
     "bibliography_entries": 41,
@@ -757,13 +763,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 29071,
+    "visible_text_tokens_verified": 29135,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "08d6a1973b6700d98b6859174c2f5204e4d92d379afdd6ef972ea6dcd3802a77",
+    "aux": "447e9f867ddd82e9b95ff996423e9a31587cb5c8540b1be1d281420880f2b3f2",
     "bbl": "05a99a7aa34d1697feca2724cecd18f1ea07861b2489d07fa060cb64715cc82d",
-    "pdf": "e56d848dc613f79169c776730f1630558307e70c2123098c0322ca6376e98bfb"
+    "pdf": "6ae406aec87d14223af956c4481421596a2fd15314c4b5e094da068fb4cd861f"
   }
 }
