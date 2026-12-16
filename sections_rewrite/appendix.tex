@@ -671,6 +671,33 @@ $\omega_X^{\sigma/(1-\sigma)}/v=(1-\alpha)\mathcal B(\sigma)$.
 Since $1-\sigma>0$, the preceding inequality is equivalent to
 $B_0>\mathcal B^W(\sigma)$. The argument allows the monopoly and
 competitive consumption paths to cross.
+
+To establish the shape of the threshold, let
+\[
+ f(\sigma)=\sigma\log\left(\frac{(1-\alpha)\sigma}{1-\alpha\sigma}\right),
+ \qquad G(\sigma)=\sigma\log\omega_X-\log(1-e^{f(\sigma)}).
+\]
+Then $\log[v\mathcal B^W(\sigma)]=G(\sigma)/(1-\sigma)$.
+Since $f<0$, $f''(\sigma)=1/[\sigma(1-\alpha\sigma)^2]>0$ and
+$-\log(1-e^u)$ is increasing and strictly convex for $u<0$, we have
+$G''>0$. The derivative of $\log\mathcal B^W$ has the sign of
+$G+(1-\sigma)G'$, whose derivative is $(1-\sigma)G''>0$.
+As $\sigma$ approaches either endpoint of $(0,1)$, $f$ approaches
+zero and $\mathcal B^W$ tends to infinity. Hence the threshold falls
+to a unique minimum and then rises.
+
+To see how sales vary at the two extremes, write the revenue-maximizing
+quantity per unit of effective labor as
+\[
+ x_*=\left(\frac{\omega_X}{\omega_L}
+           \frac{(1-\alpha)\sigma}{1-\sigma}\right)^{\sigma/(1-\sigma)}.
+\]
+As $\sigma\to0$, both $x_*$ and $z_*$ tend to one, while labor's
+income share at $x_*$, $(1-\alpha)(1-s_{\min})$, tends to zero.
+For fixed $vB_0>1$,
+$s_c\to1/(vB_0)<1$, so $z_c\to1$ and
+$X^C/H=(vB_0\omega_X)^\sigma z_c\to1$ as well.
+As $\sigma\to1$ from below, $x_*\to\infty$.
 \end{proof}
 
 \Needspace{8\baselineskip}
