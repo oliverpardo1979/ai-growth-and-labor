@@ -372,55 +372,68 @@ Proposition~\ref*{prop:rewrite-complements-welfare}}.
 % the household prefers.
 % END PRESERVED EARLIER WELFARE INTERPRETATION
 
-When labor and AI are complements, the developer maximizes revenue at
-a finite quantity of AI services per unit of effective labor. At higher
-quantities, demand is inelastic for given capital and effective labor,
-so a price cut would reduce revenue. As marginal cost falls toward zero,
-sales approach this limit. Further efficiency gains then raise the
-markup with little effect on AI use.
+Suppose the developer could supply AI services at zero cost. Would it
+sell as much as firms buy under competition? To sell an additional unit,
+the developer must lower the price on all the units it already sells.
+When labor and AI are complements, firms' willingness to pay for
+additional AI services eventually falls so rapidly that a further price
+cut would reduce revenue. Even at zero cost, the developer would stop
+expanding sales at that point.
+
+Under competition, firms pay $1/B_0$ per unit. If AI is already
+sufficiently efficient, they buy more than the monopolist would sell
+even at zero cost. Holding capital and effective labor fixed, the
+additional output can more than cover the entire cost of supplying AI
+services under competition.
+
+The household can also adjust its saving. To allow for different paths
+of capital accumulation, I compare the present values of consumption
+under the two market structures. I discount both paths at the competitive
+interest rate, which reflects how the household values consumption
+across dates along the competitive path. Since utility is concave,
+any consumption path the household prefers to the competitive path
+must have a higher present value at that rate.
 
 To derive an upper bound on the present value of consumption under
 monopoly, I let the developer sell the revenue-maximizing quantity at
-every date without using any compute for research or inference. If
-$B_0>\mathcal B^W(\sigma)$, even eliminating the cost of inference saves
-too little to offset the output lost to monopoly pricing. At the
-competitive interest rate, the bound falls short of the present value
-of consumption under competition. By concavity of utility, the household
-then prefers competition even if it consumes more under monopoly at
-some dates.
-At or below the threshold, the proposition leaves the welfare ranking open.
+every date without spending anything on research or inference. If
+$B_0>\mathcal B^W(\sigma)$, even this bound falls short of the present
+value of consumption under competition. The household therefore prefers
+competition even if it consumes more under monopoly at some dates.
 
-Stronger complementarity need not make this sufficient condition easier
-to satisfy. The threshold $\mathcal B^W(\sigma)$ is U-shaped in $\sigma$.
-It tends to infinity at both ends of $(0,1)$ and has a unique minimum,
-which occurs at $\sigma\simeq0.817$ when $\alpha=0.33$ and $\omega_X=0.10$.
-This minimum does not identify the elasticity at which the welfare loss
-from monopoly is largest.
+For example, take $\sigma=0.90$ and the parameters in
+Table~\ref{tab:rewrite-rsi-parameters}. Normalize the present value of
+consumption under competition to 100. The corresponding upper bound
+under monopoly is 73.6, regardless of how productive research is or
+how much AI efficiency can improve.
 
-As $\sigma$ approaches zero, firms use labor and AI services in nearly
-fixed proportions. If AI is already sufficiently efficient, the
-revenue-maximizing quantity approaches the competitive quantity.
-Yet even a small reduction in AI use can sharply reduce the marginal
-product of labor. At the revenue-maximizing quantity, labor's income
-share approaches zero. Since the household receives both wages and
-profits, the shift in income from workers to the developer has no direct
-welfare cost. The loss of output can be too small to outweigh even modest
-savings on inference.
+Why is the threshold $\mathcal B^W(\sigma)$ U-shaped? As $\sigma$
+approaches zero, firms use labor and AI services in nearly fixed
+proportions. If AI is already sufficiently efficient, the developer
+can capture much of the income otherwise paid to workers while selling
+almost the competitive quantity. Since the household receives both
+wages and profits, the transfer itself leaves household income unchanged.
+Even modest savings on inference could offset the small loss of output.
 
-At intermediate elasticities, firms can vary input proportions enough
-for monopoly pricing to reduce output substantially. Complementarity
-still limits the increase in AI use as research lowers marginal cost.
-As $\sigma$ approaches one from below, however, the revenue-maximizing
-quantity per unit of effective labor grows without bound. The comparison
-with a monopolist facing zero costs then requires ever higher initial
-AI efficiency to establish a preference for competition.
+As $\sigma$ approaches one from below, the quantity of AI services per
+unit of effective labor that maximizes revenue grows without bound.
+Research can then greatly expand AI use. For these different reasons,
+$\mathcal B^W(\sigma)$ tends to infinity at both ends of $(0,1)$.
+
+At intermediate elasticities, complementarity still limits how much
+research can expand AI use. Yet firms can vary input proportions enough
+for monopoly pricing to reduce output substantially. The threshold
+reaches a unique minimum at $\sigma\simeq0.817$ for $\alpha=0.33$ and
+$\omega_X=0.10$. This is where the sufficient condition is easiest to
+satisfy. When $B_0\leq\mathcal B^W(\sigma)$, Proposition~\ref{prop:rewrite-complements-welfare}
+leaves the welfare ranking open.
 
 \Needspace{14\baselineskip}
-When $\sigma\ge1$, marginal revenue remains positive at every finite
-quantity. The argument in Proposition~\ref{prop:rewrite-complements-welfare}
-no longer applies. For any elasticity, however, the household
-prefers competition if initial AI efficiency is sufficiently close to
-its upper bound.
+When $\sigma\geq1$, marginal revenue is positive at every finite
+quantity. The argument based on a finite limit to sales therefore
+breaks down. Proposition~\ref{prop:rewrite-relative-welfare} shows
+that the household prefers competition at any elasticity if the scope
+for further improvements in AI efficiency is sufficiently small.
 
 \begin{proposition}[Welfare with limited scope for AI efficiency gains]
 \label{prop:rewrite-relative-welfare}
