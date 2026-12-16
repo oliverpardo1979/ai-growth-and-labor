@@ -670,8 +670,8 @@ All eight economies have the same initial labor productivity, population, and AI
 For each elasticity, I determine initial capital from the competitive pricing condition and the household's Euler equation on the balanced growth path.
 Immediately before the grant,
 \begin{equation}
- r_{0^-}=\rho+\gamma,\qquad
- \frac{K_0}{Y_{0^-}}=\frac{\alpha}{\rho+\gamma+\delta}=3.30.
+ r=\rho+\gamma,\qquad
+ \frac{K}{Y}=\frac{\alpha}{\rho+\gamma+\delta}=3.30.
  \label{eq:rewrite-rsi-initial-ratio}
 \end{equation}
 Since competitive suppliers undertake no research, the two economies with the same elasticity start from identical allocations.
@@ -695,9 +695,8 @@ Firms immediately use fewer AI services, and output per worker and wages fall in
 For a given elasticity of substitution, the size of each loss is independent of research productivity.
 Capital and AI efficiency cannot jump, so the monopolist faces the same demand and marginal cost at either value of $\chi$.
 
-Table~\ref{tab:rewrite-grant-decade} separates these initial losses from subsequent growth.
-I measure the impact of the grant by comparing levels immediately before and after it, at $0^-$ and $0^+$.
-I then measure growth over the first decade from the lower levels at $0^+$.
+Table~\ref{tab:rewrite-grant-decade} reports the initial percentage declines in output per worker and wages relative to their levels just before the grant.
+I measure growth over the first decade from their lower levels just after the grant.
 Figures~\ref{fig:rewrite-grant-complements} and~\ref{fig:rewrite-grant-substitutes} show the transition over 500 years.
 
 \input{sections_rewrite/grant_growth}
@@ -725,11 +724,11 @@ When $\sigma=0.90$, consumption falls on impact for either value of $\chi$.
 \Needspace{11\baselineskip}
 The instantaneous real interest rate, $r=\alpha Y/K-\delta$, falls on impact because output falls while capital is predetermined.
 The ten-year real rate also depends on how rapidly the household expects consumption to grow from its new level.
-Let $c_t=C_t/N_t$ denote consumption per person.
+Let $c_t=C_t/N_t$ denote consumption per person, with $c_0$ measured immediately after the grant.
 Under perfect foresight, the Euler equation~\eqref{eq:rewrite-euler} implies that the continuously compounded annual yield is
 \[
  R_{0,10}=\frac{1}{10}\int_0^{10} r_t\,\mathrm{d}t
- =\rho+\frac{1}{10}\log\!\left(\frac{c_{10}}{c_{0^+}}\right).
+ =\rho+\frac{1}{10}\log\!\left(\frac{c_{10}}{c_0}\right).
 \]
 The faster consumption is expected to grow, the higher the return the household requires to postpone consumption \citep{chowhalperinmazlish2026}.
 At $\sigma=1.50$, the instantaneous rate falls from $5\%$ to $3.96\%$ for either value of $\chi$.

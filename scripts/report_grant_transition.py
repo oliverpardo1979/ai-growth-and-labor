@@ -181,9 +181,9 @@ def tables(results):
         [r'& & \multicolumn{2}{c}{Impact} & \multicolumn{3}{c}{First ten years} & \multicolumn{2}{c}{Long run}\\',
          r'\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}',
          r'$\sigma$ & $\chi$ & Output & Wage & Output & Wage & $\Delta$ labor share & Output & Wage\\'],
-        tr, r'Output is per worker. Impact is the percentage change in levels from $0^-$ to $0^+$. '
+        tr, r'Output is per worker. Impact is the percentage change from just before to just after the grant. '
         r'The next two columns report annual growth rates in percent, measured as ten times the log change '
-        r'from $0^+$ to year 10. The change in the labor share over this interval is in percentage points. '
+        r'from just after the grant to year 10. The change in the labor share over this interval is in percentage points. '
         r'The last two columns report annual growth rates in percent from Proposition~\ref{prop:rewrite-equilibrium-regimes}.')
     yield 'grant_recovery', table(
         'Output per worker and wages relative to continued competition', 'market-growth', 'ccrrrr',
