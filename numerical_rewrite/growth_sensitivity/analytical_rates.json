@@ -1,5 +1,5 @@
 {
-  "source": "numerical_rewrite/rsi_chi_7_5/scenario.json",
+  "source": "numerical_rewrite/competitive_to_monopoly_chi_7_5/scenario.json",
   "parameters": {
     "alpha": 0.33,
     "omega_x": 0.1,
@@ -192,10 +192,11 @@
   ],
   "reference": {
     "H": 1.0,
-    "X": 0.41955322861794603,
-    "Z": 0.9264663291847358,
-    "s": 0.0767925594159173
+    "X": 2.313943373292817,
+    "Z": 1.0999574943068158,
+    "s": 0.12813239421692388
   },
+  "reference_source": "competitive_to_monopoly_chi_7_5/competitive_reference.json",
   "first_decade": [
     {
       "sigma": 0.9,
@@ -338,16 +339,16 @@
     {
       "target": 0.01,
       "sigma": 1.4898616553642112,
-      "normalized_sigma": 1.4908856974686155,
+      "normalized_sigma": 1.4886662131537538,
       "weight_at_sigma_1_5": 0.09687293061514646
     },
     {
       "target": 0.1,
       "sigma": 1.5251835668325882,
-      "normalized_sigma": 1.5224761563809115,
+      "normalized_sigma": 1.5283944515497239,
       "weight_at_sigma_1_5": 0.10763857877730916
     }
   ],
   "units": "Growth rates and shares are fractions. Labor share changes are in percentage points.",
-  "scope": "Analytical limits, log changes and labor share changes on the eight stored paths."
+  "scope": "Monopoly growth limits and competitive CES reference (B.4). First-decade data refer to S6."
 }

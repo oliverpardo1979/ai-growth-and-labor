@@ -48,13 +48,14 @@ python scripts/report_rewrite_growth_sensitivity.py
 python -m unittest discover -s tests -p "test_growth_sensitivity.py"
 ```
 
-The first-decade averages use the log change between the stored observations
+The first-decade table in online Appendix S6 uses the log change between the stored observations
 at years 0 and 10, divided by ten. For each series measured per unit of
 effective labor, the script adds the growth rate of labor efficiency to recover
 growth in output per worker and in the real wage. For each of the eight paths,
 the change in labor’s share in percentage points is 100 times the difference
 between the shares at years 10 and 0. The CES normalization uses
-the pre-RSI input bundle for the elasticity of 1.50. The script evaluates the
+the competitive allocation immediately before the grant for the elasticity of 1.50,
+shared across research productivities. The script evaluates the
 long-run formulas without solving new transition paths.
 
 ### Comparing transitions and welfare in Section 5
@@ -82,8 +83,13 @@ as `1 - C/Y - U/Y - M/Y` and as
 uses a common denominator, pre-grant output. The Euler-equation ten-year
 yield is checked against the average of instantaneous rates. The first
 crossing of each contemporaneous competitive level is checked against
-`comparison_summary.json`. Welfare uses the same eight audited cases
-in `welfare_results.json`.
+`comparison_summary.json`. Table 5 compares consumption per person with its
+competitive counterpart at 0+ and year 10. For equal limiting growth rates,
+the terminal log ratio of the full welfare solution gives the limiting gap,
+checked against the previous refinement. A positive long-run growth advantage
+implies an unbounded consumption ratio. The last column uses the eight
+discounted consumption equivalents in `welfare_results.json`. The script also
+checks the threshold and welfare bound from Proposition 5 at sigma=0.90.
 
 Run `python scripts/report_section5_comparisons.py` for the two original
 RSI figures in online Appendix S6 and the consumption comparison in
@@ -266,7 +272,7 @@ Those cases use zero limiting growth difference in the tail, rather than
 the AI-dominated growth formula. No new equilibrium is solved for this extension.
 `welfare_results.json` records the results and checks, and
 `sections_rewrite/welfare_table.tex` preserves the joint table for replication.
-The paper uses `sections_rewrite/grant_welfare.tex` for the eight baseline
+The paper uses `sections_rewrite/grant_consumption_welfare.tex` for the eight baseline
 cases. The two growth-reversal cases appear in online Appendix S2.
 
 The heatmap extends Experiment A to the approved grid

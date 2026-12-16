@@ -481,7 +481,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertNotIn("6.74", transition)
         self.assertNotIn('id="tab:rewrite-first-decade"', transition)
         for suffix, groups in (("grant-decade", [2, 3, 2]), ("market-growth", [2, 2]),
-                               ("welfare", [2])):
+                               ("welfare", [3])):
             body = self.content.split(f'id="tab:rewrite-{suffix}"', 1)[1].split("</table>", 1)[0]
             self.assertEqual(body.count("<tr"), 10)  # two heading rows and eight cases
             self.assertEqual([int(n) for n in re.findall(r'colspan="(\d+)"', body)], groups)
@@ -519,8 +519,21 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for label in ("eq:rewrite-welfare-equivalent", "tab:rewrite-welfare",
                       "app:rewrite-welfare-numerics"):
             self.assertIn(f'id="{label}"', self.content)
-        self.assertIn("130.3", self.content)
-        self.assertIn("11.1", self.content)
+        self.assertEqual(headings["subsec:rewrite-competitive-transition"]["title"],
+                         "Output and wages relative to continued competition")
+        welfare = self.content.split('id="subsec:rewrite-welfare"', 1)[1].split(
+            'id="subsec:rewrite-long-run-growth"', 1)[0]
+        table = welfare.split('id="tab:rewrite-welfare"', 1)[1].split("</table>", 1)[0]
+        for cell in ("Impact", "Year 10", "Long run", "-29.9", "+1.9", "+65.8",
+                     "-2.9", "+11.3", "+130.3", "+11.1"):
+            self.assertIn(cell, table)
+        self.assertEqual(table.count(r"\infty"), 2)
+        self.assertIn('href="#prop:rewrite-complements-welfare"', welfare)
+        for number in ("13.61", "0.65", "26.4"):
+            self.assertIn(number, welfare)
+        self.assertIn("consumption losses during the transition", self.content)
+        for cutoff in ("1.4887", "1.5284"):
+            self.assertIn(cutoff, self.content)
         supplement = self.content.index('id="subsec:rewrite-monopoly-growth-reversal"')
         end = self.content.index('id="app:rewrite-growth-reversal-numerics"')
         for number in ("60.7", "65.0"):

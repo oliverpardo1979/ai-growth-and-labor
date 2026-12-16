@@ -197,9 +197,9 @@ def audit_displays(report):
     manifest=read_json(FIGURES/'welfare_heatmap_manifest.json')
     lookup={(c['sigma'],c['chi']):c for c in report['cases']}
     table={}
-    for line in (ROOT/'sections_rewrite/grant_welfare.tex').read_text(encoding='utf-8').splitlines():
+    for line in (ROOT/'sections_rewrite/grant_consumption_welfare.tex').read_text(encoding='utf-8').splitlines():
         fields=[field.strip() for field in line.split('&')]
-        if len(fields)!=5 or fields[1] not in ('7.5','1.5'):
+        if len(fields)!=6 or fields[1] not in ('7.5','1.5'):
             continue
         table[(float(fields[0]),float(fields[1]))]=float(fields[-1].removesuffix(r'\\'))
     claims=[]

@@ -6,7 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'numerical_rewrite'
-SOURCE = 'rsi_chi_7_5'
+SOURCE = 'rsi_chi_7_5'  # Online Appendix S6 only.
+GRANT = 'competitive_to_monopoly_chi_7_5'
 
 
 def read_json(path):
@@ -14,8 +15,12 @@ def read_json(path):
 
 
 def ces_reference(p):
-    """Match Z and both marginal products at the original sigma=1.5 bundle."""
-    base = read_json(DATA / SOURCE / 'pre_rsi_reference.json')['scenarios']['sigma_1_50']
+    """Match Z and both marginal products at the competitive pre-grant bundle."""
+    base = read_json(DATA / GRANT / 'competitive_reference.json')['sigma_1_50']
+    other = read_json(DATA / 'competitive_to_monopoly_chi_1_5' / 'competitive_reference.json')
+    assert base == other['sigma_1_50']
+    assert math.isclose(base['ai_service_price'] * base['capability'], 1.0)
+    assert math.isclose(base['interest_rate'], p['discount'] + p['labor_productivity_growth'])
     a = p['alpha']
     x = base['ai_services']
     h = p['initial_labor_productivity'] * p['initial_population']
@@ -115,7 +120,7 @@ def decade(p, bound):
 
 
 def build():
-    source = DATA / SOURCE / 'scenario.json'
+    source = DATA / GRANT / 'scenario.json'
     scenario = read_json(source)
     p, bound = scenario['parameters'], scenario['frontier']
     ref = ces_reference(p)
@@ -126,10 +131,11 @@ def build():
         rows.append(dict(sigma=sigma, threshold=cells[0]['threshold'], cells=cells))
     assert math.isclose(bound / rows[1]['threshold'], 1.1)
     return dict(source=source.relative_to(ROOT).as_posix(), parameters=p, bounds=bounds,
-                rows=rows, reference=ref, first_decade=decade(p, bound),
+                rows=rows, reference=ref, reference_source=f'{GRANT}/competitive_reference.json',
+                first_decade=decade(p, bound),
                 cutoffs=[cutoffs(p, bound, g, ref) for g in (p['labor_productivity_growth'], .10)],
                 units='Growth rates and shares are fractions. Labor share changes are in percentage points.',
-                scope='Analytical limits, log changes and labor share changes on the eight stored paths.')
+                scope='Monopoly growth limits and competitive CES reference (B.4). First-decade data refer to S6.')
 
 
 def render(report):

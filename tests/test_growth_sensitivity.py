@@ -64,7 +64,13 @@ class GrowthSensitivityTests(unittest.TestCase):
                     self.assertAlmostEqual(rate['threshold'], b)
             weight = reporter.limit(p, 1.5, b, weight=cut['weight_at_sigma_1_5'])
             self.assertAlmostEqual(weight['growth'], cut['target'])
-        self.assertAlmostEqual(report['cutoffs'][1]['normalized_sigma'], 1.5224761563809115)
+        saved = ROOT / 'numerical_rewrite/growth_sensitivity/analytical_rates.json'
+        self.assertEqual(json.loads(saved.read_text(encoding='utf-8'))['reference'], ref)
+        self.assertAlmostEqual(ref['X'], 2.313943373292817)
+        self.assertAlmostEqual(ref['Z'], 1.0999574943068158)
+        self.assertAlmostEqual(ref['s'], 0.12813239421692388)
+        self.assertAlmostEqual(report['cutoffs'][0]['normalized_sigma'], 1.4886662131537538)
+        self.assertAlmostEqual(report['cutoffs'][1]['normalized_sigma'], 1.5283944515497239)
 
 
 if __name__ == '__main__':

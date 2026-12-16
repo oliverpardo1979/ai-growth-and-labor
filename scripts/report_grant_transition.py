@@ -23,6 +23,36 @@ def recovery(t, ratio):
     return t[j-1] + (1-ratio[j-1]) * (t[j]-t[j-1]) / (ratio[j]-ratio[j-1])
 
 
+def consumption_gaps(c, j, pre, case):
+    """Compare consumption per effective worker at common dates, including the right limit at zero."""
+    baseline = pre['consumption']
+    assert math.isclose(case['competitive_initial_consumption'], baseline, rel_tol=1e-10)
+    stage = case['stages']['long']
+    if case['monopoly_growth'] > case['competitive_growth']:
+        limit = math.inf
+    else:
+        assert case['monopoly_growth'] == case['competitive_growth']
+        # For equal limiting growth rates use the full welfare solution, not the plotted endpoint.
+        limit = 100 * math.expm1(stage['terminal_log_ratio'])
+        assert math.isclose(limit, 100 * math.expm1(case['stages']['refined']['terminal_log_ratio']),
+                            abs_tol=1e-5)
+    return 100*(c[0]/baseline-1), 100*(c[j]/baseline-1), limit
+
+
+def welfare_bound(p, pre):
+    """Initial efficiency threshold and upper bound on lambda from the proof of Proposition 5."""
+    s, a = pre['sigma'], p['alpha']
+    assert 0 < s < 1
+    rate = p['depreciation'] + p['discount'] + p['labor_productivity_growth']
+    v = (1-a)*(a/rate)**(a/(1-a))
+    s_min = (1-s)/(1-a*s)
+    threshold = (p['omega_x']**s/(1-(1-s_min)**s))**(1/(1-s))/v
+    z_star = ((1-s_min)/(1-p['omega_x']))**(s/(1-s))
+    beta = p['discount'] - p['population_growth']
+    bound = (beta*pre['capital']+v*z_star)/pre['consumption']-1
+    return threshold, bound
+
+
 def summarize():
     curves, limits, investments, balance, results = {}, {}, {}, {}, {}
     inherited, common, initial = {}, None, None
@@ -108,8 +138,13 @@ def summarize():
             assert math.isclose(growth[1]-growth[0], 10*math.log(sl[j]/sl[0]), abs_tol=1e-10)
             change = 100*(sl[j]-sl[0])
             ce = 100*case['stages']['long']['consumption_equivalent']
+            consumption = consumption_gaps(c, j, pre, case)
+            if s < 1:
+                threshold, upper = welfare_bound(p, pre)
+                assert pre['capability'] > threshold and ce <= 100*upper < 0
+                print(f'Proposition 5: B_W={threshold:.6f}, lambda at most {upper:.4%}')
             results[s, chi] = (impact, growth, 0. if abs(change)<1e-10 else change,
-                               [100*gr, 100*wr], gaps, years, 100*gamma, ce)
+                               [100*gr, 100*wr], gaps, years, consumption, ce)
             print(f'{s=}, {chi=}: K={k[0]:.3f}, r={r[0]:.2%}, I/Y={inv[0]:.2%}, '
                   f'dC={c[0]/pre["consumption"]-1:.2%}, R10={ten:.2%}, '
                   f'loss, C, U, M per Y-:', np.round(100*np.array(changes), 3))
@@ -131,7 +166,7 @@ def table(caption, label, columns, header, rows, notes):
 
 def tables(results):
     tr, rel, util = [], [], []
-    for (s, chi), (impact, growth, change, limits, gaps, years, gc, ce) in sorted(results.items()):
+    for (s, chi), (impact, growth, change, limits, gaps, years, consumption, ce) in sorted(results.items()):
         lead = [f'{s:.2f}', f'{chi:.1f}']
         tr.append(' & '.join(lead + [f'{v:.1f}' for v in impact] +
                              [f'{v:.2f}' for v in growth] +
@@ -139,7 +174,8 @@ def tables(results):
                              [f'{v:.2f}' for v in limits]) + r'\\')
         rel.append(' & '.join(lead + [f'{v:+.1f}' for v in gaps] +
                               ['---' if t is None else f'{t:.1f}' for t in years]) + r'\\')
-        util.append(' & '.join(lead + [f'{v:.1f}' for v in (limits[0], gc, ce)]) + r'\\')
+        cells = [r'$\infty$' if math.isinf(v) else f'{v:+.1f}' for v in consumption]
+        util.append(' & '.join(lead + cells + [f'{ce:+.1f}']) + r'\\')
     yield 'grant_growth', table(
         'The impact of monopoly rights and subsequent growth', 'grant-decade', 'ccrrrrrrr',
         [r'& & \multicolumn{2}{c}{Impact} & \multicolumn{3}{c}{First ten years} & \multicolumn{2}{c}{Long run}\\',
@@ -157,14 +193,16 @@ def tables(results):
         rel, r'The gap is the percentage difference relative to continued competition at the same date. '
         r'Parity is the first time the monopoly path reaches the competitive path. '
         r'A dash indicates that the paths do not meet within 500 years.')
-    yield 'grant_welfare', table(
-        'Welfare from granting monopoly rights', 'welfare', 'ccrrr',
-        [r'& & \multicolumn{2}{c}{Long-run growth (\%)} & Consumption\\',
-         r'\cmidrule(lr){3-4}',
-         r'$\sigma$ & $\chi$ & Monopoly & Competition & equivalent (\%)\\'],
-        util, r'Growth rates refer to consumption per person. The consumption equivalent is the permanent '
-        r'percentage change in consumption under competition that would make the household indifferent '
-        r'between the two paths. Positive values favor monopoly.')
+    yield 'grant_consumption_welfare', table(
+        'Consumption and welfare under monopoly relative to continued competition', 'welfare', 'ccrrrr',
+        [r'& & \multicolumn{3}{c}{Consumption per person (\%)} & Consumption\\',
+         r'\cmidrule(lr){3-5}',
+         r'$\sigma$ & $\chi$ & Impact & Year 10 & Long run & equivalent (\%)\\'],
+        util, r'The first three outcome columns report the percentage difference in consumption per person '
+        r'relative to continued competition immediately after the grant, in year 10, and in the limit. '
+        r'$\infty$ means that the ratio of monopoly to competitive consumption grows without bound. '
+        r'The final column reports $100\lambda$ from equation~\eqref{eq:rewrite-welfare-equivalent}. '
+        r'Positive values favor monopoly.')
 
 
 def main():
