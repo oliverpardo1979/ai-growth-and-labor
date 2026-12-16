@@ -27,6 +27,10 @@ class SourceParsingTests(unittest.TestCase):
         value = "\\begin{verbatim}\n20% literal\n\\end{verbatim}\n"
         self.assertEqual(web.strip_comments(value), value)
 
+    def test_group_rules_leave_table_headings_in_place(self):
+        value = r"Impact\\\cmidrule(lr){3-4}\cmidrule(lr){5-7}Output & Wage"
+        self.assertEqual(web.clean_layout(value), r"Impact\\Output & Wage")
+
     def test_nested_groups(self):
         value, end = web.group(r"{A {nested} \{literal\}} tail", 0)
         self.assertEqual(value, r"A {nested} \{literal\}")
@@ -459,48 +463,49 @@ class GeneratedManuscriptTests(unittest.TestCase):
         discussion = self.content.index('id="sec:rewrite-discussion"')
         transition = self.content[start:market]
         self.assertNotIn("<h3", transition)
-        table = transition.index('id="tab:rewrite-first-decade"')
-        first = transition.index('id="fig:rewrite-rsi-growth-complements"')
-        second = transition.index('id="fig:rewrite-rsi-growth-comparison"')
+        table = transition.index('id="tab:rewrite-grant-decade"')
+        first = transition.index('id="fig:rewrite-grant-complements"')
+        second = transition.index('id="fig:rewrite-grant-substitutes"')
         self.assertLess(table, first)
         self.assertLess(first, second)
         self.assertEqual(transition.count("<figure "), 2)
-        self.assertNotIn('fig:rewrite-rsi-investment-', transition)
-        for suffix in ("complements", "comparison"):
-            self.assertIn(f'href="#fig:rewrite-rsi-growth-{suffix}"', transition)
         self.assertEqual(transition.count("panels B and D"), 2)
         self.assertEqual(transition.count("Panels E and F"), 2)
+        for suffix in ("complements", "substitutes"):
+            self.assertIn(f'href="#fig:rewrite-grant-{suffix}"', transition)
         self.assertIn('href="#eq:rewrite-resource"', transition)
-        self.assertIn("13.89", transition)
-        self.assertIn("56", transition[:table])
-        self.assertIn("44", transition[:table])
-        self.assertNotIn("23.41", transition)
-        self.assertNotIn("7.78", transition)
-        self.assertNotIn("A one-time increase in consumption", transition)
-        self.assertNotIn("The monopolist initially undertakes no research", transition)
         self.assertIn('href="#eq:rewrite-euler"', transition)
-        for number in ("4.97", "2.74", "6.74"):
-            self.assertIn(number, transition[:table])
-        self.assertIn("monopoly markup", transition[table:first])
-        self.assertIn("1.61", transition[table:first])
-        self.assertIn("4.42", transition[table:first])
-        closing = transition[second:]
-        for number in ("1.29", "1.32", "2.42"):
-            self.assertIn(number, closing)
-        self.assertNotIn("8.85", closing)
-        self.assertNotIn("2.36", closing)
+        for number in ("9.54", "12.25", "3.96", "4.62", "6.04", "0.38", "0.13"):
+            self.assertIn(number, transition[table:first])
+        self.assertNotIn("13.89", transition)
+        self.assertNotIn("6.74", transition)
+        self.assertNotIn('id="tab:rewrite-first-decade"', transition)
+        for suffix, groups in (("grant-decade", [2, 3, 2]), ("market-growth", [2, 2]),
+                               ("welfare", [2])):
+            body = self.content.split(f'id="tab:rewrite-{suffix}"', 1)[1].split("</table>", 1)[0]
+            self.assertEqual(body.count("<tr"), 10)  # two heading rows and eight cases
+            self.assertEqual([int(n) for n in re.findall(r'colspan="(\d+)"', body)], groups)
+        self.assertNotIn("Experiment B", self.content[start:sensitivity])
+        for number in ("18.2", "87.3", "212.3"):
+            self.assertIn(number, self.content[market:welfare])
         self.assertIn('id="tab:rewrite-market-growth"', self.content[market:welfare])
         self.assertIn('id="fig:rewrite-welfare-consumption"', self.content[welfare:sensitivity])
         self.assertIn('65.8', self.content[welfare:sensitivity])
         self.assertIn('id="fig:rewrite-welfare-grid"', self.content[welfare:sensitivity])
         self.assertIn('id="fig:rewrite-growth-sensitivity"', self.content[sensitivity:discussion])
-        self.assertIn('href="#tab:rewrite-first-decade"', self.content[sensitivity:discussion])
+        self.assertIn('href="#tab:rewrite-grant-decade"', self.content[sensitivity:discussion])
         main = self.meta["source_files"]
         self.assertIn("sections_rewrite/numerical_simulations.tex", main)
         for name in ("08_rsi_design", "12_rsi_high_productivity", "13_rsi_low_productivity",
                      "14_competitive_to_monopoly", "16_welfare"):
             self.assertNotIn(f"sections_rewrite/{name}.tex", main)
         supplement = self.content.index('id="app:rewrite-rsi-paths"')
+        old = self.content[supplement:]
+        self.assertIn('id="tab:rewrite-first-decade"', old)
+        for suffix in ("complements", "comparison"):
+            self.assertIn(f'id="fig:rewrite-rsi-growth-{suffix}"', old)
+        for number in ("13.89", "56", "44", "4.97", "2.74", "6.74", "1.61", "4.42"):
+            self.assertIn(number, old)
         for regime in ("half", "research"):
             for variable in ("accumulation", "prices", "distribution"):
                 key = f'id="fig:rewrite-rsi-{regime}-{variable}"'
@@ -516,8 +521,12 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(f'id="{label}"', self.content)
         self.assertIn("130.3", self.content)
         self.assertIn("11.1", self.content)
-        self.assertIn("-60.7", self.content)
-        self.assertIn("-65.0", self.content)
+        supplement = self.content.index('id="subsec:rewrite-monopoly-growth-reversal"')
+        end = self.content.index('id="app:rewrite-growth-reversal-numerics"')
+        for number in ("60.7", "65.0"):
+            self.assertIn(number, self.content[supplement:end])
+            self.assertNotIn(number, self.content.split('id="subsec:rewrite-welfare"')[1]
+                             .split('id="subsec:rewrite-long-run-growth"')[0])
 
     def test_discussion_and_extensions(self):
         headings = {item["id"]: item for item in self.meta["sections"]}
@@ -572,7 +581,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('id="additional-results"', self.content)
         self.assertIn('href="paper/online-appendix.pdf"', self.content)
         self.assertNotIn('href="#paper-', self.content)
-        self.assertEqual(len([f for f in self.meta["figures"] if str(f["number"]).startswith("S")]), 17)
+        self.assertEqual(len([f for f in self.meta["figures"] if str(f["number"]).startswith("S")]), 19)
         self.assertIn('id="fig:rewrite-competitive-sigma15-revenue"', self.content)
 
     def test_relocated_proofs_and_numerical_details_are_supplementary(self):

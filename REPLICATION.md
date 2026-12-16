@@ -59,34 +59,37 @@ long-run formulas without solving new transition paths.
 
 ### Comparing transitions and welfare in Section 5
 
-Run the following command in the same environment to rebuild the three
-comparative figures directly from the stored paths.
+Section 5 uses the same eight competitive-to-monopoly paths for transitions,
+recovery relative to continued competition, and welfare. Run
 
 ```sh
-python scripts/report_section5_comparisons.py
+python scripts/report_grant_transition.py
+python scripts/report_grant_transition.py --check
 ```
 
-Section 5.2 pairs the growth of output per worker and wages with the real
-interest rate and gross physical investment as a share of output. The first
-figure covers elasticities 0.90 and 1.00, the second 1.10 and 1.50. Each
-row compares the first decade with years 10 to 500. Only the longer-horizon
-growth panels (B and D) use a logarithmic vertical axis. Both figures use
-the two stored research productivities. The script verifies the CSV hashes
-and uses `pre_rsi_reference.json` for the balanced path before date zero.
-It computes investment as `1 - C/Y - U/Y - M/Y` and checks it against
-`(growth of K/(AL) + n + gamma + delta) * K/Y` at every date. It reports
-the consumption and research contributions to the initial drop relative to
-the pre-RSI share, and verifies that output and inference do not jump.
-For long-run output growth per worker `g`, the dotted lines use
-`r = rho + g` and `I/Y = (n + g + delta) * alpha / (r + delta)`.
+The first command writes Figures 5 and 6 and the three tables in Sections
+5.2–5.4. The second validates all inputs and table rows without writing files.
+Each figure has eight panels, with years 0–10 on the left and years 10–500
+on the right. Only panels B and D have logarithmic vertical axes. Growth
+during the first decade starts at 0+, after the separately reported level
+loss. Adding ten times the log of the ratio of the post-grant to pre-grant
+levels to the annual percentage growth rate includes the initial drop.
 
-For the ten-year real yield at date zero, the script uses the Euler equation
-and independently averages the instantaneous real rate over the first ten
-years by trapezoidal integration. Consumption growth starts at the first
-post-news observation. The script adds labor productivity growth to convert
-growth per unit of effective labor to growth per person. It reports the
-initial consumption jump separately and checks the AI price paths in units
-of the final good and relative to the cost of effective labor.
+The script checks both CSV hashes, uses `competitive_reference.json` for
+the competitive balanced path and verifies investment at every date both
+as `1 - C/Y - U/Y - M/Y` and as
+`(growth of K/(AL) + n + gamma + delta) * K/Y`. The impact decomposition
+uses a common denominator, pre-grant output. The Euler-equation ten-year
+yield is checked against the average of instantaneous rates. The first
+crossing of each contemporaneous competitive level is checked against
+`comparison_summary.json`. Welfare uses the same eight audited cases
+in `welfare_results.json`.
+
+Run `python scripts/report_section5_comparisons.py` for the two original
+RSI figures in online Appendix S6 and the consumption comparison in
+Section 5.4. The S6 paths start at a monopoly balanced growth path. Their
+initial stocks come from `pre_rsi_reference.json`, so output and the
+price of AI services are continuous at the introduction of RSI.
 
 The third figure shows the percentage difference in consumption per person between
 monopoly and continued competition at elasticity 1.10 in Experiment A.
@@ -220,7 +223,7 @@ Research shares and price declines are outputs, not calibration targets.
 
 ### Welfare comparison
 
-The welfare table evaluates the existing competition-to-monopoly experiment
+The welfare report covers the competition-to-monopoly experiment
 at sigma in {0.9, 1.0, 1.1, 1.5} and the growth-reversal experiment at
 sigma=1.5, each with two research productivities (ten cases in total).
 These highlighted comparisons reuse the original parameters, initial states, and
@@ -262,7 +265,9 @@ structures have limiting consumption growth gamma at sigma=0.9, 1.0 and 1.1.
 Those cases use zero limiting growth difference in the tail, rather than
 the AI-dominated growth formula. No new equilibrium is solved for this extension.
 `welfare_results.json` records the results and checks, and
-`sections_rewrite/welfare_table.tex` is generated from that report.
+`sections_rewrite/welfare_table.tex` preserves the joint table for replication.
+The paper uses `sections_rewrite/grant_welfare.tex` for the eight baseline
+cases. The two growth-reversal cases appear in online Appendix S2.
 
 The heatmap extends Experiment A to the approved grid
 sigma={0.9,1.0,1.1,1.2,1.3,1.4,1.5} and chi={1.5,3.0,4.5,6.0,7.5}.

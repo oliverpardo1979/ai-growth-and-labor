@@ -3,8 +3,7 @@
 
 \subsection{Numerical solution}
 
-For the RSI-activation comparisons in
-Section~\ref{sec:rewrite-quantitative},
+For the transition to monopoly in Section~\ref{sec:rewrite-quantitative},
 I compute numerical approximations to equilibrium trajectories by solving
 a boundary-value problem (BVP). Initial capital $K_0$ and AI efficiency
 $B_0$ are given, whereas initial consumption $C_0$ and the developer's
@@ -15,12 +14,10 @@ characterization in Proposition~\ref{prop:rewrite-equilibrium-regimes}
 to construct terminal conditions.
 
 \phantomsection\label{app:rewrite-competitive-transition-numerics}
-For each $\sigma$, I obtain the pre-RSI capital stock from
-Equation~\eqref{eq:rewrite-rsi-initial-ratio} under monopoly pricing with
-efficiency fixed at $B_0$. For Experiment A in
-Section~\ref{subsec:rewrite-competitive-transition}, I instead impose
-$r=\rho+\gamma$ with marginal-cost pricing $p_X=1/B_0$, giving
-$K_0=6.535$ at $\sigma=1.5$. In both cases, the resource constraint
+For each $\sigma$, I obtain $K_0$ from equation~\eqref{eq:rewrite-rsi-initial-ratio} with marginal-cost pricing $p_X=1/B_0$.
+For example, $K_0=6.535$ at $\sigma=1.50$.
+For the introduction of RSI under an existing monopoly in Section~\href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#app:rewrite-rsi-paths}{S6} of the online appendix, I use the same capital--output ratio under monopoly pricing.
+In both cases, the resource constraint
 with $M=0$ and $\dot K=(n+\gamma)K$ gives pre-event consumption.
 The post-event monopoly BVP inherits the stocks but selects consumption,
 research, and the shadow price anew.
@@ -44,17 +41,17 @@ condition.
 I check the dynamic and first-order conditions independently of the
 solver's residual report, tighten tolerances, and extend each horizon
 twice. I also check pre-event conditions, continuity of capital and AI efficiency
-at RSI activation,
+at the grant or at RSI activation,
 proximity to the limiting equilibrium, and the asymptotic decay of both
 transversality expressions at rate $n-\rho<0$. The
 \href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#app:rewrite-numerical-details}{digital edition}
 reports the computational coordinates, continuation procedure, tolerances,
 and accuracy table. All plotted values lie within the solved interval.
-The competitive-to-monopoly paths satisfy the same checks.
+I apply the same checks to the supplementary RSI experiment.
 
 \phantomsection\label{app:rewrite-numerical-support-checks}
 Small equation residuals do not establish global developer optimality.
-All eight RSI-activation configurations have $\alpha=0.33$, $\eta=0.20$,
+All eight economies in Section~\ref{sec:rewrite-quantitative} have $\alpha=0.33$, $\eta=0.20$,
 and $B_0/\overline B=0.01$. For each of the four elasticities
 $\sigma\in\{0.90,1.00,1.10,1.50\}$,
 condition~\eqref{eq:rewrite-research-optimality-condition} holds because
@@ -65,10 +62,9 @@ condition~\eqref{eq:rewrite-research-optimality-condition} holds because
 \]
 This condition does not depend on the dated values of capital and
 effective labor or on research productivity $\chi$.
-The baseline competitive-to-monopoly comparisons, including the welfare
-grid, use the same parameters and initial efficiency ratio, so the same
+The welfare grid and the supplementary RSI experiment use the same parameters and initial efficiency ratio, so the same
 calculation applies.
-The supplementary growth-reversal exercise instead has
+The growth reversal in Section~\href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#subsec:rewrite-monopoly-growth-reversal}{S2} of the online appendix has
 $B_0/\overline B=0.90$, giving $0.20(1-0.90)=0.02<0.33$.
 
 The long-run limits used to construct the terminal conditions imply a
@@ -94,10 +90,8 @@ stocks.
 
 Equation~\eqref{eq:rewrite-welfare-equivalent} compares the original
 consumption paths, including their initial adjustment after the
-unexpected monopoly grant. In Experiment A, at each elasticity, competitive
+unexpected monopoly grant. At each elasticity in Section~\ref{subsec:rewrite-welfare}, competitive
 consumption per person follows $c_t^{\mathrm{comp}}=c_0^{\mathrm{comp}}e^{\gamma t}$.
-In the growth-reversal experiment, I instead use the competitive transition
-from its inherited stocks, not an exact balanced-growth approximation.
 Because population is identical across the two paths, the ratio of
 aggregate consumption equals the ratio of consumption per person.
 Population weighting in the household's objective gives the effective
@@ -105,10 +99,7 @@ discount rate $\rho-n=0.037$, rather than $\rho$.
 
 I integrate the discounted log consumption ratio over each interval of
 the original numerical solution. The final comparison horizons exceed
-3,000 years. For the reversal, I reproduce the original competitive
-reference and extend its horizon to match the monopoly solution, keeping
-its equations, parameters, stocks, and tolerances unchanged.
-Beyond each endpoint $T$, I continue the log ratio with slope $\Delta g$,
+3,000 years. Beyond each endpoint $T$, I continue the log ratio with slope $\Delta g$,
 equal to limiting consumption growth under monopoly minus that under competition.
 If $\ell_T$ is the log consumption ratio at that date, the remaining utility difference
 per initial person is approximated by
@@ -125,7 +116,7 @@ result with a separate adaptive integration routine. I also recompute
 welfare from the less precise and shorter-horizon solutions retained by
 the equilibrium audit. The last refinement changes the
 consumption equivalent by less than $10^{-6}$ percentage point in
-all ten cases in Table~\ref{tab:rewrite-welfare}. Replacing the path after year 500 by its limiting-growth
+all eight cases in Table~\ref{tab:rewrite-welfare}. Replacing the path after year 500 by its limiting-growth
 continuation changes the consumption equivalent by less than $10^{-6}$ percentage point
 as well. The scalar consumption splines, source hashes, and numerical
 comparisons are retained with the replication files. I apply the same

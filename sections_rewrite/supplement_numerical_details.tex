@@ -8,7 +8,7 @@ and the checks used to accept the simulated trajectories.
 
 \subsection{Computational coordinates and initial guesses}
 
-For each $\sigma$, I first solve the existing-AI economy with efficiency
+For the RSI experiment in Section~\ref{app:rewrite-rsi-paths}, I first solve the monopoly economy at each $\sigma$ with efficiency
 fixed at $B_0$ and research unavailable. A scalar root search in $\log K_0$
 solves Equation~\eqref{eq:rewrite-rsi-initial-ratio} using the production
 and monopoly equations. The resource constraint~\eqref{eq:rewrite-resource},
@@ -38,8 +38,7 @@ each solution as the initial guess for the next. This procedure changes
 the initial conditions of the numerical problem, not the dates on the
 economic trajectory.
 
-For Experiment A in
-Section~\ref{subsec:rewrite-competitive-transition}, I instead obtain
+For the grant of monopoly rights in Section~\ref{paper-subsec:rewrite-rsi-activation} of the main paper, I instead obtain
 $K_0$ from $r=\rho+\gamma$ with marginal-cost pricing $p_X=1/B_0$;
 at $\sigma=1.5$, $K_0=6.535$. Pre-event consumption follows from the same
 resource constraint. I then solve the monopoly BVP at these initial
@@ -80,8 +79,7 @@ $\overline d/\overline B$. Here $\overline d$ is the limiting value of the
 normalized efficiency gap $d$ in the corresponding regime. Unlike the
 horizon comparison, this check measures proximity to the limiting
 equilibrium, not agreement between two numerical solutions.
-I also check the pre-event equilibrium conditions and the continuity of
-production quantities and prices at RSI activation.
+I check the initial equilibrium and continuity of capital and AI efficiency in both exercises. Output and the price of AI services are continuous when RSI becomes available under an existing monopoly. They jump when the developer receives monopoly rights.
 
 Small equation residuals do not establish that the developer prefers the
 computed research path to every feasible alternative. I therefore check
@@ -100,4 +98,5 @@ of equilibrium existence from arbitrary initial stocks.
 The competitive-to-monopoly paths satisfy the same residual,
 horizon-refinement, transversality, and developer-optimality criteria.
 
+The following table reports the checks for the eight trajectories under an existing monopoly in Section~\ref{app:rewrite-rsi-paths}.
 \input{sections_rewrite/rsi_illustrative_accuracy}

@@ -1,83 +1,192 @@
-\section{Numerical simulations}
-\label{sec:rewrite-quantitative}
-
-% The preceding sections characterize long-run growth under monopoly and competition.
-% They leave three questions unanswered.
-% How quickly does the economy approach its long-run growth path?
-% How informative is productivity growth during the first decade of RSI about its long-run effects?
-% And do the consumption gains from monopoly-financed research compensate for the losses associated with monopoly pricing?
-% I address these questions using numerical simulations.
-
-I use numerical simulations to study two changes in the AI industry.
-I first consider the introduction of RSI under an existing monopoly.
-Growth in output per worker can differ substantially from its long-run rate for an extended period.
-A comparison of two parameter configurations illustrates the risk of extrapolating from the first decade.
-With $\sigma=1.10$ and $\chi=7.5$, output per worker grows faster during the first decade than with $\sigma=1.50$ and $\chi=1.5$, but more slowly in the long run.
-
-I then consider the unexpected grant of perpetual monopoly rights to a single developer in an initially competitive AI industry.
-I compare household welfare under monopoly and continued competition.
-I show that, even when monopoly raises long-run consumption by the same proportion in two economies, the household may prefer monopoly in one and competition in the other.
-
-\subsection{Parameters and initial conditions}
-\label{subsec:rewrite-rsi-activation}
-
-% I first study the introduction of RSI under an existing monopoly.
-In the first exercise, firms already use AI services, but the developer cannot yet improve AI efficiency.
-With $B$ fixed at $B_0$, the developer can expand supply only by purchasing more inference compute.
-At date zero, the developer unexpectedly gains access to RSI.
-
-I consider four elasticities of substitution, $\sigma=0.90,1.00,1.10,1.50$.
-Each economy starts on a labor-bottleneck balanced growth path.
-I hold $A_0$, $N_0$, and $B_0$ fixed across economies and choose the initial capital stock for each elasticity so that
-\begin{equation}
- r_0=\rho+\gamma,\qquad
- \frac{K_0}{Y_0}=\frac{\alpha}{\rho+\gamma+\delta}=3.30.
- \label{eq:rewrite-rsi-initial-ratio}
-\end{equation}
-For each elasticity, I compare two levels of research productivity, $\chi=1.5$ and $\chi=7.5$, starting from the same stocks.
-The household chooses consumption and the developer chooses research expenditure when RSI becomes available.
-
-\input{sections_rewrite/rsi_parameters}
-
-Table~\ref{tab:rewrite-rsi-parameters} reports the parameter values and initial stocks.
-Time is measured in years.
-The values of $\sigma$, $\omega_X$, $\eta$, and $\chi$ are illustrative.
-I set the upper bound on AI efficiency $10\%$ above the critical level at $\sigma=1.50$ to illustrate a moderate acceleration in long-run growth.
-The resulting bound, $\overline B\simeq 1{,}361$, falls short of the critical level at $\sigma=1.10$.
-Although labor and AI are substitutes at both elasticities, only the economies with $\sigma=1.50$ escape the labor bottleneck.
-The simulations thus cover all four cases of Proposition~\ref{prop:rewrite-equilibrium-regimes}.
-Appendix~\ref{app:rewrite-algorithm} describes the numerical method and the checks on the computed paths.
-
-% BEGIN archived Section 5.2 (before the six cuts, 2026-12-16)
+% BEGIN archived Section 5 (before the common monopoly grant, 2026-12-16)
+% \section{Numerical simulations}
+% \label{sec:rewrite-quantitative}
+%
+% % The preceding sections characterize long-run growth under monopoly and competition.
+% % They leave three questions unanswered.
+% % How quickly does the economy approach its long-run growth path?
+% % How informative is productivity growth during the first decade of RSI about its long-run effects?
+% % And do the consumption gains from monopoly-financed research compensate for the losses associated with monopoly pricing?
+% % I address these questions using numerical simulations.
+%
+% I use numerical simulations to study two changes in the AI industry.
+% I first consider the introduction of RSI under an existing monopoly.
+% Growth in output per worker can differ substantially from its long-run rate for an extended period.
+% A comparison of two parameter configurations illustrates the risk of extrapolating from the first decade.
+% With $\sigma=1.10$ and $\chi=7.5$, output per worker grows faster during the first decade than with $\sigma=1.50$ and $\chi=1.5$, but more slowly in the long run.
+%
+% I then consider the unexpected grant of perpetual monopoly rights to a single developer in an initially competitive AI industry.
+% I compare household welfare under monopoly and continued competition.
+% I show that, even when monopoly raises long-run consumption by the same proportion in two economies, the household may prefer monopoly in one and competition in the other.
+%
+% \subsection{Parameters and initial conditions}
+% \label{subsec:rewrite-rsi-activation}
+%
+% % I first study the introduction of RSI under an existing monopoly.
+% In the first exercise, firms already use AI services, but the developer cannot yet improve AI efficiency.
+% With $B$ fixed at $B_0$, the developer can expand supply only by purchasing more inference compute.
+% At date zero, the developer unexpectedly gains access to RSI.
+%
+% I consider four elasticities of substitution, $\sigma=0.90,1.00,1.10,1.50$.
+% Each economy starts on a labor-bottleneck balanced growth path.
+% I hold $A_0$, $N_0$, and $B_0$ fixed across economies and choose the initial capital stock for each elasticity so that
+% \begin{equation}
+%  r_0=\rho+\gamma,\qquad
+%  \frac{K_0}{Y_0}=\frac{\alpha}{\rho+\gamma+\delta}=3.30.
+%  \label{eq:rewrite-rsi-initial-ratio}
+% \end{equation}
+% For each elasticity, I compare two levels of research productivity, $\chi=1.5$ and $\chi=7.5$, starting from the same stocks.
+% The household chooses consumption and the developer chooses research expenditure when RSI becomes available.
+%
+% \input{sections_rewrite/rsi_parameters}
+%
+% Table~\ref{tab:rewrite-rsi-parameters} reports the parameter values and initial stocks.
+% Time is measured in years.
+% The values of $\sigma$, $\omega_X$, $\eta$, and $\chi$ are illustrative.
+% I set the upper bound on AI efficiency $10\%$ above the critical level at $\sigma=1.50$ to illustrate a moderate acceleration in long-run growth.
+% The resulting bound, $\overline B\simeq 1{,}361$, falls short of the critical level at $\sigma=1.10$.
+% Although labor and AI are substitutes at both elasticities, only the economies with $\sigma=1.50$ escape the labor bottleneck.
+% The simulations thus cover all four cases of Proposition~\ref{prop:rewrite-equilibrium-regimes}.
+% Appendix~\ref{app:rewrite-algorithm} describes the numerical method and the checks on the computed paths.
+%
+% % BEGIN archived Section 5.2 (before the six cuts, 2026-12-16)
+% % \subsection{Research productivity and transitional dynamics}
+% % \label{subsec:rewrite-rsi-dynamics}
+% %
+% % How does the introduction of RSI affect growth under an existing monopoly?
+% % The monopolist initially undertakes no research because it lacks the technology to improve AI efficiency.
+% % At date zero, it unexpectedly gains access to RSI.
+% % I compare the eight economies described in Section~\ref{subsec:rewrite-rsi-activation}.
+% % Table~\ref{tab:rewrite-first-decade} reports how output per worker, real wages, and labor's income share respond to the introduction of RSI.
+% % Section~S6 of the \href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#app:rewrite-rsi-paths}{online appendix} reports additional results on capital accumulation, AI use, prices, and research expenditure.
+% %
+% % In all eight economies, the household increases consumption on impact even though its current income falls.
+% % Capital and AI efficiency are predetermined, and the monopolist's pricing rule is unchanged.
+% % Output, wages, interest income, and inference expenditure therefore remain unchanged on impact, while research spending reduces the profits that accrue to the household.
+% % Anticipating higher future income, the household saves less to smooth consumption over time.
+% %
+% % Both the increase in consumption and the developer's research expenditure come at the expense of gross investment in physical capital, $\dot K+\delta K$ (panel G of Figures~\ref{fig:rewrite-rsi-growth-complements} and~\ref{fig:rewrite-rsi-growth-comparison}).
+% % Using the resource constraint~\eqref{eq:rewrite-resource}, I find that higher consumption accounts for more than half of the decline in investment in every economy.
+% % Since each economy starts on a balanced growth path, capital per unit of effective labor initially falls in all eight.
+% %
+% % At $\sigma=1.50$, research initially absorbs $0.6\%$ of output with $\chi=1.5$ and $3.1\%$ with $\chi=7.5$.
+% % In the latter economy, gross investment falls from $20.79\%$ to $13.89\%$ of output.
+% % Higher consumption accounts for $56\%$ of the decline and research for the remaining $44\%$.
+% % This is the only economy in which gross investment initially falls short of depreciation ($16.50\%$ of output) and hence the only one in which the aggregate capital stock declines.
+% %
+% % The instantaneous real interest rate, $r=\alpha Y/K-\delta$, remains at $5\%$ on impact.
+% % As research raises AI efficiency, output initially grows faster than capital.
+% % The return to capital rises and investment recovers.
+% % By year 10, the investment share exceeds its pre-RSI value in all eight economies.
+% % At $\sigma=1.50$ and $\chi=7.5$, it reaches $23.41\%$ and the instantaneous rate reaches $7.78\%$.
+% %
+% % The ten-year real interest rate rises as soon as the household learns that RSI is available.
+% % The faster the household expects consumption per person to grow, the higher the return it requires to postpone consumption \citep{chowhalperinmazlish2026}.
+% % Let $c_t=C_t/N_t$ and let $c_{0^+}$ denote consumption per person just after the news.
+% % Under perfect foresight, the Euler equation~\eqref{eq:rewrite-euler} implies that the continuously compounded annual yield over the next ten years is
+% % \[
+% %  R_{0,10}=\frac{1}{10}\int_0^{10} r_t\,\mathrm{d}t
+% %  =\rho+\frac{1}{10}\log\!\left(\frac{c_{10}}{c_{0^+}}\right).
+% % \]
+% % A one-time increase in consumption followed by growth at the pre-RSI rate of $1\%$ would leave the ten-year rate at $5\%$.
+% % In all eight economies, consumption per person grows faster than $1\%$ per year on average from its new, higher level.
+% % At $\sigma=1.50$ and $\chi=7.5$, consumption per person jumps by $4.97\%$ and then grows at $2.74\%$ per year over the first decade.
+% % The ten-year real rate therefore rises from $5\%$ to $6.74\%$ when RSI becomes available.
+% %
+% % \input{sections_rewrite/first_decade_growth}
+% %
+% % In all eight economies, wages and output per worker grow faster during the first decade of RSI than they did before it.
+% % Which of the two grows faster depends on the elasticity of substitution.
+% % Consider the three economies with $\chi=7.5$ in which labor remains a bottleneck.
+% % At $\sigma=0.90$, wages grow faster than output per worker ($1.46\%$ versus $1.40\%$ per year).
+% % At $\sigma=1$, both grow at $2.14\%$.
+% % At $\sigma=1.10$, wages grow more slowly than output per worker ($2.19\%$ versus $2.36\%$).
+% % In all three economies, both growth rates eventually return to $1\%$.
+% %
+% % The price of AI services is unchanged on impact.
+% % As research raises AI efficiency, the developer needs less compute per unit of service, so marginal cost falls.
+% % In the two economies in which labor and AI are complements, the fall in marginal cost more than offsets the rise in the monopoly markup.
+% % In all eight economies, the price of AI services in units of the final good falls steadily.
+% %
+% % The price of AI services also falls relative to the cost of a unit of effective labor.
+% % A $1\%$ decline in this relative price raises the ratio of AI services to effective labor by approximately $\sigma$ percent.
+% % Expenditure on AI services relative to the wage bill therefore falls when $\sigma<1$, remains constant when $\sigma=1$, and rises when $\sigma>1$.
+% % Since capital's share is fixed, labor's share rises, remains constant, or falls, respectively.
+% % With $\chi=7.5$, labor's share rises by $0.34$ percentage points at $\sigma=0.90$, remains constant at $\sigma=1$, and falls by one percentage point at $\sigma=1.10$ over the first decade.
+% %
+% % Figures~\ref{fig:rewrite-rsi-growth-complements} and~\ref{fig:rewrite-rsi-growth-comparison} show how the timing of gains in output per worker and wages depends on research productivity.
+% % At $\sigma=1$, raising $\chi$ from $1.5$ to $7.5$ increases average annual growth in both wages and output per worker from $1.29\%$ to $2.14\%$ during the first decade.
+% % At $\sigma=1.50$, growth in output per worker peaks after roughly a century with $\chi=7.5$ and more than four centuries with $\chi=1.5$.
+% % In the latter case, output per worker still grows at $4.21\%$ in year 500, above its limiting rate of $3.13\%$.
+% % A delayed acceleration also appears in \citet{jones2026future}, drawing on \citet{jonestonetti2026}.
+% %
+% % \begingroup
+% % \setlength{\intextsep}{6pt}
+% % \begin{figure}[H]
+% %  \centering\small
+% %  \includegraphics[width=0.98\textwidth]{figures_rewrite/rsi_growth_complements.pdf}
+% %  \caption{The introduction of RSI under monopoly ($\sigma=0.90$ and $1.00$).
+% %  Growth and interest rates are annual. Panels E and F show the instantaneous real rate. Investment is gross physical capital formation as a share of output.
+% %  Only panels B and D have logarithmic vertical axes.
+% %  In A, C, and G, open circles mark values just before RSI begins and colored dots mark values immediately afterward.
+% %  Dotted lines mark pre-RSI values on the left and long-run values on the right.}
+% %  \label{fig:rewrite-rsi-growth-complements}
+% % \end{figure}
+% %
+% % \begin{figure}[H]
+% %  \centering\small
+% %  \includegraphics[width=0.98\textwidth]{figures_rewrite/rsi_growth_comparison.pdf}
+% %  \caption{The introduction of RSI under monopoly ($\sigma=1.10$ and $1.50$).
+% %  Growth and interest rates are annual. Panels E and F show the instantaneous real rate. Investment is gross physical capital formation as a share of output.
+% %  Only panels B and D have logarithmic vertical axes.
+% %  In A, C, and G, open circles mark values just before RSI begins and colored dots mark values immediately afterward.
+% %  Dotted lines mark pre-RSI values on the left and long-run values on the right.}
+% %  \label{fig:rewrite-rsi-growth-comparison}
+% % \end{figure}
+% % \endgroup
+% %
+% % How much can we infer from the first decade?
+% % With $\sigma=1.10$ and $\chi=7.5$, output per worker grows by $2.36\%$ per year and labor's share falls by one percentage point.
+% % With $\sigma=1.50$ and $\chi=1.5$, output per worker grows by only $1.61\%$ per year and labor's share falls by $1.72$ percentage points.
+% % Only the second economy escapes the labor bottleneck.
+% % The upper bound on AI efficiency is the same in both economies, but it exceeds $\mathcal B(\sigma)$ only at $\sigma=1.50$.
+% % Faster productivity growth accompanied by a falling labor share is therefore consistent with either long-run regime.
+% %
+% % Similar rates of wage growth can also conceal substantial differences in long-run outcomes.
+% % With $\chi=1.5$, wage growth averages $1.29\%$ at $\sigma=1.10$ and $1.32\%$ at $\sigma=1.50$ during the first decade, but converges to $1\%$ and $2.42\%$, respectively.
+% %
+% % At $\sigma=1.50$, raising $\chi$ from $1.5$ to $7.5$ increases average annual growth in output per worker from $1.61\%$ to $4.42\%$ in the first decade, but leaves its long-run rate at $3.13\%$.
+% % With $\chi=7.5$, wages grow by $2.88\%$ per year, yet labor's share falls by $8.85$ percentage points.
+% % Rising wages alongside a declining labor share also appear in \citet{autorkausik2026} and \citet{raymookherjee2022}.
+% %
+% % END archived Section 5.2
+%
 % \subsection{Research productivity and transitional dynamics}
 % \label{subsec:rewrite-rsi-dynamics}
 %
 % How does the introduction of RSI affect growth under an existing monopoly?
-% The monopolist initially undertakes no research because it lacks the technology to improve AI efficiency.
-% At date zero, it unexpectedly gains access to RSI.
-% I compare the eight economies described in Section~\ref{subsec:rewrite-rsi-activation}.
-% Table~\ref{tab:rewrite-first-decade} reports how output per worker, real wages, and labor's income share respond to the introduction of RSI.
-% Section~S6 of the \href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#app:rewrite-rsi-paths}{online appendix} reports additional results on capital accumulation, AI use, prices, and research expenditure.
+% Table~\ref{tab:rewrite-first-decade} summarizes the results for the eight economies described in Section~\ref{subsec:rewrite-rsi-activation}.
+% Section~S6 of the \href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#app:rewrite-rsi-paths}{online appendix} reports additional simulation results.
 %
 % In all eight economies, the household increases consumption on impact even though its current income falls.
 % Capital and AI efficiency are predetermined, and the monopolist's pricing rule is unchanged.
 % Output, wages, interest income, and inference expenditure therefore remain unchanged on impact, while research spending reduces the profits that accrue to the household.
 % Anticipating higher future income, the household saves less to smooth consumption over time.
 %
-% Both the increase in consumption and the developer's research expenditure come at the expense of gross investment in physical capital, $\dot K+\delta K$ (panel G of Figures~\ref{fig:rewrite-rsi-growth-complements} and~\ref{fig:rewrite-rsi-growth-comparison}).
-% Using the resource constraint~\eqref{eq:rewrite-resource}, I find that higher consumption accounts for more than half of the decline in investment in every economy.
-% Since each economy starts on a balanced growth path, capital per unit of effective labor initially falls in all eight.
+% Gross investment in physical capital, $\dot K+\delta K$, falls in all eight economies (panel G of Figures~\ref{fig:rewrite-rsi-growth-complements} and~\ref{fig:rewrite-rsi-growth-comparison}).
+% By the resource constraint~\eqref{eq:rewrite-resource}, the decline equals the increase in consumption plus the developer's research expenditure.
+% Higher consumption accounts for more than half of the decline in each economy.
+% Before RSI, capital grows at the same rate as effective labor.
+% Capital per unit of effective labor therefore begins to fall as investment declines.
 %
-% At $\sigma=1.50$, research initially absorbs $0.6\%$ of output with $\chi=1.5$ and $3.1\%$ with $\chi=7.5$.
-% In the latter economy, gross investment falls from $20.79\%$ to $13.89\%$ of output.
+% At $\sigma=1.50$ and $\chi=7.5$, gross investment falls from $20.79\%$ to $13.89\%$ of output.
 % Higher consumption accounts for $56\%$ of the decline and research for the remaining $44\%$.
-% This is the only economy in which gross investment initially falls short of depreciation ($16.50\%$ of output) and hence the only one in which the aggregate capital stock declines.
+% Only in this economy does investment initially fall short of depreciation ($16.50\%$ of output), so the aggregate capital stock also declines.
 %
 % The instantaneous real interest rate, $r=\alpha Y/K-\delta$, remains at $5\%$ on impact.
 % As research raises AI efficiency, output initially grows faster than capital.
 % The return to capital rises and investment recovers.
 % By year 10, the investment share exceeds its pre-RSI value in all eight economies.
-% At $\sigma=1.50$ and $\chi=7.5$, it reaches $23.41\%$ and the instantaneous rate reaches $7.78\%$.
 %
 % The ten-year real interest rate rises as soon as the household learns that RSI is available.
 % The faster the household expects consumption per person to grow, the higher the return it requires to postpone consumption \citep{chowhalperinmazlish2026}.
@@ -87,36 +196,23 @@ Appendix~\ref{app:rewrite-algorithm} describes the numerical method and the chec
 %  R_{0,10}=\frac{1}{10}\int_0^{10} r_t\,\mathrm{d}t
 %  =\rho+\frac{1}{10}\log\!\left(\frac{c_{10}}{c_{0^+}}\right).
 % \]
-% A one-time increase in consumption followed by growth at the pre-RSI rate of $1\%$ would leave the ten-year rate at $5\%$.
 % In all eight economies, consumption per person grows faster than $1\%$ per year on average from its new, higher level.
 % At $\sigma=1.50$ and $\chi=7.5$, consumption per person jumps by $4.97\%$ and then grows at $2.74\%$ per year over the first decade.
 % The ten-year real rate therefore rises from $5\%$ to $6.74\%$ when RSI becomes available.
 %
 % \input{sections_rewrite/first_decade_growth}
 %
-% In all eight economies, wages and output per worker grow faster during the first decade of RSI than they did before it.
-% Which of the two grows faster depends on the elasticity of substitution.
-% Consider the three economies with $\chi=7.5$ in which labor remains a bottleneck.
-% At $\sigma=0.90$, wages grow faster than output per worker ($1.46\%$ versus $1.40\%$ per year).
-% At $\sigma=1$, both grow at $2.14\%$.
-% At $\sigma=1.10$, wages grow more slowly than output per worker ($2.19\%$ versus $2.36\%$).
-% In all three economies, both growth rates eventually return to $1\%$.
+% In all eight economies, wages and output per worker grow faster during the first decade of RSI than before it.
+% Wages grow faster than output per worker when labor and AI are complements, at the same rate under Cobb--Douglas aggregation ($\sigma=1$), and more slowly when they are substitutes.
+% Labor's income share therefore rises, remains constant, or falls, respectively.
+% Rising wages alongside a declining labor share also appear in \citet{autorkausik2026} and \citet{raymookherjee2022}.
 %
-% The price of AI services is unchanged on impact.
-% As research raises AI efficiency, the developer needs less compute per unit of service, so marginal cost falls.
-% In the two economies in which labor and AI are complements, the fall in marginal cost more than offsets the rise in the monopoly markup.
-% In all eight economies, the price of AI services in units of the final good falls steadily.
+% As AI efficiency increases, the marginal cost of AI services falls.
+% Even when labor and AI are complements, the decline in marginal cost more than offsets the increase in the monopoly markup.
+% In all eight economies, AI services become cheaper both in units of the final good and relative to the cost of a unit of effective labor.
 %
-% The price of AI services also falls relative to the cost of a unit of effective labor.
-% A $1\%$ decline in this relative price raises the ratio of AI services to effective labor by approximately $\sigma$ percent.
-% Expenditure on AI services relative to the wage bill therefore falls when $\sigma<1$, remains constant when $\sigma=1$, and rises when $\sigma>1$.
-% Since capital's share is fixed, labor's share rises, remains constant, or falls, respectively.
-% With $\chi=7.5$, labor's share rises by $0.34$ percentage points at $\sigma=0.90$, remains constant at $\sigma=1$, and falls by one percentage point at $\sigma=1.10$ over the first decade.
-%
-% Figures~\ref{fig:rewrite-rsi-growth-complements} and~\ref{fig:rewrite-rsi-growth-comparison} show how the timing of gains in output per worker and wages depends on research productivity.
-% At $\sigma=1$, raising $\chi$ from $1.5$ to $7.5$ increases average annual growth in both wages and output per worker from $1.29\%$ to $2.14\%$ during the first decade.
-% At $\sigma=1.50$, growth in output per worker peaks after roughly a century with $\chi=7.5$ and more than four centuries with $\chi=1.5$.
-% In the latter case, output per worker still grows at $4.21\%$ in year 500, above its limiting rate of $3.13\%$.
+% At $\sigma=1.50$, raising $\chi$ from $1.5$ to $7.5$ increases average annual growth in output per worker during the first decade from $1.61\%$ to $4.42\%$, while leaving its long-run rate unchanged at $3.13\%$.
+% Growth peaks after roughly a century with $\chi=7.5$ and more than four centuries with $\chi=1.5$ (Figure~\ref{fig:rewrite-rsi-growth-comparison}, panel B).
 % A delayed acceleration also appears in \citet{jones2026future}, drawing on \citet{jonestonetti2026}.
 %
 % \begingroup
@@ -145,173 +241,319 @@ Appendix~\ref{app:rewrite-algorithm} describes the numerical method and the chec
 % \endgroup
 %
 % How much can we infer from the first decade?
-% With $\sigma=1.10$ and $\chi=7.5$, output per worker grows by $2.36\%$ per year and labor's share falls by one percentage point.
-% With $\sigma=1.50$ and $\chi=1.5$, output per worker grows by only $1.61\%$ per year and labor's share falls by $1.72$ percentage points.
-% Only the second economy escapes the labor bottleneck.
-% The upper bound on AI efficiency is the same in both economies, but it exceeds $\mathcal B(\sigma)$ only at $\sigma=1.50$.
-% Faster productivity growth accompanied by a falling labor share is therefore consistent with either long-run regime.
+% At $\chi=1.5$, annual wage growth averages $1.29\%$ when $\sigma=1.10$ and $1.32\%$ when $\sigma=1.50$.
+% Labor's income share falls in both economies.
+% Yet annual wage growth converges to $1\%$ in the former and $2.42\%$ in the latter.
+% Similar wage growth and declining labor shares during the first decade are therefore consistent with either long-run regime.
 %
-% Similar rates of wage growth can also conceal substantial differences in long-run outcomes.
-% With $\chi=1.5$, wage growth averages $1.29\%$ at $\sigma=1.10$ and $1.32\%$ at $\sigma=1.50$ during the first decade, but converges to $1\%$ and $2.42\%$, respectively.
+% \subsection{Market structure and growth}
+% \label{subsec:rewrite-competitive-transition}
 %
-% At $\sigma=1.50$, raising $\chi$ from $1.5$ to $7.5$ increases average annual growth in output per worker from $1.61\%$ to $4.42\%$ in the first decade, but leaves its long-run rate at $3.13\%$.
-% With $\chi=7.5$, wages grow by $2.88\%$ per year, yet labor's share falls by $8.85$ percentage points.
-% Rising wages alongside a declining labor share also appear in \citet{autorkausik2026} and \citet{raymookherjee2022}.
+% How does the introduction of monopoly affect growth when RSI is already available?
+% I hold the research technology fixed within each comparison.
+% Competitive suppliers initially undertake no research because they cannot appropriate the returns.
 %
-% END archived Section 5.2
+% At date zero, a single developer unexpectedly receives permanent exclusive rights to the existing AI technology and all subsequent improvements.
+% Other suppliers lose access even to the technology in use before the grant.
+% The grant immediately restricts AI use, while the benefits of research accrue over time.
+%
+% Can monopoly-financed research raise long-run growth despite this initial loss?
+% I compare the grant with continued competition in two experiments at $\sigma=1.50$.
+% In each experiment the two market structures and both values of $\chi$ share the same initial stocks.
+% Across experiments, I vary initial AI efficiency and its upper bound, and take the initial stocks of capital and effective labor from the corresponding competitive path.
+%
+% \begin{table}[H]
+% \centering
+% \caption{Market structure and long-run growth in output per worker at $\sigma=1.50$}
+% \label{tab:rewrite-market-growth}
+% \small\setstretch{1.0}
+% \renewcommand{\arraystretch}{1.15}
+% \begin{tabular}{lrrrr}
+% \toprule
+% & \multicolumn{2}{c}{AI efficiency} & \multicolumn{2}{c}{Annual growth}\\
+% Experiment & Initial level & Upper bound & Competition & Monopoly\\
+% \midrule
+% A & 13.6 & 1,361.0 & $1.0\%$ & $3.1\%$\\
+% B & 1,002.2 & 1,113.5 & $5.7\%$ & $1.0\%$\\
+% \bottomrule
+% \end{tabular}
+% \par\vspace{4pt}
+% \parbox{0.92\textwidth}{\footnotesize\emph{Notes.} The critical level of AI efficiency is $829.0$ under competition and $1{,}237.3$ under monopoly.
+% The growth rates apply to both $\chi=1.5$ and $\chi=7.5$.}
+% \end{table}
+%
+% In Experiment A, I retain the initial AI efficiency and upper bound in Table~\ref{tab:rewrite-rsi-parameters}.
+% The economy starts on a competitive balanced growth path with $K_0/Y_{0^-}=3.30$.
+% Initial efficiency falls short of the competitive threshold, but the upper bound exceeds the monopoly threshold (Table~\ref{tab:rewrite-market-growth}).
+% Only under monopoly does the economy escape the labor bottleneck.
+%
+% Figure~\ref{fig:rewrite-competitive-sigma15-levels} shows the cost of this acceleration.
+% At the grant, output per worker falls by $10.4\%$ and wages by $5.4\%$ under either research productivity.
+% With $\chi=7.5$, output per worker regains its competitive level after about four years and wages after about five.
+% With $\chi=1.5$, the corresponding delays are 24 and 26 years.
+% Consumption per person nevertheless rises on impact in both cases as investment falls.
+%
+% \begin{figure}[H]
+%  \centering
+%  \includegraphics[width=\textwidth]{figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_sigma_1_5_levels.pdf}
+%  \caption{Experiment A. From competition to monopoly at $\sigma=1.5$:
+%  output per worker, wages, and consumption per person relative to
+%  continued competition. The two monopoly paths differ only in $\chi$.
+%  Rows cover years $-2$--10 and 10--50. All three variables use percentages
+%  above and multiples on logarithmic scales below; the competitive
+%  benchmark is $100\%$ or $1\times$, respectively.}
+%  \label{fig:rewrite-competitive-sigma15-levels}
+% \end{figure}
+%
+% In Experiment B, the competitive economy is already close to its AI-dominated growth path when the developer receives exclusive rights.
+% Initial efficiency exceeds the competitive threshold, but even the upper bound falls short of the monopoly threshold.
+% Research eventually raises AI efficiency by $11.1\%$ relative to continued competition.
+% Despite this gain, the markup restricts AI use enough to reduce the return to capital below the level needed to sustain faster growth.
+% Long-run wage growth falls from $4.1\%$ under competition to $1.0\%$ under monopoly.
+% This is the case in Corollary~\ref{cor:rewrite-monopoly-bottleneck} in which the economy with more efficient AI grows more slowly.
+%
+% The online appendix reports the full paths for \href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#app:rewrite-competitive-transition}{Experiment A} and \href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#subsec:rewrite-monopoly-growth-reversal}{Experiment B}.
+%
+% \subsection{Welfare comparison}
+% \label{subsec:rewrite-welfare}
+%
+% Would the household prefer monopoly to continued competition?
+% The household supplies labor and owns both capital and the developer.
+% I therefore compare consumption per person along the entire equilibrium path under each market structure.
+%
+% Let $c_t^{\mathrm{mon}}$ and $c_t^{\mathrm{comp}}$ denote consumption per
+% person under monopoly and continued competition. I report the permanent
+% proportional change $\lambda$ in competitive consumption that gives the
+% household the same discounted utility as the monopoly path. With
+% logarithmic utility and population growth at rate $n$, this
+% consumption equivalent is
+% \begin{equation}
+%  \lambda=\exp\!\left[
+%  (\rho-n)\int_0^\infty e^{-(\rho-n)t}
+%  \log\!\left(\frac{c_t^{\mathrm{mon}}}{c_t^{\mathrm{comp}}}\right)\dd t
+%  \right]-1.
+%  \label{eq:rewrite-welfare-equivalent}
+% \end{equation}
+% A positive $\lambda$ means the household prefers monopoly.
+% Appendix~\ref{app:rewrite-welfare-numerics} describes the calculation.
+%
+% \input{sections_rewrite/welfare_table}
+%
+% Consider Experiment A at $\sigma=1.10$ (Table~\ref{tab:rewrite-welfare}).
+% Under both market structures, consumption per person eventually grows at $1\%$ per year.
+% In the long run, the household consumes $65.8\%$ more under monopoly than under competition for either value of $\chi$.
+% Yet the household prefers monopoly when $\chi=7.5$ and competition when $\chi=1.5$.
+%
+% \begin{figure}[H]
+%  \centering
+%  \includegraphics[width=\textwidth]{figures_rewrite/welfare_consumption_comparison.pdf}
+%  \caption{Consumption per person under monopoly relative to continued competition in Experiment A at $\sigma=1.10$.
+%  Each curve shows the percentage difference at each date.
+%  Zero denotes equal consumption. The dotted line in panel B marks the common long-run gain.}
+%  \label{fig:rewrite-welfare-consumption}
+% \end{figure}
+%
+% Figure~\ref{fig:rewrite-welfare-consumption} shows why the ranking reverses.
+% With $\chi=7.5$, consumption exceeds its competitive counterpart throughout the transition.
+% With $\chi=1.5$, consumption rises on impact, falls below the competitive path within the first year, and remains below it until about year 49.
+% Fifteen years after the grant, the household consumes $6.7\%$ less than under competition.
+% The eventual gains arrive too late to offset these losses in discounted utility.
+% The consumption equivalent falls from $11.3\%$ to $-2.9\%$.
+%
+% The same reversal occurs at unit elasticity.
+% At $\sigma=0.90$, the household prefers competition under both research productivities.
+% At $\sigma=1.50$, monopoly raises welfare under both research productivities in Experiment A.
+% Even here, the timing of the gains matters.
+% Although the long-run growth advantage is the same, the consumption equivalent is $130.3\%$ with $\chi=7.5$ and $11.1\%$ with $\chi=1.5$.
+%
+% Figure~\ref{fig:rewrite-welfare-grid} extends Experiment A to 35 combinations of $\sigma$ and $\chi$.
+% For each elasticity, I use the same initial competitive balanced growth path across research productivities.
+% Along the dashed line, the household is approximately indifferent between monopoly and continued competition.
+% It prefers competition to the left of the line and monopoly to the right.
+% The downward slope indicates that, in these simulations, monopoly can raise welfare at lower levels of research productivity when AI and labor are closer substitutes.
+% At $\sigma=1.20,1.30,1.40$, the household prefers monopoly at all five levels of research productivity, even though monopoly leaves long-run growth unchanged.
+%
+% \begin{figure}[H]
+%  \centering
+%  \includegraphics[width=0.97\textwidth]{figures_rewrite/welfare_grid/welfare_heatmap.pdf}
+%  \caption{Welfare from granting monopoly rights across research
+%  productivities and substitution elasticities. Colors and entries show
+%  the consumption equivalent $\lambda$ in percent. Positive values favor
+%  monopoly and negative values favor competition. The dashed line
+%  approximates $\lambda=0$ by linear interpolation between computed
+%  grid points. Cell values are calculated from equilibrium consumption paths.}
+%  \label{fig:rewrite-welfare-grid}
+% \end{figure}
+%
+% In Experiment B, lower investment and inference expenditure initially release resources for consumption.
+% The subsequent losses outweigh this initial gain.
+% The household would be indifferent between the monopoly path and a permanent cut in competitive consumption of $60.7\%$ with $\chi=7.5$ or $65.0\%$ with $\chi=1.5$.
+% These comparisons concern an unexpected, permanent grant covering existing and future technology.
+% They do not establish that such a grant is optimal.
+%
+% \input{sections_rewrite/growth_sensitivity}
+% END archived Section 5
 
-\subsection{Research productivity and transitional dynamics}
+\section{Numerical simulations}
+\label{sec:rewrite-quantitative}
+
+How long does it take for research financed by monopoly profits to offset the loss in output caused by monopoly pricing?
+Would the household prefer monopoly to continued competition?
+I address both questions by comparing the transition following an unexpected grant of monopoly rights with continued competition.
+
+\subsection{Parameters and initial conditions}
+\label{subsec:rewrite-rsi-activation}
+
+The economy initially follows a competitive balanced growth path.
+Firms buy AI services at marginal cost, $1/B_0$.
+Suppliers have access to RSI, but any improvement in AI efficiency would immediately become available to their competitors free of charge.
+No supplier invests in research, and AI efficiency remains at $B_0$.
+
+At date zero, a single developer unexpectedly receives perpetual exclusive rights to the existing AI technology and all subsequent improvements.
+Other suppliers lose access to the technology they were using.
+The developer can now earn a return on research and charge a markup on AI services.
+I hold the research technology fixed throughout the experiment.
+
+I consider four elasticities of substitution between labor and AI, $\sigma=0.90,1.00,1.10,1.50$, and two levels of research productivity, $\chi=1.5,7.5$.
+All eight economies have the same initial labor productivity, population, and AI efficiency.
+For each elasticity, I determine initial capital from the competitive pricing condition and the household's Euler equation on the balanced growth path.
+Immediately before the grant,
+\begin{equation}
+ r_{0^-}=\rho+\gamma,\qquad
+ \frac{K_0}{Y_{0^-}}=\frac{\alpha}{\rho+\gamma+\delta}=3.30.
+ \label{eq:rewrite-rsi-initial-ratio}
+\end{equation}
+Since competitive suppliers undertake no research, the two economies with the same elasticity start from identical allocations.
+For each economy, I also compute the path that would prevail if competition continued from these same stocks.
+
+\input{sections_rewrite/grant_parameters}
+
+Table~\ref{tab:rewrite-rsi-parameters} reports the parameters and initial stocks.
+The values of $\sigma$, $\omega_X$, $\eta$, and $\chi$ are illustrative.
+I set the upper bound on AI efficiency $10\%$ above the monopoly threshold at $\sigma=1.50$.
+The resulting bound, $\overline B\simeq 1{,}361$, lies below the threshold at $\sigma=1.10$.
+Thus, although labor and AI are substitutes at both elasticities, only the economies with $\sigma=1.50$ escape the labor bottleneck under monopoly.
+Under continued competition, output per worker and wages grow at $1\%$ per year in all eight economies.
+Appendix~\ref{app:rewrite-algorithm} describes the numerical method and the checks on the solutions.
+
+\subsection{Transitional dynamics}
 \label{subsec:rewrite-rsi-dynamics}
 
-How does the introduction of RSI affect growth under an existing monopoly?
-Table~\ref{tab:rewrite-first-decade} summarizes the results for the eight economies described in Section~\ref{subsec:rewrite-rsi-activation}.
-Section~S6 of the \href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#app:rewrite-rsi-paths}{online appendix} reports additional simulation results.
+The grant raises the price of AI services before the developer has made any improvement in AI efficiency.
+Firms immediately use fewer AI services, and output per worker and wages fall in all eight economies.
+For a given elasticity of substitution, the size of each loss is independent of research productivity.
+Capital and AI efficiency cannot jump, so the monopolist faces the same demand and marginal cost at either value of $\chi$.
 
-In all eight economies, the household increases consumption on impact even though its current income falls.
-Capital and AI efficiency are predetermined, and the monopolist's pricing rule is unchanged.
-Output, wages, interest income, and inference expenditure therefore remain unchanged on impact, while research spending reduces the profits that accrue to the household.
-Anticipating higher future income, the household saves less to smooth consumption over time.
+Table~\ref{tab:rewrite-grant-decade} separates these initial losses from subsequent growth.
+I measure the impact of the grant by comparing levels immediately before and after it, at $0^-$ and $0^+$.
+I then measure growth over the first decade from the lower levels at $0^+$.
+Figures~\ref{fig:rewrite-grant-complements} and~\ref{fig:rewrite-grant-substitutes} show the transition over 500 years.
 
-Gross investment in physical capital, $\dot K+\delta K$, falls in all eight economies (panel G of Figures~\ref{fig:rewrite-rsi-growth-complements} and~\ref{fig:rewrite-rsi-growth-comparison}).
-By the resource constraint~\eqref{eq:rewrite-resource}, the decline equals the increase in consumption plus the developer's research expenditure.
-Higher consumption accounts for more than half of the decline in each economy.
-Before RSI, capital grows at the same rate as effective labor.
-Capital per unit of effective labor therefore begins to fall as investment declines.
+\input{sections_rewrite/grant_growth}
 
-At $\sigma=1.50$ and $\chi=7.5$, gross investment falls from $20.79\%$ to $13.89\%$ of output.
-Higher consumption accounts for $56\%$ of the decline and research for the remaining $44\%$.
-Only in this economy does investment initially fall short of depreciation ($16.50\%$ of output), so the aggregate capital stock also declines.
+When labor and AI are substitutes, the wage falls proportionately less than output per worker on impact.
+Labor's share therefore rises.
+As research raises AI efficiency, the price of AI services falls relative to the cost of a unit of effective labor.
+Firms expand their use of AI, and over the first decade wages grow more slowly than output per worker.
+Labor's share consequently falls even as wages rise \citep{autorkausik2026,raymookherjee2022}.
+When labor and AI are complements, both movements in the labor share are reversed.
+Under Cobb--Douglas aggregation, the share remains constant throughout.
 
-The instantaneous real interest rate, $r=\alpha Y/K-\delta$, remains at $5\%$ on impact.
-As research raises AI efficiency, output initially grows faster than capital.
-The return to capital rises and investment recovers.
-By year 10, the investment share exceeds its pre-RSI value in all eight economies.
+Gross investment in physical capital falls below depreciation in all eight economies (panel G of both figures).
+At $\sigma=1.50$ and $\chi=7.5$, the investment share falls from $20.79\%$ to $9.54\%$.
+To account for the decline in investment, I express each change in the resource constraint~\eqref{eq:rewrite-resource} as a percentage of output just before the grant.
+The loss of output amounts to $10.44\%$, the increase in consumption to $5.76\%$, and research expenditure to $2.93\%$.
+Lower spending on inference compute frees up $6.88\%$, leaving a decline in investment equal to $12.25\%$ of initial output.
 
-The ten-year real interest rate rises as soon as the household learns that RSI is available.
-The faster the household expects consumption per person to grow, the higher the return it requires to postpone consumption \citep{chowhalperinmazlish2026}.
-Let $c_t=C_t/N_t$ and let $c_{0^+}$ denote consumption per person just after the news.
-Under perfect foresight, the Euler equation~\eqref{eq:rewrite-euler} implies that the continuously compounded annual yield over the next ten years is
+Why does the household increase consumption in this example when current income falls?
+Anticipating higher future income, it reduces saving to smooth consumption.
+At the same elasticity but with less productive research ($\chi=1.5$), consumption rises by $3.69\%$ on impact, compared with $8.15\%$ when $\chi=7.5$.
+When $\sigma=0.90$, consumption falls on impact for either value of $\chi$.
+
+\Needspace{11\baselineskip}
+The instantaneous real interest rate, $r=\alpha Y/K-\delta$, falls on impact because output falls while capital is predetermined.
+The ten-year real rate also depends on how rapidly the household expects consumption to grow from its new level.
+Let $c_t=C_t/N_t$ denote consumption per person.
+Under perfect foresight, the Euler equation~\eqref{eq:rewrite-euler} implies that the continuously compounded annual yield is
 \[
  R_{0,10}=\frac{1}{10}\int_0^{10} r_t\,\mathrm{d}t
  =\rho+\frac{1}{10}\log\!\left(\frac{c_{10}}{c_{0^+}}\right).
 \]
-In all eight economies, consumption per person grows faster than $1\%$ per year on average from its new, higher level.
-At $\sigma=1.50$ and $\chi=7.5$, consumption per person jumps by $4.97\%$ and then grows at $2.74\%$ per year over the first decade.
-The ten-year real rate therefore rises from $5\%$ to $6.74\%$ when RSI becomes available.
+The faster consumption is expected to grow, the higher the return the household requires to postpone consumption \citep{chowhalperinmazlish2026}.
+At $\sigma=1.50$, the instantaneous rate falls from $5\%$ to $3.96\%$ for either value of $\chi$.
+The ten-year rate falls to $4.62\%$ when $\chi=1.5$ but rises to $6.04\%$ when $\chi=7.5$.
+Only in the latter economy does consumption per person grow faster than $1\%$ per year on average over the next ten years.
 
-\input{sections_rewrite/first_decade_growth}
-
-In all eight economies, wages and output per worker grow faster during the first decade of RSI than before it.
-Wages grow faster than output per worker when labor and AI are complements, at the same rate under Cobb--Douglas aggregation ($\sigma=1$), and more slowly when they are substitutes.
-Labor's income share therefore rises, remains constant, or falls, respectively.
-Rising wages alongside a declining labor share also appear in \citet{autorkausik2026} and \citet{raymookherjee2022}.
-
-As AI efficiency increases, the marginal cost of AI services falls.
-Even when labor and AI are complements, the decline in marginal cost more than offsets the increase in the monopoly markup.
-In all eight economies, AI services become cheaper both in units of the final good and relative to the cost of a unit of effective labor.
-
-At $\sigma=1.50$, raising $\chi$ from $1.5$ to $7.5$ increases average annual growth in output per worker during the first decade from $1.61\%$ to $4.42\%$, while leaving its long-run rate unchanged at $3.13\%$.
-Growth peaks after roughly a century with $\chi=7.5$ and more than four centuries with $\chi=1.5$ (Figure~\ref{fig:rewrite-rsi-growth-comparison}, panel B).
+At $\sigma=1.50$, raising $\chi$ from $1.5$ to $7.5$ brings forward the peak in the growth rate of output per worker from about year 444 to year 100 (Figure~\ref{fig:rewrite-grant-substitutes}, panel B).
+The long-run growth rate is $3.13\%$ in both cases.
 A delayed acceleration also appears in \citet{jones2026future}, drawing on \citet{jonestonetti2026}.
+
+How informative is growth during the first decade about long-run growth?
+At $\sigma=1.10$ and $\chi=7.5$, output per worker grows by $1.86\%$ per year after the initial drop, compared with $1.23\%$ at $\sigma=1.50$ and $\chi=1.5$.
+Including the drop reduces these rates to $0.38\%$ and $0.13\%$, respectively.
+Under either measure, the economy that grows faster in the first decade grows more slowly in the long run ($1\%$ versus $3.13\%$ per year).
 
 \begingroup
 \setlength{\intextsep}{6pt}
 \begin{figure}[H]
  \centering\small
- \includegraphics[width=0.98\textwidth]{figures_rewrite/rsi_growth_complements.pdf}
- \caption{The introduction of RSI under monopoly ($\sigma=0.90$ and $1.00$).
- Growth and interest rates are annual. Panels E and F show the instantaneous real rate. Investment is gross physical capital formation as a share of output.
- Only panels B and D have logarithmic vertical axes.
- In A, C, and G, open circles mark values just before RSI begins and colored dots mark values immediately afterward.
- Dotted lines mark pre-RSI values on the left and long-run values on the right.}
- \label{fig:rewrite-rsi-growth-complements}
+ \includegraphics[width=0.98\textwidth]{figures_rewrite/grant_growth_complements.pdf}
+ \caption{The transition from competition to monopoly ($\sigma=0.90$ and $1.00$).
+ Growth and interest rates are annual. Panels E and F show the instantaneous real rate.
+ Only panels B and D use logarithmic vertical axes.
+ Open circles mark values just before the grant and filled dots mark values immediately afterward. In panel E the two values of $\chi$ imply the same initial rate for each $\sigma$.
+ Dotted lines show the competitive path on the left and the long-run monopoly limits on the right.}
+ \label{fig:rewrite-grant-complements}
 \end{figure}
 
 \begin{figure}[H]
  \centering\small
- \includegraphics[width=0.98\textwidth]{figures_rewrite/rsi_growth_comparison.pdf}
- \caption{The introduction of RSI under monopoly ($\sigma=1.10$ and $1.50$).
- Growth and interest rates are annual. Panels E and F show the instantaneous real rate. Investment is gross physical capital formation as a share of output.
- Only panels B and D have logarithmic vertical axes.
- In A, C, and G, open circles mark values just before RSI begins and colored dots mark values immediately afterward.
- Dotted lines mark pre-RSI values on the left and long-run values on the right.}
- \label{fig:rewrite-rsi-growth-comparison}
+ \includegraphics[width=0.98\textwidth]{figures_rewrite/grant_growth_substitutes.pdf}
+ \caption{The transition from competition to monopoly ($\sigma=1.10$ and $1.50$).
+ Growth and interest rates are annual. Panels E and F show the instantaneous real rate.
+ Only panels B and D use logarithmic vertical axes.
+ Open circles mark values just before the grant and filled dots mark values immediately afterward. In panel E the two values of $\chi$ imply the same initial rate for each $\sigma$.
+ Dotted lines show the competitive path on the left and the long-run monopoly limits on the right.}
+ \label{fig:rewrite-grant-substitutes}
 \end{figure}
 \endgroup
-
-How much can we infer from the first decade?
-At $\chi=1.5$, annual wage growth averages $1.29\%$ when $\sigma=1.10$ and $1.32\%$ when $\sigma=1.50$.
-Labor's income share falls in both economies.
-Yet annual wage growth converges to $1\%$ in the former and $2.42\%$ in the latter.
-Similar wage growth and declining labor shares during the first decade are therefore consistent with either long-run regime.
 
 \subsection{Market structure and growth}
 \label{subsec:rewrite-competitive-transition}
 
-How does the introduction of monopoly affect growth when RSI is already available?
-I hold the research technology fixed within each comparison.
-Competitive suppliers initially undertake no research because they cannot appropriate the returns.
+How long does it take for output per worker and wages to regain the levels they would have reached under continued competition?
+The answer depends on both the size of the initial loss and the subsequent growth advantage.
+At $\sigma=1.10$ and $\chi=7.5$, for example, output per worker grows almost twice as fast under monopoly as under competition during the first decade after the grant.
+Yet ten years after the grant it is still $6.0\%$ below its competitive level (Table~\ref{tab:rewrite-market-growth}).
 
-At date zero, a single developer unexpectedly receives permanent exclusive rights to the existing AI technology and all subsequent improvements.
-Other suppliers lose access even to the technology in use before the grant.
-The grant immediately restricts AI use, while the benefits of research accrue over time.
+\input{sections_rewrite/grant_recovery}
 
-Can monopoly-financed research raise long-run growth despite this initial loss?
-I compare the grant with continued competition in two experiments at $\sigma=1.50$.
-In each experiment the two market structures and both values of $\chi$ share the same initial stocks.
-Across experiments, I vary initial AI efficiency and its upper bound, and take the initial stocks of capital and effective labor from the corresponding competitive path.
+At $\sigma=0.90$, neither output per worker nor wages catch up with their competitive counterparts within 500 years.
+At $\sigma=1.00$ and $1.10$, both eventually do, even though long-run growth is the same under either market structure.
+The gain in these cases is a higher level of output per worker.
 
-\begin{table}[H]
-\centering
-\caption{Market structure and long-run growth in output per worker at $\sigma=1.50$}
-\label{tab:rewrite-market-growth}
-\small\setstretch{1.0}
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{lrrrr}
-\toprule
-& \multicolumn{2}{c}{AI efficiency} & \multicolumn{2}{c}{Annual growth}\\
-Experiment & Initial level & Upper bound & Competition & Monopoly\\
-\midrule
-A & 13.6 & 1,361.0 & $1.0\%$ & $3.1\%$\\
-B & 1,002.2 & 1,113.5 & $5.7\%$ & $1.0\%$\\
-\bottomrule
-\end{tabular}
-\par\vspace{4pt}
-\parbox{0.92\textwidth}{\footnotesize\emph{Notes.} The critical level of AI efficiency is $829.0$ under competition and $1{,}237.3$ under monopoly.
-The growth rates apply to both $\chi=1.5$ and $\chi=7.5$.}
-\end{table}
-
-In Experiment A, I retain the initial AI efficiency and upper bound in Table~\ref{tab:rewrite-rsi-parameters}.
-The economy starts on a competitive balanced growth path with $K_0/Y_{0^-}=3.30$.
-Initial efficiency falls short of the competitive threshold, but the upper bound exceeds the monopoly threshold (Table~\ref{tab:rewrite-market-growth}).
+At $\sigma=1.50$, monopoly changes the long-run growth rate as well.
+Initial AI efficiency ($B_0=13.6$) falls short of the competitive threshold ($829.0$), whereas its upper bound ($1{,}361.0$) exceeds the monopoly threshold ($1{,}237.3$).
 Only under monopoly does the economy escape the labor bottleneck.
-
-Figure~\ref{fig:rewrite-competitive-sigma15-levels} shows the cost of this acceleration.
-At the grant, output per worker falls by $10.4\%$ and wages by $5.4\%$ under either research productivity.
-With $\chi=7.5$, output per worker regains its competitive level after about four years and wages after about five.
-With $\chi=1.5$, the corresponding delays are 24 and 26 years.
-Consumption per person nevertheless rises on impact in both cases as investment falls.
+Figure~\ref{fig:rewrite-competitive-sigma15-levels} shows how research productivity affects the time it takes to realize these gains.
+When $\chi=7.5$, output per worker catches up in about four years and wages in about five.
+When $\chi=1.5$, the corresponding delays are 24 and 26 years.
 
 \begin{figure}[H]
  \centering
  \includegraphics[width=\textwidth]{figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_sigma_1_5_levels.pdf}
- \caption{Experiment A. From competition to monopoly at $\sigma=1.5$:
+ \caption{From competition to monopoly at $\sigma=1.50$. The panels show
  output per worker, wages, and consumption per person relative to
  continued competition. The two monopoly paths differ only in $\chi$.
  Rows cover years $-2$--10 and 10--50. All three variables use percentages
- above and multiples on logarithmic scales below; the competitive
+ above and multiples on logarithmic scales below. The competitive
  benchmark is $100\%$ or $1\times$, respectively.}
  \label{fig:rewrite-competitive-sigma15-levels}
 \end{figure}
 
-In Experiment B, the competitive economy is already close to its AI-dominated growth path when the developer receives exclusive rights.
-Initial efficiency exceeds the competitive threshold, but even the upper bound falls short of the monopoly threshold.
-Research eventually raises AI efficiency by $11.1\%$ relative to continued competition.
-Despite this gain, the markup restricts AI use enough to reduce the return to capital below the level needed to sustain faster growth.
-Long-run wage growth falls from $4.1\%$ under competition to $1.0\%$ under monopoly.
-This is the case in Corollary~\ref{cor:rewrite-monopoly-bottleneck} in which the economy with more efficient AI grows more slowly.
-
-The online appendix reports the full paths for \href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#app:rewrite-competitive-transition}{Experiment A} and \href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#subsec:rewrite-monopoly-growth-reversal}{Experiment B}.
+The growth ranking can reverse if AI is already sufficiently efficient under competition.
+When even the upper bound falls short of the monopoly threshold, the markup can prevent the economy from sustaining faster growth despite further improvements in AI efficiency (Corollary~\ref{cor:rewrite-monopoly-bottleneck}).
+Sections~\href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#app:rewrite-competitive-transition}{S1} and~\href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#subsec:rewrite-monopoly-growth-reversal}{S2} of the online appendix report the full paths for the eight economies and illustrate this reversal, respectively.
 
 \subsection{Welfare comparison}
 \label{subsec:rewrite-welfare}
@@ -336,9 +578,9 @@ consumption equivalent is
 A positive $\lambda$ means the household prefers monopoly.
 Appendix~\ref{app:rewrite-welfare-numerics} describes the calculation.
 
-\input{sections_rewrite/welfare_table}
+\input{sections_rewrite/grant_welfare}
 
-Consider Experiment A at $\sigma=1.10$ (Table~\ref{tab:rewrite-welfare}).
+Consider the two economies with $\sigma=1.10$ (Table~\ref{tab:rewrite-welfare}).
 Under both market structures, consumption per person eventually grows at $1\%$ per year.
 In the long run, the household consumes $65.8\%$ more under monopoly than under competition for either value of $\chi$.
 Yet the household prefers monopoly when $\chi=7.5$ and competition when $\chi=1.5$.
@@ -346,7 +588,7 @@ Yet the household prefers monopoly when $\chi=7.5$ and competition when $\chi=1.
 \begin{figure}[H]
  \centering
  \includegraphics[width=\textwidth]{figures_rewrite/welfare_consumption_comparison.pdf}
- \caption{Consumption per person under monopoly relative to continued competition in Experiment A at $\sigma=1.10$.
+ \caption{Consumption per person under monopoly relative to continued competition  at $\sigma=1.10$.
  Each curve shows the percentage difference at each date.
  Zero denotes equal consumption. The dotted line in panel B marks the common long-run gain.}
  \label{fig:rewrite-welfare-consumption}
@@ -361,11 +603,11 @@ The consumption equivalent falls from $11.3\%$ to $-2.9\%$.
 
 The same reversal occurs at unit elasticity.
 At $\sigma=0.90$, the household prefers competition under both research productivities.
-At $\sigma=1.50$, monopoly raises welfare under both research productivities in Experiment A.
+At $\sigma=1.50$, monopoly raises welfare under both research productivities.
 Even here, the timing of the gains matters.
 Although the long-run growth advantage is the same, the consumption equivalent is $130.3\%$ with $\chi=7.5$ and $11.1\%$ with $\chi=1.5$.
 
-Figure~\ref{fig:rewrite-welfare-grid} extends Experiment A to 35 combinations of $\sigma$ and $\chi$.
+Figure~\ref{fig:rewrite-welfare-grid} extends the comparison to 35 combinations of $\sigma$ and $\chi$.
 For each elasticity, I use the same initial competitive balanced growth path across research productivities.
 Along the dashed line, the household is approximately indifferent between monopoly and continued competition.
 It prefers competition to the left of the line and monopoly to the right.
@@ -384,9 +626,6 @@ At $\sigma=1.20,1.30,1.40$, the household prefers monopoly at all five levels of
  \label{fig:rewrite-welfare-grid}
 \end{figure}
 
-In Experiment B, lower investment and inference expenditure initially release resources for consumption.
-The subsequent losses outweigh this initial gain.
-The household would be indifferent between the monopoly path and a permanent cut in competitive consumption of $60.7\%$ with $\chi=7.5$ or $65.0\%$ with $\chi=1.5$.
 These comparisons concern an unexpected, permanent grant covering existing and future technology.
 They do not establish that such a grant is optimal.
 

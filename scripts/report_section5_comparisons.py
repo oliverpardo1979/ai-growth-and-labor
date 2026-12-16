@@ -1,4 +1,4 @@
-"""Create the three comparative figures in Section 5 from the published paths.
+"""Create the RSI figures in S6 and the welfare figure in Section 5.4.
 
 Run from the repository root with the environment in requirements-rewrite.txt.
 No equilibrium is solved. Both the level comparisons and the welfare measure
@@ -197,7 +197,7 @@ def save(fig, name):
     plt.close(fig)
 
 
-def plot_activation(sigmas, filename, paths, limits, investment, balance, initial):
+def plot_transition(sigmas, filename, paths, limits, investment, balance, initial, *, grant=False):
     """Rows are variables, columns are horizons. Only the two long-run growth panels use log axes."""
     growth_scales = {
         COMPLEMENTS_AND_UNIT: [
@@ -215,6 +215,25 @@ def plot_activation(sigmas, filename, paths, limits, investment, balance, initia
             ([5, 5.5, 6, 6.5, 7, 7.5, 8], (4.86, 8.05)), ([14, 16, 18, 20, 22, 24], (13.25, 24.15)),
             ([5, 6, 7, 8, 9, 10], (4.77, 10.55)), ([21, 22, 23, 24, 25, 26], (20.45, 26.25))],
     }
+    if grant:
+        # Growth can be negative immediately after the grant. All values in
+        # the later windows are positive, including those for complements.
+        growth_scales = {
+            COMPLEMENTS_AND_UNIT: [
+                ([-.5, 0, .5, 1, 1.5, 2], (-.77, 2.03)), ([-.5, 0, .5, 1, 1.5, 2], (-.77, 2.03)),
+                ([.3, .5, .75, 1, 1.5], (.285, 1.62)), ([.3, .5, .75, 1, 1.5], (.285, 1.62))],
+            SUBSTITUTES: [
+                ([.5, 1, 2, 3, 4], (.25, 4.7)), ([.5, 1, 1.5, 2, 2.5, 3], (.27, 3.28)),
+                ([1, 1.5, 2, 3, 4, 5, 7], (.91, 7.23)), ([1, 1.5, 2, 3, 4, 5], (.91, 5.2))],
+        }
+        rate_scales = {
+            COMPLEMENTS_AND_UNIT: [
+                ([2, 3, 4, 5], (1.53, 5.36)), ([5, 10, 15, 20], (3.48, 22)),
+                ([3.5, 4, 4.5, 5, 5.5], (3.45, 5.58)), ([15, 17, 19, 21], (14.75, 21.95))],
+            SUBSTITUTES: [
+                ([4, 5, 6, 7], (3.28, 7.68)), ([10, 13, 16, 19, 22], (8.53, 23.47)),
+                ([5, 6, 7, 8, 9, 10], (4.35, 10.52)), ([19, 21, 23, 25], (18.65, 26.28))],
+        }
     fig, axes = plt.subplots(4, 2, figsize=(8.6, 9.85))
     fig.subplots_adjust(left=.085, right=.98, bottom=.062, top=.875, wspace=.22, hspace=.57)
     names = ("Growth in output per worker", "Real wage growth",
@@ -241,18 +260,18 @@ def plot_activation(sigmas, filename, paths, limits, investment, balance, initia
             ax.set_ylim(np.array(bounds) / 100)
             ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{100*y:g}%"))
             if row == 3:
-                ax.set_xlabel("Years since RSI began", fontsize=10.5)
+                ax.set_xlabel("Years since the grant" if grant else "Years since RSI began", fontsize=10.5)
             if col:
                 for value in sorted({ends[s][variable] for s in sigmas}):
                     ax.axhline(value, color=REF, lw=1.2, ls=":")
             else:
-                # The left-hand segment shows the shared pre-RSI balanced growth path.
+                # The left-hand segment shows the shared pre-event balanced growth path.
                 base = initial[row]
                 ax.set_xlim(-1, 10)
                 ax.axvline(0, color="#bbb", lw=.8)
                 ax.plot([0, 10], [base, base], color=REF, lw=1.15, ls=":")
                 ax.plot([-1, 0], [base, base], color=REF, lw=1.7)
-                ax.plot(0, base, "o", ms=4.4, mec=REF, mfc=REF if row == 2 else "white", zorder=8)
+                ax.plot(0, base, "o", ms=4.4, mec=REF, mfc=REF if row == 2 and not grant else "white", zorder=8)
             for sigma in reversed(sigmas):
                 for chi in CHIS:
                     series = data[sigma, chi]
@@ -263,6 +282,9 @@ def plot_activation(sigmas, filename, paths, limits, investment, balance, initia
                     ax.plot(t[mask], v, color=COLORS[chi], lw=1.85,
                             ls="-" if sigma == sigmas[-1] else DASH,
                             label=rf"$\sigma={sigma:.2f},\ \chi={chi}$")
+                    if not col and grant and row == 2 and chi == CHIS[0]:
+                        # Both research productivities imply the same impact return.
+                        ax.plot(0, v[0], "o", ms=4.5, mec="white", mew=.45, mfc=REF, zorder=7)
                     if not col and row != 2:
                         ax.plot(0, v[0], "o", ms=4.5, mec="white", mew=.45, mfc=COLORS[chi], zorder=7)
     handles, labels = axes[0, 0].get_legend_handles_labels()
@@ -301,5 +323,5 @@ if __name__ == "__main__":
                          "mathtext.fontset": "dejavuserif", "pdf.fonttype": 42})
     for sigmas, suffix in [(COMPLEMENTS_AND_UNIT, "complements"), (SUBSTITUTES, "comparison")]:
         paths, limits, investment, balance, initial = activation_paths(sigmas)
-        plot_activation(sigmas, "rsi_growth_" + suffix, paths, limits, investment, balance, initial)
+        plot_transition(sigmas, "rsi_growth_" + suffix, paths, limits, investment, balance, initial)
     plot_consumption()

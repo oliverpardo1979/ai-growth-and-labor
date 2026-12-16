@@ -1,14 +1,13 @@
 # From competitive AI to monopoly
 
 This experiment asks whether research financed by monopoly rents can offset
-restricted AI use and allow an escape from the labor bottleneck. The main-text
-subsection "Monopoly boosts growth" focuses on
-sigma=1.5 and compares both research productivities in a single figure.
-The supplementary appendix retains the full four-elasticity comparison,
-including the original level figures and initial-stock table.
-It does not replace the original RSI-activation data or figures, and it does
-not update the digital edition. These are mechanism illustrations, not
-calibrated predictions of the magnitude or timing of AI-driven growth.
+restricted AI use and allow an escape from the labor bottleneck. Sections 5.1–5.4 use the same eight paths starting on competitive balanced
+growth paths. Section 5.2 separates the immediate losses from post-grant
+growth. Section 5.3 compares levels with continued competition, including
+a figure at sigma=1.5. Section 5.4 compares discounted utility. The
+supplementary sections S1, S2 and S6 give the full comparisons, Experiment
+B and the original RSI experiment under an existing monopoly, respectively.
+These are illustrative results.
 
 ## Economic experiment
 
@@ -59,6 +58,8 @@ python scripts/simulate_competitive_to_monopoly.py --chi 7.5 --finish
 python scripts/simulate_competitive_to_monopoly.py --chi 1.5 --finish
 python scripts/report_competitive_to_monopoly.py
 python scripts/report_competitive_main_comparison.py
+python scripts/report_grant_transition.py
+python scripts/report_grant_transition.py --check
 ```
 
 Use `--sigma 1.5` to solve one case, or `--prepare-only` to inspect initial
