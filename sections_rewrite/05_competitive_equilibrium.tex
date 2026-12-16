@@ -470,6 +470,125 @@ efficiency gains compensate for the reduction in AI use caused by its markup.
 % of $\chi$ considered there.
 % END PRESERVED SECTION 4.3 BEFORE THE EQUALITY CASE
 
+% BEGIN PRESERVED SECTION 4.3 BEFORE EXPRESSING PROPOSITION 6 IN TERMS OF COST REDUCTIONS (2026-12-16)
+% \subsection{Market structure and welfare}
+% \label{subsec:rewrite-market-structure-complements}
+%
+% Suppose $0<\sigma<1$ and the economy initially follows a competitive
+% balanced growth path. Firms buy AI services at marginal cost, $1/B_0$,
+% and no supplier invests in research. At date zero, a single developer
+% unexpectedly receives perpetual exclusive rights to the existing AI
+% technology and all subsequent improvements. I compare the household's
+% lifetime utility under this arrangement with its utility under continued
+% competition.
+%
+% Can the household prefer to forgo all further improvements in AI efficiency
+% even when there is no technological limit to those improvements?
+% When labor and AI are complements, the answer is yes.
+% If AI is already sufficiently efficient, the household prefers continued
+% competition no matter how productive research under monopoly may be.
+% Using the threshold $\mathcal B(\sigma)$ from
+% equation~\eqref{eq:rewrite-critical-frontier}, I define
+% \[
+%  \mathcal B^W(\sigma)\equiv
+%  \frac{(1-\alpha)\mathcal B(\sigma)}
+%  {\left[1-\left(\dfrac{(1-\alpha)\sigma}{1-\alpha\sigma}\right)^\sigma
+%  \right]^{1/(1-\sigma)}}.
+% \]
+%
+% \Needspace{10\baselineskip}
+% \begin{proposition}[Initial AI efficiency and welfare under complementarity]
+% \label{prop:rewrite-complements-welfare}
+% Suppose $0<\sigma<1$ and the economy initially follows a competitive
+% balanced growth path with AI efficiency $B_0$. If
+% \[
+%  B_0\geq\mathcal B^W(\sigma),
+% \]
+% then, for any $\overline B\in(B_0,\infty]$ and any research productivity
+% $\chi>0$, the household attains strictly higher lifetime utility under
+% continued competition than in any equilibrium following the grant of
+% perpetual monopoly rights over existing AI technology and all subsequent
+% improvements.
+% \end{proposition}
+% \begin{proof}
+% See Appendix~\ref{app:rewrite-competitive-proofs},
+% \hyperref[proof:rewrite-complements-welfare]{Proof of
+% Proposition~\ref*{prop:rewrite-complements-welfare}}.
+% \end{proof}
+%
+% To sell an additional unit of AI services, the developer must lower the
+% price on all the units it already sells. When labor and AI are
+% complements, firms' willingness to pay for additional units eventually
+% falls so rapidly that a further price cut would reduce revenue. Even
+% if inference were free, the developer would stop expanding sales at
+% that point.
+%
+% Under competition, the higher $B_0$, the more AI services firms use
+% and the smaller the share of output they spend on inference. Monopoly
+% pricing can therefore reduce output substantially while leaving little
+% room for research to save resources on inference.
+%
+% To compare the output loss with the potential saving, I value capital
+% at the competitive rental rate in both economies. Suppose research and
+% inference cost nothing. The developer then sells the quantity that
+% maximizes revenue. To give monopoly the largest possible advantage,
+% I also allow the capital stock to adjust freely at each date to maximize
+% output net of capital rentals.
+%
+% At $B_0=\mathcal B^W(\sigma)$, the loss of net output in this hypothetical
+% case exactly equals the entire cost of inference under competition.
+% Above the threshold, the loss exceeds that cost. In any monopoly
+% equilibrium, inference still uses resources and the developer sells
+% less than it would at zero cost.
+%
+% Under competition, all output left after paying for capital and
+% inference goes to labor. Even at the threshold, this wage income
+% exceeds what remains under monopoly after deducting capital rentals
+% at the same rate and the costs of research and inference. At competitive
+% wages and interest rates, the household could therefore follow the
+% monopoly capital path and consume strictly more at every date.
+% It may choose a different saving path, so the argument leaves open
+% the ranking of equilibrium consumption at any given date.
+%
+% Below the threshold, Proposition~\ref{prop:rewrite-complements-welfare}
+% leaves the welfare ranking open. Appendix~\ref{app:rewrite-competitive-proofs}
+% shows that $\mathcal B^W(\sigma)$ is U-shaped, so the sufficient condition
+% is easiest to satisfy at an intermediate elasticity.
+%
+% \Needspace{14\baselineskip}
+% When $\sigma\geq1$, marginal revenue remains positive at every finite
+% quantity. There is then no finite limit to sales as marginal cost
+% approaches zero. The household can still prefer competition if research
+% has little scope to reduce marginal cost. The next result applies to
+% any elasticity and any common initial state.
+%
+% \begin{proposition}[Welfare with limited scope for AI efficiency gains]
+% \label{prop:rewrite-relative-welfare}
+% For any $0<\sigma<\infty$, there exists $R>1$ depending only on
+% $\alpha$, $\omega_X$ and $\sigma$ such that if
+% \[
+%  \frac{\overline B}{B_0}<R,
+% \]
+% the household strictly prefers continued competition to the grant of
+% perpetual monopoly rights over existing AI technology and all subsequent
+% improvements. This holds for any common initial state and any research
+% productivity $\chi>0$ for which both equilibria exist.
+% \end{proposition}
+% \begin{proof}
+% See Appendix~\ref{app:rewrite-competitive-proofs},
+% \hyperref[proof:rewrite-relative-welfare]{Proof of
+% Proposition~\ref*{prop:rewrite-relative-welfare}}.
+% \end{proof}
+%
+% To see why, fix capital and effective labor at their monopoly levels
+% on any date. If $\overline B/B_0<R$, firms buying AI services at
+% $1/B_0$ can use more AI than under monopoly.
+% The additional output exceeds the extra cost of inference even if the
+% monopolist has reached $\overline B$. At competitive prices, the household
+% could therefore follow the monopoly capital path and consume more at
+% every date, although it may choose a different saving path.
+% END PRESERVED SECTION 4.3 BEFORE EXPRESSING PROPOSITION 6 IN TERMS OF COST REDUCTIONS
+
 \subsection{Market structure and welfare}
 \label{subsec:rewrite-market-structure-complements}
 
@@ -554,24 +673,31 @@ leaves the welfare ranking open. Appendix~\ref{app:rewrite-competitive-proofs}
 shows that $\mathcal B^W(\sigma)$ is U-shaped, so the sufficient condition
 is easiest to satisfy at an intermediate elasticity.
 
-\Needspace{14\baselineskip}
 When $\sigma\geq1$, marginal revenue remains positive at every finite
-quantity. There is then no finite limit to sales as marginal cost
-approaches zero. The household can still prefer competition if research
-has little scope to reduce marginal cost. The next result applies to
-any elasticity and any common initial state.
+quantity of AI services. As marginal cost approaches zero, the
+monopolist can therefore expand sales without bound. Can the household
+nevertheless prefer to forgo further improvements in AI efficiency
+when labor and AI are substitutes?
 
-\begin{proposition}[Welfare with limited scope for AI efficiency gains]
+Recall from equation~\eqref{eq:rewrite-capability-law} that
+$\psi(B_0)=1-B_0/\overline B$ measures the remaining scope for
+improvements in AI efficiency. Since the marginal cost of supplying
+AI services is $1/B$, $\psi(B_0)$ also measures the largest proportional
+reduction in marginal cost that research can achieve.
+
+\Needspace{11\baselineskip}
+\begin{proposition}[Welfare with limited scope for cost reductions]
 \label{prop:rewrite-relative-welfare}
-For any $0<\sigma<\infty$, there exists $R>1$ depending only on
-$\alpha$, $\omega_X$ and $\sigma$ such that if
+For any $0<\sigma<\infty$, there exists a threshold
+$\psi^W(\sigma)\in(0,1)$, depending only on $\alpha$, $\omega_X$ and
+$\sigma$, such that if
 \[
- \frac{\overline B}{B_0}<R,
+ \psi(B_0)\leq\psi^W(\sigma),
 \]
 the household strictly prefers continued competition to the grant of
 perpetual monopoly rights over existing AI technology and all subsequent
-improvements. This holds for any common initial state and any research
-productivity $\chi>0$ for which both equilibria exist.
+improvements. This result holds for any common initial state and any
+research productivity $\chi>0$ for which both equilibria exist.
 \end{proposition}
 \begin{proof}
 See Appendix~\ref{app:rewrite-competitive-proofs},
@@ -579,13 +705,23 @@ See Appendix~\ref{app:rewrite-competitive-proofs},
 Proposition~\ref*{prop:rewrite-relative-welfare}}.
 \end{proof}
 
-To see why, fix capital and effective labor at their monopoly levels
-on any date. If $\overline B/B_0<R$, firms buying AI services at
-$1/B_0$ can use more AI than under monopoly.
-The additional output exceeds the extra cost of inference even if the
-monopolist has reached $\overline B$. At competitive prices, the household
-could therefore follow the monopoly capital path and consume more at
-every date, although it may choose a different saving path.
+Monopoly allows the developer to reduce the cost of supplying AI
+services through research, but it also gives the developer an
+incentive to restrict sales. To compare these effects, fix capital
+and effective labor at their monopoly levels on any date. When
+$\psi(B_0)\leq\psi^W(\sigma)$, firms could expand AI use at the
+initial marginal cost. The additional output, net of the cost of the
+extra services, would at least offset the savings from supplying the
+monopoly quantity at a lower marginal cost.
+
+The developer charges a markup as soon as it receives monopoly rights,
+while AI efficiency changes continuously from $B_0$. The net gain from
+expanding AI use is therefore strictly positive over an initial interval,
+even at the threshold. As in
+Proposition~\ref{prop:rewrite-complements-welfare}, the household could
+follow the monopoly capital path at competitive prices and attain
+higher lifetime utility. Here the argument applies to any elasticity
+of substitution and does not require an initial balanced growth path.
 
 \subsection{Research incentives and policy}
 \label{subsec:rewrite-competition-policy}
