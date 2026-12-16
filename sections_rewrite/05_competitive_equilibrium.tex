@@ -325,14 +325,7 @@ and no supplier invests in research. At date zero, a single developer
 unexpectedly receives perpetual exclusive rights to the existing AI
 technology and all subsequent improvements. I compare the household's
 lifetime utility under this arrangement with its utility under continued
-competition, starting from the same initial stocks.
-
-The household owns the developer and receives its profits. The markup
-is costly to the household because it induces final-good firms to forgo
-AI services that would add more to output than they cost to supply.
-The prospect of monopoly profits gives the developer an
-incentive to invest in research. A more efficient technology reduces
-the amount of compute needed to supply a given quantity of AI services.
+competition.
 
 \Needspace{19\baselineskip}
 Can the household prefer to forgo all further improvements in AI efficiency
@@ -340,16 +333,13 @@ even when there is no technological limit to those improvements?
 When labor and AI are complements, the answer is yes.
 If AI is already sufficiently efficient, the household prefers continued
 competition no matter how productive research under monopoly may be.
-To state the result, define
+Using the threshold $\mathcal B(\sigma)$ from
+equation~\eqref{eq:rewrite-critical-frontier}, I define
 \[
- v\equiv(1-\alpha)
- \left(\frac{\alpha}{\rho+\gamma+\delta}\right)^{\alpha/(1-\alpha)},
- \qquad
- \mathcal B^W(\sigma)\equiv\frac{1}{v}
- \left[
- \frac{\omega_X^\sigma}
- {1-\left(\dfrac{(1-\alpha)\sigma}{1-\alpha\sigma}\right)^\sigma}
- \right]^{1/(1-\sigma)}.
+ \mathcal B^W(\sigma)\equiv
+ \frac{(1-\alpha)\mathcal B(\sigma)}
+ {\left[1-\left(\dfrac{(1-\alpha)\sigma}{1-\alpha\sigma}\right)^\sigma
+ \right]^{1/(1-\sigma)}}.
 \]
 
 \begin{proposition}[Initial AI efficiency and welfare under complementarity]
@@ -381,18 +371,16 @@ Proposition~\ref*{prop:rewrite-complements-welfare}}.
 % the household prefers.
 % END PRESERVED EARLIER WELFARE INTERPRETATION
 
-Two forces explain this result. First, when labor and AI are complements,
-economies with higher initial AI efficiency devote a smaller share of output
-to inference compute along their competitive balanced growth paths.
-If AI is already
-sufficiently efficient, even eliminating the cost of supplying the
-competitive quantity of AI services would free up only a small fraction
-of output.
+When labor and AI are complements, a monopolist would restrict the supply
+of AI services even if it could produce them at zero cost.
+As marginal cost approaches zero, the monopolist's sales approach the
+finite quantity that maximizes revenue for given levels of capital and
+effective labor. Further improvements in AI efficiency then raise the
+markup with little effect on AI use.
 
-Second, a monopolist would restrict the supply of AI services even if
-it could produce them at zero cost. Beyond a finite quantity of AI
-services per unit of effective labor, selling additional services would
-require a price reduction large enough to lower total revenue.
+If AI is already sufficiently efficient under competition, even eliminating
+the cost of supplying AI services would save too few resources to compensate
+for the monopolist's restriction of supply.
 
 To obtain an upper bound on the present value of consumption under monopoly,
 I allow the developer to supply the revenue-maximizing quantity of AI services

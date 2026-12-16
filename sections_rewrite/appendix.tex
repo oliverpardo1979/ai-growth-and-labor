@@ -593,7 +593,11 @@ By equation~\eqref{eq:rewrite-sx},
 \]
 On the competitive balanced growth path, $r=\rho+\gamma$.
 Equation~\eqref{eq:rewrite-capital-return} gives
-$K^C/Z^C=(\alpha/D)^{1/(1-\alpha)}$, so $(1-\alpha)Y^C/Z^C=v$.
+$K^C/Z^C=(\alpha/D)^{1/(1-\alpha)}$. Define
+\[
+ v\equiv(1-\alpha)\left(\frac{\alpha}{D}\right)^{\alpha/(1-\alpha)}
+ =(1-\alpha)\frac{Y^C}{Z^C}.
+\]
 Setting $p_X=1/B_0$ in equation~\eqref{eq:rewrite-ai-price} yields
 \[
  \frac{X^C}{Z^C}=(vB_0\omega_X)^\sigma,\qquad
@@ -616,7 +620,10 @@ equations~\eqref{eq:rewrite-monopoly-foc} and
 Since $s_X$ decreases from one to zero as $X/H$ rises from zero to
 infinity, marginal revenue changes sign from positive to negative
 at $s_{\min}$. The corresponding ratio $X/H$ maximizes revenue for
-given $K$ and $H$. Since $z(s)$ is decreasing, $Z_t^M<z_*H_t$ at
+given $K$ and $H$. As $1/B$ tends to zero with $K$ and $H$ fixed,
+the monopolist's sales approach this revenue-maximizing quantity.
+The corresponding price has a positive limit, so the markup $p_X B$
+grows without bound. Since $z(s)$ is decreasing, $Z_t^M<z_*H_t$ at
 every date, where $z_*=z(s_{\min})$. It follows that
 \[
  Y_t^M-DK_t^M
@@ -659,7 +666,9 @@ $z(s)=[(1-s)/\omega_L]^{\sigma/(1-\sigma)}$ gives
  <1-(1-s_{\min})^\sigma
  =1-\left(\frac{(1-\alpha)\sigma}{1-\alpha\sigma}\right)^\sigma.
 \]
-Since $1-\sigma>0$, this inequality is equivalent to
+By equation~\eqref{eq:rewrite-critical-frontier},
+$\omega_X^{\sigma/(1-\sigma)}/v=(1-\alpha)\mathcal B(\sigma)$.
+Since $1-\sigma>0$, the preceding inequality is equivalent to
 $B_0>\mathcal B^W(\sigma)$. The argument allows the monopoly and
 competitive consumption paths to cross.
 \end{proof}
