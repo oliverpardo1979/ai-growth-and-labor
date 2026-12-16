@@ -335,8 +335,12 @@ incentive to invest in research. A more efficient technology reduces
 the amount of compute needed to supply a given quantity of AI services.
 
 \Needspace{19\baselineskip}
-Whether these savings can offset the cost of restricting AI use depends
-on how efficient AI already is. Define
+Can the household prefer to forgo all further improvements in AI efficiency
+even when there is no technological limit to those improvements?
+When labor and AI are complements, the answer is yes.
+If AI is already sufficiently efficient, the household prefers continued
+competition no matter how productive research under monopoly may be.
+To state the result, define
 \[
  v\equiv(1-\alpha)
  \left(\frac{\alpha}{\rho+\gamma+\delta}\right)^{\alpha/(1-\alpha)},
@@ -357,8 +361,8 @@ balanced growth path with AI efficiency $B_0$. If
 \]
 the household strictly prefers continued competition to the grant of
 perpetual monopoly rights over existing AI technology and all subsequent
-improvements, for every finite upper bound $\overline B>B_0$ and every
-research productivity $\chi>0$ for which a monopoly equilibrium exists.
+improvements. This holds for any $\overline B\in(B_0,\infty]$ and
+any research productivity $\chi>0$ for which a monopoly equilibrium exists.
 \end{proposition}
 \begin{proof}
 See Appendix~\ref{app:rewrite-competitive-proofs},
@@ -377,35 +381,27 @@ Proposition~\ref*{prop:rewrite-complements-welfare}}.
 % the household prefers.
 % END PRESERVED EARLIER WELFARE INTERPRETATION
 
-On the competitive balanced growth path, a higher $B_0$ lowers the
-price of AI services and increases their use per unit of effective
-labor. Yet the share of output devoted to inference compute,
-\[
- \frac{U}{Y}=(1-\alpha)\omega_X^\sigma(vB_0)^{\sigma-1},
-\]
-falls with $B_0$ because $\sigma<1$. Thus, even if supplying
-the competitive quantity of AI services became costless, the saving
-would amount to a declining fraction of output.
+Two forces explain this result. First, when labor and AI are complements,
+economies with higher initial AI efficiency devote a smaller share of output
+to inference compute along their competitive balanced growth paths.
+If AI is already
+sufficiently efficient, even eliminating the cost of supplying the
+competitive quantity of AI services would free up only a small fraction
+of output.
 
-A monopolist that sells an additional unit must lower the price on
-all units sold. When labor and AI are complements, revenue reaches a
-maximum at a finite quantity of AI services per unit of effective
-labor. Beyond that quantity, the loss of revenue on existing sales
-exceeds the revenue from the additional unit. Even a monopolist with
-zero marginal cost would therefore stop expanding supply at that
-quantity.
+Second, a monopolist would restrict the supply of AI services even if
+it could produce them at zero cost. Beyond a finite quantity of AI
+services per unit of effective labor, selling additional services would
+require a price reduction large enough to lower total revenue.
 
-To obtain an upper bound on the present value of consumption under
-monopoly, I allow the developer to supply the revenue-maximizing
-quantity at every date without spending any resources on inference
-or research. The bound is therefore independent of both research
-productivity and the upper bound on AI efficiency. When
-$B_0>\mathcal B^W(\sigma)$, even this bound falls short of the present
-value of competitive consumption, with both paths discounted at the
-competitive interest rate. The household therefore prefers continued
+To obtain an upper bound on the present value of consumption under monopoly,
+I allow the developer to supply the revenue-maximizing quantity of AI services
+at every date without spending any resources on either research or inference.
+When $B_0>\mathcal B^W(\sigma)$, even this bound falls short of the present
+value of consumption under continued competition, with both paths discounted
+at the competitive interest rate. The household therefore prefers continued
 competition even if it consumes more under monopoly at some dates.
-At or below the threshold, the proposition leaves the welfare ranking
-open.
+At or below the threshold, the proposition leaves the welfare ranking open.
 
 \Needspace{12\baselineskip}
 When $\sigma\ge1$, marginal revenue remains positive at every finite
