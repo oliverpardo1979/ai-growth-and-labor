@@ -114,16 +114,10 @@
       "number": "4.2"
     },
     {
-      "id": "subsec:rewrite-market-structure-complements",
-      "title": "Market structure and welfare",
-      "level": 2,
-      "number": "4.3"
-    },
-    {
       "id": "subsec:rewrite-competition-policy",
       "title": "Research incentives and policy",
       "level": 2,
-      "number": "4.4"
+      "number": "4.3"
     },
     {
       "id": "sec:rewrite-quantitative",
@@ -196,6 +190,12 @@
       "title": "Competitive equilibrium and comparison with monopoly",
       "level": 2,
       "number": "A.3"
+    },
+    {
+      "id": "welfare-under-complementarity.",
+      "title": "Welfare under complementarity.",
+      "level": 4,
+      "number": ""
     },
     {
       "id": "app:rewrite-labor-heterogeneity",
@@ -456,7 +456,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "dc72def37a1a0f170cd5265a79d65692f358206bffa942ef23aab3e76cec7805",
+  "source_sha256": "42840c1623428a92566b5b3f42ee40c6813c278f6eab1816365538ccd892ee80",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "553d52734df396712a107a35cc8e378044275159843d60dfec36c9b7f579dea9",
@@ -477,7 +477,7 @@
     ],
     "build_inputs": {
       "aux": "0bcd2581696b289ed896669d4cd6f1c09e1e01584e0e4f103ae3b2c7e33f9369",
-      "pdf": "28bcde5254b3bb9e5397e4469cd7622d78985f80d94b79a138a9ae57023f9cbd"
+      "pdf": "f249df5b7bf40ae3c451657a3ad4536b37a908da0214eb42a1074f82f77ad902"
     }
   },
   "source_files": [
@@ -749,9 +749,9 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 293,
+    "labels": 290,
     "numbered_equation_rows": 154,
-    "display_math": 255,
+    "display_math": 243,
     "figures": 30,
     "tables": 10,
     "bibliography_entries": 41,
@@ -763,13 +763,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 29305,
+    "visible_text_tokens_verified": 28329,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "6daf450f79cd96036f77c76a325c02a9991efc4687feb7c6fa2f31c83fbb3055",
+    "aux": "98429c4740f181473a0cad2ce5728dc46b2acd532dc0fe2759a188a7eff4932e",
     "bbl": "05a99a7aa34d1697feca2724cecd18f1ea07861b2489d07fa060cb64715cc82d",
-    "pdf": "691e21ee43fbec47b1dd8c775cc92997718a68cca50367e219d99c7a6c5cc668"
+    "pdf": "a022d0acac33f10b0bcdbd0bedd483d169ed25df34c3c1cbf73bc6c69358da3a"
   }
 }
