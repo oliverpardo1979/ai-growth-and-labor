@@ -228,8 +228,8 @@
       "number": ""
     },
     {
-      "id": "essential-intermediate-goods.",
-      "title": "Essential intermediate goods.",
+      "id": "growth-with-bounded-ai-efficiency.",
+      "title": "Growth with bounded AI efficiency.",
       "level": 4,
       "number": ""
     },
@@ -240,8 +240,8 @@
       "number": ""
     },
     {
-      "id": "cobbdouglas-aggregation-with-an-essential-intermediate-good.",
-      "title": "Cobb–Douglas aggregation with an essential intermediate good.",
+      "id": "growth-and-wages-under-cobbdouglas-aggregation.",
+      "title": "Growth and wages under Cobb–Douglas aggregation.",
       "level": 4,
       "number": ""
     },
@@ -343,7 +343,7 @@
     },
     {
       "id": "subsec:rewrite-complementary-goods",
-      "title": "Complementarity across intermediate goods",
+      "title": "Substitution across and within activities",
       "level": 3,
       "number": "C.3.1"
     },
@@ -468,7 +468,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "571ce97508fef31b28a394dce78b7964d18cca6fcd3c49a86d2c642d09af86de",
+  "source_sha256": "92681a022ed774e8643bbb0c7d26a0e231ff9358c936537f0015a8d8ff343fd9",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "15f31c149af0670bf7bf7c86017227e815a8ac936cf3f4973ebfc55ef8013e43",
@@ -490,7 +490,7 @@
     ],
     "build_inputs": {
       "aux": "a774143a251981695f5674372695c96a1f45e96983bafe6a85ea756ac9d38a28",
-      "pdf": "f5eb0413c372d1f6bada5b9f94a30ca47f0ef9fb8e52498b32456f2a275a0270"
+      "pdf": "61656b91958f88109fe20d3b3d34ec57d0cb80da254cd4797153d3f0b86185f2"
     }
   },
   "source_files": [
@@ -746,11 +746,11 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 289,
+    "labels": 288,
     "numbered_equation_rows": 154,
-    "display_math": 244,
+    "display_math": 245,
     "figures": 28,
-    "tables": 9,
+    "tables": 8,
     "bibliography_entries": 39,
     "citation_keys": 39
   },
@@ -760,13 +760,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 27401,
+    "visible_text_tokens_verified": 27383,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "0ff533aa3917130a8ac7cbb63c7f3d96c27a87520de74fdcbee7cd652b6d7c9d",
+    "aux": "5e0691766c190fb7724520c179f332eb70a1fc20c9df934b2a2e60caec5d2736",
     "bbl": "0755d53764d7657068c2a1bfd2a7fe3a428a410552f47e90fb66941cd85dddbb",
-    "pdf": "324e8c302b837474e8229a8b2830ca6fc8474b388abcedfa127c61ff3023bcc3"
+    "pdf": "4741f8218c60c8f8abdc83cac4bbe7bc9c4eddbff50968877364b3d982e78c95"
   }
 }
