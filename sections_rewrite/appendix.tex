@@ -893,6 +893,95 @@ As $\sigma\to1$ from below, $x_*\to\infty$.
 % \end{proof}
 % END PRESERVED PROOF OF PROPOSITION 6 WITH A STRICT BOUND ON RELATIVE AI EFFICIENCY
 
+% BEGIN PRESERVED PROOF OF PROPOSITION 6 BEFORE THE DELTA NOTATION (2026-12-16)
+% \Needspace{8\baselineskip}
+% \begin{proof}[Proof of Proposition~\ref{prop:rewrite-relative-welfare}]
+% \phantomsection
+% \label{proof:rewrite-relative-welfare}
+% Fix a date, the monopoly capital stock $K^M$ and effective labor $AN$.
+% Write $F(x)$ for output with $x$ units of AI services, $p(x)=F'(x)$ for
+% inverse demand and $s(x)$ for the CES share in~\eqref{eq:rewrite-sx}.
+% Let $a=1-\alpha$ and $h=1-1/\sigma$. By
+% \eqref{eq:rewrite-inverse-demand-elasticity}, marginal revenue as a
+% fraction of price is
+% \[
+%  m(x)=1+\frac{xp'(x)}{p(x)}=h[1-s(x)]+a\,s(x).
+% \]
+% At the monopoly quantity $X$ and efficiency $B$,
+% $p(X)m(X)=1/B$ by~\eqref{eq:rewrite-monopoly-foc}. Define
+% \[
+%  b=\begin{cases}
+%  a\omega_X,&\sigma=1,\\
+%  \max\{a,h\},&\sigma\ne1,
+%  \end{cases}
+%  \quad d=\max\{b,|h|\},\quad \ell=(1+d)^{1/d},\quad
+%  R=\frac{1+(\ell^b-1)/b^2}{\ell}.
+% \]
+% Then $0<m(X)\le b<1$. Since $1<\ell<e$ and
+% $u^{b-1}\ge e^{b-1}>b$ for $1\le u\le\ell$,
+% \[
+%  \frac{\ell^b-1}{b^2}=\frac1b\int_1^\ell u^{b-1}\dd u>\ell-1.
+% \]
+% Thus $R>1$. Define $\psi^W(\sigma)\equiv1-1/R\in(0,1)$. Since
+% $\psi(B_0)=1-B_0/\overline B$ by~\eqref{eq:rewrite-capability-law},
+% \[
+%  \psi(B_0)\leq\psi^W(\sigma)
+%  \quad\Longleftrightarrow\quad
+%  \frac{\overline B}{B_0}\leq R.
+% \]
+% For $\sigma\geq1$, $d=b$ and
+% $\psi^W(\sigma)=1-b(1+b)^{(1-b)/b}$.
+%
+% To bound the output gain from expanding AI use from $X$ to $\ell X$,
+% let $D(x)=b-m(x)$. For $u\ge1$, the CES identity
+% \[
+%  s(uX)=\frac{s(X)u^h}{1-s(X)+s(X)u^h}
+% \]
+% implies that each of $s(uX)$ and $1-s(uX)$ is at most $u^{|h|}$
+% times its value at $X$. Since $D$ is a nonnegative multiple of one
+% of these shares or identically zero, $D(uX)\le u^dD(X)$. For
+% $1\le u\le\ell$,
+% \[
+%  \log\frac{p(uX)}{p(X)u^{b-1}}
+%  =-\int_1^u D(vX)\frac{\dd v}{v}
+%  \ge -D(X)\frac{u^d-1}{d}\ge-D(X).
+% \]
+% Since $e^{-D(X)}\ge1-D(X)\ge m(X)/b$, it follows that
+% $p(uX)\ge u^{b-1}/(bB)$. Integrating gives
+% $F(\ell X)-F(X)\ge(X/B)(\ell^b-1)/b^2$. Valuing the additional
+% services at the initial marginal cost gives
+% \[
+%  F(\ell X)-F(X)-\frac{(\ell-1)X}{B_0}
+%  \geq X\left(\frac{1}{B_0}-\frac{1}{B}\right)
+%  +\frac{\ell X}{B}\left(R-\frac{B}{B_0}\right).
+% \]
+% The first term on the right is the saving from producing the monopoly
+% quantity at efficiency $B$ instead of $B_0$. If $\psi(B_0)\leq\psi^W(\sigma)$,
+% then $B\leq\overline B\leq RB_0$, so the second term is nonnegative.
+% It is strictly positive over an initial interval because $B_t$ is
+% continuous and $B_0<RB_0$, even when $\overline B=RB_0$.
+%
+% At competitive prices, no input choice earns positive profits for a
+% final-good firm. Hence
+% \[
+%  F(X)-\frac{X}{B}
+%  \leq F(\ell X)-\frac{\ell X}{B_0}
+%  \leq (r^C+\delta)K^M+w^C N,
+% \]
+% with the first inequality strict over that initial interval. Since
+% research expenditure $M$ is nonnegative, the resource
+% constraint~\eqref{eq:rewrite-resource} implies
+% \[
+%  C^M+\dot K^M=F(X)-X/B-M-\delta K^M\leq r^C K^M+w^C N.
+% \]
+% Starting from the same $K_0$, the household could therefore follow
+% the monopoly capital path at competitive prices and consume at least
+% as much at every date and strictly more over the initial interval.
+% Its optimal plan under competition yields strictly higher lifetime
+% utility, including when $\psi(B_0)=\psi^W(\sigma)$.
+% \end{proof}
+% END PRESERVED PROOF OF PROPOSITION 6 BEFORE THE DELTA NOTATION
+
 \Needspace{8\baselineskip}
 \begin{proof}[Proof of Proposition~\ref{prop:rewrite-relative-welfare}]
 \phantomsection
@@ -921,15 +1010,14 @@ $u^{b-1}\ge e^{b-1}>b$ for $1\le u\le\ell$,
 \[
  \frac{\ell^b-1}{b^2}=\frac1b\int_1^\ell u^{b-1}\dd u>\ell-1.
 \]
-Thus $R>1$. Define $\psi^W(\sigma)\equiv1-1/R\in(0,1)$. Since
-$\psi(B_0)=1-B_0/\overline B$ by~\eqref{eq:rewrite-capability-law},
+Thus $R>1$. Define $\Delta^W(\sigma)\equiv1-1/R\in(0,1)$. Then
 \[
- \psi(B_0)\leq\psi^W(\sigma)
+ 1-\frac{B_0}{\overline B}\leq\Delta^W(\sigma)
  \quad\Longleftrightarrow\quad
  \frac{\overline B}{B_0}\leq R.
 \]
 For $\sigma\geq1$, $d=b$ and
-$\psi^W(\sigma)=1-b(1+b)^{(1-b)/b}$.
+$\Delta^W(\sigma)=1-b(1+b)^{(1-b)/b}$.
 
 To bound the output gain from expanding AI use from $X$ to $\ell X$,
 let $D(x)=b-m(x)$. For $u\ge1$, the CES identity
@@ -955,7 +1043,7 @@ services at the initial marginal cost gives
  +\frac{\ell X}{B}\left(R-\frac{B}{B_0}\right).
 \]
 The first term on the right is the saving from producing the monopoly
-quantity at efficiency $B$ instead of $B_0$. If $\psi(B_0)\leq\psi^W(\sigma)$,
+quantity at efficiency $B$ instead of $B_0$. If $1-B_0/\overline B\leq\Delta^W(\sigma)$,
 then $B\leq\overline B\leq RB_0$, so the second term is nonnegative.
 It is strictly positive over an initial interval because $B_t$ is
 continuous and $B_0<RB_0$, even when $\overline B=RB_0$.
@@ -977,7 +1065,7 @@ Starting from the same $K_0$, the household could therefore follow
 the monopoly capital path at competitive prices and consume at least
 as much at every date and strictly more over the initial interval.
 Its optimal plan under competition yields strictly higher lifetime
-utility, including when $\psi(B_0)=\psi^W(\sigma)$.
+utility, including when $1-B_0/\overline B=\Delta^W(\sigma)$.
 \end{proof}
 
 % Uncapped proofs are preserved in supplement_uncapped_proofs.tex and the digital edition.
