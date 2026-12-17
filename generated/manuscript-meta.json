@@ -456,7 +456,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "ec56e231edd2515275fd4ef30fb377c40eb878ddc9b4b7f9817cbf24215a8281",
+  "source_sha256": "87d07b50cd62a4ca082ec204d8a7bf01c09167573a4ec48cc886f0ac01f2e181",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "553d52734df396712a107a35cc8e378044275159843d60dfec36c9b7f579dea9",
@@ -477,7 +477,7 @@
     ],
     "build_inputs": {
       "aux": "0bcd2581696b289ed896669d4cd6f1c09e1e01584e0e4f103ae3b2c7e33f9369",
-      "pdf": "e5570aab2e3334fc1fcfec67846703066a789e026cb3b4ab3c2a86622e0d8c24"
+      "pdf": "e6e056cea33ab9da17850fb84b6d5698608dac20aefecca9d48c36aa240c38a5"
     }
   },
   "source_files": [
@@ -562,14 +562,14 @@
       "number": "5",
       "asset": "generated/assets/fig-rewrite-grant-complements.svg",
       "kind": "pdf-figure",
-      "source": "figures_rewrite/grant_transition_complements.pdf"
+      "source": "figures_rewrite/grant_rates_investment_complements.pdf"
     },
     {
       "id": "fig:rewrite-grant-substitutes",
       "number": "6",
       "asset": "generated/assets/fig-rewrite-grant-substitutes.svg",
       "kind": "pdf-figure",
-      "source": "figures_rewrite/grant_transition_substitutes.pdf"
+      "source": "figures_rewrite/grant_rates_investment_substitutes.pdf"
     },
     {
       "id": "fig:rewrite-competitive-sigma15-levels",
@@ -762,13 +762,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 27841,
+    "visible_text_tokens_verified": 27920,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "b36757345b666c5e63f79f5896790e1a65d0a7efdeca77cde74bbc4591057581",
+    "aux": "ce62a6faa6d3fc52d360af196f5ce597b6fa73fcab5e67fb70cc253a2ec84914",
     "bbl": "0755d53764d7657068c2a1bfd2a7fe3a428a410552f47e90fb66941cd85dddbb",
-    "pdf": "4a9d38fbbc899c321041aea86c074e761cbff7c5396bdfb5bdd65b3fa78ed428"
+    "pdf": "1f4b81c7a4d5174accd4f8338e20ed7528c87dcec09e8ff7030bc0fc316ec6ab"
   }
 }
