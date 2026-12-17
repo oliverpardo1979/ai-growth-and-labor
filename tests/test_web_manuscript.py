@@ -504,7 +504,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         source = "sections_rewrite/grant_recovery.tex"
         self.assertNotIn(source, self.meta["source_files"])
         self.assertIn(source, self.meta["supplement"]["source_files"])
-        self.assertIn('id="fig:rewrite-welfare-consumption"', self.content[welfare:sensitivity])
+        self.assertNotIn("fig:rewrite-welfare-consumption", self.content)
         self.assertIn('65.8', self.content[welfare:sensitivity])
         self.assertIn('id="fig:rewrite-welfare-grid"', self.content[welfare:sensitivity])
         self.assertIn('id="fig:rewrite-growth-sensitivity"', self.content[sensitivity:discussion])
@@ -559,9 +559,9 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertNotIn(f"{kind}:rewrite-relative-welfare", self.content)
         self.assertIn('href="#app:rewrite-competitive-proofs"', welfare)
         self.assertIn("35 parameter combinations", welfare)
-        timing = welfare.split("</table>", 1)[1].split('id="fig:rewrite-welfare-consumption"', 1)[0]
+        timing = welfare.split("</table>", 1)[1].split('href="#fig:rewrite-welfare-grid"', 1)[0]
         self.assertIn("65.8", timing)
-        self.assertIn("about year 49", timing)
+        self.assertIn("within the first year and remains below it for nearly five decades", timing)
         self.assertIn("increases with both research productivity and the elasticity of substitution", welfare)
         self.assertIn("dashed line", welfare)
         closing = welfare.rsplit("</figure>", 1)[1]
