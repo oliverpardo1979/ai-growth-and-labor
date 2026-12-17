@@ -85,49 +85,116 @@ rate $\delta\geq 0$, feasibility requires
  \sum_{j=1}^J K_j=K,\qquad \sum_{j=1}^J L_j=N,\qquad
  U=\sum_{j=1}^J U_j,\qquad C+\dot K+\delta K+U+M=Y.
 \]
-The monopolist charges a common price for AI services and chooses research
-expenditure as in Section~\ref{sec:rewrite-model}. Under competition,
-suppliers have free access to AI models and their improvements as in
-Section~\ref{sec:rewrite-competition}.
+% Previous assumptions and sufficient conditions for the two earlier bounds.
+% The monopolist charges a common price for AI services and chooses research
+% expenditure as in Section~\ref{sec:rewrite-model}. Under competition,
+% suppliers have free access to AI models and their improvements as in
+% Section~\ref{sec:rewrite-competition}.
+%
+% % Good $h$ is \emph{essential} if $F(\mathbf z)=0$ for every nonnegative
+% % input vector $\mathbf z$ with $z_h=0$. Labor is essential in $h$ if
+% % $T_h(K_h,0,X_h)=0$ for all $K_h,X_h\geq 0$.
+% The proof of Proposition~\ref{prop:rewrite-bounded-bottleneck} in Appendix~\ref{app:rewrite-labor-heterogeneity} applies to a broader class of technologies.
+% Under competition, and under monopoly with a finite upper bound on AI efficiency, the same bounds on $K/(AN)$, $Y/(AN)$, and long-run average growth in output per worker hold if, for some activity $h$,
+% \[
+%  T_h(K_h,0,X_h)=0,\qquad F(Y_1,\ldots,Y_{h-1},0,Y_{h+1},\ldots,Y_J)=0
+% \]
+% for all nonnegative values of the other arguments.
+%
+% % \subsubsection{Complementarity across intermediate goods}
+% \subsubsection{Substitution across and within activities}
+% \label{subsec:rewrite-complementary-goods}
+%
+% % For Proposition~\ref{prop:rewrite-complementary-goods}, let $\varepsilon$ denote the elasticity of substitution across goods and $\sigma_h$ the elasticity of substitution between labor and AI in activity $h$.
+% In Proposition~\ref{prop:rewrite-essential-good}, $\varepsilon$ is the elasticity of substitution across intermediate goods and $\sigma_h$ is the elasticity of substitution between labor and AI within activity $h$.
+% The two technologies are
+% \begin{align*}
+%  Y&=\left[\sum_{j=1}^J\lambda_j
+%  \left(\frac{Y_j}{\lambda_j}\right)^u\right]^{1/u},
+%  &u&=\frac{\varepsilon-1}{\varepsilon},\\
+%  Y_h&=K_h^\alpha
+%  \big[\omega_{Lh}(AL_h)^v+\omega_{Xh}X_h^v\big]^{(1-\alpha)/v},
+%  &v&=\frac{\sigma_h-1}{\sigma_h}.
+% \end{align*}
+% Here $0<\alpha<1$. The weights in each CES are fixed, positive, and
+% % sum to one. Dividing $Y_j$ by $\lambda_j$ normalizes units. At unit
+% % elasticity I take the Cobb--Douglas limit.
+% sum to one. Dividing $Y_j$ by $\lambda_j$ normalizes units. At unit
+% elasticity I take the Cobb--Douglas limit. With $0<\sigma_h\leq 1$, the composite of labor and AI tends to zero as $L_h\to0$ for fixed $X_h$. Likewise, when $0<\varepsilon\leq 1$, final output tends to zero as $Y_h\to0$ for fixed quantities of the other goods.
+%
+% Each term in the final CES is nonnegative. When $\varepsilon<1$, retaining only the term for good $h$ gives $Y_h/Y\geq\lambda_h^{1/(1-\varepsilon)}$ for positive output.
+% For fixed $\lambda_h\in(0,1)$, this lower bound approaches zero as $\varepsilon$ approaches one from below.
 
-% Good $h$ is \emph{essential} if $F(\mathbf z)=0$ for every nonnegative
-% input vector $\mathbf z$ with $z_h=0$. Labor is essential in $h$ if
-% $T_h(K_h,0,X_h)=0$ for all $K_h,X_h\geq 0$.
-The proof of Proposition~\ref{prop:rewrite-bounded-bottleneck} in Appendix~\ref{app:rewrite-labor-heterogeneity} applies to a broader class of technologies.
-Under competition, and under monopoly with a finite upper bound on AI efficiency, the same bounds on $K/(AN)$, $Y/(AN)$, and long-run average growth in output per worker hold if, for some activity $h$,
-\[
- T_h(K_h,0,X_h)=0,\qquad F(Y_1,\ldots,Y_{h-1},0,Y_{h+1},\ldots,Y_J)=0
-\]
-for all nonnegative values of the other arguments.
+The monopolist charges a common price $p_X$ to all firms. Write $H=AN$,
+$H_j=AL_j$ and $X=BU$. Let $\mathcal F(K,H,X)$ be the maximum of $F$ over
+feasible allocations of these inputs across activities.
+The developer faces inverse demand $\mathcal F_X$ after this allocation
+and maximizes $X\mathcal F_X-X/B$ globally at each date.
+The research problem, household problem, market clearing and transversality
+conditions are those of Section~\ref{sec:rewrite-model}, with this joint demand.
+In particular, the household owns the developer and
+$r=\alpha Y/K-\delta$ because each producer spends a fraction $\alpha$ of its revenue on capital.
 
-% \subsubsection{Complementarity across intermediate goods}
 \subsubsection{Substitution across and within activities}
 \label{subsec:rewrite-complementary-goods}
 
-% For Proposition~\ref{prop:rewrite-complementary-goods}, let $\varepsilon$ denote the elasticity of substitution across goods and $\sigma_h$ the elasticity of substitution between labor and AI in activity $h$.
-In Proposition~\ref{prop:rewrite-essential-good}, $\varepsilon$ is the elasticity of substitution across intermediate goods and $\sigma_h$ is the elasticity of substitution between labor and AI within activity $h$.
-The two technologies are
-\begin{align*}
- Y&=\left[\sum_{j=1}^J\lambda_j
- \left(\frac{Y_j}{\lambda_j}\right)^u\right]^{1/u},
- &u&=\frac{\varepsilon-1}{\varepsilon},\\
- Y_h&=K_h^\alpha
- \big[\omega_{Lh}(AL_h)^v+\omega_{Xh}X_h^v\big]^{(1-\alpha)/v},
- &v&=\frac{\sigma_h-1}{\sigma_h}.
-\end{align*}
-Here $0<\alpha<1$. The weights in each CES are fixed, positive, and
-% sum to one. Dividing $Y_j$ by $\lambda_j$ normalizes units. At unit
-% elasticity I take the Cobb--Douglas limit.
-sum to one. Dividing $Y_j$ by $\lambda_j$ normalizes units. At unit
-elasticity I take the Cobb--Douglas limit. With $0<\sigma_h\leq 1$, the composite of labor and AI tends to zero as $L_h\to0$ for fixed $X_h$. Likewise, when $0<\varepsilon\leq 1$, final output tends to zero as $Y_h\to0$ for fixed quantities of the other goods.
+I allow $\sigma_j>0$ and the CES weights to vary across activities.
+The weights are positive and satisfy $\omega_{Lj}+\omega_{Xj}=1$. As in Section~\ref{subsec:rewrite-labor-bottleneck},
+$\sigma_h<1$ for at least one activity and $\mathcal S=\{j:\sigma_j>1\}$ is nonempty.
+With $u=(\varepsilon-1)/\varepsilon$ and $v_j=(\sigma_j-1)/\sigma_j$,
+\[
+ Y=\left[\sum_j\lambda_j(Y_j/\lambda_j)^u\right]^{1/u},
+ \qquad Y_j=K_j^\alpha Z_j^{1-\alpha},\qquad
+ Z_j=\left[\omega_{Lj}H_j^{v_j}+\omega_{Xj}X_j^{v_j}\right]^{1/v_j}.
+\]
+I use the corresponding Cobb--Douglas limit at unit elasticity.
+When $\varepsilon<1$, retaining the term for good $h$ and raising it to
+the negative power $1/u$ gives $Y\leq\lambda_h^{-1/(1-\varepsilon)}Y_h$.
+This is the minimum input requirement discussed after Proposition~\ref{prop:rewrite-bounded-bottleneck}.
 
-Each term in the final CES is nonnegative. When $\varepsilon<1$, retaining only the term for good $h$ gives $Y_h/Y\geq\lambda_h^{1/(1-\varepsilon)}$ for positive output.
-For fixed $\lambda_h\in(0,1)$, this lower bound approaches zero as $\varepsilon$ approaches one from below.
+For $\varepsilon>1$, set $\theta=(1-\alpha)(\varepsilon-1)>0$.
+Maximizing the final CES over capital allocations gives
+\[
+ \mathcal F(K,H,X)=K^\alpha Z(H,X)^{1-\alpha},\qquad
+ Z(H,X)=\max_{\sum H_j=H,\ \sum X_j=X}
+ \left[\sum_j\lambda_j^{1/(1+\theta)}Z_j^{\theta/(1+\theta)}\right]^{(1+\theta)/\theta}.
+\]
+The optimal capital shares are proportional to the terms in this last sum.
+To compute the limiting return when $H/K\to0$, evaluate the technology
+at $H=0$. Only activities in $\mathcal S$ can produce. In each,
+$Z_j=b_j X_j$ with $b_j=\omega_{Xj}^{\sigma_j/(\sigma_j-1)}$.
+Maximizing over AI allocations gives $X_j/X$ proportional to
+$\lambda_j b_j^\theta$ on $\mathcal S$. Hence
+\[
+ Z(0,X)=b_\varepsilon X,\qquad
+ b_\varepsilon=\left(\sum_{j\in\mathcal S}\lambda_j b_j^\theta\right)^{1/\theta}.
+\]
+The proof in Appendix~\ref{proof:rewrite-essential-good} derives the limiting net return and the threshold in Proposition~\ref{prop:rewrite-complementary-goods}.
+\[
+ \mathcal R_J(B)=\alpha[(1-\alpha)^2B b_\varepsilon]^{(1-\alpha)/\alpha}-\delta,\qquad
+ \mathcal B_J(\varepsilon)=\frac{[(\rho+\delta+\gamma)/\alpha]^{\alpha/(1-\alpha)}}{(1-\alpha)^2 b_\varepsilon}.
+\]
+In Section~\ref{subsec:rewrite-labor-bottleneck},
+$b_\varepsilon=\omega_X^{\sigma/(\sigma-1)}(1-\lambda_h)^{1/\theta}$.
+This gives the threshold in the text. For fixed capital and AI services
+at $H=0$, the ratio of output to that obtained if all activities used
+the substituting technology is $(1-\lambda_h)^{1/(\varepsilon-1)}$.
+For $\overline B>\mathcal B(\sigma)$, solving
+$\overline B>\mathcal B_J(\varepsilon)$ for $\varepsilon$ gives the shaded region
+in Figure~\ref{fig:rewrite-intermediate-frontier},
+\[
+ \varepsilon>1+\frac{-\log(1-\lambda_h)}
+ {(1-\alpha)\log(\overline B/\mathcal B(\sigma))}.
+\]
+If $\overline B\leq\mathcal B(\sigma)$, no finite $\varepsilon>1$ satisfies the inequality.
+For Figure~\ref{fig:rewrite-intermediate-frontier}, I use the unrounded ratio $\overline B/\mathcal B(1.50)=1.10$.
 
 \subsubsection{Cobb--Douglas aggregation}
 \label{subsec:rewrite-essential-growth}
 
-For the example in Section~\ref{subsec:rewrite-labor-bottleneck}, I remove the upper bound on AI efficiency and set $\varepsilon=1$.
+% For the example in Section~\ref{subsec:rewrite-labor-bottleneck}, I remove the upper bound on AI efficiency and set $\varepsilon=1$.
+I now relax the finite upper bound in Proposition~\ref{prop:rewrite-bounded-bottleneck}.
+The following example shows that at $\varepsilon=1$ the long-run growth rate can then exceed $\gamma$.
 The final good is now produced according to
 \[
  Y=\prod_{j=1}^J\left(\frac{Y_j}{\lambda_j}\right)^{\lambda_j},
@@ -179,7 +246,8 @@ See Appendix~\ref{proof:rewrite-essential-growth}.
 % the other goods in ever larger proportions. Although good $h$ remains
 % essential and accounts for half of expenditure, its quantity per unit
 % of final output satisfies $Y_h/Y=1/(2p_h)\to0$.
-In Proposition~\ref{prop:rewrite-complementary-goods}, $\varepsilon<1$ bounds $Y_h/Y$ away from zero.
+% In Proposition~\ref{prop:rewrite-complementary-goods}, $\varepsilon<1$ bounds $Y_h/Y$ away from zero.
+With $\varepsilon<1$, the input requirement in Appendix~\ref{subsec:rewrite-complementary-goods} bounds $Y_h/Y$ away from zero.
 With Cobb--Douglas aggregation, $p_hY_h/Y=1/2$ in this example.
 Since $g_{p_h}>0$, the quantity of good $h$ per unit of final output satisfies $Y_h/Y=1/(2p_h)\to0$.
 

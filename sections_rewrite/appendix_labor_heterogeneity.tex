@@ -163,104 +163,420 @@ research-verification argument from the original model.
 \end{proof}
 
 % \paragraph{Essential intermediate goods.}
-\paragraph{Labor bottlenecks and aggregate growth.}
+% Previous proof of Proposition 6, including the uncapped feasibility bound.
+% \paragraph{Labor bottlenecks and aggregate growth.}
+% \begin{proof}[Proof of Proposition~\ref{prop:rewrite-essential-good}]
+% \phantomsection
+% \label{proof:rewrite-essential-good}
+% Let $H=AN$, $k=K/H$, $y=Y/H$, and $d=\delta+n+\gamma>0$. The resource
+% constraint gives
+% \[
+%  \dot k=y-dk-\frac{C+U+M}{H}\leq y-dk .
+% \]
+%
+% \emph{Part (i).}
+% When $Y<dK$, even investing all output would leave less capital per unit
+% of effective labor. It therefore suffices to bound $y$ at dates when
+% $Y\geq dK$. If $y\leq m$ at all such dates, then $\dot k<0$ whenever
+% $k>m/d$. It follows that
+% \[
+%  k_t\leq\max\{k_0,m/d\},\qquad y_t\leq\max\{m,dk_t\}.
+% \]
+%
+% Let $p_j$ be the price of intermediate good $j$ in units of the final
+% good and let $X=\sum_j X_j$. In equilibrium,
+% \[
+%  U\leq p_X X\leq\sum_{j=1}^J p_jY_j\leq Y .
+% \]
+% Under competition $p_X=1/B$, so $p_X X=U$. Under monopoly,
+% sales do not enter the law of motion of $B$. The developer can supply
+% zero services in
+% problem~\eqref{eq:rewrite-service-choice}, so its maximized operating
+% profit $p_X X-U$ is nonnegative before research expenditure. The other
+% inequalities follow because intermediate and final producers can shut down and face nonnegative
+% input prices.
+%
+% Under competition $B=B_0$ because suppliers cannot appropriate the
+% returns to research. Under monopoly with a finite frontier, the research
+% technology implies $B\leq\overline B$. Let $B^*$ denote $B_0$ in the
+% first case and $\overline B$ in the second. Then $X=BU\leq B^*Y$.
+% At any date with $Y>0$ and $Y\geq dK$, nonnegative input allocations give
+% \[
+%  \frac{K_j}{Y}\leq\frac{1}{d},\qquad
+%  \frac{AL_j}{Y}\leq\frac{1}{y},\qquad
+%  \frac{X_j}{Y}\leq B^* .
+% \]
+% Homogeneity and monotonicity of the production functions then give
+% \[
+%  1=F\!\left(\frac{Y_1}{Y},\ldots,\frac{Y_J}{Y}\right)
+%  \leq
+%  F\!\left(T_1(1/d,1/y,B^*),\ldots,T_J(1/d,1/y,B^*)\right).
+% \]
+% % As $y\to\infty$, the $h$th argument on the right tends to zero because
+% % labor is essential in $h$. The other arguments have finite limits.
+% % Continuity of $F$ and essentiality of good $h$ imply that the right-hand
+% % side tends to zero. Hence $y$ is bounded at these dates. The capital bound
+% % above then applies, and $Y_t/N_t=A_0e^{\gamma t}y_t$ gives the stated
+% % growth bound.
+% As $y\to\infty$, the $h$th argument on the right tends to $T_h(1/d,0,B^*)=0$.
+% All other arguments have finite limits. By continuity of $F$ and the restrictions in Appendix~\ref{app:rewrite-intermediate-goods}, the right-hand side therefore tends to zero.
+% Hence $y$ is bounded at these dates, which bounds $k$ and $y$ at all dates.
+%
+% \phantomsection
+% \label{proof:rewrite-complementary-goods}
+% \emph{Part (ii).}
+% Let $u=(\varepsilon-1)/\varepsilon<0$ and $v=(\sigma_h-1)/\sigma_h<0$ as in Appendix~\ref{subsec:rewrite-complementary-goods}.
+% For positive inputs, keeping only term $j$ in the CES sum and using
+% $u<0$ gives
+% \[
+%  Y\leq\left[\lambda_j(Y_j/\lambda_j)^u\right]^{1/u}
+%  =\lambda_j^{-1/(1-\varepsilon)}Y_j.
+% \]
+% Thus $Y_j\geq\lambda_j^{1/(1-\varepsilon)}Y$ for every $j$. In activity
+% $h$, keeping only the labor term and using $v<0$ gives
+% \[
+%  Y_h\leq\omega_{Lh}^{(1-\alpha)/v}K_h^\alpha(AL_h)^{1-\alpha}.
+% \]
+% Both inequalities extend to zero inputs by continuity. Since $K_h\leq K$
+% and $L_h\leq N$, they imply
+% \[
+%  y\leq D k^\alpha,\qquad
+%  D=\lambda_h^{-1/(1-\varepsilon)}\omega_{Lh}^{(1-\alpha)/v}.
+% \]
+% Feasibility gives $\dot k\leq D k^\alpha-dk$, so
+% $k_t\leq\max\{k_0,(D/d)^{1/(1-\alpha)}\}$. Thus $y_t$ is bounded
+% as well.
+%
+% Only the inequality for $j=h$ is needed for the growth bounds.
+% They therefore also hold if the other $J-1$ terms in the final CES
+% sum are replaced by $(1-\lambda_h)[Q_{-h}/(1-\lambda_h)]^u$,
+% where $Q_{-h}$ is any composite of the remaining goods, including
+% a sum of perfect substitutes.
+%
+% \emph{Growth rates.}
+% In both cases, $Y_t/N_t=A_0e^{\gamma t}y_t$ with $y_t$ bounded above.
+% For positive output,
+% \[
+%  \limsup_{t\to\infty}\frac{1}{t}
+%  \log\!\left(\frac{Y_t/N_t}{Y_0/N_0}\right)\leq\gamma.
+% \]
+% In equilibrium with mobile labor, all workers earn the same wage.
+% Since $wN\leq\sum_j p_jY_j\leq Y$, the same bound holds for the long-run average growth rate of a positive common wage.
+% \end{proof}
+
+\paragraph{Substitution across goods and long-run growth.}
 \begin{proof}[Proof of Proposition~\ref{prop:rewrite-essential-good}]
 \phantomsection
 \label{proof:rewrite-essential-good}
-Let $H=AN$, $k=K/H$, $y=Y/H$, and $d=\delta+n+\gamma>0$. The resource
-constraint gives
+I prove the result for the heterogeneous technologies in
+Appendix~\ref{subsec:rewrite-complementary-goods}.
+Write $H=AN$, $k=K/H$, $y=Y/H$, $c_H=C/H$ and $d=\delta+n+\gamma$.
+Since $Y/N=Ay$,
 \[
- \dot k=y-dk-\frac{C+U+M}{H}\leq y-dk .
+ G_T=\gamma+T^{-1}\log(y_T/y_0).
 \]
+The developer can always supply zero services. Operating profit is therefore nonnegative.
+Let $p_j$ denote the price of good $j$ in units of final output.
+Competitive production implies $U\leq p_X X\leq\sum_j p_jY_j=Y$, so $X\leq\overline B Y$.
 
-\emph{Part (i).}
-When $Y<dK$, even investing all output would leave less capital per unit
-of effective labor. It therefore suffices to bound $y$ at dates when
-$Y\geq dK$. If $y\leq m$ at all such dates, then $\dot k<0$ whenever
-$k>m/d$. It follows that
+\emph{1. The upper bound for $\varepsilon\leq1$.}
+Feasibility implies $\dot k\leq y-dk$.
+At dates with $y\geq dk$, the inputs of each activity per unit of final output satisfy
 \[
- k_t\leq\max\{k_0,m/d\},\qquad y_t\leq\max\{m,dk_t\}.
+ K_j/Y\leq 1/d,\qquad H_j/Y\leq 1/y,\qquad X_j/Y\leq\overline B .
 \]
+If $y$ were unbounded at these dates, take a sequence along which $y\to\infty$.
+By constant returns and continuity, $Y_h/Y\to0$ because $\sigma_h<1$.
+The other $Y_j/Y$ remain bounded. Since $\varepsilon\leq1$, aggregating the
+normalized outputs would yield zero in the limit, contradicting
+$F(Y_1/Y,\ldots,Y_J/Y)=1$. Thus there is a finite $m$ such that
+$y\leq m$ whenever $y\geq dk$. If $k>m/d$, then $\dot k<0$. Consequently
+\[
+ k_t\leq \max\{k_0,m/d\},\qquad y_t\leq\max\{m,dk_t\}.
+\]
+This proves $\limsup_{T\to\infty}G_T\leq\gamma$. The same upper bound holds for
+any $\varepsilon$ if no activity has $\sigma_j>1$, since all normalized outputs
+would then vanish. Step 3 establishes equality at $\varepsilon=1$ when
+$\mathcal S$ is nonempty.
 
-Let $p_j$ be the price of intermediate good $j$ in units of the final
-good and let $X=\sum_j X_j$. In equilibrium,
+\emph{2. Bounds on consumption and capital.}
+Let $D_t=\exp(-\int_0^t r_s\dd s)$. By the Euler equation,
+$D_s C_s/(D_t C_t)=e^{(n-\rho)(s-t)}$. Integrate the household budget
+using $\lim_{s\to\infty}D_s K_s=0$ to obtain
 \[
- U\leq p_X X\leq\sum_{j=1}^J p_jY_j\leq Y .
+ \frac{C_t}{\rho-n}
+ =K_t+\int_t^\infty\frac{D_s}{D_t}(w_sN_s+\Pi_s)\dd s\geq K_t.
 \]
-Under competition $p_X=1/B$, so $p_X X=U$. Under monopoly,
-sales do not enter the law of motion of $B$. The developer can supply
-zero services in
-problem~\eqref{eq:rewrite-service-choice}, so its maximized operating
-profit $p_X X-U$ is nonnegative before research expenditure. The other
-inequalities follow because intermediate and final producers can shut down and face nonnegative
-input prices.
+Wages are nonnegative and the developer can always forgo further research
+and earn nonnegative operating profits. Optimality therefore makes the
+continuation value of net profits nonnegative, even when current profits are negative.
 
-Under competition $B=B_0$ because suppliers cannot appropriate the
-returns to research. Under monopoly with a finite frontier, the research
-technology implies $B\leq\overline B$. Let $B^*$ denote $B_0$ in the
-first case and $\overline B$ in the second. Then $X=BU\leq B^*Y$.
-At any date with $Y>0$ and $Y\geq dK$, nonnegative input allocations give
+For a finite $a>0$, homogeneity and continuity imply
+$\mathcal F(K,H,X)\leq K^\alpha[a(H+X)]^{1-\alpha}$.
+Thus $y\leq k^\alpha[a(1+\overline B y)]^{1-\alpha}$.
+For $y\geq1$ this bounds $y/k$ above, while for $y<1$ it bounds $y$
+by a constant times $k^\alpha$. Hence $y\to0$ uniformly as $k\to0$
+and $y\leq L(1+k)$ for some finite $L$.
+Since $\dot K\leq L(K+H)-C$, nonnegativity of capital and
+$C_{t+s}\geq C_t e^{(n-\rho-\delta)s}$ imply
 \[
- \frac{K_j}{Y}\leq\frac{1}{d},\qquad
- \frac{AL_j}{Y}\leq\frac{1}{y},\qquad
- \frac{X_j}{Y}\leq B^* .
+ c_{H,t}\int_0^1 e^{(n-\rho-\delta-L)s}\dd s
+ \leq k_t+L\int_0^1 e^{(n+\gamma-L)s}\dd s.
 \]
-Homogeneity and monotonicity of the production functions then give
+It follows that $(\rho-n)k\leq c_H\leq L'(1+k)$ for some $L'>0$.
+
+Whenever $r>\rho+\gamma$ for all sufficiently small $k$, both $c_H$
+and $k$ are bounded away from zero. Indeed, small $c_H$ implies small $k$
+and hence $\dot c_H/c_H=r-\rho-\gamma>0$.
+Given this positive lower bound on $c_H$, sufficiently small $k$ would imply
+$\dot k\leq y-c_H$ bounded above by a negative constant until capital hit zero.
+For $\varepsilon>1$, allocating all capital and labor to a single activity
+in $\mathcal S$ gives $y\geq a_L k^\alpha$ for some $a_L>0$, even without AI.
+Thus $r=\alpha y/k-\delta$ diverges as $k\to0$ and $y$ is bounded away from zero.
+
+\emph{3. The Cobb--Douglas boundary.}
+At $\varepsilon=1$, evaluate the developer's profit from supplying $X=K$
+as $k\to0$. Assigning fixed positive fractions of each input to every activity
+gives $Y/K\to\infty$. Indeed, $Z_j/K$ diverges in each activity in $\mathcal S$
+and stays bounded away from zero in the others. Optimal allocation yields
+at least this much output.
+At positive input prices, the final producer buys every good and all firms use both labor and AI. Thus
 \[
- 1=F\!\left(\frac{Y_1}{Y},\ldots,\frac{Y_J}{Y}\right)
- \leq
- F\!\left(T_1(1/d,1/y,B^*),\ldots,T_J(1/d,1/y,B^*)\right).
+ X_j/H_j=\left[\frac{\omega_{Xj}}{\omega_{Lj}}\frac{w}{A p_X}\right]^{\sigma_j}.
 \]
-% As $y\to\infty$, the $h$th argument on the right tends to zero because
-% labor is essential in $h$. The other arguments have finite limits.
-% Continuity of $F$ and essentiality of good $h$ imply that the right-hand
-% side tends to zero. Hence $y$ is bounded at these dates. The capital bound
-% above then applies, and $Y_t/N_t=A_0e^{\gamma t}y_t$ gives the stated
-% growth bound.
-As $y\to\infty$, the $h$th argument on the right tends to $T_h(1/d,0,B^*)=0$.
-All other arguments have finite limits. By continuity of $F$ and the restrictions in Appendix~\ref{app:rewrite-intermediate-goods}, the right-hand side therefore tends to zero.
-Hence $y$ is bounded at these dates, which bounds $k$ and $y$ at all dates.
+Since $X/H=k\to0$, the common price ratio must tend to zero. Thus $X_h/H_h\to0$
+and the AI share of the cost of $Z_h$ tends to one because $\sigma_h<1$.
+The final producer spends $\lambda_h Y$ on good $h$.
+Consequently $p_X X_h/Y\to(1-\alpha)\lambda_h>0$.
+At this trial supply, revenue per unit of capital diverges and cost per unit
+of capital is $1/B\leq 1/B_0$.
+Maximized operating profit per unit of capital therefore diverges as well.
+Since profit cannot exceed output, $r\to\infty$ at small $k$.
+
+Steps 1 and 2 now confine $k$ to a compact positive interval.
+On this interval a sufficiently small fixed $x=X/K>0$ yields uniformly
+positive operating profit per unit of capital. Indeed $Y/K$ is bounded below
+by a positive constant times $x^{1-\alpha}$ by the same fixed allocation,
+$p_X X_h/Y$ stays positive and bounded away from zero as $x\to0$, and
+cost per unit of capital is at most $x/B_0$. Thus equilibrium $y$ is
+bounded away from zero, proving $G_T\to\gamma$.
 
 \phantomsection
 \label{proof:rewrite-complementary-goods}
-\emph{Part (ii).}
-Let $u=(\varepsilon-1)/\varepsilon<0$ and $v=(\sigma_h-1)/\sigma_h<0$ as in Appendix~\ref{subsec:rewrite-complementary-goods}.
-For positive inputs, keeping only term $j$ in the CES sum and using
-$u<0$ gives
+\emph{4. The limiting return for $\varepsilon>1$.}
+Use the optimized composite $Z(H,X)$ and $b_\varepsilon$ from
+Appendix~\ref{subsec:rewrite-complementary-goods}.
+For fixed $x=X/K>0$, $\mathcal F(1,1/k,x)\to(b_\varepsilon x)^{1-\alpha}$
+as $k\to\infty$. This convergence is uniform on compact positive intervals of $x$
+by continuity. Concavity in $x$ bounds the marginal product between neighboring
+secant slopes. Since the limit is continuously differentiable, the marginal
+products converge uniformly there as well.
+Thus the developer's operating profit per unit of capital converges to
 \[
- Y\leq\left[\lambda_j(Y_j/\lambda_j)^u\right]^{1/u}
- =\lambda_j^{-1/(1-\varepsilon)}Y_j.
+ (1-\alpha)(b_\varepsilon x)^{1-\alpha}-x/B.
 \]
-Thus $Y_j\geq\lambda_j^{1/(1-\varepsilon)}Y$ for every $j$. In activity
-$h$, keeping only the labor term and using $v<0$ gives
+For large $k$ all global maximizers lie in a common compact positive interval
+uniformly in $B\in[B_0,\overline B]$. A sufficiently small fixed $x>0$ gives
+strictly positive limiting profit even at $B_0$, whereas profit per unit of
+capital is at most $[a(1/k+x)]^{1-\alpha}-x/\overline B$.
+This rules out both $x\to0$ and $x\to\infty$. The limiting objective has a
+unique maximizer. Therefore, uniformly in $B$ and across all global choices,
 \[
- Y_h\leq\omega_{Lh}^{(1-\alpha)/v}K_h^\alpha(AL_h)^{1-\alpha}.
+ x-x_*(B)\to0,\quad
+ x_*(B)=[(1-\alpha)^2 B b_\varepsilon^{1-\alpha}]^{1/\alpha},
+ \quad r-\mathcal R_J(B)\to0.
 \]
-Both inequalities extend to zero inputs by continuity. Since $K_h\leq K$
-and $L_h\leq N$, they imply
-\[
- y\leq D k^\alpha,\qquad
- D=\lambda_h^{-1/(1-\varepsilon)}\omega_{Lh}^{(1-\alpha)/v}.
-\]
-Feasibility gives $\dot k\leq D k^\alpha-dk$, so
-$k_t\leq\max\{k_0,(D/d)^{1/(1-\alpha)}\}$. Thus $y_t$ is bounded
-as well.
+Here $\mathcal R_J(B)=\alpha[b_\varepsilon x_*(B)]^{1-\alpha}-\delta$,
+so $\mathcal R_J(\mathcal B_J(\varepsilon))=\rho+\gamma$.
 
-Only the inequality for $j=h$ is needed for the growth bounds.
-They therefore also hold if the other $J-1$ terms in the final CES
-sum are replaced by $(1-\lambda_h)[Q_{-h}/(1-\lambda_h)]^u$,
-where $Q_{-h}$ is any composite of the remaining goods, including
-a sum of perfect substitutes.
+\emph{5. Equilibrium growth rates.}
+Monotonicity gives $B_t\to B_\infty\leq\overline B$.
+Suppose first that $\mathcal R_J(B_\infty)\leq\rho+\gamma$.
+For every $\xi>0$, Steps 2 and 4 imply $\dot c_H/c_H\leq\xi$ at all sufficiently
+late dates when $c_H$ exceeds a sufficiently high level. Indeed, large
+$c_H$ requires large $k$. Integrating from the last crossing of this level,
+or from the initial date of the bound if there is no crossing, gives
+$\limsup_{T\to\infty}T^{-1}\log c_{H,T}\leq\xi$.
+Since $\xi$ is arbitrary, $k\leq c_H/(\rho-n)$ and $y\leq L(1+k)$,
+while $y$ is bounded away from zero, $G_T\to\gamma$.
+This argument covers $\overline B=\mathcal B_J(\varepsilon)$.
 
-\emph{Growth rates.}
-In both cases, $Y_t/N_t=A_0e^{\gamma t}y_t$ with $y_t$ bounded above.
-For positive output,
+If $\mathcal R_J(B_\infty)>\rho+\gamma$, the same argument gives
+$\dot c_H/c_H\geq\xi$ for some $\xi>0$ at late dates whenever $c_H$ is
+sufficiently large. Either $c_H$ stays bounded and $G_T\to\gamma$, or
+$c_H$ eventually crosses that level and grows without bound.
+In the second case $k\to\infty$, $c_H/k$ stays between positive constants
+and $y/k\to[\mathcal R_J(B_\infty)+\delta]/\alpha>0$.
+The Euler equation then gives $G_T\to\mathcal R_J(B_\infty)-\rho$.
+
+On this latter path $B_\infty=\overline B$. To see why, put
+$f(b)=b^\eta(1-b/\overline B)$ and
+$\mathcal T(B)=\int_{B_0}^B \dd b/f(b)$, so $\dot{\mathcal T}=\chi M^\eta$.
+If $B_\infty<\overline B$, $\int_0^\infty M^\eta\dd t$ is finite.
+Consider adding one unit of research compute per unit of time on $[T,T+1]$
+and keeping sales unchanged. The gain in $\mathcal T$ from $T+1$ onward
+is at least $\chi(1-\int_T^{T+1}M^\eta\dd t)$, which is bounded away from zero
+for large $T$. Hence the saving in compute per unit sold on $[T+1,T+2]$
+is bounded away from zero. As $X/K\to x_*(B_\infty)>0$, $K\to\infty$
+and interest rates are bounded, the discounted savings over this interval
+alone eventually exceed the cost of the deviation. This contradicts
+optimality at the given paths of capital, labor and interest rates.
+Consequently the only possible rate above $\gamma$ is
 \[
- \limsup_{t\to\infty}\frac{1}{t}
- \log\!\left(\frac{Y_t/N_t}{Y_0/N_0}\right)\leq\gamma.
+ \mathcal R_J(\overline B)-\rho
+ =\gamma+(\rho+\delta+\gamma)
+ \left[\left(\frac{\overline B}{\mathcal B_J(\varepsilon)}\right)^{(1-\alpha)/\alpha}-1\right].
 \]
-In equilibrium with mobile labor, all workers earn the same wage.
-Since $wN\leq\sum_j p_jY_j\leq Y$, the same bound holds for the long-run average growth rate of a positive common wage.
+
+\emph{6. Smoothness of joint demand near the limiting allocation.}
+I next establish existence when $\overline B>\mathcal B_J(\varepsilon)$.
+Let $z=p_X/(w/A)$ and measure costs in units of the AI service price.
+Denote the unit cost of $Z_j$ at factor prices $(1/z,1)$ by $a_j(z)$.
+Minimizing costs within and across activities gives the reciprocal unit cost
+$P(z)$ of $Z$,
+\begin{align*}
+ P(z)&=\left[\sum_j\lambda_j a_j(z)^{-\theta}\right]^{1/\theta},\\
+ a_j(z)^{-\theta}
+ &=\begin{cases}
+ [\omega_{Xj}^{\sigma_j}+\omega_{Lj}^{\sigma_j}z^{\sigma_j-1}]^{\theta/(\sigma_j-1)}
+ &\text{if }\sigma_j\ne1,\\
+ (\omega_{Lj}^{\omega_{Lj}}\omega_{Xj}^{\omega_{Xj}}z^{\omega_{Lj}})^\theta
+ &\text{if }\sigma_j=1.
+ \end{cases}
+\end{align*}
+The labor share of the cost of $Z$ is $\ell=zP'(z)/P(z)$, so
+\[
+ \frac H X=\frac{z\ell}{1-\ell},\qquad
+ y_K\equiv\frac YK=\left[\frac{xP(z)}{1-\ell}\right]^{1-\alpha},
+ \qquad \frac{p_X X}{K}=(1-\alpha)(1-\ell)y_K .
+\]
+At finite $\varepsilon>1$ every good has positive demand at finite positive prices, so the sectoral input ratios in Step 3 apply.
+As $H/X\to0$, these ratios imply $z\to0$.
+In $P^\theta$ the terms for $j\in\mathcal S$ approach positive constants
+with positive leading corrections of order $z^{\sigma_j-1}$.
+For $\sigma_j<1$ the leading terms are proportional to $z^\theta$.
+Put
+\[
+ \nu=\min\big(\{\theta\}\cup\{\sigma_j-1:j\in\mathcal S\}
+             \cup\{\theta\omega_{Lj}:\sigma_j=1\}\big)>0 .
+\]
+Thus $P=b_\varepsilon+a_1z^\nu+o(z^\nu)$ and
+$\ell=a_2z^\nu+o(z^\nu)$ with $a_1>0$ and $a_2=\nu a_1/b_\varepsilon>0$.
+These expansions remain valid under repeated logarithmic differentiation
+with the coefficients differentiated accordingly. After factoring out the
+leading powers, the expressions above are analytic functions of finitely many
+positive powers of $z$, with remainders of strictly higher order.
+
+Set $\varphi=\nu/(1+\nu)$ and $s=(H/K)^\varphi$. Then
+\[
+ s=x^\varphi[z\ell/(1-\ell)]^\varphi
+   =(xa_2)^\varphi z^\nu(1+o(1)).
+\]
+As a function of $z^\nu$ the right side has a continuous strictly positive
+derivative at zero for $x>0$. Inverting gives a $C^1$ extension of $y_K$ and
+revenue per unit of capital in $(s,x)$ to $s=0$. The same holds for the
+$x$ derivative of revenue. Indeed, at fixed $s$, differentiation with respect
+to $\log x$ acts on functions of $z$ as
+\[
+ -\frac{1}{1+z\ell'/[\ell(1-\ell)]}\,z\frac{\mathrm d}{\mathrm dz},
+\]
+where the denominator tends to $1+\nu$. Applying this operator to the
+expansions preserves their regularity in $z^\nu$.
+The limiting profit has a strictly negative second derivative at $x_*(\overline B)$.
+The implicit function theorem and the localization of all global maximizers
+in Step 4 give a unique global optimum $x(s,B)$, continuously differentiable
+for small $s$ and $B$ close to $\overline B$. For the local analysis, extend
+one-sided $C^1$ functions across $s=0$ by reflection about their boundary values.
+
+\emph{7. Local existence above the threshold.}
+Let $Q=q f(B)$ be the shadow price of $\mathcal T$ from Step 5.
+Use the three state coordinates $(s,\tau,d_B)$ and jump variables $(c,Q)$ with
+$\tau=1/K$, $d_B=(\overline B-B)K$ and $c=C/K$. Thus
+\[
+ B=\overline B-d_B\tau,\qquad
+ M=(\chi\eta Q)^{1/(1-\eta)},\qquad a_B=\chi B^\eta M^\eta/\overline B.
+\]
+With $x=x(s,B)$, $r=\alpha y_K-\delta$ and
+$g_K=y_K-c-x/B-\delta-\tau M$, the normalized system is
+\begin{align*}
+ \dot s&=\varphi s(n+\gamma-g_K), & \dot\tau&=-g_K\tau,\\
+ \dot c&=c(n+r-\rho-g_K), & \dot d_B&=d_B(g_K-a_B),\\
+ \dot Q&=rQ-xd_B B^{\eta-2}/\overline B .
+\end{align*}
+The last equation follows from the envelope condition $\pi_B=X/B^2$
+and $\dot Q=rQ-\pi_B f(B)$.
+Set $r_*=\mathcal R_J(\overline B)$, $g_*=n+r_*-\rho>n+\gamma$
+and $y_*=(r_*+\delta)/\alpha$.
+At $s=\tau=0$, the stationary values are $x=x_*(\overline B)$ and
+\begin{align*}
+ c_*&=\alpha(1-\alpha)y_*+\rho-n,&
+ M_*&=(g_*\overline B^{1-\eta}/\chi)^{1/\eta},\\
+ Q_*&=M_*^{1-\eta}/(\chi\eta),&
+ d_*&=r_*Q_*\overline B^{3-\eta}/x_*(\overline B).
+\end{align*}
+In the order $(s,\tau),c,(\log d_B,\log Q)$, the linearization is block
+triangular. The first three eigenvalues are $\varphi(n+\gamma-g_*)<0$,
+$-g_*<0$ and $c_*>0$. The last block is
+\[
+ \begin{pmatrix}
+ 0&-g_*\eta/(1-\eta)\\
+ -r_*&r_*
+ \end{pmatrix}.
+\]
+Its determinant is negative, so the stable subspace has dimension three.
+A stable vector with zero $(s,\tau,d_B)$ components must have zero $c$
+component because the linearized $s,\tau$ paths stay zero and $c_*>0$.
+The stable eigenvector of the last block has a nonzero $d_B$ component,
+so the $Q$ component must vanish as well.
+The stable subspace therefore projects invertibly onto the three state coordinates.
+
+As in the proof of Proposition~\ref{prop:rewrite-equilibrium-regimes},
+the stable manifold theorem and the inverse function theorem yield a local
+graph for $(c,Q)$ over the states.
+Positive $s_0,\tau_0$ close to zero and $d_{B,0}$ close to $d_*$ correspond
+to a nonempty open set of original stocks. In particular,
+$K_0=1/\tau_0$, $A_0N_0=K_0s_0^{1/\varphi}$ and $B_0=\overline B-d_{B,0}\tau_0$.
+For these paths $s,\tau,d_B$ stay positive at finite dates and $c,Q,B$ remain
+positive by proximity to the stationary point. As $y_K\to y_*>0$ and
+$g_K\to g_*$, we have $G_T\to g_*-n=r_*-\rho>\gamma$.
+
+\emph{8. Global optimality and transversality.}
+Fix the candidate paths of capital, effective labor and interest rates.
+Shrink the initial neighborhood so Step 6 applies at every date and for
+every alternative efficiency $b\in[B_0,\overline B)$.
+This is possible because $s$ stays small and $B_0$ can be made arbitrarily
+close to $\overline B$. The elasticity $E_t(b)=\partial\log X_t^*(b)/\partial\log b$
+is uniformly bounded since $X_t^*(b)=K_t x(s_t,b)$ with $x$ continuously
+differentiable and bounded away from zero.
+The transformed marginal operating profit satisfies
+\[
+ \frac{\partial\pi_t}{\partial\mathcal T}=X_t^*(b)b^{\eta-2}(1-b/\overline B),
+ \qquad
+ \frac{\partial\log(\partial\pi_t/\partial\mathcal T)}{\partial\log b}
+ =E_t(b)+\eta-2-\frac{b}{\overline B-b}<0.
+\]
+The last inequality holds uniformly for $B_0$ sufficiently close to $\overline B$.
+Thus $\pi_t$ is concave in $\mathcal T$. At the candidate shadow price,
+$\pi_t(\mathcal T)-M+Q_t\chi M^\eta$ is jointly concave and the candidate
+maximizes it over $M\geq0$.
+
+For any alternative $(\widetilde{\mathcal T},\widetilde M)$, concavity and
+the costate equation bound the discounted gain through date $T$ by
+\[
+ -\int_0^T\frac{\mathrm d}{\mathrm dt}
+   \left[D_t Q_t(\widetilde{\mathcal T}_t-\mathcal T_t)\right]\dd t
+ \leq D_T Q_T\mathcal T_T\longrightarrow0 .
+\]
+Indeed $r_*>0$, $Q$ and $M$ are bounded, $\mathcal T_T=O(1+T)$ and
+$\widetilde{\mathcal T}_T\geq0$. Operating profits are uniformly $O(K_t)$
+and $D_tK_t$ decays exponentially since $g_*-r_*=n-\rho<0$.
+An alternative with infinite discounted research expenditure cannot improve
+the payoff. Developer transversality follows from $q=Q/f(B)=O(K)$.
+Household transversality follows from $c\to c_*>0$ and $\rho>n$.
+Log consumption per person grows at most linearly, and the household
+optimality argument in the proof of Proposition~\ref{prop:rewrite-equilibrium-regimes}
+applies. Competitive input allocation, the global monopoly optimum in Step 6
+and the resource constraint complete the equilibrium.
 \end{proof}
 
 % \paragraph{Cobb--Douglas aggregation with an essential intermediate good.}

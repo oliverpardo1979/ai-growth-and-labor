@@ -607,22 +607,28 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(f'id="{key}"', wages)
         self.assertIn('href="#sec:rewrite-labor-heterogeneity"', wages)
         self.assertIn('href="#app:rewrite-labor-heterogeneity"', wages)
-        for anchor in ("sec:rewrite-uncapped", "app:rewrite-intermediate-goods",
-                       "subsec:rewrite-complementary-goods", "subsec:rewrite-essential-growth"):
+        for anchor in ("app:rewrite-intermediate-goods", "subsec:rewrite-complementary-goods",
+                       "subsec:rewrite-essential-growth", "eq:rewrite-critical-frontier",
+                       "proof:rewrite-essential-good", "fig:rewrite-intermediate-frontier"):
             self.assertIn(f'href="#{anchor}"', goods)
         for key in ("prop:rewrite-essential-good", "prop:rewrite-bounded-bottleneck",
-                    "prop:rewrite-complementary-goods"):
+                    "prop:rewrite-complementary-goods", "fig:rewrite-intermediate-frontier"):
             self.assertIn(f'id="{key}"', goods)
         self.assertEqual(goods.count('class="theorem proposition"'), 1)
         cases = goods.split('class="theorem proposition"', 1)[1].split("</ol>", 1)[0]
         self.assertEqual(cases.count("<li>"), 2)
         for key, part in (("bounded-bottleneck", "i"), ("complementary-goods", "ii")):
             self.assertIn(f'href="#prop:rewrite-{key}">6({part})</a>', self.content)
-        for item in ("1.43", "1.14", "0.29", "Labor bottlenecks and aggregate growth",
-                     r"\varepsilon\leq1", r"\sigma_h\leq1", "every competitive equilibrium",
-                     "both elasticities are strictly below one", "every feasible path",
-                     r"\lambda_h^{1/(1-\varepsilon)}"):
+        for item in ("Substitution across goods and long-run growth", r"\sigma_h<1<\sigma",
+                     r"\limsup_{T\to\infty}G_T", r"\varepsilon\leq1", r"\varepsilon>1",
+                     r"\overline B\leq\mathcal B_J(\varepsilon)",
+                     r"\overline B>\mathcal B_J(\varepsilon)", "nonempty open set",
+                     r"(1-\lambda_h)^{1/[(1-\alpha)(\varepsilon-1)]}", "11.85"):
             self.assertIn(item, html.unescape(goods))
+        self.assertNotIn("every feasible path", goods)
+        frontier = next(f for f in self.meta["figures"] if f["id"] == "fig:rewrite-intermediate-frontier")
+        self.assertEqual(str(frontier["number"]), "9")
+        self.assertEqual(frontier["kind"], "tikz-pdf-crop")
         self.assertNotIn("tab:rewrite-essential-bottleneck", self.content)
         self.assertNotIn("Table 4:", discussion)
         scope = discussion + self.content.split('id="app:rewrite-labor-heterogeneity"', 1)[1].split(

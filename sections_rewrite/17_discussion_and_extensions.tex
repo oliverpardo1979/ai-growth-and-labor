@@ -347,97 +347,180 @@ These long-run comparisons leave open whether wages rise or fall in the short ru
 % In the Cobb--Douglas example, it attracts almost the entire workforce.
 % In both equilibria, output per worker and wages grow permanently faster than $\gamma$.
 
+% Previous Section 6.3. The finite-cap equilibrium result and the uncapped feasibility result.
+% \subsection{When does labor become a bottleneck for growth?}
+% \label{subsec:rewrite-labor-bottleneck}
+%
+% Suppose firms can readily substitute AI for labor in all but one activity.
+% Can that one activity limit long-run average growth in output per worker to $\gamma$?
+% In Section~\ref{subsec:rewrite-labor-reallocation}, both activities produce the same good, so the economy can grow even if only $S$ expands.
+% When activities produce different goods, the answer also depends on how readily firms can substitute one good for another \citep{aghionjonesjones2019,jonestonetti2026}.
+%
+% Let $Y_j$ denote the output of good $j$ in an economy with a fixed, finite number $J\geq2$ of intermediate goods.
+% The elasticity of substitution across goods is $\varepsilon>0$.
+% For $\varepsilon\ne1$, competitive firms produce the final good according to
+% \[
+%  Y=\left[\sum_{j=1}^J\lambda_j
+%  \left(\frac{Y_j}{\lambda_j}\right)^{(\varepsilon-1)/\varepsilon}\right]^{\varepsilon/(\varepsilon-1)},
+%  \qquad \lambda_j>0,\quad \sum_{j=1}^J\lambda_j=1.
+% \]
+% In one activity $h\in\{1,\ldots,J\}$, firms use the technology in equations~\eqref{eq:rewrite-output} and~\eqref{eq:rewrite-ces}, with elasticity of substitution $\sigma_h>0$ between labor and AI.
+% At unit elasticity I use the Cobb--Douglas limit of the corresponding CES function.
+% All production functions are time invariant, continuous, nondecreasing, and homogeneous of degree one.
+% Appendix~\ref{app:rewrite-intermediate-goods} gives the resource constraints.
+%
+% \Needspace{15\baselineskip}
+% \begin{proposition}[Labor bottlenecks and aggregate growth]
+% \label{prop:rewrite-essential-good}
+% Suppose $\varepsilon\leq1$ and $\sigma_h\leq1$.
+% \begin{enumerate}[label=(\roman*),ref=\theproposition(\roman*),leftmargin=*,itemsep=0.5em]
+%  \item \label{prop:rewrite-bounded-bottleneck}
+%  In every competitive equilibrium and in every monopoly equilibrium with a finite upper bound on AI efficiency, long-run average growth in output per worker is at most $\gamma$.
+%
+%  \item \label{prop:rewrite-complementary-goods}
+%  If both elasticities are strictly below one, this growth bound holds along every feasible path, even if AI efficiency can increase without limit.
+% \end{enumerate}
+% In both cases, capital and output per unit of effective labor, $K/(AN)$ and $Y/(AN)$, are bounded.
+% In equilibrium with mobile labor, long-run average growth in the common wage is also at most $\gamma$.
+% \end{proposition}
+% \begin{proof}
+% See Appendix~\ref{proof:rewrite-essential-good}.
+% \end{proof}
+%
+% Why does part~(i) allow either elasticity to equal one?
+% Under competition, suppliers undertake no research, so AI efficiency remains at $B_0$.
+% Under monopoly, it can rise up to $\overline B$.
+% In either case, the quantity of AI services per unit of final output is bounded because expenditure on inference compute cannot exceed output in equilibrium.
+% Whenever capital per unit of effective labor is rising, output must also cover $(\delta+n+\gamma)K$, which limits capital per unit of output.
+%
+% With these limits on capital and AI services, could firms produce one unit of final output with arbitrarily little effective labor?
+% If $\sigma_h\leq1$, production of good $h$ would approach zero, while production of every other good would remain bounded.
+% If $\varepsilon\leq1$, final output would then approach zero as well.
+% Hence, once output per unit of effective labor is sufficiently high, capital per unit of effective labor must fall.
+%
+% In part~(ii), the two production technologies alone limit growth.
+% In the single-activity economy, complementarity between labor and AI suffices (Appendix~\ref{sec:rewrite-uncapped}).
+% With several activities, complementarity also matters across goods.
+% When $\varepsilon<1$, each unit of final output requires at least $\lambda_h^{1/(1-\varepsilon)}$ units of good $h$ (Appendix~\ref{subsec:rewrite-complementary-goods}).
+% For example, if $\varepsilon=\lambda_h=1/2$, firms need at least a quarter of a unit of $h$, however abundant the other goods become.
+% When $\sigma_h<1$, additional AI services can raise production of $h$ only up to a finite level for given capital and labor.
+% More capital raises this ceiling, but less than proportionally.
+% These two restrictions limit aggregate growth even if AI can replace labor in all $J-1$ other activities.
+%
+% What changes at $\varepsilon=1$?
+% With Cobb--Douglas aggregation, the final producer can use progressively less of good $h$ per unit of final output as the supply of the other goods expands.
+% If AI efficiency is bounded, part~(i) still applies.
+% Without that bound, wages and output per worker can both grow permanently faster than $\gamma$.
+%
+% \Needspace{11\baselineskip}
+% Consider the example in Appendix~\ref{subsec:rewrite-essential-growth}.
+% The final producer spends half its revenue on good $h$.
+% Labor and AI have equal CES weights in each activity.
+% They are complements in $h$ ($\sigma_h=1/2$) and substitutes in every other activity ($\sigma_j=3/2$ for $j\ne h$).
+% Capital and labor move freely across activities.
+% A monopolist supplies AI services, and AI efficiency has no upper bound.
+% For $0<\eta<1/2$ and suitable initial stocks, I construct an equilibrium in which
+% \[
+%  g_{Y/N}=g_w=\gamma+\frac{\eta}{1-2\eta}(n+\gamma)>\gamma,\qquad
+%  \frac{wN}{Y}=\frac{1-\alpha}{2},\qquad \frac{L_h}{N}\to1.
+% \]
+%
+% Why do almost all workers end up in the activity where AI complements labor?
+% As AI services become cheaper relative to effective labor, producers of good $h$ spend a rising share of their revenue on wages.
+% In the other activities this share falls toward zero.
+% Producers of good $h$ continue to receive half of final expenditure and eventually pay almost the entire wage bill.
+% At a common wage, their share of employment also tends to one.
+%
+% The relative price $p_h$ of good $h$ rises without bound, so $Y_h/Y=1/(2p_h)$ tends to zero.
+% Does the wage still buy more of this good?
+% Since all activities have the same capital share, producers of $h$ employ half the capital stock.
+% Capital deepening allows output per worker in $h$ to grow faster than $\gamma$ even as its employment share approaches one.
+% Using $\alpha=0.33$, $\eta=0.20$, $n=0.003$, and $\gamma=0.01$ from Table~\ref{tab:rewrite-rsi-parameters}, I obtain long-run wage growth of $1.43\%$ per year in units of the final good.
+% The relative price of $h$ rises by $0.29\%$ per year.
+% The wage in units of good $h$ therefore grows by $1.14\%$ per year.
+%
+% With mobile labor in Section~\ref{subsec:rewrite-labor-reallocation}, the activity where AI complements labor eventually shuts down.
+% In the Cobb--Douglas example, it attracts almost the entire workforce.
+% In both equilibria, output per worker and wages grow permanently faster than $\gamma$.
+
 \subsection{When does labor become a bottleneck for growth?}
 \label{subsec:rewrite-labor-bottleneck}
 
-Suppose firms can readily substitute AI for labor in all but one activity.
-Can that one activity limit long-run average growth in output per worker to $\gamma$?
-In Section~\ref{subsec:rewrite-labor-reallocation}, both activities produce the same good, so the economy can grow even if only $S$ expands.
-When activities produce different goods, the answer also depends on how readily firms can substitute one good for another \citep{aghionjonesjones2019,jonestonetti2026}.
+Suppose labor and AI are complements in one activity and substitutes in all the others.
+Can that one activity prevent output per worker from growing permanently faster than $\gamma$?
+In Section~\ref{subsec:rewrite-labor-reallocation}, both activities produce the same good, so production can shift entirely to $S$.
+When activities produce different goods, the answer depends on how readily firms can substitute one good for another \citep{aghionjonesjones2019,jonestonetti2026}.
 
-Let $Y_j$ denote the output of good $j$ in an economy with a fixed, finite number $J\geq2$ of intermediate goods.
-The elasticity of substitution across goods is $\varepsilon>0$.
-For $\varepsilon\ne1$, competitive firms produce the final good according to
+Competitive firms combine a fixed number $J\geq2$ of intermediate goods to produce the final good.
+Let $Y_j$ denote the output of good $j$ and $\varepsilon>0$ the elasticity of substitution across goods.
+For $\varepsilon\ne1$,
 \[
  Y=\left[\sum_{j=1}^J\lambda_j
  \left(\frac{Y_j}{\lambda_j}\right)^{(\varepsilon-1)/\varepsilon}\right]^{\varepsilon/(\varepsilon-1)},
  \qquad \lambda_j>0,\quad \sum_{j=1}^J\lambda_j=1.
 \]
-In one activity $h\in\{1,\ldots,J\}$, firms use the technology in equations~\eqref{eq:rewrite-output} and~\eqref{eq:rewrite-ces}, with elasticity of substitution $\sigma_h>0$ between labor and AI.
-At unit elasticity I use the Cobb--Douglas limit of the corresponding CES function.
-All production functions are time invariant, continuous, nondecreasing, and homogeneous of degree one.
-Appendix~\ref{app:rewrite-intermediate-goods} gives the resource constraints.
+At $\varepsilon=1$, I use the Cobb--Douglas limit.
 
-\Needspace{15\baselineskip}
-\begin{proposition}[Labor bottlenecks and aggregate growth]
+All activities use the technology in equations~\eqref{eq:rewrite-output} and~\eqref{eq:rewrite-ces} with the same capital share $\alpha$.
+Let $\sigma_h$ denote the elasticity of substitution between labor and AI in activity $h$.
+The other $J-1$ activities share the same elasticity $\sigma$ and AI weight $\omega_X$.
+Capital and labor move freely across activities.
+A monopolist supplies AI services to all firms at a common price.
+Appendix~\ref{app:rewrite-intermediate-goods} gives the allocation problem.
+
+Let $G_T=T^{-1}\log[(Y_T/N_T)/(Y_0/N_0)]$ denote average growth in output per worker between dates $0$ and $T$.
+For $\varepsilon>1$, I use the single-activity threshold $\mathcal B(\sigma)$ in equation~\eqref{eq:rewrite-critical-frontier} to define
+\[
+ \mathcal B_J(\varepsilon)=
+ \frac{\mathcal B(\sigma)}{(1-\lambda_h)^{1/[(1-\alpha)(\varepsilon-1)]}}.
+\]
+
+\Needspace{17\baselineskip}
+\begin{proposition}[Substitution across goods and long-run growth]
 \label{prop:rewrite-essential-good}
-Suppose $\varepsilon\leq1$ and $\sigma_h\leq1$.
+Suppose $\sigma_h<1<\sigma$ and $\overline B<\infty$.
 \begin{enumerate}[label=(\roman*),ref=\theproposition(\roman*),leftmargin=*,itemsep=0.5em]
  \item \label{prop:rewrite-bounded-bottleneck}
- In every competitive equilibrium and in every monopoly equilibrium with a finite upper bound on AI efficiency, long-run average growth in output per worker is at most $\gamma$.
-
+ If $\varepsilon\leq1$, then $\limsup_{T\to\infty}G_T\leq\gamma$ in every equilibrium.
+ At $\varepsilon=1$, $G_T\to\gamma$.
  \item \label{prop:rewrite-complementary-goods}
- If both elasticities are strictly below one, this growth bound holds along every feasible path, even if AI efficiency can increase without limit.
+ Suppose $\varepsilon>1$.
+ If $\overline B\leq\mathcal B_J(\varepsilon)$, then $G_T\to\gamma$ in every equilibrium.
+ If $\overline B>\mathcal B_J(\varepsilon)$, there is a nonempty open set of initial conditions $(A_0,N_0,K_0,B_0)$ for which a monopoly equilibrium exists with
+ \[
+  \lim_{T\to\infty}G_T=\gamma+(\rho+\delta+\gamma)
+  \left[\left(\frac{\overline B}{\mathcal B_J(\varepsilon)}\right)^{(1-\alpha)/\alpha}-1\right]>\gamma.
+ \]
 \end{enumerate}
-In both cases, capital and output per unit of effective labor, $K/(AN)$ and $Y/(AN)$, are bounded.
-In equilibrium with mobile labor, long-run average growth in the common wage is also at most $\gamma$.
 \end{proposition}
 \begin{proof}
 See Appendix~\ref{proof:rewrite-essential-good}.
 \end{proof}
 
-Why does part~(i) allow either elasticity to equal one?
-Under competition, suppliers undertake no research, so AI efficiency remains at $B_0$.
-Under monopoly, it can rise up to $\overline B$.
-In either case, the quantity of AI services per unit of final output is bounded because expenditure on inference compute cannot exceed output in equilibrium.
-Whenever capital per unit of effective labor is rising, output must also cover $(\delta+n+\gamma)K$, which limits capital per unit of output.
-
-With these limits on capital and AI services, could firms produce one unit of final output with arbitrarily little effective labor?
-If $\sigma_h\leq1$, production of good $h$ would approach zero, while production of every other good would remain bounded.
-If $\varepsilon\leq1$, final output would then approach zero as well.
-Hence, once output per unit of effective labor is sufficiently high, capital per unit of effective labor must fall.
-
-In part~(ii), the two production technologies alone limit growth.
-In the single-activity economy, complementarity between labor and AI suffices (Appendix~\ref{sec:rewrite-uncapped}).
-With several activities, complementarity also matters across goods.
-When $\varepsilon<1$, each unit of final output requires at least $\lambda_h^{1/(1-\varepsilon)}$ units of good $h$ (Appendix~\ref{subsec:rewrite-complementary-goods}).
-For example, if $\varepsilon=\lambda_h=1/2$, firms need at least a quarter of a unit of $h$, however abundant the other goods become.
-When $\sigma_h<1$, additional AI services can raise production of $h$ only up to a finite level for given capital and labor.
+When $\varepsilon<1$, each unit of final output requires at least $\lambda_h^{1/(1-\varepsilon)}$ units of good $h$.
+Since labor and AI are complements in $h$, the quantity of this good that firms can produce with given capital and labor has a ceiling, however abundant AI services become.
 More capital raises this ceiling, but less than proportionally.
-These two restrictions limit aggregate growth even if AI can replace labor in all $J-1$ other activities.
 
-What changes at $\varepsilon=1$?
-With Cobb--Douglas aggregation, the final producer can use progressively less of good $h$ per unit of final output as the supply of the other goods expands.
-If AI efficiency is bounded, part~(i) still applies.
-Without that bound, wages and output per worker can both grow permanently faster than $\gamma$.
+With Cobb--Douglas aggregation ($\varepsilon=1$), firms can use less of good $h$ per unit of final output by using more of the other goods.
+Since spending on inference compute cannot exceed output, the upper bound on AI efficiency limits the AI services available per unit of final output.
+For capital to grow faster than effective labor, output must also exceed $(\delta+n+\gamma)K$, which bounds capital per unit of output.
+Together, these restrictions prevent firms from expanding production of the other goods enough to offset a vanishing quantity of $h$ per unit of final output.
+Appendix~\ref{subsec:rewrite-essential-growth} shows how this conclusion can change if AI efficiency has no upper bound.
 
-\Needspace{11\baselineskip}
-Consider the example in Appendix~\ref{subsec:rewrite-essential-growth}.
-The final producer spends half its revenue on good $h$.
-Labor and AI have equal CES weights in each activity.
-They are complements in $h$ ($\sigma_h=1/2$) and substitutes in every other activity ($\sigma_j=3/2$ for $j\ne h$).
-Capital and labor move freely across activities.
-A monopolist supplies AI services, and AI efficiency has no upper bound.
-For $0<\eta<1/2$ and suitable initial stocks, I construct an equilibrium in which
-\[
- g_{Y/N}=g_w=\gamma+\frac{\eta}{1-2\eta}(n+\gamma)>\gamma,\qquad
- \frac{wN}{Y}=\frac{1-\alpha}{2},\qquad \frac{L_h}{N}\to1.
-\]
+When $\varepsilon>1$, firms can produce the final good without good $h$.
+How much output do they forgo?
+Consider the limiting case in which firms produce the other $J-1$ goods with capital and AI services alone.
+Final output is then a fraction $(1-\lambda_h)^{1/(\varepsilon-1)}$ of what the same inputs would yield if firms could produce $h$ with the same technology as the other goods.
+The smaller this fraction, the more efficient AI must be for the limiting net return on capital to exceed $\rho+\gamma$, the condition for faster growth in Section~\ref{subsec:rewrite-return-threshold}.
+As $\varepsilon$ approaches one from above, the threshold rises without bound.
+As $\varepsilon$ tends to infinity, it falls to $\mathcal B(\sigma)$.
+Appendix~\ref{subsec:rewrite-complementary-goods} allows the substitution elasticities and CES weights to vary across activities.
 
-Why do almost all workers end up in the activity where AI complements labor?
-As AI services become cheaper relative to effective labor, producers of good $h$ spend a rising share of their revenue on wages.
-In the other activities this share falls toward zero.
-Producers of good $h$ continue to receive half of final expenditure and eventually pay almost the entire wage bill.
-At a common wage, their share of employment also tends to one.
+Figure~\ref{fig:rewrite-intermediate-frontier} illustrates the threshold using $\sigma=1.50$ and the parameters in Table~\ref{tab:rewrite-rsi-parameters}.
+I assign good $h$ a CES weight of one half.
+At $\varepsilon=2$, forgoing good $h$ halves final output in the limiting case just described and raises the efficiency threshold from $1{,}237$ to $3{,}481$ (panel A).
+Panel B shows that the curve crosses the upper bound of $1{,}361$ used in the simulations at $\varepsilon\simeq 11.85$.
+For higher elasticities, some initial conditions admit an equilibrium in which output per worker grows permanently faster than $\gamma$.
+Proposition~\ref{prop:rewrite-essential-good} leaves open whether the initial stocks in Table~\ref{tab:rewrite-rsi-parameters} lead to such an equilibrium.
 
-The relative price $p_h$ of good $h$ rises without bound, so $Y_h/Y=1/(2p_h)$ tends to zero.
-Does the wage still buy more of this good?
-Since all activities have the same capital share, producers of $h$ employ half the capital stock.
-Capital deepening allows output per worker in $h$ to grow faster than $\gamma$ even as its employment share approaches one.
-Using $\alpha=0.33$, $\eta=0.20$, $n=0.003$, and $\gamma=0.01$ from Table~\ref{tab:rewrite-rsi-parameters}, I obtain long-run wage growth of $1.43\%$ per year in units of the final good.
-The relative price of $h$ rises by $0.29\%$ per year.
-The wage in units of good $h$ therefore grows by $1.14\%$ per year.
-
-With mobile labor in Section~\ref{subsec:rewrite-labor-reallocation}, the activity where AI complements labor eventually shuts down.
-In the Cobb--Douglas example, it attracts almost the entire workforce.
-In both equilibria, output per worker and wages grow permanently faster than $\gamma$.
+\input{sections_rewrite/intermediate_growth_frontier}
