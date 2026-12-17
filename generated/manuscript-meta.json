@@ -450,7 +450,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "203d5550cf2b63f68ca6e9d9a2b9e394d38b1d73e29f8129fa46d50cf4738970",
+  "source_sha256": "3900476ee5b4b6a476b30bbcf6edb729153e8a687630174cffb1db86ecd9a669",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "15f31c149af0670bf7bf7c86017227e815a8ac936cf3f4973ebfc55ef8013e43",
@@ -472,7 +472,7 @@
     ],
     "build_inputs": {
       "aux": "a774143a251981695f5674372695c96a1f45e96983bafe6a85ea756ac9d38a28",
-      "pdf": "a55a6684d8fda2a4712de89e262d44c32fdb3c9de45a011bd79b4b35cc552504"
+      "pdf": "a8f1d7af62828c8279a8e78b8fbe9f6b6d2aeecc573bf30012216e1d71df3f8c"
     }
   },
   "source_files": [
@@ -566,29 +566,22 @@
       "source": "figures_rewrite/grant_rates_investment_substitutes.pdf"
     },
     {
-      "id": "fig:rewrite-welfare-consumption",
-      "number": "7",
-      "asset": "generated/assets/fig-rewrite-welfare-consumption.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/welfare_consumption_comparison.pdf"
-    },
-    {
       "id": "fig:rewrite-welfare-grid",
-      "number": "8",
+      "number": "7",
       "asset": "generated/assets/fig-rewrite-welfare-grid.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/welfare_grid/welfare_heatmap.pdf"
     },
     {
       "id": "fig:rewrite-growth-sensitivity",
-      "number": "9",
+      "number": "8",
       "asset": "generated/assets/fig-rewrite-growth-sensitivity.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/growth_sensitivity.pdf"
     },
     {
       "id": "fig:rewrite-ces-sensitivity",
-      "number": "10",
+      "number": "9",
       "asset": "generated/assets/fig-rewrite-ces-sensitivity.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/ces_sensitivity.pdf"
@@ -735,10 +728,10 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 287,
+    "labels": 286,
     "numbered_equation_rows": 154,
     "display_math": 242,
-    "figures": 29,
+    "figures": 28,
     "tables": 9,
     "bibliography_entries": 39,
     "citation_keys": 39
@@ -749,13 +742,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 27381,
+    "visible_text_tokens_verified": 27346,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "3ad8d148c471f6c090e3044aa938ba78ed841fd0c058ae4081268bb80e265aae",
+    "aux": "44e34ed6ee381a94a7d8c0d083507c880e7ee483551d0996cfc75a4054ee11e4",
     "bbl": "0755d53764d7657068c2a1bfd2a7fe3a428a410552f47e90fb66941cd85dddbb",
-    "pdf": "c28018372a3ea128d82fef9a54f87c2b3973536b09cedf2b2ba847eb2e237a2b"
+    "pdf": "3515b6763f5b2c38af12f764109e20de1aad3b2b2274e48a72fa3980e45be54c"
   }
 }
