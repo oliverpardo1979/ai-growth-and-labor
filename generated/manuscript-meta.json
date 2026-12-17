@@ -138,22 +138,16 @@
       "number": "5.2"
     },
     {
-      "id": "subsec:rewrite-competitive-transition",
-      "title": "Output and wages relative to continued competition",
-      "level": 2,
-      "number": "5.3"
-    },
-    {
       "id": "subsec:rewrite-welfare",
       "title": "Welfare comparison",
       "level": 2,
-      "number": "5.4"
+      "number": "5.3"
     },
     {
       "id": "subsec:rewrite-long-run-growth",
       "title": "Sensitivity of long-run growth rates",
       "level": 2,
-      "number": "5.5"
+      "number": "5.4"
     },
     {
       "id": "sec:rewrite-discussion",
@@ -456,13 +450,14 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "87d07b50cd62a4ca082ec204d8a7bf01c09167573a4ec48cc886f0ac01f2e181",
+  "source_sha256": "ad2f50c76abc7912a132796dc2924611e824c64e77353097d00ab69afd7ccb14",
   "supplement": {
     "source": "online_appendix.tex",
-    "source_sha256": "553d52734df396712a107a35cc8e378044275159843d60dfec36c9b7f579dea9",
+    "source_sha256": "58dae6972347fa63f6aa652445f0e144ec7f3201e9c8ba324bec3da7609cc5a1",
     "source_files": [
       "online_appendix.tex",
       "sections_rewrite/appendix_competitive_transition.tex",
+      "sections_rewrite/grant_recovery.tex",
       "sections_rewrite/15_monopoly_growth_reversal.tex",
       "sections_rewrite/growth_reversal_numerics.tex",
       "sections_rewrite/supplement_bounded_results.tex",
@@ -476,8 +471,8 @@
       "sections_rewrite/first_decade_growth.tex"
     ],
     "build_inputs": {
-      "aux": "0bcd2581696b289ed896669d4cd6f1c09e1e01584e0e4f103ae3b2c7e33f9369",
-      "pdf": "e6e056cea33ab9da17850fb84b6d5698608dac20aefecca9d48c36aa240c38a5"
+      "aux": "a774143a251981695f5674372695c96a1f45e96983bafe6a85ea756ac9d38a28",
+      "pdf": "68fc3f4255703de7a887e8f49a42cc382888b437ed52dedda50d8bc28d39db9e"
     }
   },
   "source_files": [
@@ -489,7 +484,6 @@
     "sections_rewrite/competitive_threshold_figure.tex",
     "sections_rewrite/numerical_simulations.tex",
     "sections_rewrite/grant_parameters.tex",
-    "sections_rewrite/grant_recovery.tex",
     "sections_rewrite/grant_consumption_welfare.tex",
     "sections_rewrite/growth_sensitivity.tex",
     "sections_rewrite/17_discussion.tex",
@@ -572,36 +566,29 @@
       "source": "figures_rewrite/grant_rates_investment_substitutes.pdf"
     },
     {
-      "id": "fig:rewrite-competitive-sigma15-levels",
-      "number": "7",
-      "asset": "generated/assets/fig-rewrite-competitive-sigma15-levels.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_sigma_1_5_levels.pdf"
-    },
-    {
       "id": "fig:rewrite-welfare-consumption",
-      "number": "8",
+      "number": "7",
       "asset": "generated/assets/fig-rewrite-welfare-consumption.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/welfare_consumption_comparison.pdf"
     },
     {
       "id": "fig:rewrite-welfare-grid",
-      "number": "9",
+      "number": "8",
       "asset": "generated/assets/fig-rewrite-welfare-grid.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/welfare_grid/welfare_heatmap.pdf"
     },
     {
       "id": "fig:rewrite-growth-sensitivity",
-      "number": "10",
+      "number": "9",
       "asset": "generated/assets/fig-rewrite-growth-sensitivity.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/growth_sensitivity.pdf"
     },
     {
       "id": "fig:rewrite-ces-sensitivity",
-      "number": "11",
+      "number": "10",
       "asset": "generated/assets/fig-rewrite-ces-sensitivity.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/ces_sensitivity.pdf"
@@ -748,10 +735,10 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 289,
+    "labels": 287,
     "numbered_equation_rows": 154,
     "display_math": 242,
-    "figures": 30,
+    "figures": 29,
     "tables": 9,
     "bibliography_entries": 39,
     "citation_keys": 39
@@ -762,13 +749,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 27920,
+    "visible_text_tokens_verified": 27643,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "ce62a6faa6d3fc52d360af196f5ce597b6fa73fcab5e67fb70cc253a2ec84914",
+    "aux": "776c2428727c6d0491bebe3e33b56ae7c6707db1ba10671b2b35c73bc65f0fe2",
     "bbl": "0755d53764d7657068c2a1bfd2a7fe3a428a410552f47e90fb66941cd85dddbb",
-    "pdf": "1f4b81c7a4d5174accd4f8338e20ed7528c87dcec09e8ff7030bc0fc316ec6ab"
+    "pdf": "38d8c0f8640ad19fb1cca708bbe3fdabbcdcf9602045dfd9ca16bac35beb4990"
   }
 }
