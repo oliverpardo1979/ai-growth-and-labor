@@ -68,8 +68,9 @@ python scripts/report_grant_transition.py
 python scripts/report_grant_transition.py --check
 ```
 
-The first command writes Figures 5 and 6, Tables 3 and 4 in Sections 5.3
-and 5.4, and the archived impact table for the commented version of Section 5.2.
+The first command writes Figures 5 and 6 in Section 5.2, welfare Table 3
+in Section 5.3, the recovery times in Table S2 of the online appendix,
+and the archived impact table for the commented version of Section 5.2.
 The second validates all inputs and table rows without writing files.
 Each figure has eight panels, with years 0–10 on the left and years 10–500
 on the right. Only panels B and D have logarithmic vertical axes. Panels E
@@ -90,7 +91,7 @@ as `1 - C/Y - U/Y - M/Y` and as
 uses a common denominator, pre-grant output. The Euler-equation ten-year
 yield is checked against the average of instantaneous rates. The first
 crossing of each contemporaneous competitive level is checked against
-`comparison_summary.json`. Table 4 compares consumption per person with its
+`comparison_summary.json`. Table 3 compares consumption per person with its
 competitive counterpart at 0+ and year 10. For equal limiting growth rates,
 the terminal log ratio of the full welfare solution gives the limiting gap,
 checked against the previous refinement. A positive long-run growth advantage
@@ -100,7 +101,7 @@ checks the threshold and welfare bound from Proposition 5 at sigma=0.90.
 
 Run `python scripts/report_section5_comparisons.py` for the two original
 RSI figures in online Appendix S6 and the consumption comparison in
-Section 5.4. The S6 paths start at a monopoly balanced growth path. Their
+Section 5.3. The S6 paths start at a monopoly balanced growth path. Their
 initial stocks come from `pre_rsi_reference.json`, so output and the
 price of AI services are continuous at the introduction of RSI.
 

@@ -1,4 +1,4 @@
-"""Figures 5--6 and Tables 3--4 from the eight archived monopoly grants.
+"""Figures 5--6 and Tables 3 and S2 from the eight archived monopoly grants.
 
 No new equilibria are computed. Growth is measured after the discrete
 repricing. The continued-competition path uses exactly the inherited stocks.

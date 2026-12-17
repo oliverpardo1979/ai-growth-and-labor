@@ -1,4 +1,4 @@
-"""Create the RSI figures in S6 and the welfare figure in Section 5.4.
+"""Create the RSI figures in S6 and the consumption figure in Section 5.3.
 
 Run from the repository root with the environment in requirements-rewrite.txt.
 No equilibrium is solved. Both the level comparisons and the welfare measure
