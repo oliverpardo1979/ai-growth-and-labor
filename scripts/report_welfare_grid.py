@@ -87,7 +87,7 @@ def render(report):
     ax.set_xlabel(r'Elasticity of substitution, $\sigma$')
     ax.set_ylabel(r'Research productivity, $\chi$')
     colorbar = fig.colorbar(mesh,ax=ax,pad=.035,fraction=.048)
-    colorbar.set_label(r'Consumption equivalent, $\lambda$ (%)',labelpad=9)
+    colorbar.set_label('CEV (%)',labelpad=9)
     colorbar.ax.tick_params(labelsize=9.5)
     fig.tight_layout(pad=1.1)
     pdf,png = FIGURES/'welfare_heatmap.pdf',FIGURES/'welfare_heatmap.png'

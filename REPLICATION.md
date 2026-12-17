@@ -96,7 +96,7 @@ competitive counterpart at 0+ and year 10. For equal limiting growth rates,
 the terminal log ratio of the full welfare solution gives the limiting gap,
 checked against the previous refinement. A positive long-run growth advantage
 implies an unbounded consumption ratio. The last column uses the eight
-discounted consumption equivalents in `welfare_results.json`. The script also
+consumption-equivalent variations (CEVs) in `welfare_results.json`. The script also
 checks the threshold and welfare bound from Proposition 5 at sigma=0.90.
 
 Run `python scripts/report_section5_comparisons.py` for the two original

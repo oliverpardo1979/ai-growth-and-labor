@@ -200,9 +200,9 @@ def tables(results):
         r'A dash indicates that the paths do not meet within 500 years.')
     yield 'grant_consumption_welfare', table(
         'Consumption and welfare under monopoly relative to continued competition', 'welfare', 'ccrrrr',
-        [r'& & \multicolumn{3}{c}{Consumption per person (\%)} & Consumption\\',
+        [r'& & \multicolumn{3}{c}{Consumption per person (\%)} & \\',
          r'\cmidrule(lr){3-5}',
-         r'$\sigma$ & $\chi$ & Impact & Year 10 & Long run & equivalent (\%)\\'],
+         r'$\sigma$ & $\chi$ & Impact & Year 10 & Long run & CEV (\%)\\'],
         util, r'Consumption differences are expressed as percentages relative to continued competition. '
         r'$\infty$ denotes an unbounded consumption ratio. '
         r'The last column reports $100\lambda$ from equation~\eqref{eq:rewrite-welfare-equivalent}. '

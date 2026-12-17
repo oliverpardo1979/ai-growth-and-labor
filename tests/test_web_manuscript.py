@@ -542,8 +542,9 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for detail in ("18 years", "1.9", "6.0", "inference compute"):
             self.assertIn(detail, opening)
         table = welfare.split('id="tab:rewrite-welfare"', 1)[1].split("</table>", 1)[0]
+        self.assertIn("consumption-equivalent variation (CEV)", welfare)
         self.assertIn("Table 3:", table)
-        for cell in ("Impact", "Year 10", "Long run", "-29.9", "+1.9", "+65.8",
+        for cell in ("Impact", "Year 10", "Long run", "CEV", "-29.9", "+1.9", "+65.8",
                      "-2.9", "+11.3", "+130.3", "+11.1"):
             self.assertIn(cell, table)
         self.assertEqual(table.count(r"\infty"), 2)
