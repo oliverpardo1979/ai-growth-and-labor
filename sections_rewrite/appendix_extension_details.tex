@@ -90,14 +90,22 @@ expenditure as in Section~\ref{sec:rewrite-model}. Under competition,
 suppliers have free access to AI models and their improvements as in
 Section~\ref{sec:rewrite-competition}.
 
-Good $h$ is \emph{essential} if $F(\mathbf z)=0$ for every nonnegative
-input vector $\mathbf z$ with $z_h=0$. Labor is essential in $h$ if
-$T_h(K_h,0,X_h)=0$ for all $K_h,X_h\geq 0$.
+% Good $h$ is \emph{essential} if $F(\mathbf z)=0$ for every nonnegative
+% input vector $\mathbf z$ with $z_h=0$. Labor is essential in $h$ if
+% $T_h(K_h,0,X_h)=0$ for all $K_h,X_h\geq 0$.
+The proof of Proposition~\ref{prop:rewrite-essential-good} in Appendix~\ref{app:rewrite-labor-heterogeneity} applies to a broader class of technologies.
+Under competition, and under monopoly with a finite upper bound on AI efficiency, the same bounds on $K/(AN)$, $Y/(AN)$, and long-run average growth in output per worker hold if, for some activity $h$,
+\[
+ T_h(K_h,0,X_h)=0,\qquad F(Y_1,\ldots,Y_{h-1},0,Y_{h+1},\ldots,Y_J)=0
+\]
+for all nonnegative values of the other arguments.
 
-\subsubsection{Complementarity across intermediate goods}
+% \subsubsection{Complementarity across intermediate goods}
+\subsubsection{Substitution across and within activities}
 \label{subsec:rewrite-complementary-goods}
 
-For Proposition~\ref{prop:rewrite-complementary-goods}, let $\varepsilon$ denote the elasticity of substitution across goods and $\sigma_h$ the elasticity of substitution between labor and AI in activity $h$.
+% For Proposition~\ref{prop:rewrite-complementary-goods}, let $\varepsilon$ denote the elasticity of substitution across goods and $\sigma_h$ the elasticity of substitution between labor and AI in activity $h$.
+In Propositions~\ref{prop:rewrite-essential-good} and~\ref{prop:rewrite-complementary-goods}, $\varepsilon$ is the elasticity of substitution across intermediate goods and $\sigma_h$ is the elasticity of substitution between labor and AI within activity $h$.
 The two technologies are
 \begin{align*}
  Y&=\left[\sum_{j=1}^J\lambda_j
@@ -108,8 +116,10 @@ The two technologies are
  &v&=\frac{\sigma_h-1}{\sigma_h}.
 \end{align*}
 Here $0<\alpha<1$. The weights in each CES are fixed, positive, and
+% sum to one. Dividing $Y_j$ by $\lambda_j$ normalizes units. At unit
+% elasticity I take the Cobb--Douglas limit.
 sum to one. Dividing $Y_j$ by $\lambda_j$ normalizes units. At unit
-elasticity I take the Cobb--Douglas limit.
+elasticity I take the Cobb--Douglas limit. With $0<\sigma_h\leq 1$, the composite of labor and AI tends to zero as $L_h\to0$ for fixed $X_h$. Likewise, when $0<\varepsilon\leq 1$, final output tends to zero as $Y_h\to0$ for fixed quantities of the other goods.
 
 Each term in the final CES is nonnegative. When $\varepsilon<1$, retaining only the term for good $h$ gives $Y_h/Y\geq\lambda_h^{1/(1-\varepsilon)}$ for positive output.
 For fixed $\lambda_h\in(0,1)$, this lower bound approaches zero as $\varepsilon$ approaches one from below.
@@ -124,8 +134,9 @@ The final good is now produced according to
  \qquad \lambda_j>0,\qquad \sum_{j=1}^J\lambda_j=1,\qquad
  \lambda_h=\frac12 .
 \]
-The final producer spends half its revenue on good $h$ and the other half on the remaining $J-1$
-goods. Every good is essential.
+% The final producer spends half its revenue on good $h$ and the other half on the remaining $J-1$
+% goods. Every good is essential.
+The final producer spends half its revenue on good $h$ and the other half on the remaining $J-1$ goods.
 
 Each activity produces $Y_j=K_j^\alpha Z_j^{1-\alpha}$, where $Z_j$
 combines effective labor and AI services as in
@@ -137,7 +148,8 @@ These elasticities and expenditure shares yield an exact solution for
 any $J\geq 2$.
 
 \Needspace{14\baselineskip}
-\begin{proposition}[Growth and wages when labor is essential]
+% \begin{proposition}[Growth and wages when labor is essential]
+\begin{proposition}[Growth and wages under Cobb--Douglas aggregation]
 \label{prop:rewrite-essential-growth}
 In the economy just described, let capital and labor be freely mobile
 across activities. Suppose a monopolist supplies AI services and
@@ -161,12 +173,15 @@ $h$ satisfy
 See Appendix~\ref{proof:rewrite-essential-growth}.
 \end{proof}
 
-How much of good $h$ does a unit of final output require? In
-Proposition~\ref{prop:rewrite-complementary-goods}, the ratio
-$Y_h/Y$ is bounded away from zero. Here the final producer can use
-the other goods in ever larger proportions. Although good $h$ remains
-essential and accounts for half of expenditure, its quantity per unit
-of final output satisfies $Y_h/Y=1/(2p_h)\to0$.
+% How much of good $h$ does a unit of final output require? In
+% Proposition~\ref{prop:rewrite-complementary-goods}, the ratio
+% $Y_h/Y$ is bounded away from zero. Here the final producer can use
+% the other goods in ever larger proportions. Although good $h$ remains
+% essential and accounts for half of expenditure, its quantity per unit
+% of final output satisfies $Y_h/Y=1/(2p_h)\to0$.
+Under the assumptions of Proposition~\ref{prop:rewrite-complementary-goods}, $Y_h/Y$ is bounded away from zero.
+With Cobb--Douglas aggregation, $p_hY_h/Y=1/2$ in this example.
+Since $g_{p_h}>0$, the quantity of good $h$ per unit of final output satisfies $Y_h/Y=1/(2p_h)\to0$.
 
 As AI efficiency improves, AI services become cheaper relative to
 effective labor. In $h$, a one percent fall in their relative price

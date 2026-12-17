@@ -1,5 +1,6 @@
 """Conversion-contract tests; no network or LaTeX installation is required."""
 
+import html
 import importlib.util
 import json
 from pathlib import Path
@@ -611,12 +612,18 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(f'href="#{anchor}"', goods)
         for key in ("prop:rewrite-essential-good", "prop:rewrite-complementary-goods"):
             self.assertIn(f'id="{key}"', goods)
-        table = goods.index('id="tab:rewrite-essential-bottleneck"')
-        self.assertIn("1.43", goods[:table])
-        self.assertIn("1.14", goods[:table])
-        tail = goods[goods.index("</table>", table):]
-        self.assertIn("<em>Note.</em>", tail)
-        self.assertEqual(tail.count("<p>"), 1)
+        for item in ("1.43", "1.14", "0.29", "Growth with bounded AI efficiency",
+                     r"0<\varepsilon\leq1", r"0<\sigma_h\leq1",
+                     r"0<\varepsilon<1", r"0<\sigma_h<1"):
+            self.assertIn(item, html.unescape(goods))
+        self.assertNotIn("tab:rewrite-essential-bottleneck", self.content)
+        self.assertNotIn("Table 4:", discussion)
+        scope = discussion + self.content.split('id="app:rewrite-labor-heterogeneity"', 1)[1].split(
+            'id="app:rewrite-algorithm"', 1)[0]
+        scope += self.content.split('id="app:rewrite-intermediate-goods"', 1)[1].split(
+            "Declaration of AI use", 1)[0]
+        visible = html.unescape(re.sub(r"<[^>]+>", " ", scope))
+        self.assertNotRegex(visible, r"(?i)\b(?:essentiality|essential|indispensable)\b")
         for old in ("17_discussion.tex", "07_labor_heterogeneity.tex"):
             self.assertNotIn("sections_rewrite/" + old, self.meta["source_files"])
 

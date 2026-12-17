@@ -18,7 +18,7 @@ proposition, section, figure, table, and citation references. The four TikZ
 diagrams are extracted from the compiled paper; simulation figures in the main
 text and appendices use the existing figure PDFs. No simulation is rerun by the web build.
 Section 6.1 interprets the simulations. Sections 6.2 and 6.3 present the results
-on labor mobility and essential intermediate goods. Appendix A.4 gives the
+on labor mobility and growth bottlenecks in production with intermediate goods. Appendix A.4 gives the
 proofs. C.2 and C.3 give the technologies, allocation conditions and the
 formal Cobb–Douglas example. C.1 analyzes the single-activity model without
 an upper bound on AI efficiency, with proofs in supplementary section S4.
