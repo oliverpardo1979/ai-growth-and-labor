@@ -474,10 +474,12 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertEqual(transition.count("Panels E and F"), 2)
         for suffix in ("complements", "substitutes"):
             self.assertIn(f'href="#fig:rewrite-grant-{suffix}"', transition)
-        self.assertEqual(transition.count("panels G and H"), 2)
-        self.assertNotIn("investment", transition.lower())
+        for wording in ("left axis", "right axis", "Panels G and H", "four percentage points"):
+            self.assertEqual(transition.count(wording), 2)
+        self.assertIn("gross investment", transition[:first])
+        self.assertIn("marginal product of capital", transition[:first])
         self.assertIn('href="#eq:rewrite-euler"', transition)
-        for number in ("1.9", "0.9", "3.24", "0.76", "1.86", "1.23", "0.38", "0.13", "3.13"):
+        for number in ("8.15", "9.54", "18.42", "1.86", "1.23", "0.38", "0.13", "3.13"):
             self.assertIn(number, transition[:first])
         self.assertNotIn("13.89", transition)
         self.assertNotIn("6.74", transition)

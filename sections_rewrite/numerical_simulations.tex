@@ -768,6 +768,63 @@ Appendix~\ref{app:rewrite-algorithm} describes the numerical method and the chec
 % \endgroup
 % END PRESERVED SECTION 5.2 WITH THE IMPACT TABLE AND INVESTMENT PANELS
 
+% BEGIN PRESERVED SECTION 5.2 WITH SEPARATE INTEREST AND CONSUMPTION PANELS (2026-12-17)
+% \Needspace{28\baselineskip}
+% \subsection{Transitional dynamics}
+% \label{subsec:rewrite-rsi-dynamics}
+%
+% The grant raises the price of AI services before research can improve AI efficiency.
+% Firms use fewer AI services, and output per worker and wages fall in all eight economies.
+% For a given elasticity of substitution, the initial losses are the same at both levels of research productivity.
+% Since neither capital nor AI efficiency can jump, the monopolist initially faces the same demand curve for AI services and the same marginal cost of supplying them, $1/B_0$.
+%
+% Figures~\ref{fig:rewrite-grant-complements} and~\ref{fig:rewrite-grant-substitutes} trace the transition over 500 years.
+% When labor and AI are substitutes, wages fall proportionately less than output per worker on impact, so labor's share rises.
+% As research lowers the price of AI services relative to the cost of effective labor, firms expand their use of AI.
+% Over the first decade, wages grow more slowly than output per worker and labor's share falls \citep{autorkausik2026,raymookherjee2022}.
+% When labor and AI are complements, both movements in labor's share are reversed.
+% Under Cobb--Douglas aggregation, the share remains constant.
+%
+% To smooth consumption, the household may spend more today in anticipation of higher future income.
+% At $\sigma=1.00$, consumption per person falls by $1.9\%$ on impact when $\chi=1.5$ but rises by $0.9\%$ when $\chi=7.5$.
+% With capital predetermined, the same initial loss of output lowers the net real interest rate from $5\%$ to $3.24\%$ in both economies.
+% By the Euler equation~\eqref{eq:rewrite-euler}, consumption per person therefore starts to decline from its new level at an annual rate of $0.76\%$ in each case (Figure~\ref{fig:rewrite-grant-complements}, panels E and G).
+%
+% The economy that grows faster in the first decade can grow more slowly in the long run (Figure~\ref{fig:rewrite-grant-substitutes}, panels A and B).
+% After the initial drop, annual growth in output per worker averages $1.86\%$ over the first decade at $\sigma=1.10$ and $\chi=7.5$, compared with $1.23\%$ at $\sigma=1.50$ and $\chi=1.5$.
+% Including the initial drop reduces these rates to $0.38\%$ and $0.13\%$, respectively.
+% In the long run, output per worker grows by $1\%$ per year in the first economy and $3.13\%$ in the second.
+%
+% \begingroup
+% \setlength{\intextsep}{6pt}
+% \begin{figure}[H]
+%  \centering\small
+%  \includegraphics[width=0.98\textwidth]{figures_rewrite/grant_transition_complements.pdf}
+%  \caption{The transition from competition to monopoly ($\sigma=0.90$ and $1.00$).
+%  All rates are annual. Panels E and F show the instantaneous net real interest rate.
+%  By the Euler equation, growth in consumption per person (panels G and H) is four percentage points below this rate ($\rho=4\%$).
+%  Only panels B and D use logarithmic vertical axes.
+%  Open circles and filled dots mark rates just before and just after the grant, respectively.
+%  Growth rates exclude jumps in levels.
+%  Dotted lines show the competitive path on the left and the long-run monopoly limits on the right.}
+%  \label{fig:rewrite-grant-complements}
+% \end{figure}
+%
+% \begin{figure}[H]
+%  \centering\small
+%  \includegraphics[width=0.98\textwidth]{figures_rewrite/grant_transition_substitutes.pdf}
+%  \caption{The transition from competition to monopoly ($\sigma=1.10$ and $1.50$).
+%  All rates are annual. Panels E and F show the instantaneous net real interest rate.
+%  By the Euler equation, growth in consumption per person (panels G and H) is four percentage points below this rate ($\rho=4\%$).
+%  Only panels B and D use logarithmic vertical axes.
+%  Open circles and filled dots mark rates just before and just after the grant, respectively.
+%  Growth rates exclude jumps in levels.
+%  Dotted lines show the competitive path on the left and the long-run monopoly limits on the right.}
+%  \label{fig:rewrite-grant-substitutes}
+% \end{figure}
+% \endgroup
+% END PRESERVED SECTION 5.2 WITH SEPARATE INTEREST AND CONSUMPTION PANELS
+
 \Needspace{28\baselineskip}
 \subsection{Transitional dynamics}
 \label{subsec:rewrite-rsi-dynamics}
@@ -784,10 +841,12 @@ Over the first decade, wages grow more slowly than output per worker and labor's
 When labor and AI are complements, both movements in labor's share are reversed.
 Under Cobb--Douglas aggregation, the share remains constant.
 
-To smooth consumption, the household may spend more today in anticipation of higher future income.
-At $\sigma=1.00$, consumption per person falls by $1.9\%$ on impact when $\chi=1.5$ but rises by $0.9\%$ when $\chi=7.5$.
-With capital predetermined, the same initial loss of output lowers the net real interest rate from $5\%$ to $3.24\%$ in both economies.
-By the Euler equation~\eqref{eq:rewrite-euler}, consumption per person therefore starts to decline from its new level at an annual rate of $0.76\%$ in each case (Figure~\ref{fig:rewrite-grant-complements}, panels E and G).
+With the capital stock fixed on impact, the reduction in AI use lowers the marginal product of capital and hence the net real interest rate, $r=\alpha Y/K-\delta$.
+By the Euler equation~\eqref{eq:rewrite-euler}, the growth rate of consumption per person falls by the same number of percentage points (panels E and F).
+The household may nevertheless raise consumption on impact in anticipation of higher future income.
+At $\sigma=1.50$ and $\chi=7.5$, consumption per person rises by $8.15\%$, while gross investment falls to $9.54\%$ of output, well below the $18.42\%$ needed to replace depreciated capital (Figure~\ref{fig:rewrite-grant-substitutes}, panel G).
+In all eight economies, investment initially falls short of depreciation, so the capital stock shrinks.
+As firms use more AI with less capital, the marginal product of capital rises and the interest rate begins to recover.
 
 The economy that grows faster in the first decade can grow more slowly in the long run (Figure~\ref{fig:rewrite-grant-substitutes}, panels A and B).
 After the initial drop, annual growth in output per worker averages $1.86\%$ over the first decade at $\sigma=1.10$ and $\chi=7.5$, compared with $1.23\%$ at $\sigma=1.50$ and $\chi=1.5$.
@@ -798,12 +857,13 @@ In the long run, output per worker grows by $1\%$ per year in the first economy 
 \setlength{\intextsep}{6pt}
 \begin{figure}[H]
  \centering\small
- \includegraphics[width=0.98\textwidth]{figures_rewrite/grant_transition_complements.pdf}
+ \includegraphics[width=0.98\textwidth]{figures_rewrite/grant_rates_investment_complements.pdf}
  \caption{The transition from competition to monopoly ($\sigma=0.90$ and $1.00$).
- All rates are annual. Panels E and F show the instantaneous net real interest rate.
- By the Euler equation, growth in consumption per person (panels G and H) is four percentage points below this rate ($\rho=4\%$).
- Only panels B and D use logarithmic vertical axes.
- Open circles and filled dots mark rates just before and just after the grant, respectively.
+ Panels E and F show the instantaneous net real interest rate (left axis) and growth in consumption per person (right axis).
+ The two scales differ by four percentage points because $\rho=4\%$.
+ Panels G and H show gross investment in physical capital as a share of output.
+ Growth and interest rates are annual. Only panels B and D use logarithmic vertical axes.
+ Open circles and filled dots mark values just before and just after the grant, respectively.
  Growth rates exclude jumps in levels.
  Dotted lines show the competitive path on the left and the long-run monopoly limits on the right.}
  \label{fig:rewrite-grant-complements}
@@ -811,12 +871,13 @@ In the long run, output per worker grows by $1\%$ per year in the first economy 
 
 \begin{figure}[H]
  \centering\small
- \includegraphics[width=0.98\textwidth]{figures_rewrite/grant_transition_substitutes.pdf}
+ \includegraphics[width=0.98\textwidth]{figures_rewrite/grant_rates_investment_substitutes.pdf}
  \caption{The transition from competition to monopoly ($\sigma=1.10$ and $1.50$).
- All rates are annual. Panels E and F show the instantaneous net real interest rate.
- By the Euler equation, growth in consumption per person (panels G and H) is four percentage points below this rate ($\rho=4\%$).
- Only panels B and D use logarithmic vertical axes.
- Open circles and filled dots mark rates just before and just after the grant, respectively.
+ Panels E and F show the instantaneous net real interest rate (left axis) and growth in consumption per person (right axis).
+ The two scales differ by four percentage points because $\rho=4\%$.
+ Panels G and H show gross investment in physical capital as a share of output.
+ Growth and interest rates are annual. Only panels B and D use logarithmic vertical axes.
+ Open circles and filled dots mark values just before and just after the grant, respectively.
  Growth rates exclude jumps in levels.
  Dotted lines show the competitive path on the left and the long-run monopoly limits on the right.}
  \label{fig:rewrite-grant-substitutes}

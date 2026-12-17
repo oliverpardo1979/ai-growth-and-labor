@@ -73,11 +73,13 @@ and 5.4, and the archived impact table for the commented version of Section 5.2.
 The second validates all inputs and table rows without writing files.
 Each figure has eight panels, with years 0–10 on the left and years 10–500
 on the right. Only panels B and D have logarithmic vertical axes. Panels E
-and F show the instantaneous net real interest rate. Panels G and H show
-consumption growth per person, obtained by adding labor productivity growth
-to the growth of consumption per unit of effective labor. At every date the
-script checks this rate against the net real interest rate minus the discount
-rate. First-decade growth starts immediately after the initial drop in
+and F display each path on two scales. The left axis gives the instantaneous
+net real interest rate. Subtracting the discount rate from the left axis
+gives annual consumption growth per person on the right axis. The script
+checks this identity at every date against the stored growth of consumption
+per unit of effective labor plus labor productivity growth. Panels G and H
+show gross investment in physical capital as a share of output.
+First-decade growth starts immediately after the initial drop in
 levels. Adding ten times the log of the ratio of the post-grant to pre-grant
 levels to the annual percentage growth rate includes the initial drop.
 

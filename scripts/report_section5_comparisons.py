@@ -197,8 +197,22 @@ def save(fig, name):
     plt.close(fig)
 
 
-def plot_transition(sigmas, filename, paths, limits, rates, balance, initial, *, grant=False):
-    """For grants, plot consumption growth below the return. S6 retains investment."""
+def consumption_growth_axis(ax, discount):
+    """Label the same path in units of per capita consumption growth (Euler equation)."""
+    right = ax.secondary_yaxis(
+        "right", functions=(lambda r: r - discount, lambda g: g + discount))
+    right.set_yticks(np.round(ax.get_yticks() - discount, 12))
+    right.yaxis.set_major_formatter(FuncFormatter(lambda g, _: f"{100*g:g}%".replace("-", "−")))
+    right.yaxis.set_minor_locator(NullLocator())
+    right.tick_params(direction="out", length=3, color="#888888", labelsize=9.5)
+    right.spines["right"].set_color("#aaaaaa")
+    right.spines["right"].set_linewidth(.65)
+    ax.set_title("Consumption growth", loc="right", fontsize=11, pad=8)
+
+
+def plot_transition(sigmas, filename, paths, limits, rates, balance, initial, discount=None):
+    """Add the consumption scale for monopoly grants. S6 uses the original rate axis."""
+    grant = discount is not None
     growth_scales = {
         COMPLEMENTS_AND_UNIT: [
             ([1, 1.5, 2, 2.5], (.9, 2.8)), ([1, 1.5, 2, 2.5], (.9, 2.8)),
@@ -228,17 +242,17 @@ def plot_transition(sigmas, filename, paths, limits, rates, balance, initial, *,
         }
         rate_scales = {
             COMPLEMENTS_AND_UNIT: [
-                ([2, 3, 4, 5], (1.53, 5.36)), ([-2, -1, 0, 1], (-2.47, 1.36)),
-                ([3.5, 4, 4.5, 5, 5.5], (3.45, 5.58)), ([-.5, 0, .5, 1, 1.5], (-.55, 1.58))],
+                ([2, 3, 4, 5], (1.53, 5.36)), ([5, 10, 15, 20], (3.48, 22)),
+                ([3.5, 4, 4.5, 5, 5.5], (3.45, 5.58)), ([15, 17, 19, 21], (14.75, 21.95))],
             SUBSTITUTES: [
-                ([4, 5, 6, 7], (3.28, 7.68)), ([0, 1, 2, 3], (-.72, 3.68)),
-                ([5, 6, 7, 8, 9, 10], (4.35, 10.52)), ([1, 2, 3, 4, 5, 6], (.35, 6.52))],
+                ([4, 5, 6, 7], (3.28, 7.68)), ([10, 13, 16, 19, 22], (8.53, 23.47)),
+                ([5, 6, 7, 8, 9, 10], (4.35, 10.52)), ([19, 21, 23, 25], (18.65, 26.28))],
         }
     fig, axes = plt.subplots(4, 2, figsize=(8.6, 9.85))
-    fig.subplots_adjust(left=.085, right=.98, bottom=.062, top=.875, wspace=.22, hspace=.57)
+    fig.subplots_adjust(left=.07 if grant else .085, right=.938 if grant else .98,
+                        bottom=.062, top=.875, wspace=.31 if grant else .22, hspace=.57)
     names = ("Growth in output per worker", "Real wage growth",
-             "Net real interest rate",
-             "Growth in consumption per person" if grant else "Gross investment / output")
+             "Interest rate" if grant else "Net real interest rate", "Gross investment / output")
     for col, ticks in enumerate(([0, 2, 4, 6, 8, 10], [10, 100, 200, 300, 400, 500])):
         top = axes[0, col].get_position()
         fig.text((top.x0 + top.x1) / 2, .925, ("First decade", "Years 10–500")[col],
@@ -260,6 +274,8 @@ def plot_transition(sigmas, filename, paths, limits, rates, balance, initial, *,
             ax.set_yticks(np.array(levels) / 100)
             ax.set_ylim(np.array(bounds) / 100)
             ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{100*y:g}%"))
+            if grant and row == 2:
+                consumption_growth_axis(ax, discount)
             if row == 3:
                 ax.set_xlabel("Years since the grant" if grant else "Years since RSI began", fontsize=10.5)
             if col:
@@ -283,10 +299,10 @@ def plot_transition(sigmas, filename, paths, limits, rates, balance, initial, *,
                     ax.plot(t[mask], v, color=COLORS[chi], lw=1.85,
                             ls="-" if sigma == sigmas[-1] else DASH,
                             label=rf"$\sigma={sigma:.2f},\ \chi={chi}$")
-                    if not col and grant and row >= 2 and chi == CHIS[0]:
+                    if not col and grant and row == 2 and chi == CHIS[0]:
                         # At a given elasticity the two paths start at the same return and consumption growth.
                         ax.plot(0, v[0], "o", ms=4.5, mec="white", mew=.45, mfc=REF, zorder=7)
-                    if not col and (row < 2 or (row == 3 and not grant)):
+                    if not col and row != 2:
                         ax.plot(0, v[0], "o", ms=4.5, mec="white", mew=.45, mfc=COLORS[chi], zorder=7)
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False,
