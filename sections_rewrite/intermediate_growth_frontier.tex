@@ -1,3 +1,81 @@
+% Previous Figure 9 and caption for the preceding version of Section 6.3 (2026-12-17).
+% % Analytical boundary. No simulated paths enter this figure.
+% % From Table 2: alpha=.33, rho=.04, delta=.05, gamma=.01,
+% % omega_X=.10, sigma=1.50. Set lambda_h=.50.
+% % B_J(e) = 1237.2655811 * exp(1.034548031/(e-1)).
+% % The y coordinates are B_J / 2000 and (B_J - 1200) / 72.
+% % The point of intersection uses 1.10 times the unrounded single-activity cutoff.
+% \begin{figure}[H]
+% \centering
+% \definecolor{goodsHigh}{RGB}{0,94,113}
+% \definecolor{goodsTint}{RGB}{225,241,244}
+% \definecolor{goodsBound}{RGB}{176,71,15}
+% \definecolor{goodsInk}{RGB}{36,49,59}
+% \resizebox{0.995\textwidth}{!}{%
+% \begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small,text=goodsInk},
+%   tick/.style={font=\footnotesize,inner sep=2.2pt},
+%   edge/.style={draw=goodsInk,line width=.55pt},
+%   gridline/.style={draw=black!16,line width=.35pt},
+%   threshold/.style={draw=goodsHigh,line width=1.15pt,line join=round},
+%   capline/.style={draw=goodsBound,line width=.85pt,dashed}]
+%  \path[fill=white] (-1.17,-1.05) rectangle (15.26,5.88);
+%  \def\leftfront{plot[domain=1.495075:6,samples=166,variable=\e]
+%    ({1.1*\e},{0.61863279*exp(1.03454803/(\e-1))})}
+%  \def\rightfront{plot[domain=6:18,samples=121,variable=\e]
+%    ({.55*(\e-6)},{17.18424418*exp(1.03454803/(\e-1))-16.66666667})}
+%  \node[font=\small\bfseries] at (3.3,5.56) {A. The efficiency threshold};
+%  \node at (-.08,5.49) {$\overline B$};
+%  \path[fill=goodsTint] \leftfront -- (6.6,5) -- cycle;
+%  \foreach \y/\lab in {0/0,1.25/{2{,}500},2.5/{5{,}000},3.75/{7{,}500},5/{10{,}000}}{
+%     \draw[gridline] (0,\y) -- (6.6,\y);
+%     \node[tick,anchor=east] at (-.05,\y) {$\lab$};
+%  }
+%  \draw[edge] (0,5)--(0,0)--(6.6,0);
+%  \foreach \x in {0,1,2,3,4,5,6}
+%    \draw[edge] ({1.1*\x},0) -- ++(0,-.08) node[tick,below] {$\x$};
+%  \draw[densely dotted,black!55] (1.1,.02) -- (1.1,5);
+%  \draw[threshold] \leftfront;
+%  \draw[capline] (0,.680496) -- (6.6,.680496);
+%  \node[align=center,text=goodsHigh] at (4.31,3.20) {Growth above $\gamma$\\is possible};
+%  \node[align=center,font=\footnotesize,fill=white,inner sep=1pt] at (.88,3.04) {Growth\\at most $\gamma$};
+%  \fill[goodsHigh] (2.20,1.74073) circle (1.85pt);
+%  \node[tick,anchor=west,text=goodsHigh] at (2.31,1.87) {$3{,}481$};
+%  \node[tick,text=goodsBound,anchor=south west] at (.02,.715) {$1{,}361$};
+%  \node at (3.3,-.75) {Substitution across goods, $\varepsilon$};
+%  \begin{scope}[xshift=8.4cm]
+%   \node[font=\small\bfseries] at (3.3,5.56) {B. The cutoff at $\overline B=1{,}361$};
+%   \node at (-.08,5.49) {$\overline B$};
+%   \path[fill=goodsTint] \rightfront -- (6.6,5) -- (0,5) -- cycle;
+%   \foreach \y/\lab in {0/{1{,}200},1.38889/{1{,}300},2.77778/{1{,}400},4.16667/{1{,}500}}{
+%     \draw[gridline] (0,\y) -- (6.6,\y);
+%     \node[tick,anchor=east] at (-.05,\y) {$\lab$};
+%   }
+%   \draw[edge] (0,5)--(0,0)--(6.6,0);
+%   \foreach \x in {6,8,10,14,16,18}
+%     \draw[edge] ({.55*(\x-6)},0) -- ++(0,-.08) node[tick,below] {$\x$};
+%   \draw[black!55,densely dotted] (0,.51758)--(6.6,.51758);
+%   \node[tick,anchor=south west] at (.1,.57) {$\mathcal B(1.50)=1{,}237$};
+%   \draw[threshold] \rightfront;
+%   \draw[capline] (0,2.236) -- (6.6,2.236);
+%   \draw[goodsBound,densely dashed] (3.220,2.236)--(3.220,-.09);
+%   \node[tick,below,text=goodsBound] at (3.220,-.09) {$11.85$};
+%   \fill[goodsBound] (3.220,2.236) circle (2pt);
+%   \node[tick,text=goodsBound,anchor=south east] at (6.56,2.28) {$1{,}361$};
+%   \node[align=center,text=goodsHigh] at (4.36,3.56) {Growth above $\gamma$\\is possible};
+%   \node[font=\footnotesize] at (1.49,1.54) {Growth at most $\gamma$};
+%   \node at (3.3,-.75) {Substitution across goods, $\varepsilon$};
+%  \end{scope}
+% \end{tikzpicture}%
+% }
+% \caption{Substitution across intermediate goods and the upper bound on AI efficiency.
+% The solid curve is $\mathcal B_J(\varepsilon)$ for $\lambda_h=1/2$ and $\sigma=1.50$.
+% In the shaded region, some initial conditions admit an equilibrium with long-run average growth in output per worker above $\gamma$.
+% On the curve and in the unshaded region, growth is at most $\gamma$ in the long run.
+% The dashed horizontal line marks $\overline B=1{,}361$.
+% Panel B uses a narrower vertical scale.}
+% \label{fig:rewrite-intermediate-frontier}
+% \end{figure}
+
 % Analytical boundary. No simulated paths enter this figure.
 % From Table 2: alpha=.33, rho=.04, delta=.05, gamma=.01,
 % omega_X=.10, sigma=1.50. Set lambda_h=.50.
@@ -22,8 +100,8 @@
    ({1.1*\e},{0.61863279*exp(1.03454803/(\e-1))})}
  \def\rightfront{plot[domain=6:18,samples=121,variable=\e]
    ({.55*(\e-6)},{17.18424418*exp(1.03454803/(\e-1))-16.66666667})}
- \node[font=\small\bfseries] at (3.3,5.56) {A. The efficiency threshold};
- \node at (-.08,5.49) {$\overline B$};
+ \node[font=\small\bfseries] at (3.3,5.56) {A. AI efficiency threshold at $\varepsilon=2$};
+ \node at (-.36,5.55) {$\overline B$};
  \path[fill=goodsTint] \leftfront -- (6.6,5) -- cycle;
  \foreach \y/\lab in {0/0,1.25/{2{,}500},2.5/{5{,}000},3.75/{7{,}500},5/{10{,}000}}{
     \draw[gridline] (0,\y) -- (6.6,\y);
@@ -33,6 +111,7 @@
  \foreach \x in {0,1,2,3,4,5,6}
    \draw[edge] ({1.1*\x},0) -- ++(0,-.08) node[tick,below] {$\x$};
  \draw[densely dotted,black!55] (1.1,.02) -- (1.1,5);
+ \draw[goodsHigh,densely dashed,line width=.55pt] (2.20,0)--(2.20,1.74073);
  \draw[threshold] \leftfront;
  \draw[capline] (0,.680496) -- (6.6,.680496);
  \node[align=center,text=goodsHigh] at (4.31,3.20) {Growth above $\gamma$\\is possible};
@@ -42,8 +121,8 @@
  \node[tick,text=goodsBound,anchor=south west] at (.02,.715) {$1{,}361$};
  \node at (3.3,-.75) {Substitution across goods, $\varepsilon$};
  \begin{scope}[xshift=8.4cm]
-  \node[font=\small\bfseries] at (3.3,5.56) {B. The cutoff at $\overline B=1{,}361$};
-  \node at (-.08,5.49) {$\overline B$};
+  \node[font=\small\bfseries] at (3.3,5.56) {B. Elasticity threshold at $\overline B=1{,}361$};
+  \node at (-.36,5.55) {$\overline B$};
   \path[fill=goodsTint] \rightfront -- (6.6,5) -- (0,5) -- cycle;
   \foreach \y/\lab in {0/{1{,}200},1.38889/{1{,}300},2.77778/{1{,}400},4.16667/{1{,}500}}{
     \draw[gridline] (0,\y) -- (6.6,\y);
@@ -61,16 +140,16 @@
   \fill[goodsBound] (3.220,2.236) circle (2pt);
   \node[tick,text=goodsBound,anchor=south east] at (6.56,2.28) {$1{,}361$};
   \node[align=center,text=goodsHigh] at (4.36,3.56) {Growth above $\gamma$\\is possible};
-  \node[font=\footnotesize] at (1.49,1.54) {Growth at most $\gamma$};
+  \node[font=\footnotesize] at (1.47,1.61) {Growth at most $\gamma$};
   \node at (3.3,-.75) {Substitution across goods, $\varepsilon$};
  \end{scope}
 \end{tikzpicture}%
 }
-\caption{Substitution across intermediate goods and the upper bound on AI efficiency.
-The solid curve is $\mathcal B_J(\varepsilon)$ for $\lambda_h=1/2$ and $\sigma=1.50$.
-In the shaded region, some initial conditions admit an equilibrium with long-run average growth in output per worker above $\gamma$.
-On the curve and in the unshaded region, growth is at most $\gamma$ in the long run.
-The dashed horizontal line marks $\overline B=1{,}361$.
-Panel B uses a narrower vertical scale.}
+\small
+\caption{Long-run growth in output per worker and substitution across goods.
+The curve gives $\mathcal B_J(\varepsilon)$ for $\lambda_h=1/2$ and $\sigma=1.50$.
+The horizontal dashed line marks $\overline B=1{,}361$.
+In the shaded region, long-run average growth can exceed $\gamma$ for some initial conditions.
+Panel B changes the vertical scale.}
 \label{fig:rewrite-intermediate-frontier}
 \end{figure}

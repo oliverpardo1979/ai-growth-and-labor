@@ -591,7 +591,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
             ("sec:rewrite-discussion", "6", "Discussion and extensions"),
             ("subsec:rewrite-interpreting-simulations", "6.1", "Interpreting the numerical results"),
             ("subsec:rewrite-labor-reallocation", "6.2", "Labor heterogeneity and reallocation"),
-            ("subsec:rewrite-labor-bottleneck", "6.3", "When does labor become a bottleneck for growth?"),
+            ("subsec:rewrite-labor-bottleneck", "6.3", "Can a single activity become a bottleneck for growth?"),
             ("app:rewrite-extensions", "C", "Technical details of the extensions"),
         ):
             with self.subTest(key=key):
@@ -617,6 +617,10 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertEqual(goods.count('class="theorem proposition"'), 1)
         cases = goods.split('class="theorem proposition"', 1)[1].split("</ol>", 1)[0]
         self.assertEqual(cases.count("<li>"), 2)
+        self.assertIn(r"\mathcal B_J(\varepsilon)=", html.unescape(cases))
+        self.assertIn(r">\mathcal B(\sigma)", html.unescape(cases))
+        self.assertIn("combined CES weight", goods)
+        self.assertIn("two equally weighted goods", goods)
         for key, part in (("bounded-bottleneck", "i"), ("complementary-goods", "ii")):
             self.assertIn(f'href="#prop:rewrite-{key}">6({part})</a>', self.content)
         for item in ("Substitution across goods and long-run growth", r"\sigma_h<1<\sigma",
