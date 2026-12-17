@@ -197,8 +197,8 @@ def save(fig, name):
     plt.close(fig)
 
 
-def plot_transition(sigmas, filename, paths, limits, investment, balance, initial, *, grant=False):
-    """Rows are variables, columns are horizons. Only the two long-run growth panels use log axes."""
+def plot_transition(sigmas, filename, paths, limits, rates, balance, initial, *, grant=False):
+    """For grants, plot consumption growth below the return. S6 retains investment."""
     growth_scales = {
         COMPLEMENTS_AND_UNIT: [
             ([1, 1.5, 2, 2.5], (.9, 2.8)), ([1, 1.5, 2, 2.5], (.9, 2.8)),
@@ -216,8 +216,8 @@ def plot_transition(sigmas, filename, paths, limits, investment, balance, initia
             ([5, 6, 7, 8, 9, 10], (4.77, 10.55)), ([21, 22, 23, 24, 25, 26], (20.45, 26.25))],
     }
     if grant:
-        # Growth can be negative immediately after the grant. All values in
-        # the later windows are positive, including those for complements.
+        # The output and wage growth rates in the right column are positive.
+        # Consumption growth can still be negative in year 10.
         growth_scales = {
             COMPLEMENTS_AND_UNIT: [
                 ([-.5, 0, .5, 1, 1.5, 2], (-.77, 2.03)), ([-.5, 0, .5, 1, 1.5, 2], (-.77, 2.03)),
@@ -228,16 +228,17 @@ def plot_transition(sigmas, filename, paths, limits, investment, balance, initia
         }
         rate_scales = {
             COMPLEMENTS_AND_UNIT: [
-                ([2, 3, 4, 5], (1.53, 5.36)), ([5, 10, 15, 20], (3.48, 22)),
-                ([3.5, 4, 4.5, 5, 5.5], (3.45, 5.58)), ([15, 17, 19, 21], (14.75, 21.95))],
+                ([2, 3, 4, 5], (1.53, 5.36)), ([-2, -1, 0, 1], (-2.47, 1.36)),
+                ([3.5, 4, 4.5, 5, 5.5], (3.45, 5.58)), ([-.5, 0, .5, 1, 1.5], (-.55, 1.58))],
             SUBSTITUTES: [
-                ([4, 5, 6, 7], (3.28, 7.68)), ([10, 13, 16, 19, 22], (8.53, 23.47)),
-                ([5, 6, 7, 8, 9, 10], (4.35, 10.52)), ([19, 21, 23, 25], (18.65, 26.28))],
+                ([4, 5, 6, 7], (3.28, 7.68)), ([0, 1, 2, 3], (-.72, 3.68)),
+                ([5, 6, 7, 8, 9, 10], (4.35, 10.52)), ([1, 2, 3, 4, 5, 6], (.35, 6.52))],
         }
     fig, axes = plt.subplots(4, 2, figsize=(8.6, 9.85))
     fig.subplots_adjust(left=.085, right=.98, bottom=.062, top=.875, wspace=.22, hspace=.57)
     names = ("Growth in output per worker", "Real wage growth",
-             "Net real interest rate", "Gross investment / output")
+             "Net real interest rate",
+             "Growth in consumption per person" if grant else "Gross investment / output")
     for col, ticks in enumerate(([0, 2, 4, 6, 8, 10], [10, 100, 200, 300, 400, 500])):
         top = axes[0, col].get_position()
         fig.text((top.x0 + top.x1) / 2, .925, ("First decade", "Years 10–500")[col],
@@ -248,7 +249,7 @@ def plot_transition(sigmas, filename, paths, limits, investment, balance, initia
             format_axes(ax, f"{letter}. {name}", ticks)
             variable = row % 2
             data, ends, scales = ((paths, limits, growth_scales) if row < 2
-                                  else (investment, balance, rate_scales))
+                                  else (rates, balance, rate_scales))
             log_scale = col == 1 and row < 2
             if log_scale:
                 ax.set_yscale("log")
@@ -282,10 +283,10 @@ def plot_transition(sigmas, filename, paths, limits, investment, balance, initia
                     ax.plot(t[mask], v, color=COLORS[chi], lw=1.85,
                             ls="-" if sigma == sigmas[-1] else DASH,
                             label=rf"$\sigma={sigma:.2f},\ \chi={chi}$")
-                    if not col and grant and row == 2 and chi == CHIS[0]:
-                        # Both research productivities imply the same impact return.
+                    if not col and grant and row >= 2 and chi == CHIS[0]:
+                        # At a given elasticity the two paths start at the same return and consumption growth.
                         ax.plot(0, v[0], "o", ms=4.5, mec="white", mew=.45, mfc=REF, zorder=7)
-                    if not col and row != 2:
+                    if not col and (row < 2 or (row == 3 and not grant)):
                         ax.plot(0, v[0], "o", ms=4.5, mec="white", mew=.45, mfc=COLORS[chi], zorder=7)
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False,

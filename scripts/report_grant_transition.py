@@ -1,7 +1,8 @@
-"""Figures 5--6 and Tables 3--5, from the eight archived monopoly grants.
+"""Figures 5--6 and Tables 3--4 from the eight archived monopoly grants.
 
 No new equilibria are computed. Growth is measured after the discrete
 repricing. The continued-competition path uses exactly the inherited stocks.
+The archived impact table remains reproducible for the commented version of Section 5.2.
 """
 import argparse
 import math
@@ -54,7 +55,7 @@ def welfare_bound(p, pre):
 
 
 def summarize():
-    curves, limits, investments, balance, results = {}, {}, {}, {}, {}
+    curves, limits, rates, balance, results = {}, {}, {}, {}, {}
     inherited, common, initial = {}, None, None
     welfare = read_json(DATA / 'welfare_comparison/welfare_results.json')['cases']
     for chi in CHIS:
@@ -106,11 +107,15 @@ def summarize():
             np.testing.assert_allclose([case['monopoly_growth'], case['competitive_growth']], [gr, gamma])
             assert limits.setdefault(s, (gr, wr)) == (gr, wr)
             curves[s, chi] = t, gy, gw
-            investments[s, chi] = t, r, inv
-            asymptotes = (rho+gr, (n+gr+d)*a/(rho+gr+d))
+            # The saved series is per unit of effective labor. Restore labor productivity
+            # growth to obtain consumption growth per person on each smooth path.
+            gc = gamma + get('consumption_effective_labor_growth')
+            np.testing.assert_allclose(gc, r-rho, rtol=0, atol=1e-10)
+            rates[s, chi] = t, r, gc
+            asymptotes = (rho+gr, gr)
             assert balance.setdefault(s, asymptotes) == asymptotes
             i0 = (n+gamma+d)*pre['capital_output_ratio']
-            base = gamma, gamma, rho+gamma, i0
+            base = gamma, gamma, rho+gamma, gamma
             if initial is None:
                 initial = base
             np.testing.assert_allclose(initial, base)
@@ -149,7 +154,7 @@ def summarize():
                   f'dC={c[0]/pre["consumption"]-1:.2%}, R10={ten:.2%}, '
                   f'loss, C, U, M per Y-:', np.round(100*np.array(changes), 3))
     assert len(results) == len(welfare) == 8
-    return results, (curves, limits, investments, balance, initial)
+    return results, (curves, limits, rates, balance, initial)
 
 
 def table(caption, label, columns, header, rows, notes):
@@ -221,7 +226,7 @@ def main():
         plt.rcParams.update({'font.family': 'DejaVu Serif', 'font.size': 10,
                              'mathtext.fontset': 'dejavuserif', 'pdf.fonttype': 42})
         for group, suffix in ((COMPLEMENTS_AND_UNIT, 'complements'), (SUBSTITUTES, 'substitutes')):
-            plot_transition(group, 'grant_growth_'+suffix, *series, grant=True)
+            plot_transition(group, 'grant_transition_'+suffix, *series, grant=True)
 
 
 if __name__ == '__main__':

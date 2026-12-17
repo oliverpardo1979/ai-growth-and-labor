@@ -685,82 +685,139 @@ Thus, although labor and AI are substitutes at both elasticities, only the econo
 Under continued competition, output per worker and wages grow at $1\%$ per year in all eight economies.
 Appendix~\ref{app:rewrite-algorithm} describes the numerical method and the checks on the solutions.
 
+% BEGIN PRESERVED SECTION 5.2 WITH THE IMPACT TABLE AND INVESTMENT PANELS (2026-12-17)
+% \subsection{Transitional dynamics}
+% \label{subsec:rewrite-rsi-dynamics}
+%
+% The grant raises the price of AI services before the developer has made any improvement in AI efficiency.
+% Firms immediately use fewer AI services, and output per worker and wages fall in all eight economies.
+% For a given elasticity of substitution, the size of each loss is independent of research productivity. Since neither capital nor AI efficiency can jump, the monopolist initially faces the same demand curve for AI services and the same marginal cost of supplying them, \(1/B_0\).
+%
+% Table~\ref{tab:rewrite-grant-decade} reports the initial percentage declines in output per worker and wages relative to their levels just before the grant.
+% I measure growth over the first decade from their lower levels just after the grant.
+% Figures~\ref{fig:rewrite-grant-complements} and~\ref{fig:rewrite-grant-substitutes} show the transition over 500 years.
+%
+% \input{sections_rewrite/grant_growth}
+%
+% When labor and AI are substitutes, the wage falls proportionately less than output per worker on impact.
+% Labor's share therefore rises.
+% As research raises AI efficiency, the price of AI services falls relative to the cost of a unit of effective labor.
+% Firms expand their use of AI, and over the first decade wages grow more slowly than output per worker.
+% Labor's share consequently falls even as wages rise \citep{autorkausik2026,raymookherjee2022}.
+% When labor and AI are complements, both movements in the labor share are reversed.
+% Under Cobb--Douglas aggregation, the share remains constant throughout.
+%
+% Gross investment in physical capital falls below depreciation on impact (panel G of both figures).
+% The aggregate capital stock therefore begins to decline in all eight economies.
+% At $\sigma=1.50$ and $\chi=7.5$, the investment share falls from $20.79\%$ to $9.54\%$.
+% To account for the decline in investment, I express each change in the resource constraint~\eqref{eq:rewrite-resource} as a percentage of output just before the grant.
+% The loss of output amounts to $10.44\%$, the increase in consumption to $5.76\%$, and research expenditure to $2.93\%$.
+% Lower spending on inference compute frees up $6.88\%$, leaving a decline in investment equal to $12.25\%$ of initial output.
+%
+% Why does the household increase consumption in this example when current income falls?
+% Anticipating higher future income, it reduces saving to smooth consumption.
+% At the same elasticity but with less productive research ($\chi=1.5$), consumption rises by $3.69\%$ on impact, compared with $8.15\%$ when $\chi=7.5$.
+% When $\sigma=0.90$, consumption falls on impact for either value of $\chi$.
+%
+% \Needspace{11\baselineskip}
+% The instantaneous real interest rate, $r=\alpha Y/K-\delta$, falls on impact because output falls while capital is predetermined.
+% The ten-year real rate also depends on how rapidly the household expects consumption to grow from its new level.
+% Let $c_t=C_t/N_t$ denote consumption per person, with $c_0$ measured immediately after the grant.
+% Under perfect foresight, the Euler equation~\eqref{eq:rewrite-euler} implies that the continuously compounded annual yield is
+% \[
+%  R_{0,10}=\frac{1}{10}\int_0^{10} r_t\,\mathrm{d}t
+%  =\rho+\frac{1}{10}\log\!\left(\frac{c_{10}}{c_0}\right).
+% \]
+% The faster consumption is expected to grow, the higher the return the household requires to postpone consumption \citep{chowhalperinmazlish2026}.
+% At $\sigma=1.50$, the instantaneous rate falls from $5\%$ to $3.96\%$ for either value of $\chi$.
+% The ten-year rate falls to $4.62\%$ when $\chi=1.5$ but rises to $6.04\%$ when $\chi=7.5$.
+% Only in the latter economy does consumption per person grow faster than $1\%$ per year on average over the next ten years.
+%
+% At $\sigma=1.50$, raising $\chi$ from $1.5$ to $7.5$ brings forward the peak in the growth rate of output per worker from about year 444 to year 100 (Figure~\ref{fig:rewrite-grant-substitutes}, panel B).
+% The long-run growth rate is $3.13\%$ in both cases.
+% A delayed acceleration also appears in \citet{jones2026future}, drawing on \citet{jonestonetti2026}.
+%
+% How informative is growth during the first decade about long-run growth?
+% At $\sigma=1.10$ and $\chi=7.5$, output per worker grows by $1.86\%$ per year after the initial drop, compared with $1.23\%$ at $\sigma=1.50$ and $\chi=1.5$.
+% Including the drop reduces these rates to $0.38\%$ and $0.13\%$, respectively.
+% Under either measure, the economy that grows faster in the first decade grows more slowly in the long run ($1\%$ versus $3.13\%$ per year).
+%
+% \begingroup
+% \setlength{\intextsep}{6pt}
+% \begin{figure}[H]
+%  \centering\small
+%  \includegraphics[width=0.98\textwidth]{figures_rewrite/grant_growth_complements.pdf}
+%  \caption{The transition from competition to monopoly ($\sigma=0.90$ and $1.00$).
+%  Growth and interest rates are annual. Panels E and F show the instantaneous real rate.
+%  Only panels B and D use logarithmic vertical axes.
+%  Open circles mark values just before the grant and filled dots mark values immediately afterward. In panel E the two values of $\chi$ imply the same initial rate for each $\sigma$.
+%  Dotted lines show the competitive path on the left and the long-run monopoly limits on the right.}
+%  \label{fig:rewrite-grant-complements}
+% \end{figure}
+%
+% \begin{figure}[H]
+%  \centering\small
+%  \includegraphics[width=0.98\textwidth]{figures_rewrite/grant_growth_substitutes.pdf}
+%  \caption{The transition from competition to monopoly ($\sigma=1.10$ and $1.50$).
+%  Growth and interest rates are annual. Panels E and F show the instantaneous real rate.
+%  Only panels B and D use logarithmic vertical axes.
+%  Open circles mark values just before the grant and filled dots mark values immediately afterward. In panel E the two values of $\chi$ imply the same initial rate for each $\sigma$.
+%  Dotted lines show the competitive path on the left and the long-run monopoly limits on the right.}
+%  \label{fig:rewrite-grant-substitutes}
+% \end{figure}
+% \endgroup
+% END PRESERVED SECTION 5.2 WITH THE IMPACT TABLE AND INVESTMENT PANELS
+
+\Needspace{28\baselineskip}
 \subsection{Transitional dynamics}
 \label{subsec:rewrite-rsi-dynamics}
 
-The grant raises the price of AI services before the developer has made any improvement in AI efficiency.
-Firms immediately use fewer AI services, and output per worker and wages fall in all eight economies.
-For a given elasticity of substitution, the size of each loss is independent of research productivity. Since neither capital nor AI efficiency can jump, the monopolist initially faces the same demand curve for AI services and the same marginal cost of supplying them, \(1/B_0\).
+The grant raises the price of AI services before research can improve AI efficiency.
+Firms use fewer AI services, and output per worker and wages fall in all eight economies.
+For a given elasticity of substitution, the initial losses are the same at both levels of research productivity.
+Since neither capital nor AI efficiency can jump, the monopolist initially faces the same demand curve for AI services and the same marginal cost of supplying them, $1/B_0$.
 
-Table~\ref{tab:rewrite-grant-decade} reports the initial percentage declines in output per worker and wages relative to their levels just before the grant.
-I measure growth over the first decade from their lower levels just after the grant.
-Figures~\ref{fig:rewrite-grant-complements} and~\ref{fig:rewrite-grant-substitutes} show the transition over 500 years.
+Figures~\ref{fig:rewrite-grant-complements} and~\ref{fig:rewrite-grant-substitutes} trace the transition over 500 years.
+When labor and AI are substitutes, wages fall proportionately less than output per worker on impact, so labor's share rises.
+As research lowers the price of AI services relative to the cost of effective labor, firms expand their use of AI.
+Over the first decade, wages grow more slowly than output per worker and labor's share falls \citep{autorkausik2026,raymookherjee2022}.
+When labor and AI are complements, both movements in labor's share are reversed.
+Under Cobb--Douglas aggregation, the share remains constant.
 
-\input{sections_rewrite/grant_growth}
+To smooth consumption, the household may spend more today in anticipation of higher future income.
+At $\sigma=1.00$, consumption per person falls by $1.9\%$ on impact when $\chi=1.5$ but rises by $0.9\%$ when $\chi=7.5$.
+With capital predetermined, the same initial loss of output lowers the net real interest rate from $5\%$ to $3.24\%$ in both economies.
+By the Euler equation~\eqref{eq:rewrite-euler}, consumption per person therefore starts to decline from its new level at an annual rate of $0.76\%$ in each case (Figure~\ref{fig:rewrite-grant-complements}, panels E and G).
 
-When labor and AI are substitutes, the wage falls proportionately less than output per worker on impact.
-Labor's share therefore rises.
-As research raises AI efficiency, the price of AI services falls relative to the cost of a unit of effective labor.
-Firms expand their use of AI, and over the first decade wages grow more slowly than output per worker.
-Labor's share consequently falls even as wages rise \citep{autorkausik2026,raymookherjee2022}.
-When labor and AI are complements, both movements in the labor share are reversed.
-Under Cobb--Douglas aggregation, the share remains constant throughout.
-
-Gross investment in physical capital falls below depreciation on impact (panel G of both figures).
-The aggregate capital stock therefore begins to decline in all eight economies.
-At $\sigma=1.50$ and $\chi=7.5$, the investment share falls from $20.79\%$ to $9.54\%$.
-To account for the decline in investment, I express each change in the resource constraint~\eqref{eq:rewrite-resource} as a percentage of output just before the grant.
-The loss of output amounts to $10.44\%$, the increase in consumption to $5.76\%$, and research expenditure to $2.93\%$.
-Lower spending on inference compute frees up $6.88\%$, leaving a decline in investment equal to $12.25\%$ of initial output.
-
-Why does the household increase consumption in this example when current income falls?
-Anticipating higher future income, it reduces saving to smooth consumption.
-At the same elasticity but with less productive research ($\chi=1.5$), consumption rises by $3.69\%$ on impact, compared with $8.15\%$ when $\chi=7.5$.
-When $\sigma=0.90$, consumption falls on impact for either value of $\chi$.
-
-\Needspace{11\baselineskip}
-The instantaneous real interest rate, $r=\alpha Y/K-\delta$, falls on impact because output falls while capital is predetermined.
-The ten-year real rate also depends on how rapidly the household expects consumption to grow from its new level.
-Let $c_t=C_t/N_t$ denote consumption per person, with $c_0$ measured immediately after the grant.
-Under perfect foresight, the Euler equation~\eqref{eq:rewrite-euler} implies that the continuously compounded annual yield is
-\[
- R_{0,10}=\frac{1}{10}\int_0^{10} r_t\,\mathrm{d}t
- =\rho+\frac{1}{10}\log\!\left(\frac{c_{10}}{c_0}\right).
-\]
-The faster consumption is expected to grow, the higher the return the household requires to postpone consumption \citep{chowhalperinmazlish2026}.
-At $\sigma=1.50$, the instantaneous rate falls from $5\%$ to $3.96\%$ for either value of $\chi$.
-The ten-year rate falls to $4.62\%$ when $\chi=1.5$ but rises to $6.04\%$ when $\chi=7.5$.
-Only in the latter economy does consumption per person grow faster than $1\%$ per year on average over the next ten years.
-
-At $\sigma=1.50$, raising $\chi$ from $1.5$ to $7.5$ brings forward the peak in the growth rate of output per worker from about year 444 to year 100 (Figure~\ref{fig:rewrite-grant-substitutes}, panel B).
-The long-run growth rate is $3.13\%$ in both cases.
-A delayed acceleration also appears in \citet{jones2026future}, drawing on \citet{jonestonetti2026}.
-
-How informative is growth during the first decade about long-run growth?
-At $\sigma=1.10$ and $\chi=7.5$, output per worker grows by $1.86\%$ per year after the initial drop, compared with $1.23\%$ at $\sigma=1.50$ and $\chi=1.5$.
-Including the drop reduces these rates to $0.38\%$ and $0.13\%$, respectively.
-Under either measure, the economy that grows faster in the first decade grows more slowly in the long run ($1\%$ versus $3.13\%$ per year).
+The economy that grows faster in the first decade can grow more slowly in the long run (Figure~\ref{fig:rewrite-grant-substitutes}, panels A and B).
+After the initial drop, annual growth in output per worker averages $1.86\%$ over the first decade at $\sigma=1.10$ and $\chi=7.5$, compared with $1.23\%$ at $\sigma=1.50$ and $\chi=1.5$.
+Including the initial drop reduces these rates to $0.38\%$ and $0.13\%$, respectively.
+In the long run, output per worker grows by $1\%$ per year in the first economy and $3.13\%$ in the second.
 
 \begingroup
 \setlength{\intextsep}{6pt}
 \begin{figure}[H]
  \centering\small
- \includegraphics[width=0.98\textwidth]{figures_rewrite/grant_growth_complements.pdf}
+ \includegraphics[width=0.98\textwidth]{figures_rewrite/grant_transition_complements.pdf}
  \caption{The transition from competition to monopoly ($\sigma=0.90$ and $1.00$).
- Growth and interest rates are annual. Panels E and F show the instantaneous real rate.
+ All rates are annual. Panels E and F show the instantaneous net real interest rate.
+ By the Euler equation, growth in consumption per person (panels G and H) is four percentage points below this rate ($\rho=4\%$).
  Only panels B and D use logarithmic vertical axes.
- Open circles mark values just before the grant and filled dots mark values immediately afterward. In panel E the two values of $\chi$ imply the same initial rate for each $\sigma$.
+ Open circles and filled dots mark rates just before and just after the grant, respectively.
+ Growth rates exclude jumps in levels.
  Dotted lines show the competitive path on the left and the long-run monopoly limits on the right.}
  \label{fig:rewrite-grant-complements}
 \end{figure}
 
 \begin{figure}[H]
  \centering\small
- \includegraphics[width=0.98\textwidth]{figures_rewrite/grant_growth_substitutes.pdf}
+ \includegraphics[width=0.98\textwidth]{figures_rewrite/grant_transition_substitutes.pdf}
  \caption{The transition from competition to monopoly ($\sigma=1.10$ and $1.50$).
- Growth and interest rates are annual. Panels E and F show the instantaneous real rate.
+ All rates are annual. Panels E and F show the instantaneous net real interest rate.
+ By the Euler equation, growth in consumption per person (panels G and H) is four percentage points below this rate ($\rho=4\%$).
  Only panels B and D use logarithmic vertical axes.
- Open circles mark values just before the grant and filled dots mark values immediately afterward. In panel E the two values of $\chi$ imply the same initial rate for each $\sigma$.
+ Open circles and filled dots mark rates just before and just after the grant, respectively.
+ Growth rates exclude jumps in levels.
  Dotted lines show the competitive path on the left and the long-run monopoly limits on the right.}
  \label{fig:rewrite-grant-substitutes}
 \end{figure}

@@ -192,7 +192,7 @@ def write_diagnostics(report):
 
 
 def audit_displays(report):
-    """Scope: 35 heatmap cells and their eight overlaps with Table 5."""
+    """Scope: 35 heatmap cells and their eight overlaps with Table 4."""
     import subprocess
     manifest=read_json(FIGURES/'welfare_heatmap_manifest.json')
     lookup={(c['sigma'],c['chi']):c for c in report['cases']}
@@ -218,7 +218,7 @@ def audit_displays(report):
             computed_value=computed,absolute_difference=abs(reported-computed),
             tolerance_percentage_points=.1,source='scripts.simulate_welfare_grid.calculate_cell(sigma,chi)',
             source_field='stages.long.consumption_equivalent * 100',
-            displays=['figure vector PDF','figure PNG','heatmap_cells.csv']+(['Table 5'] if table_value is not None else []),
+            displays=['figure vector PDF','figure PNG','heatmap_cells.csv']+(['Table 4'] if table_value is not None else []),
             vertical='PASS' if vertical else 'FAIL',horizontal='PASS' if horizontal else 'FAIL')
         claims.append(claim)
         if not vertical or not horizontal:
@@ -236,7 +236,7 @@ def audit_displays(report):
         date='2026-11-23',revision=revision,scope='35 heatmap percentages and eight overlapping table entries',claims=claims))
     lines=['# Reproducibility audit of the welfare grid','',
            'Date: 2026-11-23. Revision: '+revision+'.','',
-           'Scope is the new heatmap, its source data, and its eight overlaps with Table 5. This is not an audit of every numeric claim in the manuscript.','',
+           'Scope is the new heatmap, its source data, and its eight overlaps with Table 4. This is not an audit of every numeric claim in the manuscript.','',
            f'Vertical comparisons: {sum(c["vertical"]=="PASS" for c in claims)}/35 PASS. Horizontal comparisons: {sum(c["horizontal"]=="PASS" for c in claims)}/35 PASS, including all eight table overlaps. No unmatched or explained discrepancies.','',
            'Percentages use the replication protocol tolerance of 0.1 percentage point. The displayed values agree exactly after rounding to one decimal. All 35 printed signed labels are also extracted from the vector PDF and checked against the source labels. Both image formats are saved from the same checked figure.','',
            'The existing eight baselines were recomputed from their committed consumption splines before extending the grid. Their unrounded values and provenance are unchanged. Mtime alone is not treated as staleness because those older baselines are intentionally reused and their input hashes are checked.','',

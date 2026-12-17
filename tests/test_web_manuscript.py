@@ -463,25 +463,26 @@ class GeneratedManuscriptTests(unittest.TestCase):
         discussion = self.content.index('id="sec:rewrite-discussion"')
         transition = self.content[start:market]
         self.assertNotIn("<h3", transition)
-        table = transition.index('id="tab:rewrite-grant-decade"')
+        self.assertNotIn("tab:rewrite-grant-decade", self.content)
+        self.assertNotIn("<table ", transition)
         first = transition.index('id="fig:rewrite-grant-complements"')
         second = transition.index('id="fig:rewrite-grant-substitutes"')
-        self.assertLess(table, first)
+        self.assertEqual(transition[:first].count("<p>"), 4)
         self.assertLess(first, second)
         self.assertEqual(transition.count("<figure "), 2)
         self.assertEqual(transition.count("panels B and D"), 2)
         self.assertEqual(transition.count("Panels E and F"), 2)
         for suffix in ("complements", "substitutes"):
             self.assertIn(f'href="#fig:rewrite-grant-{suffix}"', transition)
-        self.assertIn('href="#eq:rewrite-resource"', transition)
+        self.assertEqual(transition.count("panels G and H"), 2)
+        self.assertNotIn("investment", transition.lower())
         self.assertIn('href="#eq:rewrite-euler"', transition)
-        for number in ("9.54", "12.25", "3.96", "4.62", "6.04", "0.38", "0.13"):
-            self.assertIn(number, transition[table:first])
+        for number in ("1.9", "0.9", "3.24", "0.76", "1.86", "1.23", "0.38", "0.13", "3.13"):
+            self.assertIn(number, transition[:first])
         self.assertNotIn("13.89", transition)
         self.assertNotIn("6.74", transition)
         self.assertNotIn('id="tab:rewrite-first-decade"', transition)
-        for suffix, groups in (("grant-decade", [2, 3, 2]), ("market-growth", [2, 2]),
-                               ("welfare", [3])):
+        for suffix, groups in (("market-growth", [2, 2]), ("welfare", [3])):
             body = self.content.split(f'id="tab:rewrite-{suffix}"', 1)[1].split("</table>", 1)[0]
             self.assertEqual(body.count("<tr"), 10)  # two heading rows and eight cases
             self.assertEqual([int(n) for n in re.findall(r'colspan="(\d+)"', body)], groups)
@@ -493,7 +494,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('65.8', self.content[welfare:sensitivity])
         self.assertIn('id="fig:rewrite-welfare-grid"', self.content[welfare:sensitivity])
         self.assertIn('id="fig:rewrite-growth-sensitivity"', self.content[sensitivity:discussion])
-        self.assertIn('href="#tab:rewrite-grant-decade"', self.content[sensitivity:discussion])
+        self.assertIn('href="#subsec:rewrite-rsi-dynamics"', self.content[discussion:])
+        self.assertNotIn("sections_rewrite/grant_growth.tex", self.meta["source_files"])
         main = self.meta["source_files"]
         self.assertIn("sections_rewrite/numerical_simulations.tex", main)
         for name in ("08_rsi_design", "12_rsi_high_productivity", "13_rsi_low_productivity",

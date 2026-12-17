@@ -68,12 +68,17 @@ python scripts/report_grant_transition.py
 python scripts/report_grant_transition.py --check
 ```
 
-The first command writes Figures 5 and 6 and the three tables in Sections
-5.2–5.4. The second validates all inputs and table rows without writing files.
+The first command writes Figures 5 and 6, Tables 3 and 4 in Sections 5.3
+and 5.4, and the archived impact table for the commented version of Section 5.2.
+The second validates all inputs and table rows without writing files.
 Each figure has eight panels, with years 0–10 on the left and years 10–500
-on the right. Only panels B and D have logarithmic vertical axes. Growth
-during the first decade starts at 0+, after the separately reported level
-loss. Adding ten times the log of the ratio of the post-grant to pre-grant
+on the right. Only panels B and D have logarithmic vertical axes. Panels E
+and F show the instantaneous net real interest rate. Panels G and H show
+consumption growth per person, obtained by adding labor productivity growth
+to the growth of consumption per unit of effective labor. At every date the
+script checks this rate against the net real interest rate minus the discount
+rate. First-decade growth starts immediately after the initial drop in
+levels. Adding ten times the log of the ratio of the post-grant to pre-grant
 levels to the annual percentage growth rate includes the initial drop.
 
 The script checks both CSV hashes, uses `competitive_reference.json` for
@@ -83,7 +88,7 @@ as `1 - C/Y - U/Y - M/Y` and as
 uses a common denominator, pre-grant output. The Euler-equation ten-year
 yield is checked against the average of instantaneous rates. The first
 crossing of each contemporaneous competitive level is checked against
-`comparison_summary.json`. Table 5 compares consumption per person with its
+`comparison_summary.json`. Table 4 compares consumption per person with its
 competitive counterpart at 0+ and year 10. For equal limiting growth rates,
 the terminal log ratio of the full welfare solution gives the limiting gap,
 checked against the previous refinement. A positive long-run growth advantage
