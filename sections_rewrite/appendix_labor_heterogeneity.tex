@@ -163,7 +163,7 @@ research-verification argument from the original model.
 \end{proof}
 
 % \paragraph{Essential intermediate goods.}
-\paragraph{Growth with bounded AI efficiency.}
+\paragraph{Labor bottlenecks and aggregate growth.}
 \begin{proof}[Proof of Proposition~\ref{prop:rewrite-essential-good}]
 \phantomsection
 \label{proof:rewrite-essential-good}
@@ -172,6 +172,8 @@ constraint gives
 \[
  \dot k=y-dk-\frac{C+U+M}{H}\leq y-dk .
 \]
+
+\emph{Part (i).}
 When $Y<dK$, even investing all output would leave less capital per unit
 of effective labor. It therefore suffices to bound $y$ at dates when
 $Y\geq dK$. If $y\leq m$ at all such dates, then $\dot k<0$ whenever
@@ -217,21 +219,19 @@ Homogeneity and monotonicity of the production functions then give
 % growth bound.
 As $y\to\infty$, the $h$th argument on the right tends to $T_h(1/d,0,B^*)=0$.
 All other arguments have finite limits. By continuity of $F$ and the restrictions in Appendix~\ref{app:rewrite-intermediate-goods}, the right-hand side therefore tends to zero.
-Hence $y$ is bounded at these dates. The capital bound above then applies, and $Y_t/N_t=A_0e^{\gamma t}y_t$ gives the stated growth bound.
-\end{proof}
+Hence $y$ is bounded at these dates, which bounds $k$ and $y$ at all dates.
 
-\paragraph{Complementary intermediate goods.}
-\begin{proof}[Proof of Proposition~\ref{prop:rewrite-complementary-goods}]
 \phantomsection
 \label{proof:rewrite-complementary-goods}
-Let $H=AN$, $k=K/H$, $y=Y/H$, and $d=\delta+n+\gamma$ as above.
+\emph{Part (ii).}
+Let $u=(\varepsilon-1)/\varepsilon<0$ and $v=(\sigma_h-1)/\sigma_h<0$ as in Appendix~\ref{subsec:rewrite-complementary-goods}.
 For positive inputs, keeping only term $j$ in the CES sum and using
 $u<0$ gives
 \[
  Y\leq\left[\lambda_j(Y_j/\lambda_j)^u\right]^{1/u}
  =\lambda_j^{-1/(1-\varepsilon)}Y_j.
 \]
-This proves the lower bound on each intermediate input. In activity
+Thus $Y_j\geq\lambda_j^{1/(1-\varepsilon)}Y$ for every $j$. In activity
 $h$, keeping only the labor term and using $v<0$ gives
 \[
  Y_h\leq\omega_{Lh}^{(1-\alpha)/v}K_h^\alpha(AL_h)^{1-\alpha}.
@@ -244,16 +244,23 @@ and $L_h\leq N$, they imply
 \]
 Feasibility gives $\dot k\leq D k^\alpha-dk$, so
 $k_t\leq\max\{k_0,(D/d)^{1/(1-\alpha)}\}$. Thus $y_t$ is bounded
-as well. In equilibrium with mobile labor, competitive producers
-pay a common wage and $wN\leq\sum_j p_jY_j\leq Y$. Hence both
-$Y/N$ and $w$ are bounded above by a constant times $A$, giving
-the claimed long-run average growth bounds for positive output and wages.
+as well.
 
 Only the inequality for $j=h$ is needed for the growth bounds.
 They therefore also hold if the other $J-1$ terms in the final CES
 sum are replaced by $(1-\lambda_h)[Q_{-h}/(1-\lambda_h)]^u$,
 where $Q_{-h}$ is any composite of the remaining goods, including
 a sum of perfect substitutes.
+
+\emph{Growth rates.}
+In both cases, $Y_t/N_t=A_0e^{\gamma t}y_t$ with $y_t$ bounded above.
+For positive output,
+\[
+ \limsup_{t\to\infty}\frac{1}{t}
+ \log\!\left(\frac{Y_t/N_t}{Y_0/N_0}\right)\leq\gamma.
+\]
+In equilibrium with mobile labor, all workers earn the same wage.
+Since $wN\leq\sum_j p_jY_j\leq Y$, the same bound holds for the long-run average growth rate of a positive common wage.
 \end{proof}
 
 % \paragraph{Cobb--Douglas aggregation with an essential intermediate good.}

@@ -610,11 +610,18 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for anchor in ("sec:rewrite-uncapped", "app:rewrite-intermediate-goods",
                        "subsec:rewrite-complementary-goods", "subsec:rewrite-essential-growth"):
             self.assertIn(f'href="#{anchor}"', goods)
-        for key in ("prop:rewrite-essential-good", "prop:rewrite-complementary-goods"):
+        for key in ("prop:rewrite-essential-good", "prop:rewrite-bounded-bottleneck",
+                    "prop:rewrite-complementary-goods"):
             self.assertIn(f'id="{key}"', goods)
-        for item in ("1.43", "1.14", "0.29", "Growth with bounded AI efficiency",
-                     r"0<\varepsilon\leq1", r"0<\sigma_h\leq1",
-                     r"0<\varepsilon<1", r"0<\sigma_h<1"):
+        self.assertEqual(goods.count('class="theorem proposition"'), 1)
+        cases = goods.split('class="theorem proposition"', 1)[1].split("</ol>", 1)[0]
+        self.assertEqual(cases.count("<li>"), 2)
+        for key, part in (("bounded-bottleneck", "i"), ("complementary-goods", "ii")):
+            self.assertIn(f'href="#prop:rewrite-{key}">6({part})</a>', self.content)
+        for item in ("1.43", "1.14", "0.29", "Labor bottlenecks and aggregate growth",
+                     r"\varepsilon\leq1", r"\sigma_h\leq1", "every competitive equilibrium",
+                     "both elasticities are strictly below one", "every feasible path",
+                     r"\lambda_h^{1/(1-\varepsilon)}"):
             self.assertIn(item, html.unescape(goods))
         self.assertNotIn("tab:rewrite-essential-bottleneck", self.content)
         self.assertNotIn("Table 4:", discussion)
