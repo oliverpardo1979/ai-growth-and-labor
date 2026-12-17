@@ -587,19 +587,40 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for key, number, title in (
             ("subsec:rewrite-equilibrium", "2.5", "Equilibrium"),
             ("sec:rewrite-regimes", "3", "Equilibrium characterization"),
-            ("sec:rewrite-discussion", "6", "Discussion"),
-            ("app:rewrite-extensions", "C", "Extensions"),
+            ("sec:rewrite-discussion", "6", "Discussion and extensions"),
+            ("subsec:rewrite-interpreting-simulations", "6.1", "Interpreting the numerical results"),
+            ("subsec:rewrite-labor-reallocation", "6.2", "Labor heterogeneity and reallocation"),
+            ("subsec:rewrite-labor-bottleneck", "6.3", "When does labor become a bottleneck for growth?"),
+            ("app:rewrite-extensions", "C", "Technical details of the extensions"),
         ):
             with self.subTest(key=key):
                 self.assertEqual(headings[key]["number"], number)
                 self.assertEqual(headings[key]["title"], title)
         discussion = self.content.split('id="sec:rewrite-discussion"', 1)[1].split(
             'id="sec:rewrite-conclusion"', 1)[0]
-        for anchor in ("sec:rewrite-uncapped", "sec:rewrite-labor-heterogeneity",
-                       "app:rewrite-intermediate-goods"):
-            self.assertIn(f'href="#{anchor}"', discussion)
+        interpretation, rest = discussion.split('id="subsec:rewrite-labor-reallocation"', 1)
+        wages, goods = rest.split('id="subsec:rewrite-labor-bottleneck"', 1)
+        for detail in ("1.86", "1.23", "3.13", "open- and closed-weight models"):
+            self.assertIn(detail, interpretation)
+        for key in ("prop:rewrite-heterogeneous-wages", "cor:rewrite-mobile-labor"):
+            self.assertIn(f'id="{key}"', wages)
+        self.assertIn('href="#sec:rewrite-labor-heterogeneity"', wages)
+        self.assertIn('href="#app:rewrite-labor-heterogeneity"', wages)
+        for anchor in ("sec:rewrite-uncapped", "app:rewrite-intermediate-goods",
+                       "subsec:rewrite-complementary-goods", "subsec:rewrite-essential-growth"):
+            self.assertIn(f'href="#{anchor}"', goods)
+        for key in ("prop:rewrite-essential-good", "prop:rewrite-complementary-goods"):
+            self.assertIn(f'id="{key}"', goods)
+        table = goods.index('id="tab:rewrite-essential-bottleneck"')
+        self.assertIn("1.43", goods[:table])
+        self.assertIn("1.14", goods[:table])
+        tail = goods[goods.index("</table>", table):]
+        self.assertIn("<em>Note.</em>", tail)
+        self.assertEqual(tail.count("<p>"), 1)
+        for old in ("17_discussion.tex", "07_labor_heterogeneity.tex"):
+            self.assertNotIn("sections_rewrite/" + old, self.meta["source_files"])
 
-    def test_extension_results_are_in_main_appendix_c(self):
+    def test_technical_details_and_formal_example_are_in_appendix_c(self):
         headings = {item["id"]: item for item in self.meta["sections"]}
         for key, number in {
             "sec:rewrite-uncapped": "C.1",
@@ -619,7 +640,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertGreater(appendix, self.content.index('id="app:rewrite-algorithm"'))
         self.assertLess(appendix, self.content.index('id="additional-results"'))
         for label in ("uncapped-complements-bounds", "uncapped-unit-bgp", "research-scale",
-                      "heterogeneous-wages", "essential-good", "complementary-goods", "essential-growth"):
+                      "essential-growth"):
             with self.subTest(result=label):
                 self.assertGreater(self.content.index(f'id="prop:rewrite-{label}"'), appendix)
                 self.assertLess(self.content.index(f'id="prop:rewrite-{label}"'),

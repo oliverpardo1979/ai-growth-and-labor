@@ -41,7 +41,7 @@ def consumption_gaps(c, j, pre, case):
 
 
 def welfare_bound(p, pre):
-    """Initial efficiency threshold and upper bound on lambda from the proof of Proposition 5."""
+    """Initial efficiency threshold and upper bound on lambda under complementarity (Appendix A.3)."""
     s, a = pre['sigma'], p['alpha']
     assert 0 < s < 1
     rate = p['depreciation'] + p['discount'] + p['labor_productivity_growth']
@@ -147,7 +147,7 @@ def summarize():
             if s < 1:
                 threshold, upper = welfare_bound(p, pre)
                 assert pre['capability'] > threshold and ce <= 100*upper < 0
-                print(f'Proposition 5: B_W={threshold:.6f}, lambda at most {upper:.4%}')
+                print(f'Welfare under complementarity: B_W={threshold:.6f}, lambda at most {upper:.4%}')
             results[s, chi] = (impact, growth, 0. if abs(change)<1e-10 else change,
                                [100*gr, 100*wr], gaps, years, consumption, ce)
             print(f'{s=}, {chi=}: K={k[0]:.3f}, r={r[0]:.2%}, I/Y={inv[0]:.2%}, '

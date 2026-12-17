@@ -97,7 +97,7 @@ the terminal log ratio of the full welfare solution gives the limiting gap,
 checked against the previous refinement. A positive long-run growth advantage
 implies an unbounded consumption ratio. The last column uses the eight
 consumption-equivalent variations (CEVs) in `welfare_results.json`. The script also
-checks the threshold and welfare bound from Proposition 5 at sigma=0.90.
+checks the initial AI efficiency threshold and the welfare bound under complementarity at sigma=0.90 (Appendix A.3).
 
 Run `python scripts/report_section5_comparisons.py` for the two original
 RSI figures in online Appendix S6 and the consumption comparison in

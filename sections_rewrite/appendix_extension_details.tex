@@ -1,0 +1,192 @@
+\subsection{Factor allocation and wages in two activities}
+\label{sec:rewrite-labor-heterogeneity}
+
+In Section~\ref{subsec:rewrite-labor-reallocation}, both activities produce the same good and AI efficiency has a finite upper bound.
+For $j\in\{S,C\}$, production is
+\begin{align}
+ Y&=Y_S+Y_C,\qquad Y_j=K_j^\alpha Z_j^{1-\alpha},
+ \label{eq:rewrite-heterogeneous-output}\\
+ Z_j&=\left[\omega_{Lj}(AL_j)^{(\sigma_j-1)/\sigma_j}
+ +\omega_{Xj}X_j^{(\sigma_j-1)/\sigma_j}\right]^{\sigma_j/(\sigma_j-1)},
+ \qquad 0<\sigma_C<1<\sigma_S.
+ \label{eq:rewrite-heterogeneous-ces}
+\end{align}
+The CES weights are positive and sum to one within each activity.
+Capital is freely mobile, $K_S+K_C=K$, and both activities use the same
+AI efficiency, $X_j=BU_j$. The developer charges a common price $p_X$.
+The representative household pools the two labor incomes and retains the
+preferences and asset ownership of Section~\ref{sec:rewrite-model}.
+Its wage income is now $w_SL_S+w_CL_C$, and the resource constraint is
+$C+\dot K+\delta K+(X_S+X_C)/B+M=Y$.
+The research technology is unchanged.
+
+Optimal capital allocation gives
+\begin{equation}
+ \frac{K_j}{K}=\frac{Z_j}{Z_S+Z_C},\qquad
+ Y=K^\alpha(Z_S+Z_C)^{1-\alpha}.
+ \label{eq:rewrite-heterogeneous-capital}
+\end{equation}
+Writing $Q=(1-\alpha)[K/(Z_S+Z_C)]^\alpha$ for the marginal value of
+either composite, the first-order conditions for positive labor and AI inputs are
+\begin{equation}
+ p_X=Q\frac{\partial Z_j}{\partial X_j},\qquad
+ w_j=AQ\omega_{Lj}\left(\frac{Z_j}{AL_j}\right)^{1/\sigma_j}.
+ \label{eq:rewrite-heterogeneous-prices}
+\end{equation}
+The developer faces demand after capital and AI services have been allocated
+between activities. It takes aggregate capital and the exogenous paths as
+given, as before, and maximizes operating profit globally. The original
+single-activity condition~\eqref{eq:rewrite-monopoly-foc} cannot be used
+with either sector's demand elasticity in place of the joint elasticity.
+Appendix~\ref{app:rewrite-labor-heterogeneity} derives the joint demand
+and the limiting global supply choice.
+
+\subsubsection{Sector-specific labor}
+\label{subsec:rewrite-sector-specific-labor}
+
+Let $L_j=\ell_jN$ for $j\in\{S,C\}$, where the employment shares are fixed, positive and sum to one.
+I distinguish workers by the technology of their activity. \citet{hemousolsen2022} distinguish workers by skill.
+The limiting net return on capital used in Proposition~\ref{prop:rewrite-heterogeneous-wages} is
+\begin{equation}
+ \mathcal R_S(B)=\alpha\left[(1-\alpha)^2B
+ \omega_{XS}^{\sigma_S/(\sigma_S-1)}\right]^{(1-\alpha)/\alpha}-\delta.
+ \label{eq:rewrite-heterogeneous-return}
+\end{equation}
+This is the return in equation~\eqref{eq:rewrite-ai-terminal-ratio}
+with the substitution parameters of activity $S$.
+
+The limiting efficiency $B_\infty$ in Proposition~\ref{prop:rewrite-heterogeneous-wages} and Corollary~\ref{cor:rewrite-mobile-labor} may lie below $\overline B$.
+Under competitive provision with constant $B=B_0$, the same wage-growth
+expressions apply to an equilibrium with these limiting properties, using
+the marginal-cost return obtained by replacing $(1-\alpha)^2$ in
+equation~\eqref{eq:rewrite-heterogeneous-return} with $1-\alpha$.
+
+\subsubsection{Mobile labor}
+\label{subsec:rewrite-mobile-labor}
+
+When workers move freely between activities, the allocation maximizes $Z_S+Z_C$ subject to $L_S+L_C=N$ and $X_S+X_C=X$.
+Appendix~\ref{app:rewrite-labor-heterogeneity} derives a sufficient threshold for $X/(AN)$ above which this maximum is attained at $L_S=N$ and $X_S=X$.
+The proof of Corollary~\ref{cor:rewrite-mobile-labor} shows why the economy eventually crosses this threshold and remains above it.
+
+\subsection{Production with intermediate goods}
+\label{app:rewrite-intermediate-goods}
+
+In Section~\ref{subsec:rewrite-labor-bottleneck}, a fixed, finite number $J\geq2$ of intermediate goods enter final production.
+Competitive firms produce the final and intermediate goods according to
+\[
+ Y=F(Y_1,\ldots,Y_J),\qquad Y_j=T_j(K_j,AL_j,X_j),\qquad X_j=BU_j.
+\]
+The functions $F$ and $T_j$ are time invariant, continuous, nondecreasing,
+and homogeneous of degree one. Population $N$ and labor-augmenting technology $A$
+grow at rates $n\geq 0$ and $\gamma>0$ as in Section~\ref{sec:rewrite-model}. With inference
+compute $U_j$ in activity $j$, research compute $M$, and depreciation
+rate $\delta\geq 0$, feasibility requires
+\[
+ \sum_{j=1}^J K_j=K,\qquad \sum_{j=1}^J L_j=N,\qquad
+ U=\sum_{j=1}^J U_j,\qquad C+\dot K+\delta K+U+M=Y.
+\]
+The monopolist charges a common price for AI services and chooses research
+expenditure as in Section~\ref{sec:rewrite-model}. Under competition,
+suppliers have free access to AI models and their improvements as in
+Section~\ref{sec:rewrite-competition}.
+
+Good $h$ is \emph{essential} if $F(\mathbf z)=0$ for every nonnegative
+input vector $\mathbf z$ with $z_h=0$. Labor is essential in $h$ if
+$T_h(K_h,0,X_h)=0$ for all $K_h,X_h\geq 0$.
+
+\subsubsection{Complementarity across intermediate goods}
+\label{subsec:rewrite-complementary-goods}
+
+For Proposition~\ref{prop:rewrite-complementary-goods}, let $\varepsilon$ denote the elasticity of substitution across goods and $\sigma_h$ the elasticity of substitution between labor and AI in activity $h$.
+The two technologies are
+\begin{align*}
+ Y&=\left[\sum_{j=1}^J\lambda_j
+ \left(\frac{Y_j}{\lambda_j}\right)^u\right]^{1/u},
+ &u&=\frac{\varepsilon-1}{\varepsilon},\\
+ Y_h&=K_h^\alpha
+ \big[\omega_{Lh}(AL_h)^v+\omega_{Xh}X_h^v\big]^{(1-\alpha)/v},
+ &v&=\frac{\sigma_h-1}{\sigma_h}.
+\end{align*}
+Here $0<\alpha<1$. The weights in each CES are fixed, positive, and
+sum to one. Dividing $Y_j$ by $\lambda_j$ normalizes units. At unit
+elasticity I take the Cobb--Douglas limit.
+
+Each term in the final CES is nonnegative. When $\varepsilon<1$, retaining only the term for good $h$ gives $Y_h/Y\geq\lambda_h^{1/(1-\varepsilon)}$ for positive output.
+For fixed $\lambda_h\in(0,1)$, this lower bound approaches zero as $\varepsilon$ approaches one from below.
+
+\subsubsection{Cobb--Douglas aggregation}
+\label{subsec:rewrite-essential-growth}
+
+For the example in Section~\ref{subsec:rewrite-labor-bottleneck}, I remove the upper bound on AI efficiency and set $\varepsilon=1$.
+The final good is now produced according to
+\[
+ Y=\prod_{j=1}^J\left(\frac{Y_j}{\lambda_j}\right)^{\lambda_j},
+ \qquad \lambda_j>0,\qquad \sum_{j=1}^J\lambda_j=1,\qquad
+ \lambda_h=\frac12 .
+\]
+The final producer spends half its revenue on good $h$ and the other half on the remaining $J-1$
+goods. Every good is essential.
+
+Each activity produces $Y_j=K_j^\alpha Z_j^{1-\alpha}$, where $Z_j$
+combines effective labor and AI services as in
+equation~\eqref{eq:rewrite-heterogeneous-ces} with
+$\omega_{Lj}=\omega_{Xj}=1/2$.
+Labor and AI are complements in $h$ and substitutes in every other
+activity. I set $\sigma_h=1/2$ and $\sigma_j=3/2$ for $j\ne h$.
+These elasticities and expenditure shares yield an exact solution for
+any $J\geq 2$.
+
+\Needspace{14\baselineskip}
+\begin{proposition}[Growth and wages when labor is essential]
+\label{prop:rewrite-essential-growth}
+In the economy just described, let capital and labor be freely mobile
+across activities. Suppose a monopolist supplies AI services and
+improves AI efficiency according to $\dot B=\chi(BM)^\eta$, with
+$\chi>0$ and $0<\eta<1/2$. For suitable initial stocks $K_0,B_0>0$,
+there exists a monopoly equilibrium in which
+\[
+ g_{Y/N}=g_w=g\equiv\gamma+\frac{\eta}{1-2\eta}(n+\gamma)>\gamma,
+ \qquad \frac{wN}{Y}=\frac{1-\alpha}{2},\qquad
+ \frac{L_h}{N}\longrightarrow 1.
+\]
+Let $p_h$ denote the price of good $h$ in units of the final good.
+The long-run growth rates of this price and the wage in units of good
+$h$ satisfy
+\[
+ g_{p_h}=(1-\alpha)(g-\gamma)>0,\qquad
+ g_{w/p_h}=\gamma+\alpha(g-\gamma)>\gamma.
+\]
+\end{proposition}
+\begin{proof}
+See Appendix~\ref{proof:rewrite-essential-growth}.
+\end{proof}
+
+How much of good $h$ does a unit of final output require? In
+Proposition~\ref{prop:rewrite-complementary-goods}, the ratio
+$Y_h/Y$ is bounded away from zero. Here the final producer can use
+the other goods in ever larger proportions. Although good $h$ remains
+essential and accounts for half of expenditure, its quantity per unit
+of final output satisfies $Y_h/Y=1/(2p_h)\to0$.
+
+As AI efficiency improves, AI services become cheaper relative to
+effective labor. In $h$, a one percent fall in their relative price
+raises AI services per unit of effective labor by about half a percent.
+Spending on AI services therefore falls relative to the wage bill.
+In the other activities, the same price change raises AI services per
+unit of effective labor by about one and a half percent, so spending on
+AI rises relative to the wage bill. Eventually, almost all workers
+produce good $h$, and they earn nearly all its revenue net of capital
+costs.
+
+The relative price of good $h$ rises as in \citet{baumol1967}.
+All firms pay the same wage, but output per worker in $h$ grows more
+slowly than the wage. Why does the wage still buy more of this good?
+Activity $h$ receives half the capital stock. As its employment share
+approaches one, capital per worker in $h$ grows at rate $g$. This
+capital deepening allows output per worker in $h$ to grow faster than
+$\gamma$. Since $p_hY_h=Y/2$ and $wN=(1-\alpha)Y/2$,
+\[
+ \frac{w}{p_h}=(1-\alpha)\frac{Y_h}{N}.
+\]
+The wage in units of good $h$ thus grows faster than $\gamma$ even
+as the good becomes more expensive relative to the final good.

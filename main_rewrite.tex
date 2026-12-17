@@ -261,17 +261,24 @@ faster under competition even if the monopolist develops more efficient AI.
 % The former limitations subsection remains commented out at the author's request.
 % Uncomment the following input to restore it.
 %\input{sections_rewrite/11_rsi_limitations}
-\input{sections_rewrite/17_discussion}
+% Previous Discussion. The original text is preserved in the commented input.
+% \input{sections_rewrite/17_discussion}
+\input{sections_rewrite/17_discussion_and_extensions}
 \input{sections_rewrite/06_conclusion}
 
 \appendix
 \numberwithin{equation}{section}
 \renewcommand{\theequation}{\thesection\arabic{equation}}
 \input{sections_rewrite/appendix}
-\section{Extensions}
+% Previous Extensions. Restore this block together with the previous Discussion.
+% \section{Extensions}
+% \label{app:rewrite-extensions}
+% \input{sections_rewrite/05_uncapped_equilibria}
+% \input{sections_rewrite/07_labor_heterogeneity}
+\section{Technical details of the extensions}
 \label{app:rewrite-extensions}
 \input{sections_rewrite/05_uncapped_equilibria}
-\input{sections_rewrite/07_labor_heterogeneity}
+\input{sections_rewrite/appendix_extension_details}
 % The earlier unit-elasticity appendix is preserved in sections_rewrite/appendix_uncapped_unit.tex.
 % Its technical material is now integrated into the proof in the online supplement.
 % Additional figures and tables are compiled separately in online_appendix.tex.
