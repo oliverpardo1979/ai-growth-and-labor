@@ -203,10 +203,9 @@ def tables(results):
         [r'& & \multicolumn{3}{c}{Consumption per person (\%)} & Consumption\\',
          r'\cmidrule(lr){3-5}',
          r'$\sigma$ & $\chi$ & Impact & Year 10 & Long run & equivalent (\%)\\'],
-        util, r'The first three outcome columns report the percentage difference in consumption per person '
-        r'relative to continued competition immediately after the grant, in year 10, and in the limit. '
-        r'$\infty$ means that the ratio of monopoly to competitive consumption grows without bound. '
-        r'The final column reports $100\lambda$ from equation~\eqref{eq:rewrite-welfare-equivalent}. '
+        util, r'Consumption differences are expressed as percentages relative to continued competition. '
+        r'$\infty$ denotes an unbounded consumption ratio. '
+        r'The last column reports $100\lambda$ from equation~\eqref{eq:rewrite-welfare-equivalent}. '
         r'Positive values favor monopoly.')
 
 

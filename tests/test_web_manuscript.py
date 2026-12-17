@@ -557,7 +557,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertEqual(a3.count(f'id="{kind}:rewrite-complements-welfare"'), 1)
             self.assertNotIn(f"{kind}:rewrite-relative-welfare", self.content)
         self.assertIn('href="#app:rewrite-competitive-proofs"', welfare)
-        self.assertIn("35 combinations", welfare)
+        self.assertIn("35 parameter combinations", welfare)
         timing = welfare.split("</table>", 1)[1].split('id="fig:rewrite-welfare-consumption"', 1)[0]
         self.assertIn("65.8", timing)
         self.assertIn("about year 49", timing)

@@ -1395,11 +1395,10 @@ Ten years after the grant, the household consumes $1.9\%$ more than under contin
 At that date, lower investment and lower spending on inference compute more than offset the loss of output and the resources devoted to research.
 
 Let $c_t^{\mathrm{mon}}$ and $c_t^{\mathrm{comp}}$ denote consumption per
-person under monopoly and continued competition. I report the permanent
-proportional change $\lambda$ in competitive consumption that gives the
-household the same discounted utility as the monopoly path. With
-logarithmic utility and population growth at rate $n$, this
-consumption equivalent is
+person under monopoly and continued competition. The consumption
+equivalent $\lambda$ is the permanent proportional change in competitive
+consumption that makes the household indifferent between the two market
+structures. With logarithmic utility,
 \begin{equation}
  \lambda=\exp\!\left[
  (\rho-n)\int_0^\infty e^{-(\rho-n)t}
@@ -1421,14 +1420,12 @@ The subsequent gains arrive too late to compensate for these losses.
 \begin{figure}[H]
  \centering
  \includegraphics[width=\textwidth]{figures_rewrite/welfare_consumption_comparison.pdf}
- \caption{Consumption per person under monopoly relative to continued competition at $\sigma=1.10$.
- Each curve shows the percentage difference at each date.
- Zero denotes equal consumption. The dotted line in panel B marks the common long-run gain.}
+ \caption{Percentage difference in consumption per person under monopoly relative to continued competition at $\sigma=1.10$.
+ The dotted line in panel B marks the common long-run gain.}
  \label{fig:rewrite-welfare-consumption}
 \end{figure}
 
-Figure~\ref{fig:rewrite-welfare-grid} extends the welfare comparison to 35 combinations of $\sigma$ and $\chi$.
-In these simulations, the welfare gain from monopoly increases with both research productivity and the elasticity of substitution.
+Figure~\ref{fig:rewrite-welfare-grid} shows that the welfare gain from monopoly increases with both research productivity and the elasticity of substitution across the 35 parameter combinations considered.
 The more readily firms can substitute AI for labor, the lower the research productivity required for the household to prefer monopoly.
 When labor and AI are complements, the developer would restrict the supply of AI services even at zero marginal cost.
 At $\sigma=0.90$ and the initial AI efficiency in Table~\ref{tab:rewrite-rsi-parameters}, the household prefers continued competition regardless of research productivity or the upper bound on AI efficiency (Proposition~\ref{prop:rewrite-complements-welfare} in Appendix~\ref{app:rewrite-competitive-proofs}).
@@ -1441,7 +1438,7 @@ At $\sigma=0.90$ and the initial AI efficiency in Table~\ref{tab:rewrite-rsi-par
  the consumption equivalent $\lambda$ in percent. Positive values favor
  monopoly and negative values favor competition. The dashed line
  approximates $\lambda=0$ by linear interpolation between computed
- grid points. Cell values are calculated from equilibrium consumption paths.}
+ grid points.}
  \label{fig:rewrite-welfare-grid}
 \end{figure}
 
