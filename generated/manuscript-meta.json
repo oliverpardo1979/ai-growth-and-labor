@@ -169,7 +169,7 @@
     },
     {
       "id": "subsec:rewrite-labor-bottleneck",
-      "title": "When does labor become a bottleneck for growth?",
+      "title": "Can a single activity become a bottleneck for growth?",
       "level": 2,
       "number": "6.3"
     },
@@ -462,7 +462,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "c6ff94387084992a7d943d2fab948e5a58c09d3865465f11c129b44372f93564",
+  "source_sha256": "38627e3772f5f8d26891b222335204b0ee96fb143c692bb896f309b5b0b8c35e",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "15f31c149af0670bf7bf7c86017227e815a8ac936cf3f4973ebfc55ef8013e43",
@@ -484,7 +484,7 @@
     ],
     "build_inputs": {
       "aux": "a774143a251981695f5674372695c96a1f45e96983bafe6a85ea756ac9d38a28",
-      "pdf": "986c44dcf0abe95dcdc8059402b289a837bb28d1ca6b2113b4e26c9c1f7fda90"
+      "pdf": "48117e554c3afd2852d2d1bcdbe4359472b61fcd5214f05010c9bcf4494a00e1"
     }
   },
   "source_files": [
@@ -600,9 +600,9 @@
       "pdf_page": 34,
       "crop": [
         67.66919708251953,
-        66.49734497070312,
+        174.69967651367188,
         544.337158203125,
-        273.9114685058594
+        382.1138000488281
       ]
     },
     {
@@ -768,13 +768,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 28332,
+    "visible_text_tokens_verified": 28363,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "db73777c3d897c7e93843da1dd4cd1743963ce575d2c4f4a5bde26ca1cb55d21",
+    "aux": "1a3a9a2786363703039cf51f90843027804a1fc54a6152b7468d3057b102ae24",
     "bbl": "0755d53764d7657068c2a1bfd2a7fe3a428a410552f47e90fb66941cd85dddbb",
-    "pdf": "e4b1b8e0ff2c2402d4d5624c935a3a80de5547199fe6d1b432a4794beb52fa9a"
+    "pdf": "f6819c2932369dc7a5259ca3e61342bb76060a85a3f787123ecd7fa61c5c4f2c"
   }
 }
