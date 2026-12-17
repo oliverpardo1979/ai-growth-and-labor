@@ -228,14 +228,8 @@
       "number": ""
     },
     {
-      "id": "growth-with-bounded-ai-efficiency.",
-      "title": "Growth with bounded AI efficiency.",
-      "level": 4,
-      "number": ""
-    },
-    {
-      "id": "complementary-intermediate-goods.",
-      "title": "Complementary intermediate goods.",
+      "id": "labor-bottlenecks-and-aggregate-growth.",
+      "title": "Labor bottlenecks and aggregate growth.",
       "level": 4,
       "number": ""
     },
@@ -468,7 +462,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "92681a022ed774e8643bbb0c7d26a0e231ff9358c936537f0015a8d8ff343fd9",
+  "source_sha256": "fc308786e73056bac2cc7486f741654ed2e9776b6b08ac6592d8d708b39190d0",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "15f31c149af0670bf7bf7c86017227e815a8ac936cf3f4973ebfc55ef8013e43",
@@ -490,7 +484,7 @@
     ],
     "build_inputs": {
       "aux": "a774143a251981695f5674372695c96a1f45e96983bafe6a85ea756ac9d38a28",
-      "pdf": "61656b91958f88109fe20d3b3d34ec57d0cb80da254cd4797153d3f0b86185f2"
+      "pdf": "6fc7e34a6b9fbcf3c31f88b511ad190c901ad784dad630b5042e0cc98309f138"
     }
   },
   "source_files": [
@@ -746,9 +740,9 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 288,
+    "labels": 289,
     "numbered_equation_rows": 154,
-    "display_math": 245,
+    "display_math": 244,
     "figures": 28,
     "tables": 8,
     "bibliography_entries": 39,
@@ -760,13 +754,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 27383,
+    "visible_text_tokens_verified": 27314,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "5e0691766c190fb7724520c179f332eb70a1fc20c9df934b2a2e60caec5d2736",
+    "aux": "51f2723aee334df619a320df0b2c72ef4563423948dfee5052d7c98fb9e5d237",
     "bbl": "0755d53764d7657068c2a1bfd2a7fe3a428a410552f47e90fb66941cd85dddbb",
-    "pdf": "4741f8218c60c8f8abdc83cac4bbe7bc9c4eddbff50968877364b3d982e78c95"
+    "pdf": "456a2cd1ac82fed06519992a9438faffb191246fa8e015bb7c8013a4a295fc6e"
   }
 }
