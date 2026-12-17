@@ -151,27 +151,21 @@
     },
     {
       "id": "sec:rewrite-discussion",
-      "title": "Discussion and extensions",
+      "title": "Growth and wages with multiple activities",
       "level": 1,
       "number": "6"
     },
     {
-      "id": "subsec:rewrite-interpreting-simulations",
-      "title": "Interpreting the numerical results",
+      "id": "subsec:rewrite-labor-reallocation",
+      "title": "Labor mobility and wage growth",
       "level": 2,
       "number": "6.1"
-    },
-    {
-      "id": "subsec:rewrite-labor-reallocation",
-      "title": "Labor heterogeneity and reallocation",
-      "level": 2,
-      "number": "6.2"
     },
     {
       "id": "subsec:rewrite-labor-bottleneck",
       "title": "Can a single activity become a bottleneck for growth?",
       "level": 2,
-      "number": "6.3"
+      "number": "6.2"
     },
     {
       "id": "sec:rewrite-conclusion",
@@ -462,7 +456,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "38627e3772f5f8d26891b222335204b0ee96fb143c692bb896f309b5b0b8c35e",
+  "source_sha256": "14ba3d72397363754da42dcc1dbd14d9cea55b7bd973a449fb3e2f7ff6de091d",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "15f31c149af0670bf7bf7c86017227e815a8ac936cf3f4973ebfc55ef8013e43",
@@ -484,7 +478,7 @@
     ],
     "build_inputs": {
       "aux": "a774143a251981695f5674372695c96a1f45e96983bafe6a85ea756ac9d38a28",
-      "pdf": "48117e554c3afd2852d2d1bcdbe4359472b61fcd5214f05010c9bcf4494a00e1"
+      "pdf": "23fc381ea043a659a8440e2fb2f5d20e9b4b66ecafe9777024baf456632bfdc1"
     }
   },
   "source_files": [
@@ -559,9 +553,9 @@
       "pdf_page": 20,
       "crop": [
         85.364013671875,
-        145.124755859375,
+        378.39666748046875,
         526.2105102539062,
-        396.96875
+        630.2406616210938
       ]
     },
     {
@@ -597,7 +591,7 @@
       "number": "9",
       "asset": "generated/assets/fig-rewrite-intermediate-frontier.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 34,
+      "pdf_page": 33,
       "crop": [
         67.66919708251953,
         174.69967651367188,
@@ -768,13 +762,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 28363,
+    "visible_text_tokens_verified": 27894,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "1a3a9a2786363703039cf51f90843027804a1fc54a6152b7468d3057b102ae24",
+    "aux": "6c4a66ebc59f3ef8934c1b12203d49bef7f7bbb5d295106e2ae5f313681b34ac",
     "bbl": "0755d53764d7657068c2a1bfd2a7fe3a428a410552f47e90fb66941cd85dddbb",
-    "pdf": "f6819c2932369dc7a5259ca3e61342bb76060a85a3f787123ecd7fa61c5c4f2c"
+    "pdf": "08615bc454e5c1cc19cda55c14eb09b0b69f556440bbcb71c140d1bbf327a5d3"
   }
 }
