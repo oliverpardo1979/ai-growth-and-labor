@@ -151,9 +151,27 @@
     },
     {
       "id": "sec:rewrite-discussion",
-      "title": "Discussion",
+      "title": "Discussion and extensions",
       "level": 1,
       "number": "6"
+    },
+    {
+      "id": "subsec:rewrite-interpreting-simulations",
+      "title": "Interpreting the numerical results",
+      "level": 2,
+      "number": "6.1"
+    },
+    {
+      "id": "subsec:rewrite-labor-reallocation",
+      "title": "Labor heterogeneity and reallocation",
+      "level": 2,
+      "number": "6.2"
+    },
+    {
+      "id": "subsec:rewrite-labor-bottleneck",
+      "title": "When does labor become a bottleneck for growth?",
+      "level": 2,
+      "number": "6.3"
     },
     {
       "id": "sec:rewrite-conclusion",
@@ -271,7 +289,7 @@
     },
     {
       "id": "app:rewrite-extensions",
-      "title": "Extensions",
+      "title": "Technical details of the extensions",
       "level": 1,
       "number": "C"
     },
@@ -301,7 +319,7 @@
     },
     {
       "id": "sec:rewrite-labor-heterogeneity",
-      "title": "Labor heterogeneity and reallocation",
+      "title": "Factor allocation and wages in two activities",
       "level": 2,
       "number": "C.2"
     },
@@ -319,7 +337,7 @@
     },
     {
       "id": "app:rewrite-intermediate-goods",
-      "title": "Essential intermediate goods",
+      "title": "Production with intermediate goods",
       "level": 2,
       "number": "C.3"
     },
@@ -450,7 +468,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "3900476ee5b4b6a476b30bbcf6edb729153e8a687630174cffb1db86ecd9a669",
+  "source_sha256": "571ce97508fef31b28a394dce78b7964d18cca6fcd3c49a86d2c642d09af86de",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "15f31c149af0670bf7bf7c86017227e815a8ac936cf3f4973ebfc55ef8013e43",
@@ -472,7 +490,7 @@
     ],
     "build_inputs": {
       "aux": "a774143a251981695f5674372695c96a1f45e96983bafe6a85ea756ac9d38a28",
-      "pdf": "a8f1d7af62828c8279a8e78b8fbe9f6b6d2aeecc573bf30012216e1d71df3f8c"
+      "pdf": "f5eb0413c372d1f6bada5b9f94a30ca47f0ef9fb8e52498b32456f2a275a0270"
     }
   },
   "source_files": [
@@ -486,7 +504,7 @@
     "sections_rewrite/grant_parameters.tex",
     "sections_rewrite/grant_consumption_welfare.tex",
     "sections_rewrite/growth_sensitivity.tex",
-    "sections_rewrite/17_discussion.tex",
+    "sections_rewrite/17_discussion_and_extensions.tex",
     "sections_rewrite/06_conclusion.tex",
     "sections_rewrite/appendix.tex",
     "sections_rewrite/appendix_finite_frontier.tex",
@@ -495,7 +513,7 @@
     "sections_rewrite/appendix_rsi_illustrative.tex",
     "sections_rewrite/appendix_ces_sensitivity.tex",
     "sections_rewrite/05_uncapped_equilibria.tex",
-    "sections_rewrite/07_labor_heterogeneity.tex"
+    "sections_rewrite/appendix_extension_details.tex"
   ],
   "source": "main_rewrite.tex",
   "figures": [
@@ -728,9 +746,9 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 286,
+    "labels": 289,
     "numbered_equation_rows": 154,
-    "display_math": 242,
+    "display_math": 244,
     "figures": 28,
     "tables": 9,
     "bibliography_entries": 39,
@@ -742,13 +760,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 27346,
+    "visible_text_tokens_verified": 27401,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "44e34ed6ee381a94a7d8c0d083507c880e7ee483551d0996cfc75a4054ee11e4",
+    "aux": "0ff533aa3917130a8ac7cbb63c7f3d96c27a87520de74fdcbee7cd652b6d7c9d",
     "bbl": "0755d53764d7657068c2a1bfd2a7fe3a428a410552f47e90fb66941cd85dddbb",
-    "pdf": "3515b6763f5b2c38af12f764109e20de1aad3b2b2274e48a72fa3980e45be54c"
+    "pdf": "324e8c302b837474e8229a8b2830ca6fc8474b388abcedfa127c61ff3023bcc3"
   }
 }
