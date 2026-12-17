@@ -529,8 +529,23 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(cell, table)
         self.assertEqual(table.count(r"\infty"), 2)
         self.assertIn('href="#prop:rewrite-complements-welfare"', welfare)
-        for number in ("13.61", "0.65", "26.4"):
-            self.assertIn(number, welfare)
+        self.assertNotIn("subsec:rewrite-market-structure-complements", headings)
+        self.assertEqual(headings["subsec:rewrite-competition-policy"]["number"], "4.3")
+        self.assertEqual(headings["app:rewrite-competitive-proofs"]["number"], "A.3")
+        a3 = self.content.split('id="app:rewrite-competitive-proofs"', 1)[1].split(
+            'id="app:rewrite-labor-heterogeneity"', 1)[0]
+        for kind in ("prop", "proof"):
+            self.assertEqual(a3.count(f'id="{kind}:rewrite-complements-welfare"'), 1)
+            self.assertNotIn(f"{kind}:rewrite-relative-welfare", self.content)
+        self.assertIn('href="#app:rewrite-competitive-proofs"', welfare)
+        self.assertIn("35 combinations", welfare)
+        self.assertIn("In every row", welfare)
+        self.assertIn("In every column", welfare)
+        bound = self.content.split('id="app:rewrite-welfare-numerics"', 1)[1].split(
+            'id="app:rewrite-ces-sensitivity"', 1)[0]
+        for number in ("13.61", "0.65", "73.6", "26.4"):
+            self.assertIn(number, bound)
+            self.assertNotIn(number, welfare)
         self.assertIn("consumption losses during the transition", self.content)
         for cutoff in ("1.4887", "1.5284"):
             self.assertIn(cutoff, self.content)

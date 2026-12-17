@@ -123,9 +123,41 @@ comparisons are retained with the replication files. I apply the same
 equilibrium, integration, refinement, and horizon checks to the additional
 parameter combinations in Figure~\ref{fig:rewrite-welfare-grid}.
 
+% BEGIN PRESERVED ORIGINAL CALCULATION OF THE WELFARE BOUND (2026-12-17)
+% \paragraph{Welfare bound under complementarity.}
+% To obtain the bound in Section~\ref{subsec:rewrite-welfare}, use the notation
+% of the proof of Proposition~\ref{prop:rewrite-complements-welfare}.
+% Consider the household's problem with interest rate $r^C=\rho+\gamma$
+% and an income stream $aH_t$ in addition to the return on capital, where
+% $a>0$ is constant. Let $g=n+\gamma$. The optimal paths are
+% \[
+%  K_t=K_0e^{gt},\qquad
+%  C_t(a)=[(\rho-n)K_0+aH_0]e^{gt}.
+% \]
+% They satisfy $\dot K_t=r^C K_t+aH_t-C_t$, the Euler
+% equation~\eqref{eq:rewrite-euler} and the transversality
+% condition~\eqref{eq:rewrite-household-tvc}. These conditions are
+% sufficient by concavity.
+%
+% Setting $a=v(1-s_c)z_c$ gives the competitive allocation.
+% With $a=vz_*$, the household could follow the monopoly capital path
+% and consume strictly more than under monopoly at every date, as shown
+% in the proof. Its optimal plan therefore gives strictly higher utility
+% than the monopoly path. Since both optimal consumption paths grow
+% at the same rate, equation~\eqref{eq:rewrite-welfare-equivalent} implies
+% \[
+%  1+\lambda<
+%  \frac{(\rho-n)K_0+v z_*H_0}
+%       {(\rho-n)K_0+v(1-s_c)z_c H_0}.
+% \]
+% At $\sigma=0.90$ and the parameter values in
+% Table~\ref{tab:rewrite-rsi-parameters}, the right-hand side is
+% approximately $0.7363$.
+% END PRESERVED ORIGINAL CALCULATION OF THE WELFARE BOUND
+
 \paragraph{Welfare bound under complementarity.}
-To obtain the bound in Section~\ref{subsec:rewrite-welfare}, use the notation
-of the proof of Proposition~\ref{prop:rewrite-complements-welfare}.
+I quantify the welfare loss at $\sigma=0.90$ in Section~\ref{subsec:rewrite-welfare}
+using the notation of the proof of Proposition~\ref{prop:rewrite-complements-welfare}.
 Consider the household's problem with interest rate $r^C=\rho+\gamma$
 and an income stream $aH_t$ in addition to the return on capital, where
 $a>0$ is constant. Let $g=n+\gamma$. The optimal paths are
@@ -150,8 +182,14 @@ at the same rate, equation~\eqref{eq:rewrite-welfare-equivalent} implies
       {(\rho-n)K_0+v(1-s_c)z_c H_0}.
 \]
 At $\sigma=0.90$ and the parameter values in
-Table~\ref{tab:rewrite-rsi-parameters}, the right-hand side is
-approximately $0.7363$.
+Table~\ref{tab:rewrite-rsi-parameters}, initial AI efficiency
+($B_0\simeq13.61$) exceeds the threshold
+$\mathcal B^W(0.90)\simeq0.65$. The right-hand side is approximately
+$0.7363$. Normalizing competitive consumption per person to 100 at
+each date gives an upper bound of approximately 73.6 on the constant
+consumption level, in these units, that yields the same lifetime
+utility as the monopoly path. The implied lower bound on the welfare
+loss is approximately $26.4\%$ of competitive consumption.
 
 \paragraph{Replication files.}
 
