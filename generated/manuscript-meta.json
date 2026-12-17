@@ -228,8 +228,8 @@
       "number": ""
     },
     {
-      "id": "labor-bottlenecks-and-aggregate-growth.",
-      "title": "Labor bottlenecks and aggregate growth.",
+      "id": "substitution-across-goods-and-long-run-growth.",
+      "title": "Substitution across goods and long-run growth.",
       "level": 4,
       "number": ""
     },
@@ -462,7 +462,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "fc308786e73056bac2cc7486f741654ed2e9776b6b08ac6592d8d708b39190d0",
+  "source_sha256": "c6ff94387084992a7d943d2fab948e5a58c09d3865465f11c129b44372f93564",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "15f31c149af0670bf7bf7c86017227e815a8ac936cf3f4973ebfc55ef8013e43",
@@ -484,7 +484,7 @@
     ],
     "build_inputs": {
       "aux": "a774143a251981695f5674372695c96a1f45e96983bafe6a85ea756ac9d38a28",
-      "pdf": "6fc7e34a6b9fbcf3c31f88b511ad190c901ad784dad630b5042e0cc98309f138"
+      "pdf": "986c44dcf0abe95dcdc8059402b289a837bb28d1ca6b2113b4e26c9c1f7fda90"
     }
   },
   "source_files": [
@@ -499,6 +499,7 @@
     "sections_rewrite/grant_consumption_welfare.tex",
     "sections_rewrite/growth_sensitivity.tex",
     "sections_rewrite/17_discussion_and_extensions.tex",
+    "sections_rewrite/intermediate_growth_frontier.tex",
     "sections_rewrite/06_conclusion.tex",
     "sections_rewrite/appendix.tex",
     "sections_rewrite/appendix_finite_frontier.tex",
@@ -592,8 +593,21 @@
       "source": "figures_rewrite/growth_sensitivity.pdf"
     },
     {
-      "id": "fig:rewrite-ces-sensitivity",
+      "id": "fig:rewrite-intermediate-frontier",
       "number": "9",
+      "asset": "generated/assets/fig-rewrite-intermediate-frontier.svg",
+      "kind": "tikz-pdf-crop",
+      "pdf_page": 34,
+      "crop": [
+        67.66919708251953,
+        66.49734497070312,
+        544.337158203125,
+        273.9114685058594
+      ]
+    },
+    {
+      "id": "fig:rewrite-ces-sensitivity",
+      "number": "10",
       "asset": "generated/assets/fig-rewrite-ces-sensitivity.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/ces_sensitivity.pdf"
@@ -740,10 +754,10 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 289,
+    "labels": 290,
     "numbered_equation_rows": 154,
-    "display_math": 244,
-    "figures": 28,
+    "display_math": 259,
+    "figures": 29,
     "tables": 8,
     "bibliography_entries": 39,
     "citation_keys": 39
@@ -754,13 +768,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 27314,
+    "visible_text_tokens_verified": 28332,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "51f2723aee334df619a320df0b2c72ef4563423948dfee5052d7c98fb9e5d237",
+    "aux": "db73777c3d897c7e93843da1dd4cd1743963ce575d2c4f4a5bde26ca1cb55d21",
     "bbl": "0755d53764d7657068c2a1bfd2a7fe3a428a410552f47e90fb66941cd85dddbb",
-    "pdf": "456a2cd1ac82fed06519992a9438faffb191246fa8e015bb7c8013a4a295fc6e"
+    "pdf": "e4b1b8e0ff2c2402d4d5624c935a3a80de5547199fe6d1b432a4794beb52fa9a"
   }
 }
