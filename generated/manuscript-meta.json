@@ -456,7 +456,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "42840c1623428a92566b5b3f42ee40c6813c278f6eab1816365538ccd892ee80",
+  "source_sha256": "ec56e231edd2515275fd4ef30fb377c40eb878ddc9b4b7f9817cbf24215a8281",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "553d52734df396712a107a35cc8e378044275159843d60dfec36c9b7f579dea9",
@@ -477,7 +477,7 @@
     ],
     "build_inputs": {
       "aux": "0bcd2581696b289ed896669d4cd6f1c09e1e01584e0e4f103ae3b2c7e33f9369",
-      "pdf": "f249df5b7bf40ae3c451657a3ad4536b37a908da0214eb42a1074f82f77ad902"
+      "pdf": "e5570aab2e3334fc1fcfec67846703066a789e026cb3b4ab3c2a86622e0d8c24"
     }
   },
   "source_files": [
@@ -489,7 +489,6 @@
     "sections_rewrite/competitive_threshold_figure.tex",
     "sections_rewrite/numerical_simulations.tex",
     "sections_rewrite/grant_parameters.tex",
-    "sections_rewrite/grant_growth.tex",
     "sections_rewrite/grant_recovery.tex",
     "sections_rewrite/grant_consumption_welfare.tex",
     "sections_rewrite/growth_sensitivity.tex",
@@ -563,14 +562,14 @@
       "number": "5",
       "asset": "generated/assets/fig-rewrite-grant-complements.svg",
       "kind": "pdf-figure",
-      "source": "figures_rewrite/grant_growth_complements.pdf"
+      "source": "figures_rewrite/grant_transition_complements.pdf"
     },
     {
       "id": "fig:rewrite-grant-substitutes",
       "number": "6",
       "asset": "generated/assets/fig-rewrite-grant-substitutes.svg",
       "kind": "pdf-figure",
-      "source": "figures_rewrite/grant_growth_substitutes.pdf"
+      "source": "figures_rewrite/grant_transition_substitutes.pdf"
     },
     {
       "id": "fig:rewrite-competitive-sigma15-levels",
@@ -749,13 +748,13 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 290,
+    "labels": 289,
     "numbered_equation_rows": 154,
-    "display_math": 243,
+    "display_math": 242,
     "figures": 30,
-    "tables": 10,
-    "bibliography_entries": 41,
-    "citation_keys": 41
+    "tables": 9,
+    "bibliography_entries": 39,
+    "citation_keys": 39
   },
   "validation": {
     "all_active_labels_present": true,
@@ -763,13 +762,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 28329,
+    "visible_text_tokens_verified": 27841,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "98429c4740f181473a0cad2ce5728dc46b2acd532dc0fe2759a188a7eff4932e",
-    "bbl": "05a99a7aa34d1697feca2724cecd18f1ea07861b2489d07fa060cb64715cc82d",
-    "pdf": "a022d0acac33f10b0bcdbd0bedd483d169ed25df34c3c1cbf73bc6c69358da3a"
+    "aux": "b36757345b666c5e63f79f5896790e1a65d0a7efdeca77cde74bbc4591057581",
+    "bbl": "0755d53764d7657068c2a1bfd2a7fe3a428a410552f47e90fb66941cd85dddbb",
+    "pdf": "4a9d38fbbc899c321041aea86c074e761cbff7c5396bdfb5bdd65b3fa78ed428"
   }
 }

@@ -652,142 +652,23 @@
 </div>
 <p>Table <a href="#tab:rewrite-rsi-parameters">2</a> reports the parameters and initial stocks. The values of <span class="math inline">\(\sigma\)</span>, <span class="math inline">\(\omega_X\)</span>, <span class="math inline">\(\eta\)</span>, and <span class="math inline">\(\chi\)</span> are illustrative. I set the upper bound on AI efficiency <span class="math inline">\(10\%\)</span> above the monopoly threshold at <span class="math inline">\(\sigma=1.50\)</span>. The resulting bound, <span class="math inline">\(\overline B\simeq 1{,}361\)</span>, lies below the threshold at <span class="math inline">\(\sigma=1.10\)</span>. Thus, although labor and AI are substitutes at both elasticities, only the economies with <span class="math inline">\(\sigma=1.50\)</span> escape the labor bottleneck under monopoly. Under continued competition, output per worker and wages grow at <span class="math inline">\(1\%\)</span> per year in all eight economies. Appendix <a href="#app:rewrite-algorithm">B</a> describes the numerical method and the checks on the solutions.</p>
 <h2 id="subsec:rewrite-rsi-dynamics"><span class="section-number">5.2</span> Transitional dynamics</h2>
-<p>The grant raises the price of AI services before the developer has made any improvement in AI efficiency. Firms immediately use fewer AI services, and output per worker and wages fall in all eight economies. For a given elasticity of substitution, the size of each loss is independent of research productivity. Capital and AI efficiency cannot jump, so the monopolist faces the same demand and marginal cost at either value of <span class="math inline">\(\chi\)</span>.</p>
-<p>Table <a href="#tab:rewrite-grant-decade">3</a> reports the initial percentage declines in output per worker and wages relative to their levels just before the grant. I measure growth over the first decade from their lower levels just after the grant. Figures <a href="#fig:rewrite-grant-complements">5</a> and <a href="#fig:rewrite-grant-substitutes">6</a> show the transition over 500 years.</p>
-<div>
-<table id="tab:rewrite-grant-decade">
-<caption><strong>Table 3:</strong> The impact of monopoly rights and subsequent growth</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td colspan="2" style="text-align: center;">Impact</td>
-<td colspan="3" style="text-align: center;">First ten years</td>
-<td colspan="2" style="text-align: center;">Long run</td>
-</tr>
-<tr>
-<td style="text-align: center;"><span class="math inline">\(\sigma\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\chi\)</span></td>
-<td style="text-align: right;">Output</td>
-<td style="text-align: right;">Wage</td>
-<td style="text-align: right;">Output</td>
-<td style="text-align: right;">Wage</td>
-<td style="text-align: right;"><span class="math inline">\(\Delta\)</span> labor share</td>
-<td style="text-align: right;">Output</td>
-<td style="text-align: right;">Wage</td>
-</tr>
-<tr>
-<td style="text-align: center;">0.90</td>
-<td style="text-align: center;">1.5</td>
-<td style="text-align: right;">-32.4</td>
-<td style="text-align: right;">-36.6</td>
-<td style="text-align: right;">-0.12</td>
-<td style="text-align: right;">-0.11</td>
-<td style="text-align: right;">+0.05</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">1.00</td>
-</tr>
-<tr>
-<td style="text-align: center;">0.90</td>
-<td style="text-align: center;">7.5</td>
-<td style="text-align: right;">-32.4</td>
-<td style="text-align: right;">-36.6</td>
-<td style="text-align: right;">0.15</td>
-<td style="text-align: right;">0.20</td>
-<td style="text-align: right;">+0.28</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">1.00</td>
-</tr>
-<tr>
-<td style="text-align: center;">1.00</td>
-<td style="text-align: center;">1.5</td>
-<td style="text-align: right;">-17.6</td>
-<td style="text-align: right;">-17.6</td>
-<td style="text-align: right;">0.63</td>
-<td style="text-align: right;">0.63</td>
-<td style="text-align: right;">0.00</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">1.00</td>
-</tr>
-<tr>
-<td style="text-align: center;">1.00</td>
-<td style="text-align: center;">7.5</td>
-<td style="text-align: right;">-17.6</td>
-<td style="text-align: right;">-17.6</td>
-<td style="text-align: right;">1.48</td>
-<td style="text-align: right;">1.48</td>
-<td style="text-align: right;">0.00</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">1.00</td>
-</tr>
-<tr>
-<td style="text-align: center;">1.10</td>
-<td style="text-align: center;">1.5</td>
-<td style="text-align: right;">-13.7</td>
-<td style="text-align: right;">-11.9</td>
-<td style="text-align: right;">0.84</td>
-<td style="text-align: right;">0.80</td>
-<td style="text-align: right;">-0.24</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">1.00</td>
-</tr>
-<tr>
-<td style="text-align: center;">1.10</td>
-<td style="text-align: center;">7.5</td>
-<td style="text-align: right;">-13.7</td>
-<td style="text-align: right;">-11.9</td>
-<td style="text-align: right;">1.86</td>
-<td style="text-align: right;">1.69</td>
-<td style="text-align: right;">-0.99</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">1.00</td>
-</tr>
-<tr>
-<td style="text-align: center;">1.50</td>
-<td style="text-align: center;">1.5</td>
-<td style="text-align: right;">-10.4</td>
-<td style="text-align: right;">-5.4</td>
-<td style="text-align: right;">1.23</td>
-<td style="text-align: right;">0.96</td>
-<td style="text-align: right;">-1.67</td>
-<td style="text-align: right;">3.13</td>
-<td style="text-align: right;">2.42</td>
-</tr>
-<tr>
-<td style="text-align: center;">1.50</td>
-<td style="text-align: center;">7.5</td>
-<td style="text-align: right;">-10.4</td>
-<td style="text-align: right;">-5.4</td>
-<td style="text-align: right;">4.10</td>
-<td style="text-align: right;">2.53</td>
-<td style="text-align: right;">-8.95</td>
-<td style="text-align: right;">3.13</td>
-<td style="text-align: right;">2.42</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><em>Notes.</em> Output is per worker. Impact is the percentage change from just before to just after the grant. The next two columns report annual growth rates in percent, measured as ten times the log change from just after the grant to year 10. The change in the labor share over this interval is in percentage points. The last two columns report annual growth rates in percent from Proposition <a href="#prop:rewrite-equilibrium-regimes">1</a>.</p>
-<p>When labor and AI are substitutes, the wage falls proportionately less than output per worker on impact. Labor’s share therefore rises. As research raises AI efficiency, the price of AI services falls relative to the cost of a unit of effective labor. Firms expand their use of AI, and over the first decade wages grow more slowly than output per worker. Labor’s share consequently falls even as wages rise (<a href="#ref-autorkausik2026">Autor and Kausik, 2026</a>; <a href="#ref-raymookherjee2022">Ray and Mookherjee, 2022</a>). When labor and AI are complements, both movements in the labor share are reversed. Under Cobb–Douglas aggregation, the share remains constant throughout.</p>
-<p>Gross investment in physical capital falls below depreciation on impact (panel G of both figures). The aggregate capital stock therefore begins to decline in all eight economies. At <span class="math inline">\(\sigma=1.50\)</span> and <span class="math inline">\(\chi=7.5\)</span>, the investment share falls from <span class="math inline">\(20.79\%\)</span> to <span class="math inline">\(9.54\%\)</span>. To account for the decline in investment, I express each change in the resource constraint <a href="#eq:rewrite-resource">(26)</a> as a percentage of output just before the grant. The loss of output amounts to <span class="math inline">\(10.44\%\)</span>, the increase in consumption to <span class="math inline">\(5.76\%\)</span>, and research expenditure to <span class="math inline">\(2.93\%\)</span>. Lower spending on inference compute frees up <span class="math inline">\(6.88\%\)</span>, leaving a decline in investment equal to <span class="math inline">\(12.25\%\)</span> of initial output.</p>
-<p>Why does the household increase consumption in this example when current income falls? Anticipating higher future income, it reduces saving to smooth consumption. At the same elasticity but with less productive research (<span class="math inline">\(\chi=1.5\)</span>), consumption rises by <span class="math inline">\(3.69\%\)</span> on impact, compared with <span class="math inline">\(8.15\%\)</span> when <span class="math inline">\(\chi=7.5\)</span>. When <span class="math inline">\(\sigma=0.90\)</span>, consumption falls on impact for either value of <span class="math inline">\(\chi\)</span>.</p>
-<p>The instantaneous real interest rate, <span class="math inline">\(r=\alpha Y/K-\delta\)</span>, falls on impact because output falls while capital is predetermined. The ten-year real rate also depends on how rapidly the household expects consumption to grow from its new level. Let <span class="math inline">\(c_t=C_t/N_t\)</span> denote consumption per person, with <span class="math inline">\(c_0\)</span> measured immediately after the grant. Under perfect foresight, the Euler equation <a href="#eq:rewrite-euler">(5)</a> implies that the continuously compounded annual yield is <span class="math display">\[R_{0,10}=\frac{1}{10}\int_0^{10} r_t\,\mathrm{d}t
- =\rho+\frac{1}{10}\log\!\left(\frac{c_{10}}{c_0}\right).\]</span> The faster consumption is expected to grow, the higher the return the household requires to postpone consumption (<a href="#ref-chowhalperinmazlish2026">Chow et al., 2026</a>). At <span class="math inline">\(\sigma=1.50\)</span>, the instantaneous rate falls from <span class="math inline">\(5\%\)</span> to <span class="math inline">\(3.96\%\)</span> for either value of <span class="math inline">\(\chi\)</span>. The ten-year rate falls to <span class="math inline">\(4.62\%\)</span> when <span class="math inline">\(\chi=1.5\)</span> but rises to <span class="math inline">\(6.04\%\)</span> when <span class="math inline">\(\chi=7.5\)</span>. Only in the latter economy does consumption per person grow faster than <span class="math inline">\(1\%\)</span> per year on average over the next ten years.</p>
-<p>At <span class="math inline">\(\sigma=1.50\)</span>, raising <span class="math inline">\(\chi\)</span> from <span class="math inline">\(1.5\)</span> to <span class="math inline">\(7.5\)</span> brings forward the peak in the growth rate of output per worker from about year 444 to year 100 (Figure <a href="#fig:rewrite-grant-substitutes">6</a>, panel B). The long-run growth rate is <span class="math inline">\(3.13\%\)</span> in both cases. A delayed acceleration also appears in <a href="#ref-jones2026future">Jones (2026)</a>, drawing on <a href="#ref-jonestonetti2026">Jones and Tonetti (2026)</a>.</p>
-<p>How informative is growth during the first decade about long-run growth? At <span class="math inline">\(\sigma=1.10\)</span> and <span class="math inline">\(\chi=7.5\)</span>, output per worker grows by <span class="math inline">\(1.86\%\)</span> per year after the initial drop, compared with <span class="math inline">\(1.23\%\)</span> at <span class="math inline">\(\sigma=1.50\)</span> and <span class="math inline">\(\chi=1.5\)</span>. Including the drop reduces these rates to <span class="math inline">\(0.38\%\)</span> and <span class="math inline">\(0.13\%\)</span>, respectively. Under either measure, the economy that grows faster in the first decade grows more slowly in the long run (<span class="math inline">\(1\%\)</span> versus <span class="math inline">\(3.13\%\)</span> per year).</p>
+<p>The grant raises the price of AI services before research can improve AI efficiency. Firms use fewer AI services, and output per worker and wages fall in all eight economies. For a given elasticity of substitution, the initial losses are the same at both levels of research productivity. Since neither capital nor AI efficiency can jump, the monopolist initially faces the same demand curve for AI services and the same marginal cost of supplying them, <span class="math inline">\(1/B_0\)</span>.</p>
+<p>Figures <a href="#fig:rewrite-grant-complements">5</a> and <a href="#fig:rewrite-grant-substitutes">6</a> trace the transition over 500 years. When labor and AI are substitutes, wages fall proportionately less than output per worker on impact, so labor’s share rises. As research lowers the price of AI services relative to the cost of effective labor, firms expand their use of AI. Over the first decade, wages grow more slowly than output per worker and labor’s share falls (<a href="#ref-autorkausik2026">Autor and Kausik, 2026</a>; <a href="#ref-raymookherjee2022">Ray and Mookherjee, 2022</a>). When labor and AI are complements, both movements in labor’s share are reversed. Under Cobb–Douglas aggregation, the share remains constant.</p>
+<p>To smooth consumption, the household may spend more today in anticipation of higher future income. At <span class="math inline">\(\sigma=1.00\)</span>, consumption per person falls by <span class="math inline">\(1.9\%\)</span> on impact when <span class="math inline">\(\chi=1.5\)</span> but rises by <span class="math inline">\(0.9\%\)</span> when <span class="math inline">\(\chi=7.5\)</span>. With capital predetermined, the same initial loss of output lowers the net real interest rate from <span class="math inline">\(5\%\)</span> to <span class="math inline">\(3.24\%\)</span> in both economies. By the Euler equation <a href="#eq:rewrite-euler">(5)</a>, consumption per person therefore starts to decline from its new level at an annual rate of <span class="math inline">\(0.76\%\)</span> in each case (Figure <a href="#fig:rewrite-grant-complements">5</a>, panels E and G).</p>
+<p>The economy that grows faster in the first decade can grow more slowly in the long run (Figure <a href="#fig:rewrite-grant-substitutes">6</a>, panels A and B). After the initial drop, annual growth in output per worker averages <span class="math inline">\(1.86\%\)</span> over the first decade at <span class="math inline">\(\sigma=1.10\)</span> and <span class="math inline">\(\chi=7.5\)</span>, compared with <span class="math inline">\(1.23\%\)</span> at <span class="math inline">\(\sigma=1.50\)</span> and <span class="math inline">\(\chi=1.5\)</span>. Including the initial drop reduces these rates to <span class="math inline">\(0.38\%\)</span> and <span class="math inline">\(0.13\%\)</span>, respectively. In the long run, output per worker grows by <span class="math inline">\(1\%\)</span> per year in the first economy and <span class="math inline">\(3.13\%\)</span> in the second.</p>
 <figure id="fig:rewrite-grant-complements">
 <img src="generated/assets/fig-rewrite-grant-complements.svg" />
-<figcaption><strong>Figure 5:</strong> The transition from competition to monopoly (<span class="math inline">\(\sigma=0.90\)</span> and <span class="math inline">\(1.00\)</span>). Growth and interest rates are annual. Panels E and F show the instantaneous real rate. Only panels B and D use logarithmic vertical axes. Open circles mark values just before the grant and filled dots mark values immediately afterward. In panel E the two values of <span class="math inline">\(\chi\)</span> imply the same initial rate for each <span class="math inline">\(\sigma\)</span>. Dotted lines show the competitive path on the left and the long-run monopoly limits on the right.</figcaption>
+<figcaption><strong>Figure 5:</strong> The transition from competition to monopoly (<span class="math inline">\(\sigma=0.90\)</span> and <span class="math inline">\(1.00\)</span>). All rates are annual. Panels E and F show the instantaneous net real interest rate. By the Euler equation, growth in consumption per person (panels G and H) is four percentage points below this rate (<span class="math inline">\(\rho=4\%\)</span>). Only panels B and D use logarithmic vertical axes. Open circles and filled dots mark rates just before and just after the grant, respectively. Growth rates exclude jumps in levels. Dotted lines show the competitive path on the left and the long-run monopoly limits on the right.</figcaption>
 </figure>
 <figure id="fig:rewrite-grant-substitutes">
 <img src="generated/assets/fig-rewrite-grant-substitutes.svg" />
-<figcaption><strong>Figure 6:</strong> The transition from competition to monopoly (<span class="math inline">\(\sigma=1.10\)</span> and <span class="math inline">\(1.50\)</span>). Growth and interest rates are annual. Panels E and F show the instantaneous real rate. Only panels B and D use logarithmic vertical axes. Open circles mark values just before the grant and filled dots mark values immediately afterward. In panel E the two values of <span class="math inline">\(\chi\)</span> imply the same initial rate for each <span class="math inline">\(\sigma\)</span>. Dotted lines show the competitive path on the left and the long-run monopoly limits on the right.</figcaption>
+<figcaption><strong>Figure 6:</strong> The transition from competition to monopoly (<span class="math inline">\(\sigma=1.10\)</span> and <span class="math inline">\(1.50\)</span>). All rates are annual. Panels E and F show the instantaneous net real interest rate. By the Euler equation, growth in consumption per person (panels G and H) is four percentage points below this rate (<span class="math inline">\(\rho=4\%\)</span>). Only panels B and D use logarithmic vertical axes. Open circles and filled dots mark rates just before and just after the grant, respectively. Growth rates exclude jumps in levels. Dotted lines show the competitive path on the left and the long-run monopoly limits on the right.</figcaption>
 </figure>
 <h2 id="subsec:rewrite-competitive-transition"><span class="section-number">5.3</span> Output and wages relative to continued competition</h2>
-<p>How long does it take for output per worker and wages to regain the levels they would have reached under continued competition? Consider again the two economies at the end of Section <a href="#subsec:rewrite-rsi-dynamics">5.2</a>. At <span class="math inline">\(\sigma=1.10\)</span> and <span class="math inline">\(\chi=7.5\)</span>, output per worker grows by <span class="math inline">\(1.86\%\)</span> per year over the first decade after the initial drop, compared with <span class="math inline">\(1\%\)</span> under continued competition. Yet by year 10, output per worker is still <span class="math inline">\(6.0\%\)</span> below its competitive level and the wage is <span class="math inline">\(5.6\%\)</span> lower (Table <a href="#tab:rewrite-market-growth">4</a>).</p>
+<p>How long does it take for output per worker and wages to regain the levels they would have reached under continued competition? Consider again the two economies at the end of Section <a href="#subsec:rewrite-rsi-dynamics">5.2</a>. At <span class="math inline">\(\sigma=1.10\)</span> and <span class="math inline">\(\chi=7.5\)</span>, output per worker grows by <span class="math inline">\(1.86\%\)</span> per year over the first decade after the initial drop, compared with <span class="math inline">\(1\%\)</span> under continued competition. Yet by year 10, output per worker is still <span class="math inline">\(6.0\%\)</span> below its competitive level and the wage is <span class="math inline">\(5.6\%\)</span> lower (Table <a href="#tab:rewrite-market-growth">3</a>).</p>
 <div>
 <table id="tab:rewrite-market-growth">
-<caption><strong>Table 4:</strong> Output per worker and wages relative to continued competition</caption>
+<caption><strong>Table 3:</strong> Output per worker and wages relative to continued competition</caption>
 <tbody>
 <tr>
 <td style="text-align: center;"></td>
@@ -892,7 +773,7 @@
 \end{equation}\]</span></span> A positive <span class="math inline">\(\lambda\)</span> means the household prefers monopoly. Appendix <a href="#app:rewrite-welfare-numerics">B.3</a> describes the calculation.</p>
 <div>
 <table id="tab:rewrite-welfare">
-<caption><strong>Table 5:</strong> Consumption and welfare under monopoly relative to continued competition</caption>
+<caption><strong>Table 4:</strong> Consumption and welfare under monopoly relative to continued competition</caption>
 <tbody>
 <tr>
 <td style="text-align: center;"></td>
@@ -976,7 +857,7 @@
 </table>
 </div>
 <p><em>Notes.</em> The first three outcome columns report the percentage difference in consumption per person relative to continued competition immediately after the grant, in year 10, and in the limit. <span class="math inline">\(\infty\)</span> means that the ratio of monopoly to competitive consumption grows without bound. The final column reports <span class="math inline">\(100\lambda\)</span> from equation <a href="#eq:rewrite-welfare-equivalent">(50)</a>. Positive values favor monopoly.</p>
-<p>At <span class="math inline">\(\sigma=1.10\)</span>, the household eventually consumes <span class="math inline">\(65.8\%\)</span> more per person under monopoly than under continued competition for either value of <span class="math inline">\(\chi\)</span> (Table <a href="#tab:rewrite-welfare">5</a>). Yet it prefers monopoly when <span class="math inline">\(\chi=7.5\)</span> and competition when <span class="math inline">\(\chi=1.5\)</span>. Figure <a href="#fig:rewrite-welfare-consumption">8</a> shows how the timing of the consumption gains accounts for this reversal.</p>
+<p>At <span class="math inline">\(\sigma=1.10\)</span>, the household eventually consumes <span class="math inline">\(65.8\%\)</span> more per person under monopoly than under continued competition for either value of <span class="math inline">\(\chi\)</span> (Table <a href="#tab:rewrite-welfare">4</a>). Yet it prefers monopoly when <span class="math inline">\(\chi=7.5\)</span> and competition when <span class="math inline">\(\chi=1.5\)</span>. Figure <a href="#fig:rewrite-welfare-consumption">8</a> shows how the timing of the consumption gains accounts for this reversal.</p>
 <figure id="fig:rewrite-welfare-consumption">
 <img src="generated/assets/fig-rewrite-welfare-consumption.svg" />
 <figcaption><strong>Figure 8:</strong> Consumption per person under monopoly relative to continued competition at <span class="math inline">\(\sigma=1.10\)</span>. Each curve shows the percentage difference at each date. Zero denotes equal consumption. The dotted line in panel B marks the common long-run gain.</figcaption>
@@ -991,7 +872,7 @@
 <p>The more easily firms can substitute AI for labor, the more they increase AI use per unit of effective labor in response to a given percentage decline in the relative price of AI services. At <span class="math inline">\(\sigma=1.20\)</span>, <span class="math inline">\(1.30\)</span> and <span class="math inline">\(1.40\)</span>, the household prefers monopoly at all five levels of research productivity, even though monopoly leaves long-run growth unchanged. At <span class="math inline">\(\sigma=1.50\)</span>, monopoly raises long-run growth at all five levels of research productivity. Yet the welfare gain with <span class="math inline">\(\chi=1.5\)</span> is slightly smaller than at <span class="math inline">\(\sigma=1.10\)</span> with <span class="math inline">\(\chi=7.5\)</span> (<span class="math inline">\(11.1\%\)</span> versus <span class="math inline">\(11.3\%\)</span>). Each gain is measured relative to the competitive path of the corresponding economy.</p>
 <p>These comparisons concern an unexpected, permanent grant covering existing and future technology. They do not establish that such a grant is optimal.</p>
 <h2 id="subsec:rewrite-long-run-growth"><span class="section-number">5.5</span> Sensitivity of long-run growth rates</h2>
-<p>How sensitive are the long-run growth rates reported in Table <a href="#tab:rewrite-grant-decade">3</a> to the elasticity of substitution between labor and AI and to the upper bound on AI efficiency? I use Proposition <a href="#prop:rewrite-equilibrium-regimes">1</a> to calculate the long-run growth rates of output per worker and wages under monopoly. Figure <a href="#fig:rewrite-growth-sensitivity">10</a> shows how these rates vary with <span class="math inline">\(\sigma\)</span> and <span class="math inline">\(\overline B\)</span>, holding the other parameters at their values in Table <a href="#tab:rewrite-rsi-parameters">2</a>.</p>
+<p>How sensitive are the long-run growth rates of output per worker and wages to the elasticity of substitution between labor and AI and to the upper bound on AI efficiency? I use Proposition <a href="#prop:rewrite-equilibrium-regimes">1</a> to calculate these rates under monopoly. Figure <a href="#fig:rewrite-growth-sensitivity">10</a> shows how these rates vary with <span class="math inline">\(\sigma\)</span> and <span class="math inline">\(\overline B\)</span>, holding the other parameters at their values in Table <a href="#tab:rewrite-rsi-parameters">2</a>.</p>
 <figure id="fig:rewrite-growth-sensitivity">
 <img src="generated/assets/fig-rewrite-growth-sensitivity.svg" />
 <figcaption><strong>Figure 10:</strong> Long-run growth of output per worker and wages under monopoly. Each curve corresponds to a fixed upper bound on AI efficiency. The dots mark the case <span class="math inline">\(\sigma=1.50\)</span> and <span class="math inline">\(\overline B=1.10\mathcal B(1.50)\simeq 1{,}361\)</span>. Both vertical axes show annual growth rates in percent on a logarithmic scale.</figcaption>
@@ -1002,7 +883,7 @@
 <p>How efficient would AI have to become to sustain a permanent acceleration in economic growth? The answer depends on how readily firms can substitute AI services for labor and on the market structure of the AI industry. Under monopoly, at an elasticity of substitution of 1.50, AI efficiency would have to exceed approximately 91 times its initial level for output per worker to grow permanently faster than 1% per year. In my simulations, I allow efficiency to rise by a factor of 100, yielding a long-run growth rate of 3.13%. The model gives no reason to regard this particular upper bound as more likely than one below the threshold.</p>
 <p>Once AI efficiency approaches its upper bound, supplying twice as many AI services requires approximately twice as much inference compute. In the model, one unit of the final good buys one unit of compute regardless of the scale of production. In practice, the time required to build power plants and data centers could slow the transition. A lasting constraint on the supply of energy or materials could also limit long-run growth if producers cannot readily substitute other inputs for them. Appendix <a href="#app:rewrite-intermediate-goods">C.3</a> studies a related question. When does a constraint on the production of a single intermediate good limit growth in the economy as a whole?</p>
 <p>A rise in productivity growth following the introduction of monopoly pricing can reflect a recovery from the initial restriction on AI use. In the simulations, firms already use AI and suppliers already have access to RSI when the developer receives exclusive rights. The grant simultaneously raises the price of AI services and gives the developer an incentive to invest in research.</p>
-<p>Extrapolating from growth after the initial fall in output can lead us to overstate or understate long-run growth. In Table <a href="#tab:rewrite-grant-decade">3</a>, output per worker grows by <span class="math inline">\(1.86\%\)</span> per year over the first decade at <span class="math inline">\(\sigma=1.10\)</span> and <span class="math inline">\(\chi=7.5\)</span>, but growth eventually returns to <span class="math inline">\(1\%\)</span>. At <span class="math inline">\(\sigma=1.50\)</span> and <span class="math inline">\(\chi=1.5\)</span>, growth averages only <span class="math inline">\(1.23\%\)</span> before converging to <span class="math inline">\(3.13\%\)</span>. In the first economy, AI efficiency rises rapidly, but its upper bound falls short of the threshold for permanently faster growth. In the second, efficiency rises more slowly, but the higher elasticity of substitution lowers the threshold below that same upper bound. Including the initial loss of output puts first-decade growth below its long-run rate in both economies.</p>
+<p>Extrapolating from growth after the initial fall in output can lead us to overstate or understate long-run growth. As Section <a href="#subsec:rewrite-rsi-dynamics">5.2</a> shows, output per worker grows by <span class="math inline">\(1.86\%\)</span> per year over the first decade at <span class="math inline">\(\sigma=1.10\)</span> and <span class="math inline">\(\chi=7.5\)</span>, but growth eventually returns to <span class="math inline">\(1\%\)</span>. At <span class="math inline">\(\sigma=1.50\)</span> and <span class="math inline">\(\chi=1.5\)</span>, growth averages only <span class="math inline">\(1.23\%\)</span> before converging to <span class="math inline">\(3.13\%\)</span>. In the first economy, AI efficiency rises rapidly, but its upper bound falls short of the threshold for permanently faster growth. In the second, efficiency rises more slowly, but the higher elasticity of substitution lowers the threshold below that same upper bound. Including the initial loss of output puts first-decade growth below its long-run rate in both economies.</p>
 <p>The timing of the comparison also matters for the distribution of income. At <span class="math inline">\(\sigma=1.50\)</span> and <span class="math inline">\(\chi=7.5\)</span>, labor’s share rises from <span class="math inline">\(58.42\%\)</span> to <span class="math inline">\(61.71\%\)</span> when the developer receives exclusive rights, then falls to <span class="math inline">\(52.76\%\)</span> by year 10. Over the same period, AI revenue as a share of output falls from <span class="math inline">\(8.58\%\)</span> to <span class="math inline">\(5.29\%\)</span> on impact and subsequently rises to <span class="math inline">\(14.24\%\)</span>.</p>
 <p>Can wages keep pace with output per worker when both grow faster than labor-augmenting technology? In the AI-dominated equilibria of Section <a href="#sec:rewrite-regimes">3</a>, only a fraction <span class="math inline">\(1/\sigma\)</span> of the growth in output per worker above <span class="math inline">\(\gamma\)</span> translates into wage growth above <span class="math inline">\(\gamma\)</span>. I examine how this result depends on the upper bound on AI efficiency and on treating labor as a single input.</p>
 <p>As AI efficiency approaches its upper bound, the growth rate of AI services converges to that of inference compute. Without an upper bound, research can keep raising the number of services obtained from each unit of compute. When the elasticity of substitution between labor and AI equals one, the labor share is constant. Any increase in the growth rate of output per worker therefore translates one for one into faster wage growth. In Appendix <a href="#sec:rewrite-uncapped">C.1</a>, I show that continued efficiency gains can sustain a balanced-growth equilibrium in which both rates exceed <span class="math inline">\(\gamma\)</span>.</p>
@@ -1010,10 +891,10 @@
 <p>Treating labor as a single input leaves open whose wages grow faster when AI can replace some workers more readily than others. In Appendix <a href="#sec:rewrite-labor-heterogeneity">C.2</a>, two activities produce the same good. AI substitutes for labor in the first and complements it in the second. In the equilibria I study, the outcome depends on labor mobility. If workers cannot switch activities, wages grow faster than <span class="math inline">\(\gamma\)</span> in the first activity and at <span class="math inline">\(\gamma\)</span> in the second. With free mobility, the first activity eventually employs all workers. The economy can dispense with the second activity because either one can supply the final good.</p>
 <p>When tasks are poor substitutes, those still performed by workers can constrain aggregate growth (<a href="#ref-aghionjonesjones2019">Aghion et al., 2019</a>; <a href="#ref-jonestonetti2026">Jones and Tonetti, 2026</a>). In Appendix <a href="#app:rewrite-intermediate-goods">C.3</a>, I distinguish substitution across intermediate goods from substitution between labor and AI within each industry. Suppose the second activity produces an intermediate good that is indispensable for final production and requires human labor. With bounded AI efficiency, long-run average growth in output per worker cannot exceed <span class="math inline">\(\gamma\)</span>. This growth limit holds even without an upper bound on AI efficiency if intermediate goods are complements and labor and AI are complements in producing one of them. Each unit of final output then requires a minimum quantity of that good. For given capital and labor, additional AI services can raise its production only up to a finite level.</p>
 <p>With Cobb–Douglas aggregation, the good remains indispensable even though the quantity required per unit of final output can approach zero. In the monopoly equilibrium I construct without an upper bound on AI efficiency, almost all workers eventually produce this good. Wages keep pace with output per worker in the economy as a whole. What happens to the purchasing power of wages as the relative price of the indispensable good rises? In this example, the good accounts for half of the final producer’s expenditure. Since all activities have the same capital share, its producers employ half the capital stock. Capital deepening allows output per worker in this activity to grow faster than <span class="math inline">\(\gamma\)</span>. The wage measured in units of the good therefore also grows faster than <span class="math inline">\(\gamma\)</span>.</p>
-<p>Is labor a bottleneck for growth because it is essential to production? Labor is essential if output is zero in its absence, regardless of the quantities of capital and AI services available. The equilibria characterized in this paper illustrate all four possibilities in Table <a href="#tab:rewrite-essential-bottleneck">6</a>.</p>
+<p>Is labor a bottleneck for growth because it is essential to production? Labor is essential if output is zero in its absence, regardless of the quantities of capital and AI services available. The equilibria characterized in this paper illustrate all four possibilities in Table <a href="#tab:rewrite-essential-bottleneck">5</a>.</p>
 <div>
 <table id="tab:rewrite-essential-bottleneck">
-<caption><strong>Table 6:</strong> Labor as an essential input and as a bottleneck for growth</caption>
+<caption><strong>Table 5:</strong> Labor as an essential input and as a bottleneck for growth</caption>
 <thead>
 <tr>
 <th style="text-align: left;"></th>
@@ -1566,7 +1447,7 @@
 <p>I integrate the discounted log consumption ratio over each interval of the original numerical solution. The final comparison horizons exceed 3,000 years. Beyond each endpoint <span class="math inline">\(T\)</span>, I continue the log ratio with slope <span class="math inline">\(\Delta g\)</span>, equal to limiting consumption growth under monopoly minus that under competition. If <span class="math inline">\(\ell_T\)</span> is the log consumption ratio at that date, the remaining utility difference per initial person is approximated by <span class="math display">\[e^{-(\rho-n)T}
  \left[\frac{\ell_T}{\rho-n}
  +\frac{\Delta g}{(\rho-n)^2}\right].\]</span> I apply this continuation at the end of the solved interval, well beyond the horizons shown in the figures.</p>
-<p>I compare quadrature with 8 and 16 nodes per interval and check the result with a separate adaptive integration routine. I also recompute welfare from the less precise and shorter-horizon solutions retained by the equilibrium audit. The last refinement changes the consumption equivalent by less than <span class="math inline">\(10^{-6}\)</span> percentage point in all eight cases in Table <a href="#tab:rewrite-welfare">5</a>. Replacing the path after year 500 by its limiting-growth continuation changes the consumption equivalent by less than <span class="math inline">\(10^{-6}\)</span> percentage point as well. The scalar consumption splines, source hashes, and numerical comparisons are retained with the replication files. I apply the same equilibrium, integration, refinement, and horizon checks to the additional parameter combinations in Figure <a href="#fig:rewrite-welfare-grid">9</a>.</p>
+<p>I compare quadrature with 8 and 16 nodes per interval and check the result with a separate adaptive integration routine. I also recompute welfare from the less precise and shorter-horizon solutions retained by the equilibrium audit. The last refinement changes the consumption equivalent by less than <span class="math inline">\(10^{-6}\)</span> percentage point in all eight cases in Table <a href="#tab:rewrite-welfare">4</a>. Replacing the path after year 500 by its limiting-growth continuation changes the consumption equivalent by less than <span class="math inline">\(10^{-6}\)</span> percentage point as well. The scalar consumption splines, source hashes, and numerical comparisons are retained with the replication files. I apply the same equilibrium, integration, refinement, and horizon checks to the additional parameter combinations in Figure <a href="#fig:rewrite-welfare-grid">9</a>.</p>
 <h4 id="welfare-bound-under-complementarity.">Welfare bound under complementarity.</h4>
 <p>I quantify the welfare loss at <span class="math inline">\(\sigma=0.90\)</span> in Section <a href="#subsec:rewrite-welfare">5.4</a> using the notation of the proof of Proposition <a href="#prop:rewrite-complements-welfare">5</a>. Consider the household’s problem with interest rate <span class="math inline">\(r^C=\rho+\gamma\)</span> and an income stream <span class="math inline">\(aH_t\)</span> in addition to the return on capital, where <span class="math inline">\(a&gt;0\)</span> is constant. Let <span class="math inline">\(g=n+\gamma\)</span>. The optimal paths are <span class="math display">\[K_t=K_0e^{gt},\qquad
  C_t(a)=[(\rho-n)K_0+aH_0]e^{gt}.\]</span> They satisfy <span class="math inline">\(\dot K_t=r^C K_t+aH_t-C_t\)</span>, the Euler equation <a href="#eq:rewrite-euler">(5)</a> and the transversality condition <a href="#eq:rewrite-household-tvc">(6)</a>. These conditions are sufficient by concavity.</p>
@@ -1804,7 +1685,6 @@
 <div class="csl-entry" id="ref-baumol1967"><p>Baumol, W. J. (1967). Macroeconomics of unbalanced growth: The anatomy of urban crisis. <span><em>American Economic Review</em></span>, 57(3):415–426.</p></div>
 <div class="csl-entry" id="ref-bloometal2020"><p>Bloom, N., Jones, C. I., Van Reenen, J., and Webb, M. (2020). Are ideas getting harder to find? <span><em>American Economic Review</em></span>, 110(4):1104–1144.</p></div>
 <div class="csl-entry" id="ref-chen2026sharing"><p>Chen, Y. (2026). Open or closed? <span>Source-Sharing</span> strategies in <span>AI</span> competition. Working paper, University of Colorado Boulder, March 2026.</p></div>
-<div class="csl-entry" id="ref-chowhalperinmazlish2026"><p>Chow, T., Halperin, B., and Mazlish, J. Z. (2026). Transformative <span>AI</span>, existential risk, and real interest rates. Working paper; first posted January 2023.</p></div>
 <div class="csl-entry" id="ref-davidsonetal2026"><p>Davidson, T., Halperin, B., Houlden, T., and Korinek, A. (2026). When does automating <span>AI</span> research produce explosive growth? <span>Feedback</span> loops in innovation networks. NBER Working Paper 35155, National Bureau of Economic Research.</p></div>
 <div class="csl-entry" id="ref-demirerfradkintadelis2026"><p>Demirer, M., Fradkin, A., and Tadelis, N. (2026). The emerging market for intelligence: How firms buy and sell <span>AI</span>. <span><em>Journal of Economic Perspectives</em></span>, 40(3):23–46.</p></div>
 <div class="csl-entry" id="ref-demireretal2025"><p>Demirer, M., Fradkin, A., Tadelis, N., and Peng, S. (2025). The emerging market for intelligence: Pricing, supply, and demand for <span>LLMs</span>. NBER Working Paper 34608, National Bureau of Economic Research.</p></div>
@@ -1820,7 +1700,6 @@
 <div class="csl-entry" id="ref-hernandezbrown2020"><p>Hernandez, D. and Brown, T. B. (2020). Measuring the algorithmic efficiency of neural networks. <span><em>arXiv preprint arXiv:2005.04305</em></span>.</p></div>
 <div class="csl-entry" id="ref-hunter2007"><p>Hunter, J. D. (2007). <span>Matplotlib</span>: A <span>2D</span> graphics environment. <span><em>Computing in Science &amp; Engineering</em></span>, 9(3):90–95.</p></div>
 <div class="csl-entry" id="ref-jones1995"><p>Jones, C. I. (1995). <span>R&amp;D</span>-based models of economic growth. <span><em>Journal of Political Economy</em></span>, 103(4):759–784.</p></div>
-<div class="csl-entry" id="ref-jones2026future"><p>Jones, C. I. (2026). <span>AI</span> and our economic future. <span><em>Journal of Economic Perspectives</em></span>, 40(3):3–22.</p></div>
 <div class="csl-entry" id="ref-jonestonetti2026"><p>Jones, C. I. and Tonetti, C. (2026). Past automation and future <span>AI</span>: How weak links tame the growth explosion. NBER Working Paper 36050, National Bureau of Economic Research.</p></div>
 <div class="csl-entry" id="ref-jonesmanuelli1990"><p>Jones, L. E. and Manuelli, R. E. (1990). A convex model of equilibrium growth: Theory and policy implications. <span><em>Journal of Political Economy</em></span>, 98(5, Part 1):1008–1038.</p></div>
 <div class="csl-entry" id="ref-kierzenkashampine2001"><p>Kierzenka, J. and Shampine, L. F. (2001). A <span>BVP</span> solver based on residual control and the <span>MATLAB PSE</span>. <span><em>ACM Transactions on Mathematical Software</em></span>, 27(3):299–316.</p></div>
