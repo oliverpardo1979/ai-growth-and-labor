@@ -558,8 +558,14 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertNotIn(f"{kind}:rewrite-relative-welfare", self.content)
         self.assertIn('href="#app:rewrite-competitive-proofs"', welfare)
         self.assertIn("35 combinations", welfare)
-        self.assertIn("In every row", welfare)
-        self.assertIn("In every column", welfare)
+        timing = welfare.split("</table>", 1)[1].split('id="fig:rewrite-welfare-consumption"', 1)[0]
+        self.assertIn("65.8", timing)
+        self.assertIn("about year 49", timing)
+        self.assertIn("increases with both research productivity and the elasticity of substitution", welfare)
+        self.assertIn("dashed line", welfare)
+        closing = welfare.rsplit("</figure>", 1)[1]
+        self.assertIn("at all five levels of research productivity", closing)
+        self.assertIn("labor remains a bottleneck under either market structure", closing)
         bound = self.content.split('id="app:rewrite-welfare-numerics"', 1)[1].split(
             'id="app:rewrite-ces-sensitivity"', 1)[0]
         for number in ("13.61", "0.65", "73.6", "26.4"):
