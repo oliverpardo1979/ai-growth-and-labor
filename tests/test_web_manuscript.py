@@ -583,15 +583,14 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertNotIn(number, self.content.split('id="subsec:rewrite-welfare"')[1]
                              .split('id="subsec:rewrite-long-run-growth"')[0])
 
-    def test_discussion_and_extensions(self):
+    def test_growth_and_wages_with_multiple_activities(self):
         headings = {item["id"]: item for item in self.meta["sections"]}
         for key, number, title in (
             ("subsec:rewrite-equilibrium", "2.5", "Equilibrium"),
             ("sec:rewrite-regimes", "3", "Equilibrium characterization"),
-            ("sec:rewrite-discussion", "6", "Discussion and extensions"),
-            ("subsec:rewrite-interpreting-simulations", "6.1", "Interpreting the numerical results"),
-            ("subsec:rewrite-labor-reallocation", "6.2", "Labor heterogeneity and reallocation"),
-            ("subsec:rewrite-labor-bottleneck", "6.3", "Can a single activity become a bottleneck for growth?"),
+            ("sec:rewrite-discussion", "6", "Growth and wages with multiple activities"),
+            ("subsec:rewrite-labor-reallocation", "6.1", "Labor mobility and wage growth"),
+            ("subsec:rewrite-labor-bottleneck", "6.2", "Can a single activity become a bottleneck for growth?"),
             ("app:rewrite-extensions", "C", "Technical details of the extensions"),
         ):
             with self.subTest(key=key):
@@ -599,10 +598,25 @@ class GeneratedManuscriptTests(unittest.TestCase):
                 self.assertEqual(headings[key]["title"], title)
         discussion = self.content.split('id="sec:rewrite-discussion"', 1)[1].split(
             'id="sec:rewrite-conclusion"', 1)[0]
-        interpretation, rest = discussion.split('id="subsec:rewrite-labor-reallocation"', 1)
+        opening, rest = discussion.split('id="subsec:rewrite-labor-reallocation"', 1)
         wages, goods = rest.split('id="subsec:rewrite-labor-bottleneck"', 1)
-        for detail in ("1.86", "1.23", "3.13", "open- and closed-weight models"):
-            self.assertIn(detail, interpretation)
+        self.assertNotIn("subsec:rewrite-interpreting-simulations", headings)
+        self.assertEqual(discussion.count('<h2 '), 2)
+        self.assertIn("Which workers experience faster wage growth?", opening)
+        self.assertNotIn(r"Z_S+Z_C", wages)
+        self.assertIn('href="#subsec:rewrite-labor-reallocation">6.1</a>', goods)
+        self.assertIn('href="#subsec:rewrite-labor-bottleneck">6.2</a>', self.content)
+        competition = self.content.split('id="subsec:rewrite-competitive-equilibrium"', 1)[1].split(
+            'id="subsec:rewrite-monopoly-threshold"', 1)[0]
+        sensitivity = self.content.split('id="subsec:rewrite-long-run-growth"', 1)[1].split(
+            'id="sec:rewrite-discussion"', 1)[0]
+        self.assertIn('href="#ref-azoulayetal2025"', competition)
+        self.assertIn("open- and closed-weight models", competition)
+        self.assertIn('id="subsec:rewrite-interpreting-simulations"', sensitivity)
+        for detail in ("91 times", "100 times"):
+            self.assertIn(detail, sensitivity)
+        for detail in ("1.86", "1.23", "3.13", "open- and closed-weight models", "58.42"):
+            self.assertNotIn(detail, discussion)
         for key in ("prop:rewrite-heterogeneous-wages", "cor:rewrite-mobile-labor"):
             self.assertIn(f'id="{key}"', wages)
         self.assertIn('href="#sec:rewrite-labor-heterogeneity"', wages)

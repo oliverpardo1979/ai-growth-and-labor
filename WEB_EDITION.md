@@ -17,9 +17,11 @@ material, and uses the compiled AUX and bibliography to retain equation,
 proposition, section, figure, table, and citation references. The five TikZ
 diagrams are extracted from the compiled paper; simulation figures in the main
 text and appendices use the existing figure PDFs. No simulation is rerun by the web build.
-Section 6.1 interprets the simulations. Sections 6.2 and 6.3 present the results
-on labor mobility and growth bottlenecks in production with intermediate goods. Appendix A.4 gives the
-proofs. C.2 and C.3 give the technologies, allocation conditions and the
+Section 4.1 discusses model weights and research incentives. Section 5.4
+interprets the efficiency threshold and retains the former simulation discussion's anchor.
+Section 6.1 studies labor mobility and wage growth. Section 6.2 examines
+growth bottlenecks in production with intermediate goods. Appendix A.4 gives
+the proofs. C.2 and C.3 give the technologies, allocation conditions and the
 growth threshold for heterogeneous activities and the formal uncapped Cobb–Douglas example. C.1 analyzes the single-activity model without
 an upper bound on AI efficiency, with proofs in supplementary section S4.
 
