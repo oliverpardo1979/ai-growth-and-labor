@@ -151,19 +151,19 @@
     },
     {
       "id": "sec:rewrite-discussion",
-      "title": "Growth and wages with multiple activities",
+      "title": "Extensions",
       "level": 1,
       "number": "6"
     },
     {
       "id": "subsec:rewrite-labor-reallocation",
-      "title": "Labor mobility and wage growth",
+      "title": "Labor mobility frictions",
       "level": 2,
       "number": "6.1"
     },
     {
       "id": "subsec:rewrite-labor-bottleneck",
-      "title": "Can a single activity become a bottleneck for growth?",
+      "title": "Multiple intermediate goods",
       "level": 2,
       "number": "6.2"
     },
@@ -456,7 +456,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "14ba3d72397363754da42dcc1dbd14d9cea55b7bd973a449fb3e2f7ff6de091d",
+  "source_sha256": "53260731dffa8ded57fd744936489e53f8f6d0a7720808c2661e1714c32addb0",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "15f31c149af0670bf7bf7c86017227e815a8ac936cf3f4973ebfc55ef8013e43",
@@ -478,7 +478,7 @@
     ],
     "build_inputs": {
       "aux": "a774143a251981695f5674372695c96a1f45e96983bafe6a85ea756ac9d38a28",
-      "pdf": "23fc381ea043a659a8440e2fb2f5d20e9b4b66ecafe9777024baf456632bfdc1"
+      "pdf": "ac550ae0fd7cc59a89141a75866fd1388f979c3f5516727cf8962e66ba07013d"
     }
   },
   "source_files": [
@@ -762,13 +762,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 27894,
+    "visible_text_tokens_verified": 27881,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "6c4a66ebc59f3ef8934c1b12203d49bef7f7bbb5d295106e2ae5f313681b34ac",
+    "aux": "83570db8a9f0403272645f002ae6ae0fdedd8480747bb68864d5a4b19dbf38bc",
     "bbl": "0755d53764d7657068c2a1bfd2a7fe3a428a410552f47e90fb66941cd85dddbb",
-    "pdf": "08615bc454e5c1cc19cda55c14eb09b0b69f556440bbcb71c140d1bbf327a5d3"
+    "pdf": "c5dfb563f4be175a433b06a11ae4d98cc5b258949afc42bf91b8269579125529"
   }
 }
