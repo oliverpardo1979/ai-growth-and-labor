@@ -523,7 +523,7 @@ The labor share of the cost of $Z$ is $\ell=zP'(z)/P(z)$, so
  y_K\equiv\frac YK=\left[\frac{xP(z)}{1-\ell}\right]^{1-\alpha},
  \qquad \frac{p_X X}{K}=(1-\alpha)(1-\ell)y_K .
 \]
-At finite $\varepsilon>1$ every good has positive demand at finite positive prices, so the sectoral input ratios in Step 3 apply.
+By equation~\eqref{eq:rewrite-goods-expenditure}, all goods have positive demand at finite positive prices, so the sectoral input ratios in Step 3 apply.
 As $H/X\to0$, these ratios imply $z\to0$.
 For each activity, define
 \[
@@ -697,6 +697,9 @@ Multiplying and applying Step 6 yields
          \frac{\mathrm d}{\mathrm dz}\big[a_j(z)^{-\theta}\big]
  \sim\frac{\lambda_j d_j\nu_j}{\theta b_\varepsilon^\theta}z^{\nu_j}.
 \]
+Because $p_X=(1-\alpha)(1-\ell)Y/X$ converges to a positive constant, $z$ has long-run average growth rate $\gamma-g_w$.
+Thus $wL_j/Y$ declines at rate $\nu_j(g_w-\gamma)$.
+For $j\in\mathcal S$, $a_j\to 1/b_j$ and $p_jY_j/Y=\lambda_j a_j^{-\theta}/P^\theta\to\lambda_j b_j^\theta/b_\varepsilon^\theta>0$.
 Since $\ell=\sum_j\ell_j$ and labor earns a common wage,
 \[
  \frac{L_j}{N}=\frac{\ell_j}{\ell}\longrightarrow
@@ -710,10 +713,50 @@ Let $\mathcal S_*=\{j\in\mathcal S:\sigma_j=\underline{\sigma}\}$.
 In Proposition~\ref{prop:rewrite-goods-ai}, $\mathcal I$ equals $\mathcal C$ if $\theta<\underline{\sigma}-1$, $\mathcal S_*$ if $\theta>\underline{\sigma}-1$, and their union at equality.
 The same comparison applies to employment per unit of final output because $L_j/Y=(L_j/N)/(Y/N)$.
 
-For any $h\in\mathcal C$ and $j\in\mathcal S$, $p_h/p_j=(a_h/a_j)^{1-\alpha}\to\infty$.
-Indeed, $a_h$ is asymptotic to a positive constant times $1/z$, whereas $a_j\to1/b_j$.
-Also $H_h/K\leq H/K\to0$, $K_h/K\leq1$ and $X_h/K$ is bounded.
-Since $\sigma_h<1$, continuity implies $Y_h/K\to0$ and hence $Y_h/Y\to0$ as $Y/K\to y_*>0$.
+Since $a_h(z)$ grows in proportion to $1/z$ for $h\in\mathcal C$ and $a_j(z)\to1/b_j$ for $j\in\mathcal S$, $p_h/p_j=(a_h/a_j)^{1-\alpha}\to\infty$.
+\end{proof}
+
+\paragraph{Output growth and expenditure shares.}
+\begin{proof}[Proof of Corollary~\ref{cor:rewrite-goods-output}]
+\phantomsection
+\label{proof:rewrite-goods-output}
+Use the notation of Steps 6--9 in the proof of Proposition~\ref{prop:rewrite-goods-ai}.
+Since $\ell\to0$, $Y/K\to y_*>0$ and $X/K\to x_*(\overline B)>0$,
+\[
+ p_X=(1-\alpha)(1-\ell)\frac{Y}{X}\to
+ \frac{(1-\alpha)y_*}{x_*(\overline B)}>0.
+\]
+Thus $z=p_X/(w/A)$ has long-run average growth rate $\gamma-g_w<0$.
+For $h\in\mathcal C$, Step 6 gives $z a_h(z)\to\omega_{Lh}^{\sigma_h/(1-\sigma_h)}>0$.
+The price of good $h$ equals its unit cost,
+\[
+ p_h=\left(\frac{r+\delta}{\alpha}\right)^\alpha
+     \left(\frac{p_X a_h(z)}{1-\alpha}\right)^{1-\alpha}.
+\]
+Since $r+\delta$ converges to a positive constant and $p_X a_h(z)=(w/A)z a_h(z)$, it follows that
+\[
+ g_{p_h}=(1-\alpha)(g_w-\gamma)>0.
+\]
+Equation~\eqref{eq:rewrite-goods-expenditure} and $\varepsilon>1$ now imply
+$Y_h/Y\to0$ and $p_hY_h/Y\to0$.
+The expenditure share falls at rate $(\varepsilon-1)g_{p_h}=\theta(g_w-\gamma)$.
+Also, $Y_h/N=(Y/N)\lambda_h p_h^{-\varepsilon}$, so
+\[
+ g_{Y_h/N}=g-\varepsilon(1-\alpha)(g_w-\gamma).
+\]
+If $1+\theta\leq\underline{\sigma}$, Proposition~\ref{prop:rewrite-goods-ai} gives $g-\gamma=(1+\theta)(g_w-\gamma)$.
+Substitution and $1+\theta-\varepsilon(1-\alpha)=\alpha$ yield equation~\eqref{eq:rewrite-complementary-output-growth}, including at equality.
+Since $0<\alpha<1$, $\gamma<g_{Y_h/N}<g_w<g$.
+
+Since $z\to0$, the input ratio in Step 3 implies $X_h/H_h\to\infty$.
+Since $\sigma_h<1$, $Z_h/H_h\to\omega_{Lh}^{\sigma_h/(\sigma_h-1)}$ and $wL_h/(p_hY_h)\to1-\alpha$.
+Together with $(r+\delta)K_h=\alpha p_hY_h$, this gives
+\[
+ \frac{K_h}{L_h}\sim\frac{\alpha}{1-\alpha}\frac{w}{r+\delta},
+ \qquad g_{Y_h/L_h}=\alpha g_w+(1-\alpha)\gamma .
+\]
+When $1+\theta\leq\underline{\sigma}$, Step 9 implies $L_h/N$ converges to a strictly positive constant.
+Thus $g_{Y_h/N}=g_{Y_h/L_h}$.
 \end{proof}
 
 % \paragraph{Cobb--Douglas aggregation with an essential intermediate good.}

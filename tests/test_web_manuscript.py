@@ -617,7 +617,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(detail, sensitivity)
         for detail in ("1.86", "1.23", "3.13", "open- and closed-weight models", "58.42"):
             self.assertNotIn(detail, discussion)
-        for key in ("prop:rewrite-heterogeneous-wages", "cor:rewrite-mobile-labor"):
+        for key in ("prop:rewrite-heterogeneous-wages", "eq:rewrite-heterogeneous-wage-growth"):
             self.assertIn(f'id="{key}"', wages)
         self.assertIn('href="#sec:rewrite-labor-heterogeneity"', wages)
         self.assertIn('href="#app:rewrite-labor-heterogeneity"', wages)
@@ -668,6 +668,26 @@ class GeneratedManuscriptTests(unittest.TestCase):
                        r"1+\theta>\underline{\sigma}", "both groups retain positive employment shares"):
             self.assertIn(detail, example)
         self.assertIn("two equally weighted goods", goods)
+        self.assertIn('id="eq:rewrite-goods-expenditure"', goods)
+        self.assertIn('href="#eq:rewrite-goods-expenditure"', goods)
+        for expression in (r"\frac{Y_j}{Y}=\lambda_j p_j^{-\varepsilon}",
+                           r"\frac{p_jY_j}{Y}=\lambda_j p_j^{1-\varepsilon}"):
+            self.assertIn(expression, definitions)
+        self.assertNotIn("firms can produce the final good using only goods", goods)
+        self.assertIn("final-good producers use every intermediate good", goods)
+        self.assertIn('id="cor:rewrite-goods-output"', goods)
+        self.assertIn('id="eq:rewrite-complementary-output-growth"', goods)
+        self.assertIn('href="#proof:rewrite-goods-output"', goods)
+        result = html.unescape(goods.split('id="cor:rewrite-goods-output"', 1)[1])
+        for detail in (r"1+\theta\leq\underline{\sigma}", r"\frac{p_hY_h}{Y}\to0",
+                       r"g_{Y_h/N}=\gamma+\alpha(g_w-\gamma)>\gamma"):
+            self.assertIn(detail, result)
+        heading, body = proof.split('id="proof:rewrite-goods-output"', 1)
+        proof = heading.rsplit('<div class="proof">', 1)[1] + body.split('</div>', 1)[0]
+        for detail in ('href="#cor:rewrite-goods-output"', 'href="#eq:rewrite-goods-expenditure"',
+                       r"g_{p_h}=(1-\alpha)(g_w-\gamma)", r"g_{Y_h/N}=g-\varepsilon(1-\alpha)",
+                       r"1+\theta-\varepsilon(1-\alpha)=\alpha", r"g_{Y_h/N}=g_{Y_h/L_h}"):
+            self.assertIn(detail, proof)
         for key, part in (("bounded-bottleneck", "i"), ("goods-unit", "ii"),
                           ("complementary-goods", "iii"), ("goods-ai", "iv")):
             self.assertIn(f'href="#prop:rewrite-{key}">6({part})</a>', self.content)
