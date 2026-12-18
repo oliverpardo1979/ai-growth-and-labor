@@ -228,6 +228,12 @@
       "number": ""
     },
     {
+      "id": "output-growth-and-expenditure-shares.",
+      "title": "Output growth and expenditure shares.",
+      "level": 4,
+      "number": ""
+    },
+    {
       "id": "growth-and-wages-under-cobbdouglas-aggregation.",
       "title": "Growth and wages under Cobb–Douglas aggregation.",
       "level": 4,
@@ -456,7 +462,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "04c8e1e864c7e9008d3895e38da607ca4dfafa7d8aba1685fbaa61ec3350e950",
+  "source_sha256": "caa92d71fa83af1b23bb7b44ae02633b18c31c2f1e25f6a61909b4f0460e6258",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "15f31c149af0670bf7bf7c86017227e815a8ac936cf3f4973ebfc55ef8013e43",
@@ -478,7 +484,7 @@
     ],
     "build_inputs": {
       "aux": "a774143a251981695f5674372695c96a1f45e96983bafe6a85ea756ac9d38a28",
-      "pdf": "84f3ddcb2eefd963ebbae5b7918fb89c9a9b93be480ef96dc64003577201b017"
+      "pdf": "592151814cf12813c06176a20a7a665a840b1f80d5f79ee579a890e19ddb8308"
     }
   },
   "source_files": [
@@ -591,12 +597,12 @@
       "number": "9",
       "asset": "generated/assets/fig-rewrite-intermediate-frontier.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 33,
+      "pdf_page": 34,
       "crop": [
         67.66919708251953,
-        404.7723388671875,
+        66.49734497070312,
         544.337158203125,
-        612.1864624023438
+        273.9114685058594
       ]
     },
     {
@@ -748,9 +754,9 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 292,
-    "numbered_equation_rows": 154,
-    "display_math": 274,
+    "labels": 296,
+    "numbered_equation_rows": 156,
+    "display_math": 283,
     "figures": 29,
     "tables": 8,
     "bibliography_entries": 39,
@@ -762,13 +768,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 28479,
+    "visible_text_tokens_verified": 28931,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "d9f2e8e87c6c3935ae388062ed103f99984497372819342637d9cc637e681ac5",
+    "aux": "c0b12bb066ddffa66b15cb9496a4f4827854e33206a910ec727187dc1589306e",
     "bbl": "0755d53764d7657068c2a1bfd2a7fe3a428a410552f47e90fb66941cd85dddbb",
-    "pdf": "254bc183b6b62833c6aaa5c85c31e4ddf7b7c1aaff7ac55a3aa749565954c39d"
+    "pdf": "939aabe5660bbfc03cc9e6be2d3977300465644d3b9bae018ad9ac472eb61f7f"
   }
 }
