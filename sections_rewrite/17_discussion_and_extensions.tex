@@ -649,46 +649,29 @@ Appendix~\ref{sec:rewrite-labor-heterogeneity} describes how firms allocate capi
 \Needspace{10\baselineskip}
 \begin{proposition}[Wage growth with sector-specific labor]
 \label{prop:rewrite-heterogeneous-wages}
-Consider a monopoly equilibrium with $K/(AN)\to\infty$, $B\to B_\infty\in(0,\overline B]$, and $C/K$ converging to a positive constant.
-If $\mathcal R_S(B_\infty)>\rho+\gamma$, output per worker grows at rate $g=\mathcal R_S(B_\infty)-\rho$ and
+If $\mathcal R_S(\overline B)\leq\rho+\gamma$, output per worker grows at the long-run average rate $\gamma$ in every monopoly equilibrium.
+If $\mathcal R_S(\overline B)>\rho+\gamma$, there is a nonempty open set of initial stocks $(A_0,N_0,K_0,B_0)$ for which a monopoly equilibrium exists with
+\[
+ g=\mathcal R_S(\overline B)-\rho>\gamma.
+\]
+In any monopoly equilibrium with long-run growth in output per worker above $\gamma$, the growth rate is $g$ and wages grow at rates
 \begin{equation}
  g_{w_S}=\gamma+\frac{g-\gamma}{\sigma_S},\qquad g_{w_C}=\gamma.
  \label{eq:rewrite-heterogeneous-wage-growth}
 \end{equation}
 The wage ratio $w_S/w_C$ tends to infinity.
-Each activity's wage bill as a share of aggregate output converges to zero. Activity $C$ continues to produce, but its share of output also converges to zero.
+Each activity's wage bill as a share of aggregate output converges to zero. Activity $C$ produces at all sufficiently late dates, but its share of output also converges to zero.
 \end{proposition}
 \begin{proof}
 See Appendix~\ref{app:rewrite-labor-heterogeneity}.
 \end{proof}
 
-In the equilibria characterized by Proposition~\ref{prop:rewrite-heterogeneous-wages}, wages grow faster in the activity where AI can more readily replace workers.
+In the faster-growing equilibria of Proposition~\ref{prop:rewrite-heterogeneous-wages}, wages grow faster in the activity where AI can more readily replace workers.
 In $C$, capital and AI services per unit of effective labor converge to finite positive levels, so wages grow at $\gamma$.
 In $S$, capital per unit of effective labor grows without bound.
 Wages there grow faster than $\gamma$ but more slowly than aggregate output per worker.
 
-What if workers can switch activities?
-As long as both activities employ workers, labor mobility equalizes wages.
-
-\Needspace{9\baselineskip}
-\begin{corollary}[Reallocation with mobile labor]
-\label{cor:rewrite-mobile-labor}
-Suppose workers are identical and freely mobile.
-Consider a monopoly equilibrium with $K/(AN)\to\infty$, $B\to B_\infty\in(0,\overline B]$, and $C/K$ converging to a positive constant.
-If $\mathcal R_S(B_\infty)>\rho+\gamma$, then after a finite date $L_S=N$ and $L_C=K_C=X_C=0$.
-Output per worker and the common wage grow at rates
-\begin{equation}
- g=\mathcal R_S(B_\infty)-\rho,\qquad
- g_w=\gamma+\frac{g-\gamma}{\sigma_S}.
- \label{eq:rewrite-mobile-wage-growth}
-\end{equation}
-\end{corollary}
-\begin{proof}
-See Appendix~\ref{app:rewrite-labor-heterogeneity}.
-\end{proof}
-
-Once AI services per unit of effective labor exceed a finite threshold, shifting any workers from $S$ to $C$ would reduce total output.
-By moving to $S$, workers initially employed in $C$ also earn wages that grow faster than $\gamma$.
+What if workers can switch activities? As long as both activities employ workers, labor mobility equalizes wages across activities. With perfectly substitutable goods and frictionless factor mobility, the distinction between activities becomes immaterial, and the economy collapses to the baseline model.
 
 \subsection{Can a single activity become a bottleneck for growth?}
 \label{subsec:rewrite-labor-bottleneck}
