@@ -632,7 +632,9 @@ class GeneratedManuscriptTests(unittest.TestCase):
         cases = goods.split('class="theorem proposition"', 1)[1].split("</ol>", 1)[0]
         self.assertEqual(cases.count("<li>"), 4)
         definitions = html.unescape(goods.split('class="theorem proposition"', 1)[0])
-        for detail in (r"\mathcal R_J(B)", r"\mathcal B_J(\varepsilon)", r">\mathcal B(\sigma)"):
+        for detail in (r"\mathcal R_J(B)", r"\mathcal B_J(\varepsilon)", r"\mathcal C=\{j:\sigma_j<1\}",
+                       r"\mathcal S=\{j:\sigma_j>1\}", r"\underline{\sigma}=\min_{j\in\mathcal S}\sigma_j",
+                       r"\sum_{j\in\mathcal S}\lambda_j b_j^\theta", r"(1-\alpha)^2 b_\varepsilon"):
             self.assertIn(detail, definitions)
         parts = html.unescape(cases).split("<li>")[1:]
         for part, heading, condition in zip(parts, (
@@ -648,19 +650,28 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for part in parts[:3]:
             self.assertIn("in every equilibrium", part)
         for detail in ("nonempty open set", r"\mathcal R_J(\overline B)-\rho>\gamma",
-                       r"g_w=\gamma+\frac{g-\gamma}{\min\{\sigma,\,1+(1-\alpha)(\varepsilon-1)\}}",
+                       r"g_w=\gamma+\frac{g-\gamma}{\min\{\underline{\sigma},\,1+(1-\alpha)(\varepsilon-1)\}}",
                        r"\gamma<g_w<g", r"\frac{w_tN_t}{Y_t}\to0"):
             self.assertIn(detail, parts[3])
         proof = html.unescape(self.content.split('id="proof:rewrite-essential-good"', 1)[1]
                               .split('id="proof:rewrite-essential-growth"', 1)[0])
-        for detail in (r"\nu=\min\{\sigma-1,\theta\}", r"\frac{g-\gamma}{1+\nu}", r"\frac{L_j}{N}"):
+        for detail in (r"\nu=\min\{\theta,\underline{\sigma}-1\}", r"\frac{g-\gamma}{1+\nu}",
+                       r"\frac{L_j}{N}", r"\theta\omega_{Lj}", r"\mathcal I=\{j:\nu_j=\nu\}",
+                       r"\sum_{i\in\mathcal I}\lambda_i d_i", "their union at equality"):
             self.assertIn(detail, proof)
-        self.assertIn("combined CES weight", goods)
+        self.assertIn(r"c_\ell z^{1+\nu}", proof)
+        self.assertNotIn("a_2", proof)
+        example = html.unescape(goods.split("</ol>", 1)[1])
+        self.assertNotIn(r">\mathcal B(\sigma)", definitions)
+        for detail in (r"\mathcal C=\{h\}", r">\mathcal B(\sigma)", r"\sigma=1.50",
+                       r"\omega_X=0.10", r"\lambda_h=1/2", r"1+\theta<\underline{\sigma}",
+                       r"1+\theta>\underline{\sigma}", "both groups retain positive employment shares"):
+            self.assertIn(detail, example)
         self.assertIn("two equally weighted goods", goods)
         for key, part in (("bounded-bottleneck", "i"), ("goods-unit", "ii"),
                           ("complementary-goods", "iii"), ("goods-ai", "iv")):
             self.assertIn(f'href="#prop:rewrite-{key}">6({part})</a>', self.content)
-        for item in ("Substitution across goods and long-run growth", r"\sigma_h<1<\sigma",
+        for item in ("Substitution across goods and long-run growth", r"\sigma_j\ne1",
                      r"\limsup_{T\to\infty}G_T", r"\varepsilon\leq1", r"\varepsilon>1",
                      r"\overline B\leq\mathcal B_J(\varepsilon)",
                      r"\overline B>\mathcal B_J(\varepsilon)", "nonempty open set",

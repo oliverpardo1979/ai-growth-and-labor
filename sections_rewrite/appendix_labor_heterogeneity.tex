@@ -268,8 +268,9 @@ research-verification argument from the original model.
 \begin{proof}[Proof of Proposition~\ref{prop:rewrite-essential-good}]
 \phantomsection
 \label{proof:rewrite-essential-good}
-I first allow for the heterogeneous technologies in Appendix~\ref{subsec:rewrite-complementary-goods}.
-Step 9 specializes the wage formula to Section~\ref{subsec:rewrite-labor-bottleneck}.
+Fix any $h\in\mathcal C$.
+I also allow additional activities with $\sigma_j=1$ as in Appendix~\ref{subsec:rewrite-complementary-goods}.
+Let $H_j=AL_j$ and $X=\sum_j X_j$.
 Write $H=AN$, $k=K/H$, $y=Y/H$, $c_H=C/H$ and $d=\delta+n+\gamma$.
 Since $Y/N=Ay$,
 \[
@@ -344,7 +345,9 @@ At positive input prices, the final producer buys every good and all firms use b
 \[
  X_j/H_j=\left[\frac{\omega_{Xj}}{\omega_{Lj}}\frac{w}{A p_X}\right]^{\sigma_j}.
 \]
-Since $X/H=k\to0$, the common price ratio must tend to zero. Thus $X_h/H_h\to0$
+At this trial supply, $X/H=k$ is a weighted average of the $X_j/H_j$ with weights $H_j/H$.
+Since $J$ is finite and every $\sigma_j>0$, $k\to0$ requires $w/(A p_X)\to0$.
+Thus $X_h/H_h\to0$
 and the AI share of the cost of $Z_h$ tends to one because $\sigma_h<1$.
 The final producer spends $\lambda_h Y$ on good $h$.
 Consequently $p_X X_h/Y\to(1-\alpha)\lambda_h>0$.
@@ -364,7 +367,7 @@ bounded away from zero, proving $G_T\to\gamma$.
 \phantomsection
 \label{proof:rewrite-complementary-goods}
 \emph{4. The limiting return for $\varepsilon>1$.}
-Use the optimized composite $Z(H,X)$ and $b_\varepsilon$ from
+Use $\theta=(1-\alpha)(\varepsilon-1)$, $Z(H,X)$ and $b_\varepsilon$ from
 Appendix~\ref{subsec:rewrite-complementary-goods}.
 For fixed $x=X/K>0$, $\mathcal F(1,1/k,x)\to(b_\varepsilon x)^{1-\alpha}$
 as $k\to\infty$. This convergence is uniform on compact positive intervals of $x$
@@ -391,9 +394,12 @@ Substitution gives
  \mathcal R_J(B)=\alpha[b_\varepsilon x_*(B)]^{1-\alpha}-\delta
  =\alpha[(1-\alpha)^2B b_\varepsilon]^{(1-\alpha)/\alpha}-\delta.
 \]
-In Section~\ref{subsec:rewrite-labor-bottleneck}, $b_\varepsilon=\omega_X^{\sigma/(\sigma-1)}(1-\lambda_h)^{1/\theta}$, where $\theta=(1-\alpha)(\varepsilon-1)$.
-Equation~\eqref{eq:rewrite-ai-terminal-ratio} therefore gives $\mathcal R_J(B)=\mathcal R(B(1-\lambda_h)^{1/\theta})$.
-Solving $\mathcal R_J(\mathcal B_J(\varepsilon))=\rho+\gamma$ gives $\mathcal B_J(\varepsilon)=\mathcal B(\sigma)/(1-\lambda_h)^{1/\theta}$.
+As $b_\varepsilon>0$, $\mathcal R_J(B)$ is strictly increasing in $B$.
+Solving $\mathcal R_J(\mathcal B_J(\varepsilon))=\rho+\gamma$ gives
+\[
+ \mathcal B_J(\varepsilon)=
+ \frac{[(\rho+\delta+\gamma)/\alpha]^{\alpha/(1-\alpha)}}{(1-\alpha)^2 b_\varepsilon}.
+\]
 
 \emph{5. Equilibrium growth rates.}
 Monotonicity gives $B_t\to B_\infty\leq\overline B$.
@@ -458,27 +464,43 @@ The labor share of the cost of $Z$ is $\ell=zP'(z)/P(z)$, so
 \]
 At finite $\varepsilon>1$ every good has positive demand at finite positive prices, so the sectoral input ratios in Step 3 apply.
 As $H/X\to0$, these ratios imply $z\to0$.
-In $P^\theta$ the terms for $j\in\mathcal S$ approach positive constants
-with positive leading corrections of order $z^{\sigma_j-1}$.
-For $\sigma_j<1$ the leading terms are proportional to $z^\theta$.
-For $\sigma_j=1$ they are proportional to $z^{\theta\omega_{Lj}}$.
-All leading coefficients are positive, so terms of the same order add even when several exponents coincide.
-Put
+For each activity, define
 \[
- \nu=\min\big(\{\theta\}\cup\{\sigma_j-1:j\in\mathcal S\}
-             \cup\{\theta\omega_{Lj}:\sigma_j=1\}\big)>0 .
+ \nu_j=
+ \begin{cases}
+ \theta & \sigma_j<1,\\
+ \theta\omega_{Lj} & \sigma_j=1,\\
+ \sigma_j-1 & \sigma_j>1,
+ \end{cases}
+ \qquad \nu=\min_j\nu_j>0.
 \]
-Thus $P=b_\varepsilon+a_1z^\nu+o(z^\nu)$ and
-$\ell=a_2z^\nu+o(z^\nu)$ with $a_1>0$ and $a_2=\nu a_1/b_\varepsilon>0$.
-These expansions remain valid under repeated logarithmic differentiation
-with the coefficients differentiated accordingly. After factoring out the
-leading powers, the expressions above are analytic functions of finitely many
-positive powers of $z$, with remainders of strictly higher order.
+As $z\to0$, the cost formulas give
+\[
+ a_j(z)^{-\theta}=b_j^\theta+d_j z^{\nu_j}+o(z^{\nu_j}),\qquad d_j>0,
+\]
+where $b_j=0$ for $\sigma_j\leq1$.
+For $\sigma_j<1$, factor $\omega_{Lj}^{\sigma_j}z^{\sigma_j-1}$ out of the bracket.
+The leading term is $\omega_{Lj}^{\theta\sigma_j/(\sigma_j-1)}z^\theta$.
+For $\sigma_j=1$ the formula is exact.
+For $\sigma_j>1$, expanding around $\omega_{Xj}^{\sigma_j}$ gives the constant $b_j^\theta$ and
+$d_j=b_j^\theta\theta(\omega_{Lj}/\omega_{Xj})^{\sigma_j}/(\sigma_j-1)$.
+
+Let $\mathcal I=\{j:\nu_j=\nu\}$.
+Since all weights and $d_j$ are positive, the terms of order $z^\nu$ add without cancellation, including at ties.
+Thus
+\[
+ P=b_\varepsilon+c_P z^\nu+o(z^\nu),\qquad
+ \ell=c_\ell z^\nu+o(z^\nu),\qquad
+ c_P=\frac{\sum_{j\in\mathcal I}\lambda_j d_j}{\theta b_\varepsilon^{\theta-1}},
+ \quad c_\ell=\frac{\nu c_P}{b_\varepsilon}.
+\]
+After factoring out the leading powers, the cost formulas are analytic functions of finitely many positive powers of $z$.
+The expansions therefore hold under repeated logarithmic differentiation, with the corresponding factors on each power.
 
 Set $\varphi=\nu/(1+\nu)$ and $s=(H/K)^\varphi$. Then
 \[
  s=x^\varphi[z\ell/(1-\ell)]^\varphi
-   =(xa_2)^\varphi z^\nu(1+o(1)).
+   =(xc_\ell)^\varphi z^\nu(1+o(1)).
 \]
 As a function of $z^\nu$ the right side has a continuous strictly positive
 derivative at zero for $x>0$. Inverting gives a $C^1$ extension of $y_K$ and
@@ -592,10 +614,10 @@ Since $H=AN$ and $G_T\to g=r_*-\rho>\gamma$, it follows that
 \[
  \lim_{T\to\infty}\frac{1}{T}\log\frac{H_T/X_T}{H_0/X_0}=\gamma-g .
 \]
-By Step 6, $H/X=a_2z^{1+\nu}(1+o(1))$ and $wN/Y=(1-\alpha)\ell$.
+By Step 6, $H/X=c_\ell z^{1+\nu}(1+o(1))$ and $wN/Y=(1-\alpha)\ell$.
 Eliminating $z$ gives
 \[
- \frac{wN}{Y}=(1-\alpha)a_2^{1/(1+\nu)}
+ \frac{wN}{Y}=(1-\alpha)c_\ell^{1/(1+\nu)}
  \left(\frac H X\right)^{\nu/(1+\nu)}(1+o(1))\longrightarrow0 .
 \]
 Since $w=(Y/N)(wN/Y)$, taking log differences between dates $0$ and $T$, dividing by $T$ and passing to the limit gives
@@ -603,28 +625,34 @@ Since $w=(Y/N)(wN/Y)$, taking log differences between dates $0$ and $T$, dividin
  g_w=g-\frac{\nu}{1+\nu}(g-\gamma)
      =\gamma+\frac{g-\gamma}{1+\nu}.
 \]
-In Section~\ref{subsec:rewrite-labor-bottleneck}, $\nu=\min\{\sigma-1,\theta\}$ with $\theta=(1-\alpha)(\varepsilon-1)$.
-Hence $1+\nu=\min\{\sigma,\,1+(1-\alpha)(\varepsilon-1)\}>1$ and $\gamma<g_w<g$.
+In Proposition~\ref{prop:rewrite-goods-ai}, $\nu=\min\{\theta,\underline{\sigma}-1\}$ because $\mathcal C$ and $\mathcal S$ are nonempty and $\sigma_j\ne1$ for every $j$.
+Thus $1+\nu=\min\{\underline{\sigma},1+(1-\alpha)(\varepsilon-1)\}>1$, proving the wage formula and $\gamma<g_w<g$.
 
-To see where workers are employed, let $\ell_j$ denote activity $j$'s contribution to $\ell$.
-Activity $j$ accounts for a fraction $\lambda_j a_j^{-\theta}/P^\theta$ of spending on $Z$.
-Its labor cost share within $Z_j$ is $-za'_j/a_j$.
-Multiplying these shares gives
+To determine employment shares, let $\ell_j=wL_j/[(1-\alpha)Y]$.
+Activity $j$ accounts for a fraction $\lambda_j a_j^{-\theta}/P^\theta$ of spending on $Z$, and its labor cost share within $Z_j$ is $-za'_j/a_j$.
+Multiplying and applying Step 6 yields
 \[
- \ell_j=\frac{wL_j}{(1-\alpha)Y}
-       =\frac{\lambda_j z}{\theta P(z)^\theta}
-         \frac{\mathrm d}{\mathrm dz}\big[a_j(z)^{-\theta}\big],
- \qquad \frac{L_j}{N}=\frac{\ell_j}{\ell}.
+ \ell_j=\frac{\lambda_j z}{\theta P(z)^\theta}
+         \frac{\mathrm d}{\mathrm dz}\big[a_j(z)^{-\theta}\big]
+ \sim\frac{\lambda_j d_j\nu_j}{\theta b_\varepsilon^\theta}z^{\nu_j}.
 \]
-For the technologies in Section~\ref{subsec:rewrite-labor-bottleneck}, Step 6 implies
+Since $\ell=\sum_j\ell_j$ and labor earns a common wage,
 \[
- \ell_h\sim d_h z^\theta,\qquad \sum_{j\ne h}\ell_j\sim d_S z^{\sigma-1}
- \qquad(d_h,d_S>0).
+ \frac{L_j}{N}=\frac{\ell_j}{\ell}\longrightarrow
+ \begin{cases}
+ \displaystyle\frac{\lambda_j d_j}{\sum_{i\in\mathcal I}\lambda_i d_i}
+     & j\in\mathcal I,\\
+ 0   & j\notin\mathcal I.
+ \end{cases}
 \]
-For $j\ne h$, the relative price $p_h/p_j=(a_h/a_j)^{1-\alpha}$ diverges since $a_h$ is asymptotic to a positive constant times $1/z$ and $a_j$ has a finite positive limit.
-Since $L_j/Y=(1-\alpha)\ell_j/w$, the ratio $L_h/\sum_{j\ne h}L_j$ is asymptotic to $(d_h/d_S)z^{\theta-(\sigma-1)}$.
-Thus $L_h/N$ tends to one if $\theta<\sigma-1$, to zero if $\theta>\sigma-1$ and to $d_h/(d_h+d_S)\in(0,1)$ at equality.
-In all three cases $Y_h/Y\to0$ because $H_h/K\leq H/K\to0$, $K_h/K\leq1$, $X_h/K$ is bounded, $\sigma_h<1$ and $Y/K\to y_*>0$.
+Let $\mathcal S_*=\{j\in\mathcal S:\sigma_j=\underline{\sigma}\}$.
+In Proposition~\ref{prop:rewrite-goods-ai}, $\mathcal I$ equals $\mathcal C$ if $\theta<\underline{\sigma}-1$, $\mathcal S_*$ if $\theta>\underline{\sigma}-1$, and their union at equality.
+The same comparison applies to employment per unit of final output because $L_j/Y=(L_j/N)/(Y/N)$.
+
+For any $h\in\mathcal C$ and $j\in\mathcal S$, $p_h/p_j=(a_h/a_j)^{1-\alpha}\to\infty$.
+Indeed, $a_h$ is asymptotic to a positive constant times $1/z$, whereas $a_j\to1/b_j$.
+Also $H_h/K\leq H/K\to0$, $K_h/K\leq1$ and $X_h/K$ is bounded.
+Since $\sigma_h<1$, continuity implies $Y_h/K\to0$ and hence $Y_h/Y\to0$ as $Y/K\to y_*>0$.
 \end{proof}
 
 % \paragraph{Cobb--Douglas aggregation with an essential intermediate good.}

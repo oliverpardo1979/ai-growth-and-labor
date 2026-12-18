@@ -140,9 +140,10 @@ $r=\alpha Y/K-\delta$ because each producer spends a fraction $\alpha$ of its re
 \subsubsection{Substitution across and within activities}
 \label{subsec:rewrite-complementary-goods}
 
-I allow $\sigma_j>0$ and the CES weights to vary across activities.
-The weights are positive and satisfy $\omega_{Lj}+\omega_{Xj}=1$. As in Section~\ref{subsec:rewrite-labor-bottleneck},
-$\sigma_h<1$ for at least one activity and $\mathcal S=\{j:\sigma_j>1\}$ is nonempty.
+As in Section~\ref{subsec:rewrite-labor-bottleneck}, $\mathcal C$ and $\mathcal S$ are nonempty.
+Fix any $h\in\mathcal C$.
+I allow additional activities with $\sigma_j=1$.
+The weights are positive and satisfy $\omega_{Lj}+\omega_{Xj}=1$.
 With $u=(\varepsilon-1)/\varepsilon$ and $v_j=(\sigma_j-1)/\sigma_j$,
 \[
  Y=\left[\sum_j\lambda_j(Y_j/\lambda_j)^u\right]^{1/u},
@@ -171,16 +172,50 @@ $\lambda_j b_j^\theta$ on $\mathcal S$. Hence
  Z(0,X)=b_\varepsilon X,\qquad
  b_\varepsilon=\left(\sum_{j\in\mathcal S}\lambda_j b_j^\theta\right)^{1/\theta}.
 \]
-The proof in Appendix~\ref{proof:rewrite-essential-good} gives the limiting net return and the threshold for heterogeneous activities.
+At zero labor input, the optimal allocation of capital and AI services gives the same fraction $\lambda_j b_j^\theta/b_\varepsilon^\theta$ of each input to activity $j\in\mathcal S$.
+Appendix~\ref{proof:rewrite-essential-good}, Step 4, derives the limiting return in Proposition~\ref{prop:rewrite-goods-ai}.
+Equating it to $\rho+\gamma$ gives the threshold in Proposition~\ref{prop:rewrite-complementary-goods}.
+Since $b_j=0$ for $j\notin\mathcal S$, $b_\varepsilon$ is the weighted power mean of all $J$ coefficients $b_j$, with their original weights.
+For $0<\theta_1<\theta_2$, strict convexity of $x^{\theta_2/\theta_1}$ gives
 \[
- \mathcal R_J(B)=\alpha[(1-\alpha)^2B b_\varepsilon]^{(1-\alpha)/\alpha}-\delta,\qquad
- \mathcal B_J(\varepsilon)=\frac{[(\rho+\delta+\gamma)/\alpha]^{\alpha/(1-\alpha)}}{(1-\alpha)^2 b_\varepsilon}.
+ \left(\sum_j\lambda_j b_j^{\theta_1}\right)^{1/\theta_1}
+ <
+ \left(\sum_j\lambda_j b_j^{\theta_2}\right)^{1/\theta_2}.
 \]
-In Section~\ref{subsec:rewrite-labor-bottleneck},
-$b_\varepsilon=\omega_X^{\sigma/(\sigma-1)}(1-\lambda_h)^{1/\theta}$.
-This gives the threshold in Proposition~\ref{prop:rewrite-complementary-goods} and the return in Proposition~\ref{prop:rewrite-goods-ai}. For fixed capital and AI services
-at $H=0$, the ratio of output to that obtained if all activities used
-the substituting technology is $(1-\lambda_h)^{1/(\varepsilon-1)}$.
+The inequality is strict because some $b_j$ are zero and others are positive.
+As $\theta\downarrow0$, the sum over $\mathcal S$ tends to $\sum_{j\in\mathcal S}\lambda_j<1$, so $b_\varepsilon\to0$.
+As $\theta\to\infty$, $b_\varepsilon\to\max_j b_j$.
+The threshold is inversely proportional to this mean.
+
+\emph{Unit elasticity within an activity.}
+Allow additional activities with $\sigma_j=1$, keeping $\mathcal C$ and $\mathcal S$ nonempty.
+Since their Cobb--Douglas composites vanish at zero labor, set $b_j=0$ for those activities.
+The four conclusions about output growth continue to hold.
+By Steps 6 and 9 in Appendix~\ref{proof:rewrite-essential-good}, each such activity adds $1+\theta\omega_{Lj}$ to the set of terms over which the minimum in the wage formula is taken.
+Along the paths in Proposition~\ref{prop:rewrite-goods-ai}, the wage formula becomes $g_w=\gamma+(g-\gamma)/(1+\nu)$, where
+\[
+ \nu=\min\left(\{\theta,\underline{\sigma}-1\}\cup
+                 \{\theta\omega_{Lj}:\sigma_j=1\}\right).
+\]
+The employment shares derived in Step 9 apply with this value of $\nu$.
+
+\emph{The special case in Figure~\ref{fig:rewrite-intermediate-frontier}.}
+Suppose activity $h$ is the only one outside $\mathcal S$ and all $j\in\mathcal S$ use the same technology $T_S$.
+Write $\mu_j=\lambda_j/(1-\lambda_h)$ for $j\in\mathcal S$.
+For any allocation, the power-mean inequality, concavity and constant returns give
+\[
+ Y_S\equiv\left[\sum_{j\in\mathcal S}\mu_j(Y_j/\mu_j)^u\right]^{1/u}
+ \leq\sum_{j\in\mathcal S}Y_j\leq T_S(K_S,H_S,X_S),
+\]
+where $K_S,H_S,X_S$ are the inputs allocated to $\mathcal S$.
+Both inequalities hold with equality when activity $j$ receives fraction $\mu_j$ of each input.
+Thus at every date the two goods $Y_h$ and $Y_S$ can be aggregated with weights $\lambda_h$ and $1-\lambda_h$, including in the Cobb--Douglas limit.
+For $\varepsilon>1$,
+\[
+ b_\varepsilon=\omega_X^{\sigma/(\sigma-1)}(1-\lambda_h)^{1/\theta},\qquad
+ \mathcal B_J(\varepsilon)=\mathcal B(\sigma)/(1-\lambda_h)^{1/\theta}.
+\]
+For fixed capital and AI services at $H=0$, the ratio of output to that obtained if all activities used $T_S$ is $(1-\lambda_h)^{1/(\varepsilon-1)}$.
 For $\overline B>\mathcal B(\sigma)$, solving
 $\overline B>\mathcal B_J(\varepsilon)$ for $\varepsilon$ gives the shaded region
 in Figure~\ref{fig:rewrite-intermediate-frontier},
