@@ -81,11 +81,71 @@ This proof requires no assumption of global concavity of the finite-state
 monopoly objective.
 
 \begin{proof}[Proof of Proposition~\ref{prop:rewrite-heterogeneous-wages}]
-The preceding supply limit and $G/X\to c_S$ give
-$r\to\mathcal R_S(B_\infty)$ and $Y/K$ a positive finite limit.
-The household Euler equation implies average consumption-per-person growth
-$\mathcal R_S(B_\infty)-\rho$. Since $C/K$ converges to a positive
-constant, capital and output per worker have the same average growth $g$.
+\emph{1. Growth in any equilibrium.}
+Write $k=K/H$, $y=Y/H$, $c_H=C/H$ and $\ell_j=H_j/H$.
+The bounds in Step 2 of the proof of Proposition~\ref{prop:rewrite-essential-good} below apply here.
+Indeed, replace $wN$ by $w_SL_S+w_CL_C$ in the household budget.
+Operating profit is nonnegative, so $X\leq\overline B Y$, and the supporting bound above gives $G\leq aH+bX$.
+Even with no AI, activity $S$ can use all capital with its own workers, so
+\[
+ y\geq k^\alpha\big(\ell_S\omega_{LS}^{1/\nu}\big)^{1-\alpha}.
+\]
+Thus $r=\alpha y/k-\delta\to\infty$ as $k\to0$.
+Step 2 therefore bounds $k$ and $y$ away from zero and gives
+$(\rho-n)k\leq c_H\leq L'(1+k)$ and $y\leq L(1+k)$.
+
+Since $B$ is nondecreasing and bounded, $B\to B_\infty\in[B_0,\overline B]$.
+Along any sequence of late dates with $k\to\infty$, equation~\eqref{eq:rewrite-heterogeneous-supply-limit} gives
+$Y/K\to[c_S x_*(B_\infty)]^{1-\alpha}$ and $r\to\mathcal R_S(B_\infty)$,
+where $x_*(b)=[b(1-\alpha)^2 c_S^{1-\alpha}]^{1/\alpha}$.
+If $\mathcal R_S(B_\infty)\leq\rho+\gamma$, then for each $\xi>0$ the Euler equation gives
+$\dot c_H/c_H=r-\rho-\gamma\leq\xi$ at late dates whenever $c_H$ is sufficiently large.
+Integrating from the last crossing of that level gives $\limsup_{T\to\infty}T^{-1}\log c_{H,T}\leq0$ as $\xi\downarrow0$.
+The bounds above imply $T^{-1}\log y_T\to0$. This covers $\mathcal R_S(\overline B)\leq\rho+\gamma$ by monotonicity.
+
+Otherwise $\dot c_H/c_H$ is bounded below by a positive constant at late dates whenever $c_H$ is sufficiently large.
+Either $c_H$ stays bounded, giving growth $\gamma$ again, or it crosses this level and diverges, hence $k\to\infty$.
+In the latter case $c_H/k$ stays between positive constants and $y/k$ has a positive limit.
+The Euler equation therefore gives $g=\mathcal R_S(B_\infty)-\rho>\gamma$ without assuming convergence of $C/K$.
+Moreover $B_\infty=\overline B$ by the research deviation in Step 5 of Proposition~\ref{prop:rewrite-essential-good}'s proof.
+Indeed, the research law is unchanged, sales can be held fixed, $X/K\to x_*(B_\infty)>0$, $K\to\infty$ and $r$ is bounded.
+If efficiency stayed below its cap, the saving on inference compute in the following unit interval would eventually exceed the cost of one extra unit of research per unit time for one interval.
+
+\emph{2. Smooth monopoly supply near the limit.}
+Put $h=H/K$, $s=h^\nu$, $x=X/K$ and $u=X_C/H$.
+For $x$ near $x_*(\overline B)$ define
+\[
+ F(s,v)=[\omega_{LS}\ell_S^\nu s+\omega_{XS}v^\nu]^{1/\nu},\qquad D(u)=Z_C(\ell_C,u).
+\]
+Then $G/K=F(s,x-hu)+hD(u)$ at the maximizing allocation.
+For $h>0$ its interior condition is $D'(u)=F_v(s,x-hu)$.
+At $s=h=0$ this becomes $D'(u_*)=c_S$.
+Since $D'(0+)=b_C>c_S$, $D'(\infty)=0$ and $D''(u_*)<0$, there is a unique positive solution.
+Treating $s,h$ as independent, the implicit function theorem gives a smooth $u(s,h,x)$ near this point.
+Strict concavity identifies it with the optimum for physical states.
+Write $W=F(s,x-hu)+hD(u)$. Normalized operating profit at efficiency $b$ is
+\[
+ (1-\alpha)xW^{-\alpha}F_v(s,x-hu)-x/b.
+\]
+This expression is smooth in the independent arguments. Substituting $h=s^{1/\nu}$ preserves continuous differentiability of the objective and its first two $x$ derivatives up to $s=0$, since $1/\nu>1$.
+The limiting objective in equation~\eqref{eq:rewrite-heterogeneous-profit-limit} has strictly negative second derivative at $x_*(\overline B)$.
+All global maximizers approach this point as $(s,b)\to(0,\overline B)$ by the localization proved above.
+The implicit function theorem applied to the supply condition thus gives a unique global maximizer $x(s,b)$ near the limit, with both $x$ and $Y/K=W^{1-\alpha}$ continuously differentiable and bounded away from zero.
+
+\emph{3. Existence and optimality.}
+Suppose $r_*=\mathcal R_S(\overline B)>\rho+\gamma$ and put $g_*=n+r_*-\rho$.
+Steps 7 and 8 of the proof of Proposition~\ref{prop:rewrite-essential-good} below now apply with $\varphi=\nu$, $b_\varepsilon=c_S$ and the supply and output functions just derived.
+To verify the substitution, the capital share is still $\alpha$, $x_*(\overline B)/\overline B=(1-\alpha)^2(r_*+\delta)/\alpha$, and the envelope derivative of operating profit is $X/B^2$.
+Thus the resource, Euler and research equations give exactly the system in Step 7, where $Q$ denotes the transformed research shadow price.
+At the boundary the two state eigenvalues are $\nu(n+\gamma-g_*)<0$ and $-g_*<0$, the consumption eigenvalue is $c_*=(1-\alpha)(r_*+\delta)+\rho-n>0$, and the research block has determinant $-r_*g_*\eta/(1-\eta)<0$.
+The stable graph therefore projects onto an open set of $(s,1/K,(\overline B-B)K)$ as in Step 7.
+Taking positive $s,1/K$ gives a nonempty open set of initial stocks with $k\to\infty$, $B\to\overline B$ and $C/K\to c_*$.
+For all alternative efficiencies $b\in[B_0,\overline B)$, $bx_b/x$ is uniformly bounded by Step 2 above when $B_0$ is sufficiently close to the cap and $s$ stays small.
+Hence Step 8 gives global research optimality and both transversality conditions, with pooled wages in the household budget. This constructs the required equilibrium.
+
+\emph{4. Wages on every faster-growing path.}
+By Step 1, $k\to\infty$ and $B\to\overline B$. Evaluate the supply and price limits above at $B_\infty=\overline B$.
+Here $Q$ again denotes the marginal value of the composite. For a wage initially equal to zero, measure its average growth from any sufficiently late date at which it is positive thereafter.
 
 Equation~\eqref{eq:rewrite-heterogeneous-allocation} gives $X_C/H_C$
 a finite positive limit because $c_S<b_C$. Hence $Z_C/H_C$ converges to
@@ -141,7 +201,8 @@ complementary activity produces zero without labor. Thus the unique
 efficient allocation above this sufficient threshold assigns labor and AI
 entirely to $S$, and optimal capital allocation assigns all capital there too.
 
-\begin{proof}[Proof of Corollary~\ref{cor:rewrite-mobile-labor}]
+\begin{proof}[Reduction to the single-activity model with mobile labor]
+Suppose $K/(AN)\to\infty$, $B\to B_\infty>0$, and $C/K$ converges to a positive constant.
 With mobile labor, maximize $Z_S+Z_C$ over both labor and AI allocation.
 This frontier is concave and homogeneous in total effective labor and AI.
 By the finite threshold above, it equals $Z_S(H,X)$ whenever
@@ -155,8 +216,8 @@ eventually exceeds $x_{\mathrm{mob}}$ and stays above it.
 There is therefore a finite date after which $L_C=X_C=K_C=0$.
 Production and the dated input prices then coincide with the original
 single-activity technology using $\sigma_S,\omega_{LS},\omega_{XS}$.
-The limiting return and the household Euler equation give $g$ as stated,
-and the wage equation with $L_S=N$ gives the claimed average wage growth.
+The limiting return and the household Euler equation give $g=\mathcal R_S(B_\infty)-\rho$,
+and the wage equation with $L_S=N$ gives $g_w=\gamma+(g-\gamma)/\sigma_S$.
 This identifies dated allocations and limiting rates along the assumed
 equilibrium. It does not transfer an existence theorem or a global
 research-verification argument from the original model.
