@@ -462,7 +462,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "21e6203ac25bcfb067ea39b951ef203bbf3db1cff9d57a966a86b2a5472c7493",
+  "source_sha256": "2adf4386d2f8165d6cd21f43f10a20b95f1d50a8dd6494e5b090d950dc7cc74d",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "15f31c149af0670bf7bf7c86017227e815a8ac936cf3f4973ebfc55ef8013e43",
@@ -484,7 +484,7 @@
     ],
     "build_inputs": {
       "aux": "a774143a251981695f5674372695c96a1f45e96983bafe6a85ea756ac9d38a28",
-      "pdf": "0bee549e090624bd4bf66701152b144d462a7d3467772fc6ab626f72d5ed1893"
+      "pdf": "008ea02ffd06e2a18fbd298e8ed38a96521ec7051dc6800a0986945f16eea489"
     }
   },
   "source_files": [
@@ -499,7 +499,6 @@
     "sections_rewrite/grant_consumption_welfare.tex",
     "sections_rewrite/growth_sensitivity.tex",
     "sections_rewrite/17_discussion_and_extensions.tex",
-    "sections_rewrite/intermediate_growth_frontier.tex",
     "sections_rewrite/06_conclusion.tex",
     "sections_rewrite/appendix.tex",
     "sections_rewrite/appendix_finite_frontier.tex",
@@ -593,21 +592,8 @@
       "source": "figures_rewrite/growth_sensitivity.pdf"
     },
     {
-      "id": "fig:rewrite-intermediate-frontier",
-      "number": "9",
-      "asset": "generated/assets/fig-rewrite-intermediate-frontier.svg",
-      "kind": "tikz-pdf-crop",
-      "pdf_page": 33,
-      "crop": [
-        67.66919708251953,
-        404.7723388671875,
-        544.337158203125,
-        612.1864624023438
-      ]
-    },
-    {
       "id": "fig:rewrite-ces-sensitivity",
-      "number": "10",
+      "number": "9",
       "asset": "generated/assets/fig-rewrite-ces-sensitivity.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/ces_sensitivity.pdf"
@@ -754,10 +740,10 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 294,
+    "labels": 293,
     "numbered_equation_rows": 155,
-    "display_math": 289,
-    "figures": 29,
+    "display_math": 285,
+    "figures": 28,
     "tables": 8,
     "bibliography_entries": 39,
     "citation_keys": 39
@@ -768,13 +754,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 29463,
+    "visible_text_tokens_verified": 29184,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "85528acfec0854fcd81fa96e58dd870bf1dbde08370b51730b8ff40184a48ebe",
+    "aux": "32a4cb43e0130b95f0b058e96badb0b374c802eca59c967a6729349109b9d730",
     "bbl": "0755d53764d7657068c2a1bfd2a7fe3a428a410552f47e90fb66941cd85dddbb",
-    "pdf": "e2fcef536ccd396024340fc46cf2a055b4d182dbe1de914347dcb793d4d9af1c"
+    "pdf": "f8965614e09e00ed93e3c4f20acca7814e4f7dfb058565970e4458de7b280c69"
   }
 }
