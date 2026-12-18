@@ -622,11 +622,10 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('href="#sec:rewrite-labor-heterogeneity"', wages)
         self.assertIn('href="#app:rewrite-labor-heterogeneity"', wages)
         for anchor in ("app:rewrite-intermediate-goods", "subsec:rewrite-complementary-goods",
-                       "subsec:rewrite-essential-growth", "eq:rewrite-critical-frontier",
-                       "proof:rewrite-essential-good", "fig:rewrite-intermediate-frontier"):
+                       "subsec:rewrite-essential-growth", "proof:rewrite-essential-good"):
             self.assertIn(f'href="#{anchor}"', goods)
         for key in ("prop:rewrite-essential-good", "prop:rewrite-bounded-bottleneck",
-                    "prop:rewrite-complementary-goods", "fig:rewrite-intermediate-frontier"):
+                    "prop:rewrite-complementary-goods", "prop:rewrite-goods-ai"):
             self.assertIn(f'id="{key}"', goods)
         self.assertEqual(goods.count('class="theorem proposition"'), 1)
         cases = goods.split('class="theorem proposition"', 1)[1].split("</ol>", 1)[0]
@@ -673,12 +672,13 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertNotIn("Unit elasticity within an activity", self.content)
         self.assertIn(r"c_\ell z^{1+\nu}", proof)
         self.assertNotIn("a_2", proof)
-        example = html.unescape(goods.split("</ol>", 1)[1])
-        self.assertNotIn(r">\mathcal B(\sigma)", definitions)
-        for detail in (r"\mathcal C=\{h\}", r">\mathcal B(\sigma)", r"\sigma=1.50",
-                       r"\omega_X=0.10", r"\lambda_h=1/2", r"\alpha+(1-\alpha)\varepsilon<\underline{\sigma}",
+        interpretation = html.unescape(goods.split("</ol>", 1)[1])
+        for detail in (r"\varepsilon\downarrow1", r"\varepsilon\to\infty",
+                       r"\alpha+(1-\alpha)\varepsilon<\underline{\sigma}",
                        r"\alpha+(1-\alpha)\varepsilon>\underline{\sigma}", "both groups retain positive employment shares"):
-            self.assertIn(detail, example)
+            self.assertIn(detail, interpretation)
+        self.assertLess(interpretation.index(r"\varepsilon\to\infty"),
+                        interpretation.index("Which activities determine"))
         self.assertNotRegex(goods, r"\\sigma_j\s*=\s*1(?![\d.])")
         for retired in ("two equally weighted goods", "I use the Cobb", r"\theta", "G_T"):
             self.assertNotIn(retired, goods)
@@ -709,12 +709,14 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for item in ("Substitution across goods and long-run growth", r"\sigma_j\ne1",
                      r"\varepsilon<1", r"\varepsilon=1", r"\varepsilon>1",
                      r"\overline B\leq\mathcal B_J(\varepsilon)",
-                     r"\mathcal B_J(\varepsilon)<\overline B<\infty", "nonempty open set",
-                     r"(1-\lambda_h)^{1/[(1-\alpha)(\varepsilon-1)]}", "11.85"):
+                     r"\mathcal B_J(\varepsilon)<\overline B<\infty", "nonempty open set"):
             self.assertIn(item, html.unescape(goods))
-        frontier = next(f for f in self.meta["figures"] if f["id"] == "fig:rewrite-intermediate-frontier")
-        self.assertEqual(str(frontier["number"]), "9")
-        self.assertEqual(frontier["kind"], "tikz-pdf-crop")
+        for item in ("fig:rewrite-intermediate-frontier", "11.85", "The special case in Figure"):
+            self.assertNotIn(item, self.content)
+        for item in (r"\mathcal C=\{h\}", r"\tfrac{2}{3}(g_{Y/N}-\gamma)", r">\mathcal B(\sigma)"):
+            self.assertNotIn(item, html.unescape(goods))
+        self.assertNotIn("fig:rewrite-intermediate-frontier", {f["id"] for f in self.meta["figures"]})
+        self.assertNotIn("sections_rewrite/intermediate_growth_frontier.tex", self.meta["source_files"])
         self.assertNotIn("tab:rewrite-essential-bottleneck", self.content)
         self.assertNotIn("Table 4:", discussion)
         scope = discussion + self.content.split('id="app:rewrite-labor-heterogeneity"', 1)[1].split(
