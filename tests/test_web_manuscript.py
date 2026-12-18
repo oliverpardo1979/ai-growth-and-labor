@@ -634,40 +634,55 @@ class GeneratedManuscriptTests(unittest.TestCase):
         definitions = html.unescape(goods.split('class="theorem proposition"', 1)[0])
         for detail in (r"\mathcal R_J(B)", r"\mathcal B_J(\varepsilon)", r"\mathcal C=\{j:\sigma_j<1\}",
                        r"\mathcal S=\{j:\sigma_j>1\}", r"\underline{\sigma}=\min_{j\in\mathcal S}\sigma_j",
-                       r"\sum_{j\in\mathcal S}\lambda_j b_j^\theta", r"(1-\alpha)^2 b_\varepsilon"):
+                       r"\sum_{j\in\mathcal S}\lambda_j b_j^{(1-\alpha)(\varepsilon-1)}", r"(1-\alpha)^2 b_\varepsilon"):
             self.assertIn(detail, definitions)
         parts = html.unescape(cases).split("<li>")[1:]
         for part, heading, condition in zip(parts, (
             "Complementarity across goods.", "Unit elasticity.",
             "Substitution with a labor bottleneck.", "AI-dominated growth.",
         ), (r"\varepsilon<1", r"\varepsilon=1", r"\overline B\leq\mathcal B_J(\varepsilon)",
-            r"\overline B>\mathcal B_J(\varepsilon)")):
+            r"\mathcal B_J(\varepsilon)<\overline B<\infty")):
             self.assertIn(heading, part)
             self.assertIn(condition, part)
-        self.assertIn(r"\limsup_{T\to\infty}G_T\leq\gamma", parts[0])
+        self.assertNotIn(r"\overline B<\infty", html.unescape(cases).split("<li>", 1)[0])
+        for phrase in ("bounded above along every feasible path", "without an upper bound",
+                       "long-run average growth in output per worker cannot exceed"):
+            self.assertIn(phrase, parts[0])
+        self.assertIn(r"\overline B<\infty", parts[1])
         for part in parts[1:3]:
-            self.assertIn(r"G_T\to\gamma", part)
-        for part in parts[:3]:
+            self.assertIn(r"g_{Y/N}=\gamma", part)
             self.assertIn("in every equilibrium", part)
-        for detail in ("nonempty open set", r"\mathcal R_J(\overline B)-\rho>\gamma",
-                       r"g_w=\gamma+\frac{g-\gamma}{\min\{\underline{\sigma},\,1+(1-\alpha)(\varepsilon-1)\}}",
-                       r"\gamma<g_w<g", r"\frac{w_tN_t}{Y_t}\to0"):
+        for detail in ("nonempty open set", r"g_{Y/N}=\mathcal R_J(\overline B)-\rho>\gamma",
+                       r"g_w=\gamma+\frac{g_{Y/N}-\gamma}{\min\{\underline{\sigma},\,\alpha+(1-\alpha)\varepsilon\}}",
+                       r"\gamma<g_w<g_{Y/N}", r"\frac{w_tN_t}{Y_t}\to0"):
             self.assertIn(detail, parts[3])
         proof = html.unescape(self.content.split('id="proof:rewrite-essential-good"', 1)[1]
                               .split('id="proof:rewrite-essential-growth"', 1)[0])
-        for detail in (r"\nu=\min\{\theta,\underline{\sigma}-1\}", r"\frac{g-\gamma}{1+\nu}",
-                       r"\frac{L_j}{N}", r"\theta\omega_{Lj}", r"\mathcal I=\{j:\nu_j=\nu\}",
+        for detail in (r"\nu=\min\{\theta,\underline{\sigma}-1\}", r"\frac{g_{Y/N}-\gamma}{1+\nu}",
+                       r"\frac{L_j}{N}", r"\dot k\leq m_h k^\alpha-dk", r"\mathcal I=\{j:\nu_j=\nu\}",
                        r"\sum_{i\in\mathcal I}\lambda_i d_i", "their union at equality"):
             self.assertIn(detail, proof)
+        cap_free, capped = proof.split("For the rest of the proof", 1)
+        self.assertIn(r"\limsup_{T\to\infty}\frac{1}{T}\log\frac{Y_T/N_T}{Y_0/N_0}\leq\gamma", cap_free)
+        self.assertIn(r"y\leq m_h k^\alpha", cap_free)
+        self.assertNotIn(r"\overline B", cap_free)
+        self.assertIn(r"X\leq\overline B Y", capped)
+        self.assertIn(r"\prod_{j=1}^J\left(\frac{Y_j}{\lambda_j Y}\right)^{\lambda_j}", capped)
+        self.assertNotIn(r"\theta\omega_{Lj}", proof)
+        self.assertNotIn(r"\sigma_j=1", proof)
+        self.assertNotIn("Unit elasticity within an activity", self.content)
         self.assertIn(r"c_\ell z^{1+\nu}", proof)
         self.assertNotIn("a_2", proof)
         example = html.unescape(goods.split("</ol>", 1)[1])
         self.assertNotIn(r">\mathcal B(\sigma)", definitions)
         for detail in (r"\mathcal C=\{h\}", r">\mathcal B(\sigma)", r"\sigma=1.50",
-                       r"\omega_X=0.10", r"\lambda_h=1/2", r"1+\theta<\underline{\sigma}",
-                       r"1+\theta>\underline{\sigma}", "both groups retain positive employment shares"):
+                       r"\omega_X=0.10", r"\lambda_h=1/2", r"\alpha+(1-\alpha)\varepsilon<\underline{\sigma}",
+                       r"\alpha+(1-\alpha)\varepsilon>\underline{\sigma}", "both groups retain positive employment shares"):
             self.assertIn(detail, example)
-        self.assertIn("two equally weighted goods", goods)
+        self.assertNotRegex(goods, r"\\sigma_j\s*=\s*1(?![\d.])")
+        for retired in ("two equally weighted goods", "I use the Cobb", r"\theta", "G_T"):
+            self.assertNotIn(retired, goods)
+        self.assertIn('href="#prop:rewrite-essential-growth"', goods)
         self.assertIn('id="eq:rewrite-goods-expenditure"', goods)
         self.assertIn('href="#eq:rewrite-goods-expenditure"', goods)
         for expression in (r"\frac{Y_j}{Y}=\lambda_j p_j^{-\varepsilon}",
@@ -679,25 +694,24 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('id="eq:rewrite-complementary-output-growth"', goods)
         self.assertIn('href="#proof:rewrite-goods-output"', goods)
         result = html.unescape(goods.split('id="cor:rewrite-goods-output"', 1)[1])
-        for detail in (r"1+\theta\leq\underline{\sigma}", r"\frac{p_hY_h}{Y}\to0",
+        for detail in (r"\alpha+(1-\alpha)\varepsilon\leq\underline{\sigma}", r"\frac{p_hY_h}{Y}\to0",
                        r"g_{Y_h/N}=\gamma+\alpha(g_w-\gamma)>\gamma"):
             self.assertIn(detail, result)
         heading, body = proof.split('id="proof:rewrite-goods-output"', 1)
         proof = heading.rsplit('<div class="proof">', 1)[1] + body.split('</div>', 1)[0]
         for detail in ('href="#cor:rewrite-goods-output"', 'href="#eq:rewrite-goods-expenditure"',
-                       r"g_{p_h}=(1-\alpha)(g_w-\gamma)", r"g_{Y_h/N}=g-\varepsilon(1-\alpha)",
+                       r"g_{p_h}=(1-\alpha)(g_w-\gamma)", r"g_{Y_h/N}=g_{Y/N}-\varepsilon(1-\alpha)",
                        r"1+\theta-\varepsilon(1-\alpha)=\alpha", r"g_{Y_h/N}=g_{Y_h/L_h}"):
             self.assertIn(detail, proof)
         for key, part in (("bounded-bottleneck", "i"), ("goods-unit", "ii"),
                           ("complementary-goods", "iii"), ("goods-ai", "iv")):
             self.assertIn(f'href="#prop:rewrite-{key}">6({part})</a>', self.content)
         for item in ("Substitution across goods and long-run growth", r"\sigma_j\ne1",
-                     r"\limsup_{T\to\infty}G_T", r"\varepsilon\leq1", r"\varepsilon>1",
+                     r"\varepsilon<1", r"\varepsilon=1", r"\varepsilon>1",
                      r"\overline B\leq\mathcal B_J(\varepsilon)",
-                     r"\overline B>\mathcal B_J(\varepsilon)", "nonempty open set",
+                     r"\mathcal B_J(\varepsilon)<\overline B<\infty", "nonempty open set",
                      r"(1-\lambda_h)^{1/[(1-\alpha)(\varepsilon-1)]}", "11.85"):
             self.assertIn(item, html.unescape(goods))
-        self.assertNotIn("every feasible path", goods)
         frontier = next(f for f in self.meta["figures"] if f["id"] == "fig:rewrite-intermediate-frontier")
         self.assertEqual(str(frontier["number"]), "9")
         self.assertEqual(frontier["kind"], "tikz-pdf-crop")

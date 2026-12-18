@@ -329,39 +329,75 @@ research-verification argument from the original model.
 \begin{proof}[Proof of Proposition~\ref{prop:rewrite-essential-good}]
 \phantomsection
 \label{proof:rewrite-essential-good}
-Fix any $h\in\mathcal C$.
-I also allow additional activities with $\sigma_j=1$ as in Appendix~\ref{subsec:rewrite-complementary-goods}.
-Let $H_j=AL_j$ and $X=\sum_j X_j$.
-Write $H=AN$, $k=K/H$, $y=Y/H$, $c_H=C/H$ and $d=\delta+n+\gamma$.
-Since $Y/N=Ay$,
+% Former joint bound for complementary goods and unit elasticity (2026-12-18).
+% Fix any $h\in\mathcal C$.
+% I also allow additional activities with $\sigma_j=1$ as in Appendix~\ref{subsec:rewrite-complementary-goods}.
+% Let $H_j=AL_j$ and $X=\sum_j X_j$.
+% Write $H=AN$, $k=K/H$, $y=Y/H$, $c_H=C/H$ and $d=\delta+n+\gamma$.
+% Since $Y/N=Ay$,
+% \[
+%  G_T=\gamma+T^{-1}\log(y_T/y_0).
+% \]
+% The developer can always supply zero services. Operating profit is therefore nonnegative.
+% Let $p_j$ denote the price of good $j$ in units of final output.
+% Competitive production implies $U\leq p_X X\leq\sum_j p_jY_j=Y$, so $X\leq\overline B Y$.
+%
+% \emph{1. The upper bound for $\varepsilon\leq1$.}
+% Feasibility implies $\dot k\leq y-dk$.
+% At dates with $y\geq dk$, the inputs of each activity per unit of final output satisfy
+% \[
+%  K_j/Y\leq 1/d,\qquad H_j/Y\leq 1/y,\qquad X_j/Y\leq\overline B .
+% \]
+% If $y$ were unbounded at these dates, take a sequence along which $y\to\infty$.
+% By constant returns and continuity, $Y_h/Y\to0$ because $\sigma_h<1$.
+% The other $Y_j/Y$ remain bounded. Since $\varepsilon\leq1$, aggregating the
+% normalized outputs would yield zero in the limit, contradicting
+% $F(Y_1/Y,\ldots,Y_J/Y)=1$. Thus there is a finite $m$ such that
+% $y\leq m$ whenever $y\geq dk$. If $k>m/d$, then $\dot k<0$. Consequently
+% \[
+%  k_t\leq \max\{k_0,m/d\},\qquad y_t\leq\max\{m,dk_t\}.
+% \]
+% This proves $\limsup_{T\to\infty}G_T\leq\gamma$. The same upper bound holds for
+% any $\varepsilon$ if no activity has $\sigma_j>1$, since all normalized outputs
+% would then vanish. Step 3 establishes equality at $\varepsilon=1$ when
+% $\mathcal S$ is nonempty.
+Fix any $h\in\mathcal C$. Let $H=AN$, $H_j=AL_j$, $X=\sum_j X_j$,
+$k=K/H$, $y=Y/H$, $c_H=C/H$ and $d=\delta+n+\gamma>0$.
+Feasibility implies $\dot k\leq y-dk$. Since $Y/N=Ay$,
 \[
- G_T=\gamma+T^{-1}\log(y_T/y_0).
+ \frac{1}{T}\log\frac{Y_T/N_T}{Y_0/N_0}
+ =\gamma+\frac{1}{T}\log\frac{y_T}{y_0}.
 \]
-The developer can always supply zero services. Operating profit is therefore nonnegative.
-Let $p_j$ denote the price of good $j$ in units of final output.
-Competitive production implies $U\leq p_X X\leq\sum_j p_jY_j=Y$, so $X\leq\overline B Y$.
 
-\emph{1. The upper bound for $\varepsilon\leq1$.}
-Feasibility implies $\dot k\leq y-dk$.
-At dates with $y\geq dk$, the inputs of each activity per unit of final output satisfy
+\emph{1. Complementarity across goods.}
+Suppose $\varepsilon<1$. Since the outer powers in the two CES functions are negative,
+retaining only good $h$ in final production and only effective labor in $Z_h$ gives
 \[
- K_j/Y\leq 1/d,\qquad H_j/Y\leq 1/y,\qquad X_j/Y\leq\overline B .
+ Y\leq\lambda_h^{-1/(1-\varepsilon)}Y_h,\qquad
+ Z_h\leq\omega_{Lh}^{\sigma_h/(\sigma_h-1)}H_h.
 \]
-If $y$ were unbounded at these dates, take a sequence along which $y\to\infty$.
-By constant returns and continuity, $Y_h/Y\to0$ because $\sigma_h<1$.
-The other $Y_j/Y$ remain bounded. Since $\varepsilon\leq1$, aggregating the
-normalized outputs would yield zero in the limit, contradicting
-$F(Y_1/Y,\ldots,Y_J/Y)=1$. Thus there is a finite $m$ such that
-$y\leq m$ whenever $y\geq dk$. If $k>m/d$, then $\dot k<0$. Consequently
+The bounds extend to zero inputs by continuity. Since $K_h\leq K$ and $H_h\leq H$,
 \[
- k_t\leq \max\{k_0,m/d\},\qquad y_t\leq\max\{m,dk_t\}.
+ y\leq m_h k^\alpha,\qquad
+ m_h=\lambda_h^{-1/(1-\varepsilon)}
+      \omega_{Lh}^{(1-\alpha)\sigma_h/(\sigma_h-1)}.
 \]
-This proves $\limsup_{T\to\infty}G_T\leq\gamma$. The same upper bound holds for
-any $\varepsilon$ if no activity has $\sigma_j>1$, since all normalized outputs
-would then vanish. Step 3 establishes equality at $\varepsilon=1$ when
-$\mathcal S$ is nonempty.
+Thus $\dot k\leq m_h k^\alpha-dk$, so
+$k_t\leq\max\{k_0,(m_h/d)^{1/(1-\alpha)}\}$ for every $t$.
+This bounds $y$ above on every feasible path, independently of $B$ and $X$.
+It follows that
+\[
+ \limsup_{T\to\infty}\frac{1}{T}\log\frac{Y_T/N_T}{Y_0/N_0}\leq\gamma.
+\]
+This proves Proposition~\ref{prop:rewrite-bounded-bottleneck} without assuming that the average growth rate converges.
 
 \emph{2. Bounds on consumption and capital.}
+For the rest of the proof, consider an equilibrium with $\overline B<\infty$.
+The developer can always supply zero services, so operating profit is nonnegative.
+Since aggregate expenditure on intermediate goods equals final output,
+\[
+ X/B=U\leq p_X X\leq\sum_j p_jY_j=Y,\qquad X\leq\overline B Y.
+\]
 Let $D_t=\exp(-\int_0^t r_s\dd s)$. By the Euler equation,
 $D_s C_s/(D_t C_t)=e^{(n-\rho)(s-t)}$. Integrate the household budget
 using $\lim_{s\to\infty}D_s K_s=0$ to obtain
@@ -397,7 +433,20 @@ in $\mathcal S$ gives $y\geq a_L k^\alpha$ for some $a_L>0$, even without AI.
 Thus $r=\alpha y/k-\delta$ diverges as $k\to0$ and $y$ is bounded away from zero.
 
 \emph{3. The Cobb--Douglas boundary.}
-At $\varepsilon=1$, evaluate the developer's profit from supplying $X=K$
+Suppose $\varepsilon=1$. At dates when $y\geq dk$, we have $K_j/Y\leq1/d$,
+$H_j/Y\leq1/y$ and $X_j/Y\leq\overline B$ for each $j$.
+If $y$ were unbounded at these dates, take a sequence along which $y\to\infty$.
+The bound on $Z_h$ in Step 1 implies $Y_h/Y\to0$.
+By constant returns and continuity, each other $Y_j/Y$ stays bounded.
+This contradicts
+\[
+ 1=\prod_{j=1}^J\left(\frac{Y_j}{\lambda_j Y}\right)^{\lambda_j}.
+\]
+Thus $y\leq m$ for some finite $m$ whenever $y\geq dk$.
+For $k>m/d$ we must have $\dot k\leq y-dk<0$.
+It follows that $k_t\leq\max\{k_0,m/d\}$ and $y_t\leq\max\{m,dk_t\}$.
+
+To obtain a lower bound, evaluate the developer's profit from supplying $X=K$
 as $k\to0$. Assigning fixed positive fractions of each input to every activity
 gives $Y/K\to\infty$. Indeed, $Z_j/K$ diverges in each activity in $\mathcal S$
 and stays bounded away from zero in the others. Optimal allocation yields
@@ -417,21 +466,28 @@ of capital is $1/B\leq 1/B_0$.
 Maximized operating profit per unit of capital therefore diverges as well.
 Since profit cannot exceed output, $r\to\infty$ at small $k$.
 
-Steps 1 and 2 now confine $k$ to a compact positive interval.
+The upper bound just proved and Step 2 now confine $k$ to a compact positive interval.
 On this interval a sufficiently small fixed $x=X/K>0$ yields uniformly
 positive operating profit per unit of capital. Indeed $Y/K$ is bounded below
 by a positive constant times $x^{1-\alpha}$ by the same fixed allocation,
 $p_X X_h/Y$ stays positive and bounded away from zero as $x\to0$, and
 cost per unit of capital is at most $x/B_0$. Thus equilibrium $y$ is
-bounded away from zero, proving $G_T\to\gamma$.
+bounded away from zero. Since $y$ is also bounded above, the initial growth identity gives $g_{Y/N}=\gamma$.
 
 \phantomsection
 \label{proof:rewrite-complementary-goods}
 \emph{4. The limiting return for $\varepsilon>1$.}
+For the remaining steps suppose $\varepsilon>1$.
 Use $\theta=(1-\alpha)(\varepsilon-1)$, $Z(H,X)$ and $b_\varepsilon$ from
 Appendix~\ref{subsec:rewrite-complementary-goods}.
 For fixed $x=X/K>0$, $\mathcal F(1,1/k,x)\to(b_\varepsilon x)^{1-\alpha}$
-as $k\to\infty$. This convergence is uniform on compact positive intervals of $x$
+as $k\to\infty$. At positive aggregate inputs all goods are produced. Otherwise shifting a small fraction $a$ of each input to an omitted activity would raise the CES sum by a term of order $a^{(\varepsilon-1)/\varepsilon}$ while reducing the contribution of the other goods by only $O(a)$.
+Each active producer uses both labor and AI. For $\sigma_j<1$ both are required, and for $\sigma_j>1$ the marginal product of either input diverges as its use goes to zero with the other inputs fixed.
+At an optimal allocation the value of the marginal product of AI, $p_j\,\partial T_j/\partial X_j$, is the same in every activity.
+Varying the AI input in any one activity gives a differentiable lower bound on maximized output that coincides with it at the optimum.
+By concavity, the derivative of $\mathcal F(1,1/k,x)$ with respect to $x$ therefore exists and equals this common value.
+
+Convergence of output per unit of capital is uniform on compact positive intervals of $x$
 by continuity. Concavity in $x$ bounds the marginal product between neighboring
 secant slopes. Since the limit is continuously differentiable, the marginal
 products converge uniformly there as well.
@@ -471,16 +527,16 @@ $c_H$ requires large $k$. Integrating from the last crossing of this level,
 or from the initial date of the bound if there is no crossing, gives
 $\limsup_{T\to\infty}T^{-1}\log c_{H,T}\leq\xi$.
 Since $\xi$ is arbitrary, $k\leq c_H/(\rho-n)$ and $y\leq L(1+k)$,
-while $y$ is bounded away from zero, $G_T\to\gamma$.
+while $y$ is bounded away from zero, $g_{Y/N}=\gamma$.
 This argument covers $\overline B=\mathcal B_J(\varepsilon)$.
 
 If $\mathcal R_J(B_\infty)>\rho+\gamma$, the same argument gives
 $\dot c_H/c_H\geq\xi$ for some $\xi>0$ at late dates whenever $c_H$ is
-sufficiently large. Either $c_H$ stays bounded and $G_T\to\gamma$, or
+sufficiently large. Either $c_H$ stays bounded and $g_{Y/N}=\gamma$, or
 $c_H$ eventually crosses that level and grows without bound.
 In the second case $k\to\infty$, $c_H/k$ stays between positive constants
 and $y/k\to[\mathcal R_J(B_\infty)+\delta]/\alpha>0$.
-The Euler equation then gives $G_T\to\mathcal R_J(B_\infty)-\rho$.
+Since $Y/C$ then stays bounded above and away from zero, the Euler equation gives $g_{Y/N}=\mathcal R_J(B_\infty)-\rho$.
 
 On this latter path $B_\infty=\overline B$. To see why, put
 $f(b)=b^\eta(1-b/\overline B)$ and
@@ -507,16 +563,22 @@ Let $z=p_X/(w/A)$ and measure costs in units of the AI service price.
 Denote the unit cost of $Z_j$ at factor prices $(1/z,1)$ by $a_j(z)$.
 Minimizing costs within and across activities gives the reciprocal unit cost
 $P(z)$ of $Z$,
-\begin{align*}
- P(z)&=\left[\sum_j\lambda_j a_j(z)^{-\theta}\right]^{1/\theta},\\
- a_j(z)^{-\theta}
- &=\begin{cases}
- [\omega_{Xj}^{\sigma_j}+\omega_{Lj}^{\sigma_j}z^{\sigma_j-1}]^{\theta/(\sigma_j-1)}
- &\text{if }\sigma_j\ne1,\\
- (\omega_{Lj}^{\omega_{Lj}}\omega_{Xj}^{\omega_{Xj}}z^{\omega_{Lj}})^\theta
- &\text{if }\sigma_j=1.
- \end{cases}
-\end{align*}
+% Former unit costs allowing additional activities at unit elasticity (2026-12-18).
+% \begin{align*}
+%  P(z)&=\left[\sum_j\lambda_j a_j(z)^{-\theta}\right]^{1/\theta},\\
+%  a_j(z)^{-\theta}
+%  &=\begin{cases}
+%  [\omega_{Xj}^{\sigma_j}+\omega_{Lj}^{\sigma_j}z^{\sigma_j-1}]^{\theta/(\sigma_j-1)}
+%  &\text{if }\sigma_j\ne1,\\
+%  (\omega_{Lj}^{\omega_{Lj}}\omega_{Xj}^{\omega_{Xj}}z^{\omega_{Lj}})^\theta
+%  &\text{if }\sigma_j=1.
+%  \end{cases}
+% \end{align*}
+\[
+ P(z)=\left[\sum_j\lambda_j a_j(z)^{-\theta}\right]^{1/\theta},\qquad
+ a_j(z)^{-\theta}=
+ [\omega_{Xj}^{\sigma_j}+\omega_{Lj}^{\sigma_j}z^{\sigma_j-1}]^{\theta/(\sigma_j-1)}.
+\]
 The labor share of the cost of $Z$ is $\ell=zP'(z)/P(z)$, so
 \[
  \frac H X=\frac{z\ell}{1-\ell},\qquad
@@ -530,7 +592,7 @@ For each activity, define
  \nu_j=
  \begin{cases}
  \theta & \sigma_j<1,\\
- \theta\omega_{Lj} & \sigma_j=1,\\
+%   \theta\omega_{Lj} & \sigma_j=1,\\
  \sigma_j-1 & \sigma_j>1,
  \end{cases}
  \qquad \nu=\min_j\nu_j>0.
@@ -539,12 +601,15 @@ As $z\to0$, the cost formulas give
 \[
  a_j(z)^{-\theta}=b_j^\theta+d_j z^{\nu_j}+o(z^{\nu_j}),\qquad d_j>0,
 \]
-where $b_j=0$ for $\sigma_j\leq1$.
+where $b_j=0$ for $j\in\mathcal C$.
 For $\sigma_j<1$, factor $\omega_{Lj}^{\sigma_j}z^{\sigma_j-1}$ out of the bracket.
 The leading term is $\omega_{Lj}^{\theta\sigma_j/(\sigma_j-1)}z^\theta$.
-For $\sigma_j=1$ the formula is exact.
-For $\sigma_j>1$, expanding around $\omega_{Xj}^{\sigma_j}$ gives the constant $b_j^\theta$ and
-$d_j=b_j^\theta\theta(\omega_{Lj}/\omega_{Xj})^{\sigma_j}/(\sigma_j-1)$.
+% For $\sigma_j=1$ the formula is exact.
+For $\sigma_j>1$, the constant term is $b_j^\theta$ and the first-order coefficient in $z^{\sigma_j-1}$ is
+\[
+ d_j=\frac{\theta b_j^\theta}{\sigma_j-1}
+     \left(\frac{\omega_{Lj}}{\omega_{Xj}}\right)^{\sigma_j}.
+\]
 
 Let $\mathcal I=\{j:\nu_j=\nu\}$.
 Since all weights and $d_j$ are positive, the terms of order $z^\nu$ add without cancellation, including at ties.
@@ -571,8 +636,9 @@ to $\log x$ acts on functions of $z$ as
 \[
  -\frac{1}{1+z\ell'/[\ell(1-\ell)]}\,z\frac{\mathrm d}{\mathrm dz},
 \]
-where the denominator tends to $1+\nu$. Applying this operator to the
-expansions preserves their regularity in $z^\nu$.
+where the denominator tends to $1+\nu$. This operator maps constants to zero and sends $z^\nu$ to
+$-\nu z^\nu/(1+\nu)+o(z^\nu)$, with the same control of logarithmic derivatives.
+Thus the differentiated expansions are also $C^1$ in $z^\nu$.
 The limiting profit has a strictly negative second derivative at $x_*(\overline B)$.
 The implicit function theorem and the localization of all global maximizers
 in Step 4 give a unique global optimum $x(s,B)$, continuously differentiable
@@ -629,7 +695,7 @@ to a nonempty open set of original stocks. In particular,
 $K_0=1/\tau_0$, $A_0N_0=K_0s_0^{1/\varphi}$ and $B_0=\overline B-d_{B,0}\tau_0$.
 For these paths $s,\tau,d_B$ stay positive at finite dates and $c,Q,B$ remain
 positive by proximity to the stationary point. As $y_K\to y_*>0$ and
-$g_K\to g_*$, we have $G_T\to g_*-n=r_*-\rho>\gamma$.
+$g_K\to g_*$, we have $g_{Y/N}=g_*-n=r_*-\rho>\gamma$.
 
 \emph{8. Global optimality and transversality.}
 Fix the candidate paths of capital, effective labor and interest rates.
@@ -671,9 +737,9 @@ and the resource constraint complete the equilibrium.
 
 \emph{9. Wage growth and the allocation of labor.}
 Along the paths constructed in Step 7, $X/Y\to x_*(\overline B)/y_*>0$ and $H/X\to0$.
-Since $H=AN$ and $G_T\to g=r_*-\rho>\gamma$, it follows that
+Since $H=AN$ and $g_{Y/N}=r_*-\rho>\gamma$, it follows that
 \[
- \lim_{T\to\infty}\frac{1}{T}\log\frac{H_T/X_T}{H_0/X_0}=\gamma-g .
+ \lim_{T\to\infty}\frac{1}{T}\log\frac{H_T/X_T}{H_0/X_0}=\gamma-g_{Y/N}.
 \]
 By Step 6, $H/X=c_\ell z^{1+\nu}(1+o(1))$ and $wN/Y=(1-\alpha)\ell$.
 Eliminating $z$ gives
@@ -683,11 +749,11 @@ Eliminating $z$ gives
 \]
 Since $w=(Y/N)(wN/Y)$, taking log differences between dates $0$ and $T$, dividing by $T$ and passing to the limit gives
 \[
- g_w=g-\frac{\nu}{1+\nu}(g-\gamma)
-     =\gamma+\frac{g-\gamma}{1+\nu}.
+ g_w=g_{Y/N}-\frac{\nu}{1+\nu}(g_{Y/N}-\gamma)
+     =\gamma+\frac{g_{Y/N}-\gamma}{1+\nu}.
 \]
 In Proposition~\ref{prop:rewrite-goods-ai}, $\nu=\min\{\theta,\underline{\sigma}-1\}$ because $\mathcal C$ and $\mathcal S$ are nonempty and $\sigma_j\ne1$ for every $j$.
-Thus $1+\nu=\min\{\underline{\sigma},1+(1-\alpha)(\varepsilon-1)\}>1$, proving the wage formula and $\gamma<g_w<g$.
+Thus $1+\nu=\min\{\underline{\sigma},\alpha+(1-\alpha)\varepsilon\}>1$, proving the wage formula and $\gamma<g_w<g_{Y/N}$.
 
 To determine employment shares, let $\ell_j=wL_j/[(1-\alpha)Y]$.
 Activity $j$ accounts for a fraction $\lambda_j a_j^{-\theta}/P^\theta$ of spending on $Z$, and its labor cost share within $Z_j$ is $-za'_j/a_j$.
@@ -742,11 +808,11 @@ $Y_h/Y\to0$ and $p_hY_h/Y\to0$.
 The expenditure share falls at rate $(\varepsilon-1)g_{p_h}=\theta(g_w-\gamma)$.
 Also, $Y_h/N=(Y/N)\lambda_h p_h^{-\varepsilon}$, so
 \[
- g_{Y_h/N}=g-\varepsilon(1-\alpha)(g_w-\gamma).
+ g_{Y_h/N}=g_{Y/N}-\varepsilon(1-\alpha)(g_w-\gamma).
 \]
-If $1+\theta\leq\underline{\sigma}$, Proposition~\ref{prop:rewrite-goods-ai} gives $g-\gamma=(1+\theta)(g_w-\gamma)$.
+If $1+\theta=\alpha+(1-\alpha)\varepsilon\leq\underline{\sigma}$, Proposition~\ref{prop:rewrite-goods-ai} gives $g_{Y/N}-\gamma=(1+\theta)(g_w-\gamma)$.
 Substitution and $1+\theta-\varepsilon(1-\alpha)=\alpha$ yield equation~\eqref{eq:rewrite-complementary-output-growth}, including at equality.
-Since $0<\alpha<1$, $\gamma<g_{Y_h/N}<g_w<g$.
+Since $0<\alpha<1$, $\gamma<g_{Y_h/N}<g_w<g_{Y/N}$.
 
 Since $z\to0$, the input ratio in Step 3 implies $X_h/H_h\to\infty$.
 Since $\sigma_h<1$, $Z_h/H_h\to\omega_{Lh}^{\sigma_h/(\sigma_h-1)}$ and $wL_h/(p_hY_h)\to1-\alpha$.

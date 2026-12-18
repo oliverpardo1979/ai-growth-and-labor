@@ -142,7 +142,8 @@ $r=\alpha Y/K-\delta$ because each producer spends a fraction $\alpha$ of its re
 
 As in Section~\ref{subsec:rewrite-labor-bottleneck}, $\mathcal C$ and $\mathcal S$ are nonempty.
 Fix any $h\in\mathcal C$.
-I allow additional activities with $\sigma_j=1$.
+% I allow additional activities with $\sigma_j=1$.
+Assume $\sigma_j\ne1$ for every $j$.
 The weights are positive and satisfy $\omega_{Lj}+\omega_{Xj}=1$.
 With $u=(\varepsilon-1)/\varepsilon$ and $v_j=(\sigma_j-1)/\sigma_j$,
 \[
@@ -150,7 +151,7 @@ With $u=(\varepsilon-1)/\varepsilon$ and $v_j=(\sigma_j-1)/\sigma_j$,
  \qquad Y_j=K_j^\alpha Z_j^{1-\alpha},\qquad
  Z_j=\left[\omega_{Lj}H_j^{v_j}+\omega_{Xj}X_j^{v_j}\right]^{1/v_j}.
 \]
-I use the corresponding Cobb--Douglas limit at unit elasticity.
+At $\varepsilon=1$, $Y=\prod_j(Y_j/\lambda_j)^{\lambda_j}$.
 When $\varepsilon<1$, retaining the term for good $h$ and raising it to
 the negative power $1/u$ gives $Y\leq\lambda_h^{-1/(1-\varepsilon)}Y_h$.
 This is the minimum input requirement discussed after Proposition~\ref{prop:rewrite-bounded-bottleneck}.
@@ -187,17 +188,18 @@ As $\theta\downarrow0$, the sum over $\mathcal S$ tends to $\sum_{j\in\mathcal S
 As $\theta\to\infty$, $b_\varepsilon\to\max_j b_j$.
 The threshold is inversely proportional to this mean.
 
-\emph{Unit elasticity within an activity.}
-Allow additional activities with $\sigma_j=1$, keeping $\mathcal C$ and $\mathcal S$ nonempty.
-Since their Cobb--Douglas composites vanish at zero labor, set $b_j=0$ for those activities.
-The four conclusions about output growth continue to hold.
-By Steps 6 and 9 in Appendix~\ref{proof:rewrite-essential-good}, each such activity adds $1+\theta\omega_{Lj}$ to the set of terms over which the minimum in the wage formula is taken.
-Along the paths in Proposition~\ref{prop:rewrite-goods-ai}, the wage formula becomes $g_w=\gamma+(g-\gamma)/(1+\nu)$, where
-\[
- \nu=\min\left(\{\theta,\underline{\sigma}-1\}\cup
-                 \{\theta\omega_{Lj}:\sigma_j=1\}\right).
-\]
-The employment shares derived in Step 9 apply with this value of $\nu$.
+% Previous extension to unit elasticity within an activity (2026-12-18).
+% \emph{Unit elasticity within an activity.}
+% Allow additional activities with $\sigma_j=1$, keeping $\mathcal C$ and $\mathcal S$ nonempty.
+% Since their Cobb--Douglas composites vanish at zero labor, set $b_j=0$ for those activities.
+% The four conclusions about output growth continue to hold.
+% By Steps 6 and 9 in Appendix~\ref{proof:rewrite-essential-good}, each such activity adds $1+\theta\omega_{Lj}$ to the set of terms over which the minimum in the wage formula is taken.
+% Along the paths in Proposition~\ref{prop:rewrite-goods-ai}, the wage formula becomes $g_w=\gamma+(g-\gamma)/(1+\nu)$, where
+% \[
+%  \nu=\min\left(\{\theta,\underline{\sigma}-1\}\cup
+%                  \{\theta\omega_{Lj}:\sigma_j=1\}\right).
+% \]
+% The employment shares derived in Step 9 apply with this value of $\nu$.
 
 \emph{The special case in Figure~\ref{fig:rewrite-intermediate-frontier}.}
 Suppose activity $h$ is the only one outside $\mathcal S$ and all $j\in\mathcal S$ use the same technology $T_S$.
