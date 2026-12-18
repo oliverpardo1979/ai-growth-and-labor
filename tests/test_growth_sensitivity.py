@@ -30,6 +30,20 @@ class GrowthSensitivityTests(unittest.TestCase):
         self.assertEqual((ROOT / 'sections_rewrite/first_decade_growth.tex').read_text(
             encoding='utf-8'), reporter.render(report))
 
+    def test_elasticities_around_the_benchmark_in_section_5_2(self):
+        report = reporter.build()
+        p, bound = report["parameters"], report["bounds"][1]
+        for sigma, threshold, rate, regime in (
+            (1.48, 1499, 1.00, "labor-bottleneck"),
+            (1.50, 1237, 3.13, "AI-dominated"),
+            (1.52, 1036, 8.39, "AI-dominated"),
+        ):
+            with self.subTest(sigma=sigma):
+                result = reporter.limit(p, sigma, bound)
+                self.assertEqual(round(result["threshold"]), threshold)
+                self.assertEqual(round(100 * result["growth"], 2), rate)
+                self.assertEqual(result["regime"], regime)
+
     def test_decade_averages_and_limits(self):
         cases = reporter.build()['first_decade']
         self.assertEqual([(v['sigma'], v['chi']) for v in cases],

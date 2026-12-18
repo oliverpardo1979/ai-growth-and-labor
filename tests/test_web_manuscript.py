@@ -432,7 +432,6 @@ class GeneratedManuscriptTests(unittest.TestCase):
             "sec:rewrite-quantitative": "5",
             "subsec:rewrite-rsi-dynamics": "5.2",
             "subsec:rewrite-welfare": "5.3",
-            "subsec:rewrite-long-run-growth": "5.4",
             "app:rewrite-rsi-paths": "S6",
             "subsec:rewrite-rsi-half-decline": "S6.1",
             "subsec:rewrite-rsi-research-share": "S6.2",
@@ -444,6 +443,10 @@ class GeneratedManuscriptTests(unittest.TestCase):
         }.items():
             with self.subTest(key=key):
                 self.assertEqual(headings[key]["number"], number)
+        self.assertNotIn("subsec:rewrite-long-run-growth", headings)
+        self.assertFalse(any(h["number"] == "5.4" for h in headings.values()))
+        self.assertEqual(headings["app:rewrite-ces-sensitivity"]["title"],
+                         "Sensitivity of long-run growth rates")
         figure_ids = {item["id"] for item in self.meta["figures"]}
         self.assertIn('id="tab:rewrite-first-decade"', self.content)
         self.assertIn('id="eq:rewrite-normalized-ces"', self.content)
@@ -460,7 +463,6 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertNotIn('id="subsec:rewrite-competitive-transition"', self.content)
         self.assertNotIn('id="fig:rewrite-competitive-sigma15-levels"', self.content)
         welfare = self.content.index('id="subsec:rewrite-welfare"')
-        sensitivity = self.content.index('id="subsec:rewrite-long-run-growth"')
         discussion = self.content.index('id="sec:rewrite-discussion"')
         transition = self.content[start:welfare]
         self.assertNotIn("<h3", transition)
@@ -468,7 +470,11 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertNotIn("<table ", transition)
         first = transition.index('id="fig:rewrite-grant-complements"')
         second = transition.index('id="fig:rewrite-grant-substitutes"')
-        self.assertEqual(transition[:first].count("<p>"), 4)
+        self.assertEqual(transition[:first].count("<p>"), 5)
+        sensitivity = transition[:first].rsplit("<p>", 1)[1]
+        for detail in ("1.48", "1.52", "8.39", 'href="#app:rewrite-ces-sensitivity"'):
+            self.assertIn(detail, sensitivity)
+        self.assertLess(transition.index("3.13"), transition.index("8.39"))
         self.assertLess(first, second)
         self.assertEqual(transition.count("<figure "), 2)
         self.assertEqual(transition.count("panels B and D"), 2)
@@ -489,7 +495,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
             body = self.content.split(f'id="tab:rewrite-{suffix}"', 1)[1].split("</table>", 1)[0]
             self.assertEqual(body.count("<tr"), 10)  # two heading rows and eight cases
             self.assertEqual([int(n) for n in re.findall(r'colspan="(\d+)"', body)], groups)
-        self.assertNotIn("Experiment B", self.content[start:sensitivity])
+        self.assertNotIn("Experiment B", self.content[start:discussion])
         closing = transition[transition.rindex("</figure>"):]
         self.assertEqual(closing.count("<p>"), 1)
         self.assertIn('href="#tab:rewrite-market-growth">S2</a>', closing)
@@ -506,9 +512,10 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertNotIn(source, self.meta["source_files"])
         self.assertIn(source, self.meta["supplement"]["source_files"])
         self.assertNotIn("fig:rewrite-welfare-consumption", self.content)
-        self.assertIn('65.8', self.content[welfare:sensitivity])
-        self.assertIn('id="fig:rewrite-welfare-grid"', self.content[welfare:sensitivity])
-        self.assertIn('id="fig:rewrite-growth-sensitivity"', self.content[sensitivity:discussion])
+        self.assertIn('65.8', self.content[welfare:discussion])
+        self.assertIn('id="fig:rewrite-welfare-grid"', self.content[welfare:discussion])
+        self.assertNotIn('id="fig:rewrite-growth-sensitivity"', self.content[start:discussion])
+        self.assertNotIn("sections_rewrite/growth_sensitivity.tex", self.meta["source_files"])
         self.assertIn('href="#subsec:rewrite-rsi-dynamics"', self.content[discussion:])
         self.assertNotIn("sections_rewrite/grant_growth.tex", self.meta["source_files"])
         main = self.meta["source_files"]
@@ -538,7 +545,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(f'id="{label}"', self.content)
         self.assertEqual(headings["subsec:rewrite-welfare"]["title"], "Welfare comparison")
         welfare = self.content.split('id="subsec:rewrite-welfare"', 1)[1].split(
-            'id="subsec:rewrite-long-run-growth"', 1)[0]
+            'id="sec:rewrite-discussion"', 1)[0]
         opening = welfare.split("</p>", 1)[0]
         for detail in ("18 years", "1.9", "6.0", "inference compute"):
             self.assertIn(detail, opening)
@@ -581,7 +588,19 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for number in ("60.7", "65.0"):
             self.assertIn(number, self.content[supplement:end])
             self.assertNotIn(number, self.content.split('id="subsec:rewrite-welfare"')[1]
-                             .split('id="subsec:rewrite-long-run-growth"')[0])
+                             .split('id="sec:rewrite-discussion"')[0])
+
+    def test_sensitivity_figures_and_previous_links_in_appendix_b4(self):
+        appendix = self.content.split('id="app:rewrite-ces-sensitivity"', 1)[1].split(
+            'id="app:rewrite-extensions"', 1)[0]
+        for anchor in ("subsec:rewrite-long-run-growth", "subsec:rewrite-interpreting-simulations",
+                       "fig:rewrite-growth-sensitivity", "fig:rewrite-ces-sensitivity"):
+            self.assertEqual(appendix.count(f'id="{anchor}"'), 1)
+        self.assertLess(appendix.index('id="fig:rewrite-growth-sensitivity"'),
+                        appendix.index('id="fig:rewrite-ces-sensitivity"'))
+        self.assertEqual(appendix.count("<figure "), 2)
+        for detail in ("91 times", "100 times", "8.39", "48.65", "17 months", "1.4887", "1.5284"):
+            self.assertIn(detail, appendix)
 
     def test_growth_and_wages_with_multiple_activities(self):
         headings = {item["id"]: item for item in self.meta["sections"]}
@@ -608,13 +627,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('href="#subsec:rewrite-labor-bottleneck">6.2</a>', self.content)
         competition = self.content.split('id="subsec:rewrite-competitive-equilibrium"', 1)[1].split(
             'id="subsec:rewrite-monopoly-threshold"', 1)[0]
-        sensitivity = self.content.split('id="subsec:rewrite-long-run-growth"', 1)[1].split(
-            'id="sec:rewrite-discussion"', 1)[0]
         self.assertIn('href="#ref-azoulayetal2025"', competition)
         self.assertIn("open- and closed-weight models", competition)
-        self.assertIn('id="subsec:rewrite-interpreting-simulations"', sensitivity)
-        for detail in ("91 times", "100 times"):
-            self.assertIn(detail, sensitivity)
         for detail in ("1.86", "1.23", "3.13", "open- and closed-weight models", "58.42"):
             self.assertNotIn(detail, discussion)
         for key in ("prop:rewrite-heterogeneous-wages", "eq:rewrite-heterogeneous-wage-growth"):

@@ -17,8 +17,10 @@ material, and uses the compiled AUX and bibliography to retain equation,
 proposition, section, figure, table, and citation references. The TikZ
 diagrams are extracted from the compiled paper; simulation figures in the main
 text and appendices use the existing figure PDFs. No simulation is rerun by the web build.
-Section 4.1 discusses model weights and research incentives. Section 5.4
-interprets the efficiency threshold and retains the former simulation discussion's anchor.
+Section 4.1 discusses model weights and research incentives. Section 5.2
+illustrates how long-run growth varies with the elasticity of substitution.
+Appendix B.4 contains both sensitivity figures and retains the links to the
+former Section 5.4 and the earlier simulation discussion.
 Section 6.1 studies labor mobility and wage growth. Section 6.2 examines
 growth bottlenecks in production with intermediate goods. Appendix A.4 gives
 the proofs. C.2 and C.3 give the technologies, allocation conditions and the

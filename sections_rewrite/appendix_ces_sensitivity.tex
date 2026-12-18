@@ -1,5 +1,44 @@
-\subsection{Sensitivity to the CES specification}
+\Needspace{26\baselineskip}
+\subsection{Sensitivity of long-run growth rates}
 \label{app:rewrite-ces-sensitivity}
+
+\phantomsection
+\label{subsec:rewrite-long-run-growth}
+I use Proposition~\ref{prop:rewrite-equilibrium-regimes} to calculate the long-run growth rates of output per worker and wages under monopoly.
+Figure~\ref{fig:rewrite-growth-sensitivity} shows how these rates vary with the elasticity of substitution between labor and AI, $\sigma$, and the upper bound on AI efficiency, $\overline B$.
+I hold the other parameters at their values in Table~\ref{tab:rewrite-rsi-parameters}.
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\textwidth]{figures_rewrite/growth_sensitivity.pdf}
+ \caption{Long-run growth of output per worker and wages under monopoly.
+ Each curve corresponds to a fixed upper bound on AI efficiency. The dots
+ mark the case $\sigma=1.50$ and $\overline B=1.10\mathcal B(1.50)\simeq 1{,}361$.
+ Both vertical axes show annual growth rates in percent on a logarithmic scale.}
+ \label{fig:rewrite-growth-sensitivity}
+\end{figure}
+
+At $\sigma=1.50$, the critical level of AI efficiency is about $1{,}237$.
+With an upper bound of $1{,}000$, output per worker and wages both grow at $\gamma=1\%$ per year in the long run.
+At the benchmark upper bound of approximately $1{,}361$, output per worker grows at $3.13\%$ and wages at $2.42\%$.
+Raising the bound to $1{,}500$ increases these rates to $5.78\%$ and $4.19\%$, respectively.
+
+\phantomsection
+\label{subsec:rewrite-interpreting-simulations}
+At $\sigma=1.50$, the threshold for permanently faster growth under monopoly is about 91 times the initial AI efficiency in Table~\ref{tab:rewrite-rsi-parameters}.
+I set the upper bound at 100 times the initial efficiency.
+The model gives no reason to regard this upper bound as more likely than one below the threshold.
+
+An increase in $\sigma$ lowers the critical level of AI efficiency and raises the limiting return to capital in the AI-dominated regime.
+At $\sigma=1.48$, the threshold is approximately $1{,}499$, above the benchmark upper bound.
+At $\sigma=1.52$, it falls to approximately $1{,}036$, below that bound.
+Long-run growth in output per worker under the benchmark bound is therefore $1\%$ in the first case and $8.39\%$ in the second.
+
+With $\overline B$ fixed at its benchmark value, long-run growth in output per worker is strictly between $1\%$ and $10\%$ only for elasticities between approximately $1.490$ and $1.525$.
+At $\sigma=1.60$, it reaches $48.65\%$ per year.
+Since the capital-output ratio converges to a positive constant, sustaining this rate would require capital per worker to double roughly every 17 months.
+
+\paragraph{Sensitivity to the CES specification.}
 
 I first vary the weight of AI services, $\omega_X$, setting
 $\omega_L=1-\omega_X$. At $\sigma=1.50$ and the upper bound in
