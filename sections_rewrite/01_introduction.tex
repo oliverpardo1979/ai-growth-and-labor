@@ -15,8 +15,8 @@ I first consider an economy in which AI efficiency has a finite upper bound.
 This bound limits the quantity of AI services that a unit of compute can provide, but firms can continue to expand their use of compute.
 I focus on two long-run equilibrium regimes.
 In the labor-bottleneck regime, output per worker and wages eventually grow at the exogenous rate of labor-augmenting technological progress, and labor’s income share converges to a positive value.
-This regime arises when labor and AI are complements.
-Even when they are substitutes, labor can remain a bottleneck if the upper bound on AI efficiency is sufficiently low.
+In the baseline model, this regime arises when labor and AI are complements, provided the upper bound on AI efficiency is sufficiently high.
+When labor and AI are substitutes, labor remains a bottleneck if that bound is sufficiently low.
 
 An AI-dominated regime becomes possible when labor and AI are substitutes and the upper bound on AI efficiency is sufficiently high.
 In this regime, output, capital and AI services eventually grow faster than effective labor.
@@ -38,13 +38,67 @@ I compare household welfare under monopoly and competition by computing the disc
 Numerical simulations show that the household may prefer competition even when it eventually consumes more under monopoly.
 The gains from more efficient AI may arrive too late to compensate for earlier consumption losses.
 
+Finally, I allow AI to substitute for labor in some activities while complementing it in others.
+When intermediate goods are complements, complementarity between labor and AI in a single activity suffices to prevent a permanent acceleration in aggregate growth, however efficient AI becomes.
+When intermediate goods are substitutes, firms can shift expenditure toward goods whose production relies less on labor.
+The economy can then escape the labor bottleneck if the upper bound on AI efficiency is sufficiently high.
+
 This paper is divided into seven sections, including this introduction.
 Section~\ref{sec:rewrite-model} presents the model and defines equilibrium under monopoly.
 Section~\ref{sec:rewrite-regimes} establishes sufficient conditions for equilibrium existence and characterizes long-run growth and income distribution when AI efficiency is bounded.
 Section~\ref{sec:rewrite-competition} characterizes the competitive equilibrium and compares growth under competition and monopoly.
 Section~\ref{sec:rewrite-quantitative} uses numerical simulations to study the transition paths and compare household welfare under the two market structures.
-Section~\ref{sec:rewrite-discussion} draws on the extensions in Appendix~\ref{app:rewrite-extensions} to examine how the upper bound on AI efficiency, labor mobility, and substitution across intermediate goods affect growth and wages.
+Section~\ref{sec:rewrite-discussion} examines how labor mobility affects wage growth across activities and when complementarity between labor and AI in a single activity can constrain aggregate growth.
 Section~\ref{sec:rewrite-conclusion} concludes.
+
+% Previous introduction (commit eda5b64d), preserved before incorporating the Section 6 results.
+% \section{Introduction}
+% \label{sec:rewrite-introduction}
+%
+% Advances in artificial intelligence raise both hopes and fears. One hope is that increasingly capable AI could generate unprecedented economic prosperity, with workers benefiting from higher wages. One fear is that the AI industry could capture a growing share of that prosperity while workers who depend on labor income receive a declining share. In this paper, I show how both outcomes can coexist: when AI and labor are substitutes, AI can permanently raise wage growth. Yet in the long run, output per worker grows even faster than wages, while AI-industry revenue grows faster than total labor income. Labor’s income share therefore converges to zero.
+%
+% To show this, I extend the Ramsey--Cass--Koopmans model to include AI services as an additional production input.
+% Competitive firms produce the final good using capital, effective labor, and AI services.
+% A monopolistic AI developer supplies these services and invests in recursive AI self-improvement (RSI).
+% I assume that AI research is fully automated.
+% The developer purchases compute both to supply AI services to firms and to conduct research.
+% Research raises AI efficiency---the quantity of AI services produced per unit of compute---in both activities.
+% A representative household chooses consumption and saving, receiving income from labor, capital ownership, and the AI developer’s profits.
+%
+% I first consider an economy in which AI efficiency has a finite upper bound.
+% This bound limits the quantity of AI services that a unit of compute can provide, but firms can continue to expand their use of compute.
+% I focus on two long-run equilibrium regimes.
+% In the labor-bottleneck regime, output per worker and wages eventually grow at the exogenous rate of labor-augmenting technological progress, and labor’s income share converges to a positive value.
+% This regime arises when labor and AI are complements.
+% Even when they are substitutes, labor can remain a bottleneck if the upper bound on AI efficiency is sufficiently low.
+%
+% An AI-dominated regime becomes possible when labor and AI are substitutes and the upper bound on AI efficiency is sufficiently high.
+% In this regime, output, capital and AI services eventually grow faster than effective labor.
+% Wages therefore grow faster than labor-augmenting technology, though slower than output per worker.
+% Within this regime, greater substitutability has two opposing effects on wage growth.
+% It raises long-run growth in output per worker but reduces the fraction of this acceleration that translates into faster wage growth.
+% Long-run wage growth therefore peaks at a unique finite elasticity of substitution greater than one.
+% Even at that elasticity, output per worker grows faster than wages and labor’s income share converges to zero.
+%
+% I also characterize a competitive economy in which all suppliers can use existing AI models and any subsequent improvements free of charge.
+% No supplier can appropriate the returns to research, so AI efficiency remains at its initial level.
+% When AI and labor are substitutes and initial AI efficiency is sufficiently high, capital accumulation and expanding compute use can sustain AI-dominated growth without further research.
+%
+% Monopoly rents can finance the research needed to escape the labor bottleneck.
+% Yet monopoly pricing restricts AI use and raises the minimum AI efficiency required to sustain AI-dominated growth.
+% Consequently, an economy can grow faster under competition even when the monopolist develops more efficient AI.
+%
+% I compare household welfare under monopoly and competition by computing the discounted utility of consumption along the respective equilibrium paths.
+% Numerical simulations show that the household may prefer competition even when it eventually consumes more under monopoly.
+% The gains from more efficient AI may arrive too late to compensate for earlier consumption losses.
+%
+% This paper is divided into seven sections, including this introduction.
+% Section~\ref{sec:rewrite-model} presents the model and defines equilibrium under monopoly.
+% Section~\ref{sec:rewrite-regimes} establishes sufficient conditions for equilibrium existence and characterizes long-run growth and income distribution when AI efficiency is bounded.
+% Section~\ref{sec:rewrite-competition} characterizes the competitive equilibrium and compares growth under competition and monopoly.
+% Section~\ref{sec:rewrite-quantitative} uses numerical simulations to study the transition paths and compare household welfare under the two market structures.
+% Section~\ref{sec:rewrite-discussion} draws on the extensions in Appendix~\ref{app:rewrite-extensions} to examine how the upper bound on AI efficiency, labor mobility, and substitution across intermediate goods affect growth and wages.
+% Section~\ref{sec:rewrite-conclusion} concludes.
 
 % Previous introduction (commit d06afc093). All lines below are inactive.
 % \section{Introduction}
