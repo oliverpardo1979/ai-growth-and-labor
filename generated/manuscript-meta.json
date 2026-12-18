@@ -144,12 +144,6 @@
       "number": "5.3"
     },
     {
-      "id": "subsec:rewrite-long-run-growth",
-      "title": "Sensitivity of long-run growth rates",
-      "level": 2,
-      "number": "5.4"
-    },
-    {
       "id": "sec:rewrite-discussion",
       "title": "Extensions",
       "level": 1,
@@ -277,9 +271,15 @@
     },
     {
       "id": "app:rewrite-ces-sensitivity",
-      "title": "Sensitivity to the CES specification",
+      "title": "Sensitivity of long-run growth rates",
       "level": 2,
       "number": "B.4"
+    },
+    {
+      "id": "sensitivity-to-the-ces-specification.",
+      "title": "Sensitivity to the CES specification.",
+      "level": 4,
+      "number": ""
     },
     {
       "id": "app:rewrite-extensions",
@@ -462,7 +462,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "3bf3f037b229930e4e63da9934afa6e46f3c3c1ec8187b32cc6de03ebb8f1f2f",
+  "source_sha256": "9f417944c5aad6db551ab483f5d6dd132e74b04e4b09b88c675db8f3aa7fab6d",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "15f31c149af0670bf7bf7c86017227e815a8ac936cf3f4973ebfc55ef8013e43",
@@ -484,7 +484,7 @@
     ],
     "build_inputs": {
       "aux": "a774143a251981695f5674372695c96a1f45e96983bafe6a85ea756ac9d38a28",
-      "pdf": "6aa1fb54c2f4ce925de4c811d8e992d72712496c19043e3645cdc3cf0854dded"
+      "pdf": "9c9c4309f92c1e36e70570682e2914c10d5a2a3808755bf3a991a7a2e932a830"
     }
   },
   "source_files": [
@@ -497,7 +497,6 @@
     "sections_rewrite/numerical_simulations.tex",
     "sections_rewrite/grant_parameters.tex",
     "sections_rewrite/grant_consumption_welfare.tex",
-    "sections_rewrite/growth_sensitivity.tex",
     "sections_rewrite/17_discussion_and_extensions.tex",
     "sections_rewrite/06_conclusion.tex",
     "sections_rewrite/appendix.tex",
@@ -754,13 +753,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 29444,
+    "visible_text_tokens_verified": 29532,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "cdb648fe57776c9fb2fa1d3483a82a031bb61340c9f3f761e0c01f2fad77ca85",
+    "aux": "e362d1a19ec314e6b0b7e403377f56c342a4e231cb28fb93733e89c1ef33557a",
     "bbl": "7739c7b930d2166eee43152a7742e068f8e96fac6e6b8ecda5e70b02cde598a8",
-    "pdf": "00a32de2fcf6a424f6cca9de57148b7f245eef390465a20d2f60a31d0bc38660"
+    "pdf": "c43f82bd5ba09569012a83c67b6446154e297397b9da1fe84d2acbf211ad7f9b"
   }
 }
