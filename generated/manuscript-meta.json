@@ -2,7 +2,7 @@
   "title": "The Upside of Being Replaceable:\nAI, Market Structure, and Growth",
   "author": "Oliver Pardo\nDepartamento de Administración\nPontificia Universidad Javeriana",
   "date": "January 2027",
-  "abstract": "I develop an endogenous-growth model in which a monopolistic AI developer supplies AI services and invests in recursive AI self-improvement. I characterize two long-run regimes when AI efficiency—the quantity of AI services produced per unit of compute—is bounded. The first is a labor-bottleneck regime. It arises when AI and labor are complements or when the upper bound on AI efficiency is sufficiently low. In this regime, both output per worker and wages grow at the exogenous rate of labor-augmenting technological progress. The second is an AI-dominated regime. It arises when AI and labor are substitutes and the upper bound on AI efficiency is sufficiently high. In this regime, capital and AI services expand faster than effective labor, sustaining permanently faster wage growth. Nonetheless, output per worker grows even faster than wages, while AI revenue grows faster than total labor income. Labor’s income share therefore converges to zero. Monopoly rents can help an economy reach the AI-dominated regime by financing research, but they are not necessary to sustain it. A competitive economy can sustain this regime without further research if AI is already sufficiently efficient. Furthermore, because monopoly pricing restricts AI use, the economy can grow faster under competition even if the monopolist develops more efficient AI.",
+  "abstract": "I develop an endogenous-growth model in which a monopolistic AI developer supplies AI services and invests in recursive AI self-improvement. I characterize two long-run regimes when AI efficiency—the quantity of AI services produced per unit of compute—is bounded. The first is a labor-bottleneck regime. It arises when AI and labor are complements or when the upper bound on AI efficiency is sufficiently low. In this regime, both output per worker and wages grow at the exogenous rate of labor-augmenting technological progress. The second is an AI-dominated regime. It arises when AI and labor are substitutes and the upper bound on AI efficiency is sufficiently high. In this regime, capital and AI services expand faster than effective labor, sustaining permanently faster wage growth. However, greater substitutability does not always raise wage growth. Long-run wage growth peaks at a unique finite elasticity of substitution between labor and AI. Even at this elasticity, output per worker grows faster than wages, while AI revenue grows faster than total labor income. Labor’s income share therefore converges to zero. Monopoly rents can help an economy reach the AI-dominated regime by financing research, but they are not necessary to sustain it. A competitive economy can sustain this regime without further research if AI is already sufficiently efficient. Furthermore, because monopoly pricing restricts AI use, the economy can grow faster under competition even if the monopolist develops more efficient AI.",
   "schema_version": 2,
   "sections": [
     {
@@ -462,7 +462,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "14fa732f3f22d41c2f8de8492ade384947aaf91c678cd7561f946145f4d6ee79",
+  "source_sha256": "b19c315263780df0b5f45345dfe9ea85e6d153aeb9c3385b5b0f135035b3f5a7",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "15f31c149af0670bf7bf7c86017227e815a8ac936cf3f4973ebfc55ef8013e43",
@@ -484,7 +484,7 @@
     ],
     "build_inputs": {
       "aux": "a774143a251981695f5674372695c96a1f45e96983bafe6a85ea756ac9d38a28",
-      "pdf": "0770f7c5042d11b0f059f37ea3577b2e9d072eed3091e0098d757bd039c69cdf"
+      "pdf": "1dd497c52a71f3afe78c88ff9192c01c06943753652f01220d4afa61dfcf1658"
     }
   },
   "source_files": [
@@ -761,6 +761,6 @@
   "build_inputs": {
     "aux": "fe191477d035a8933995b3ffcf7e4f8f69326763095b22a6f3ccbd86fe86b31e",
     "bbl": "0755d53764d7657068c2a1bfd2a7fe3a428a410552f47e90fb66941cd85dddbb",
-    "pdf": "1d84415cc88c9a09f5e0baa7132a703edfd8213f9ea781990e0618a39041619f"
+    "pdf": "628c67a15333ee978e368d196786b2122b84601c773435ddceaf98564f234256"
   }
 }
