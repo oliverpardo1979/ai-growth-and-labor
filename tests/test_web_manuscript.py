@@ -588,9 +588,9 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for key, number, title in (
             ("subsec:rewrite-equilibrium", "2.5", "Equilibrium"),
             ("sec:rewrite-regimes", "3", "Equilibrium characterization"),
-            ("sec:rewrite-discussion", "6", "Growth and wages with multiple activities"),
-            ("subsec:rewrite-labor-reallocation", "6.1", "Labor mobility and wage growth"),
-            ("subsec:rewrite-labor-bottleneck", "6.2", "Can a single activity become a bottleneck for growth?"),
+            ("sec:rewrite-discussion", "6", "Extensions"),
+            ("subsec:rewrite-labor-reallocation", "6.1", "Labor mobility frictions"),
+            ("subsec:rewrite-labor-bottleneck", "6.2", "Multiple intermediate goods"),
             ("app:rewrite-extensions", "C", "Technical details of the extensions"),
         ):
             with self.subTest(key=key):
