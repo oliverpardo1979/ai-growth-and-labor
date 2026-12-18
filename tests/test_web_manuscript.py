@@ -630,12 +630,35 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(f'id="{key}"', goods)
         self.assertEqual(goods.count('class="theorem proposition"'), 1)
         cases = goods.split('class="theorem proposition"', 1)[1].split("</ol>", 1)[0]
-        self.assertEqual(cases.count("<li>"), 2)
-        self.assertIn(r"\mathcal B_J(\varepsilon)=", html.unescape(cases))
-        self.assertIn(r">\mathcal B(\sigma)", html.unescape(cases))
+        self.assertEqual(cases.count("<li>"), 4)
+        definitions = html.unescape(goods.split('class="theorem proposition"', 1)[0])
+        for detail in (r"\mathcal R_J(B)", r"\mathcal B_J(\varepsilon)", r">\mathcal B(\sigma)"):
+            self.assertIn(detail, definitions)
+        parts = html.unescape(cases).split("<li>")[1:]
+        for part, heading, condition in zip(parts, (
+            "Complementarity across goods.", "Unit elasticity.",
+            "Substitution with a labor bottleneck.", "AI-dominated growth.",
+        ), (r"\varepsilon<1", r"\varepsilon=1", r"\overline B\leq\mathcal B_J(\varepsilon)",
+            r"\overline B>\mathcal B_J(\varepsilon)")):
+            self.assertIn(heading, part)
+            self.assertIn(condition, part)
+        self.assertIn(r"\limsup_{T\to\infty}G_T\leq\gamma", parts[0])
+        for part in parts[1:3]:
+            self.assertIn(r"G_T\to\gamma", part)
+        for part in parts[:3]:
+            self.assertIn("in every equilibrium", part)
+        for detail in ("nonempty open set", r"\mathcal R_J(\overline B)-\rho>\gamma",
+                       r"g_w=\gamma+\frac{g-\gamma}{\min\{\sigma,\,1+(1-\alpha)(\varepsilon-1)\}}",
+                       r"\gamma<g_w<g", r"\frac{w_tN_t}{Y_t}\to0"):
+            self.assertIn(detail, parts[3])
+        proof = html.unescape(self.content.split('id="proof:rewrite-essential-good"', 1)[1]
+                              .split('id="proof:rewrite-essential-growth"', 1)[0])
+        for detail in (r"\nu=\min\{\sigma-1,\theta\}", r"\frac{g-\gamma}{1+\nu}", r"\frac{L_j}{N}"):
+            self.assertIn(detail, proof)
         self.assertIn("combined CES weight", goods)
         self.assertIn("two equally weighted goods", goods)
-        for key, part in (("bounded-bottleneck", "i"), ("complementary-goods", "ii")):
+        for key, part in (("bounded-bottleneck", "i"), ("goods-unit", "ii"),
+                          ("complementary-goods", "iii"), ("goods-ai", "iv")):
             self.assertIn(f'href="#prop:rewrite-{key}">6({part})</a>', self.content)
         for item in ("Substitution across goods and long-run growth", r"\sigma_h<1<\sigma",
                      r"\limsup_{T\to\infty}G_T", r"\varepsilon\leq1", r"\varepsilon>1",

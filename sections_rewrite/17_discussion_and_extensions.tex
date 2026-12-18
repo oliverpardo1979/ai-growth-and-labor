@@ -690,6 +690,103 @@ See Appendix~\ref{app:rewrite-labor-heterogeneity}.
 Once AI services per unit of effective labor exceed a finite threshold, shifting any workers from $S$ to $C$ would reduce total output.
 By moving to $S$, workers initially employed in $C$ also earn wages that grow faster than $\gamma$.
 
+% Previous Section 6.2 before the four cases and the wage-growth result (2026-12-18).
+% \subsection{Multiple intermediate goods}
+% \label{subsec:rewrite-labor-bottleneck}
+%
+% In Section~\ref{subsec:rewrite-labor-reallocation}, both activities produce the same good.
+% With mobile labor, production can shift entirely to the activity in which labor and AI are substitutes.
+% Suppose instead that each activity produces a different intermediate good.
+% If labor and AI are complements in only one activity, the implications for growth depend on how readily firms can substitute other goods for its output \citep{aghionjonesjones2019,jonestonetti2026}.
+%
+% Competitive firms combine a fixed number $J\geq2$ of intermediate goods to produce the final good.
+% Let $Y_j$ denote the output of good $j$ and $\varepsilon>0$ the elasticity of substitution across goods.
+% For $\varepsilon\ne1$,
+% \[
+%  Y=\left[\sum_{j=1}^J\lambda_j
+%  \left(\frac{Y_j}{\lambda_j}\right)^{(\varepsilon-1)/\varepsilon}\right]^{\varepsilon/(\varepsilon-1)},
+%  \qquad \lambda_j>0,\quad \sum_{j=1}^J\lambda_j=1.
+% \]
+% At $\varepsilon=1$, I use the Cobb--Douglas limit.
+%
+% Each activity uses the technology in equations~\eqref{eq:rewrite-output} and~\eqref{eq:rewrite-ces} with a common capital share $\alpha$.
+% In activity $h$, labor and AI are complements, with an elasticity of substitution $\sigma_h<1$.
+% In the other $J-1$ activities, they are substitutes, with a common elasticity $\sigma>1$ and a common CES weight $\omega_X$ on AI services.
+% Capital and labor move freely across activities.
+% A monopolist supplies AI services at a common price.
+% Appendix~\ref{app:rewrite-intermediate-goods} describes the allocation of inputs. In Section~\ref{subsec:rewrite-complementary-goods}, I allow $\sigma$ and $\omega_X$ to vary across activities.
+%
+% Let $G_T=T^{-1}\log[(Y_T/N_T)/(Y_0/N_0)]$ denote the average growth rate of output per worker from date $0$ to date $T$.
+% Let $\mathcal B(\sigma)$ denote the threshold for AI efficiency in the single-activity economy, given by equation~\eqref{eq:rewrite-critical-frontier}.
+%
+% \Needspace{20\baselineskip}
+% \begin{proposition}[Substitution across goods and long-run growth]
+% \label{prop:rewrite-essential-good}
+% Suppose $\sigma_h<1<\sigma$ and $\overline B<\infty$.
+% \begin{enumerate}[label=(\roman*),ref=\theproposition(\roman*),leftmargin=*,itemsep=0.5em]
+%  \item \label{prop:rewrite-bounded-bottleneck}
+%  If $\varepsilon\leq1$, then $\limsup_{T\to\infty}G_T\leq\gamma$ in every equilibrium.
+%  At $\varepsilon=1$, $G_T\to\gamma$.
+%  \item \label{prop:rewrite-complementary-goods}
+%  If $\varepsilon>1$, the threshold for AI efficiency is
+%  \[
+%   \mathcal B_J(\varepsilon)=
+%   \frac{\mathcal B(\sigma)}{(1-\lambda_h)^{1/[(1-\alpha)(\varepsilon-1)]}}
+%   >\mathcal B(\sigma).
+%  \]
+%  If $\overline B\leq\mathcal B_J(\varepsilon)$, then $G_T\to\gamma$ in every equilibrium.
+%  If $\overline B>\mathcal B_J(\varepsilon)$, there is a nonempty open set of initial stocks $(A_0,N_0,K_0,B_0)$ for which a monopoly equilibrium exists with
+%  \[
+%   \lim_{T\to\infty}G_T=\gamma+(\rho+\delta+\gamma)
+%   \left[\left(\frac{\overline B}{\mathcal B_J(\varepsilon)}\right)^{(1-\alpha)/\alpha}-1\right]>\gamma.
+%  \]
+% \end{enumerate}
+% \end{proposition}
+% \begin{proof}
+% See Appendix~\ref{proof:rewrite-essential-good}.
+% \end{proof}
+%
+% When $\varepsilon\leq1$, complementarity in a single activity rules out long-run growth above $\gamma$.
+% When $\varepsilon>1$, it raises the threshold for faster growth.
+% For given $\sigma$ and $\omega_X$, the threshold depends on the combined CES weight $1-\lambda_h$ of the other goods.
+% Increasing their number while keeping this weight fixed leaves the threshold unchanged.
+%
+% When $\varepsilon<1$, each unit of final output requires at least $\lambda_h^{1/(1-\varepsilon)}$ units of good $h$.
+% For given capital and labor, complementarity in $h$ limits how much of this good firms can produce, however abundant AI services become.
+% More capital raises this limit less than proportionally.
+%
+% At $\varepsilon=1$, there is no such minimum.
+% Consider a Cobb--Douglas technology with two equally weighted goods.
+% Each time firms halve $Y_h/Y$, they must double the quantity of the other good per unit of final output.
+% Why can they not keep doing so?
+%
+% For capital to grow faster than effective labor, output must exceed the investment required to keep $K/(AN)$ constant.
+% Hence $K/Y<1/(\delta+n+\gamma)$ at such dates.
+% Moreover, $X/Y\leq\overline B$ because spending on inference compute cannot exceed output.
+% Given these bounds, a fall in effective labor per unit of final output toward zero would drive $Y_h/Y$ toward zero.
+% The quantities of the other goods per unit of final output could not rise without bound to offset this decline.
+% Appendix~\ref{subsec:rewrite-essential-growth} considers the case of unbounded AI efficiency.
+%
+% When $\varepsilon>1$, firms can produce the final good without $h$.
+% In equilibria with long-run average growth above $\gamma$, firms buy $h$ at every finite date, but $Y_h/Y$ tends to zero.
+%
+% To see why the threshold rises, hold capital and AI services fixed and set labor to zero.
+% Firms can produce every good except $h$.
+% Final output is a fraction $(1-\lambda_h)^{1/(\varepsilon-1)}$ of what the same inputs would yield if activity $h$ used the technology of the other activities.
+% The smaller this fraction, the more efficient AI must be for the limiting net return on capital to exceed $\rho+\gamma$ (Section~\ref{subsec:rewrite-return-threshold}).
+% The threshold tends to infinity as $\varepsilon\downarrow1$ and to $\mathcal B(\sigma)$ as $\varepsilon\to\infty$.
+%
+% \Needspace{7\baselineskip}
+% In Figure~\ref{fig:rewrite-intermediate-frontier}, I set $\sigma=1.50$ and $\lambda_h=1/2$.
+% At $\varepsilon=2$, the same inputs yield half as much output without $h$, raising the threshold from $1{,}237$ to $3{,}481$ (panel A).
+% The upper bound on AI efficiency in Table~\ref{tab:rewrite-rsi-parameters} is $1{,}361$, only $10\%$ above the single-activity threshold.
+% For faster growth to remain possible, the goods must therefore be close substitutes.
+% The threshold falls below $1{,}361$ only when $\varepsilon$ exceeds approximately $11.85$ (panel B).
+% Whether the initial stocks in Table~\ref{tab:rewrite-rsi-parameters} then lead to faster growth remains open.
+%
+% \input{sections_rewrite/intermediate_growth_frontier}
+% End of previous Section 6.2.
+
 \subsection{Multiple intermediate goods}
 \label{subsec:rewrite-labor-bottleneck}
 
@@ -713,31 +810,48 @@ In activity $h$, labor and AI are complements, with an elasticity of substitutio
 In the other $J-1$ activities, they are substitutes, with a common elasticity $\sigma>1$ and a common CES weight $\omega_X$ on AI services.
 Capital and labor move freely across activities.
 A monopolist supplies AI services at a common price.
-Appendix~\ref{app:rewrite-intermediate-goods} describes the allocation of inputs. In Section~\ref{subsec:rewrite-complementary-goods}, I allow $\sigma$ and $\omega_X$ to vary across activities.
+Appendix~\ref{app:rewrite-intermediate-goods} describes the allocation of inputs and allows the elasticities and CES weights to vary across activities.
 
+For $\varepsilon>1$, let $\mathcal R_J(B)$ denote the limiting net return on capital as labor's income share tends to zero.
+As in Section~\ref{subsec:rewrite-return-threshold}, the threshold for AI efficiency satisfies $\mathcal R_J(\mathcal B_J(\varepsilon))=\rho+\gamma$.
+Using the single-activity return and threshold in equations~\eqref{eq:rewrite-ai-terminal-ratio} and~\eqref{eq:rewrite-critical-frontier}, I obtain (Appendix~\ref{subsec:rewrite-complementary-goods})
+\[
+ \begin{aligned}
+ \mathcal R_J(B)&=\mathcal R\!\left(B(1-\lambda_h)^{1/[(1-\alpha)(\varepsilon-1)]}\right),\\
+ \mathcal B_J(\varepsilon)&=
+ \frac{\mathcal B(\sigma)}{(1-\lambda_h)^{1/[(1-\alpha)(\varepsilon-1)]}}
+ >\mathcal B(\sigma).
+ \end{aligned}
+\]
 Let $G_T=T^{-1}\log[(Y_T/N_T)/(Y_0/N_0)]$ denote the average growth rate of output per worker from date $0$ to date $T$.
-Let $\mathcal B(\sigma)$ denote the threshold for AI efficiency in the single-activity economy, given by equation~\eqref{eq:rewrite-critical-frontier}.
+Let $g_w$ denote the long-run average growth rate of the common wage.
 
-\Needspace{20\baselineskip}
+\Needspace{22\baselineskip}
 \begin{proposition}[Substitution across goods and long-run growth]
 \label{prop:rewrite-essential-good}
 Suppose $\sigma_h<1<\sigma$ and $\overline B<\infty$.
 \begin{enumerate}[label=(\roman*),ref=\theproposition(\roman*),leftmargin=*,itemsep=0.5em]
- \item \label{prop:rewrite-bounded-bottleneck}
- If $\varepsilon\leq1$, then $\limsup_{T\to\infty}G_T\leq\gamma$ in every equilibrium.
- At $\varepsilon=1$, $G_T\to\gamma$.
- \item \label{prop:rewrite-complementary-goods}
- If $\varepsilon>1$, the threshold for AI efficiency is
+ \item \textnormal{\textbf{Complementarity across goods.}}
+ \label{prop:rewrite-bounded-bottleneck}
+ If $\varepsilon<1$, then $\limsup_{T\to\infty}G_T\leq\gamma$ in every equilibrium.
+
+ \item \textnormal{\textbf{Unit elasticity.}}
+ \label{prop:rewrite-goods-unit}
+ If $\varepsilon=1$, then $G_T\to\gamma$ in every equilibrium.
+
+ \item \textnormal{\textbf{Substitution with a labor bottleneck.}}
+ \label{prop:rewrite-complementary-goods}
+ If $\varepsilon>1$ and $\overline B\leq\mathcal B_J(\varepsilon)$, then $G_T\to\gamma$ in every equilibrium.
+
+ \item \textnormal{\textbf{AI-dominated growth.}}
+ \label{prop:rewrite-goods-ai}
+ If $\varepsilon>1$ and $\overline B>\mathcal B_J(\varepsilon)$, there exists a nonempty open set of initial conditions $(A_0,N_0,K_0,B_0)$ such that each initial state in this set admits a monopoly equilibrium trajectory along which
  \[
-  \mathcal B_J(\varepsilon)=
-  \frac{\mathcal B(\sigma)}{(1-\lambda_h)^{1/[(1-\alpha)(\varepsilon-1)]}}
-  >\mathcal B(\sigma).
- \]
- If $\overline B\leq\mathcal B_J(\varepsilon)$, then $G_T\to\gamma$ in every equilibrium.
- If $\overline B>\mathcal B_J(\varepsilon)$, there is a nonempty open set of initial stocks $(A_0,N_0,K_0,B_0)$ for which a monopoly equilibrium exists with
- \[
-  \lim_{T\to\infty}G_T=\gamma+(\rho+\delta+\gamma)
-  \left[\left(\frac{\overline B}{\mathcal B_J(\varepsilon)}\right)^{(1-\alpha)/\alpha}-1\right]>\gamma.
+ \begin{gathered}
+ g\equiv\lim_{T\to\infty}G_T=\mathcal R_J(\overline B)-\rho>\gamma,\\
+ g_w=\gamma+\frac{g-\gamma}{\min\{\sigma,\,1+(1-\alpha)(\varepsilon-1)\}},\qquad \gamma<g_w<g,\\
+ \frac{w_tN_t}{Y_t}\to0,\qquad r_t\to\mathcal R_J(\overline B),\qquad B_t\to\overline B.
+ \end{gathered}
  \]
 \end{enumerate}
 \end{proposition}
@@ -755,11 +869,10 @@ For given capital and labor, complementarity in $h$ limits how much of this good
 More capital raises this limit less than proportionally.
 
 At $\varepsilon=1$, there is no such minimum.
-Consider a Cobb--Douglas technology with two equally weighted goods.
-Each time firms halve $Y_h/Y$, they must double the quantity of the other good per unit of final output.
-Why can they not keep doing so?
+With two equally weighted goods, halving $Y_h/Y$ requires doubling the quantity of the other good per unit of final output.
+Why can firms not keep doing so?
 
-For capital to grow faster than effective labor, output must exceed the investment required to keep $K/(AN)$ constant.
+Whenever capital grows faster than effective labor, output must exceed the investment required to keep $K/(AN)$ constant.
 Hence $K/Y<1/(\delta+n+\gamma)$ at such dates.
 Moreover, $X/Y\leq\overline B$ because spending on inference compute cannot exceed output.
 Given these bounds, a fall in effective labor per unit of final output toward zero would drive $Y_h/Y$ toward zero.
@@ -767,12 +880,10 @@ The quantities of the other goods per unit of final output could not rise withou
 Appendix~\ref{subsec:rewrite-essential-growth} considers the case of unbounded AI efficiency.
 
 When $\varepsilon>1$, firms can produce the final good without $h$.
-In equilibria with long-run average growth above $\gamma$, firms buy $h$ at every finite date, but $Y_h/Y$ tends to zero.
-
 To see why the threshold rises, hold capital and AI services fixed and set labor to zero.
 Firms can produce every good except $h$.
 Final output is a fraction $(1-\lambda_h)^{1/(\varepsilon-1)}$ of what the same inputs would yield if activity $h$ used the technology of the other activities.
-The smaller this fraction, the more efficient AI must be for the limiting net return on capital to exceed $\rho+\gamma$ (Section~\ref{subsec:rewrite-return-threshold}).
+The smaller this fraction, the more efficient AI must be for the limiting net return on capital to exceed $\rho+\gamma$.
 The threshold tends to infinity as $\varepsilon\downarrow1$ and to $\mathcal B(\sigma)$ as $\varepsilon\to\infty$.
 
 \Needspace{7\baselineskip}
@@ -784,3 +895,16 @@ The threshold falls below $1{,}361$ only when $\varepsilon$ exceeds approximatel
 Whether the initial stocks in Table~\ref{tab:rewrite-rsi-parameters} then lead to faster growth remains open.
 
 \input{sections_rewrite/intermediate_growth_frontier}
+
+In the AI-dominated regime, firms buy good $h$ at every finite date, but $Y_h/Y$ tends to zero.
+Even so, labor demand in $h$ can determine how fast the common wage grows.
+As AI services become cheaper relative to effective labor, producers of the other goods substitute AI for workers.
+Producers of $h$ have less scope to do so.
+The relative price of $h$ rises, inducing final-good producers to use less of it per unit of output.
+
+If $1+(1-\alpha)(\varepsilon-1)<\sigma$, employment per unit of final output falls more slowly in $h$ than in the other activities.
+In the limit, $h$ employs almost all workers.
+For a given $g>\gamma$, wages then grow faster than in the single-activity economy.
+Otherwise, the fraction of $g-\gamma$ that translates into faster wage growth is $1/\sigma$, as in Proposition~\ref{prop:rewrite-equilibrium-regimes}.
+At $\overline B=1{,}361$ in Figure~\ref{fig:rewrite-intermediate-frontier}, for example, this fraction is two-thirds throughout the range of $\varepsilon$ consistent with AI-dominated growth.
+In either case, output per worker grows faster than wages and labor's income share converges to zero.

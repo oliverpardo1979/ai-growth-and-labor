@@ -268,8 +268,8 @@ research-verification argument from the original model.
 \begin{proof}[Proof of Proposition~\ref{prop:rewrite-essential-good}]
 \phantomsection
 \label{proof:rewrite-essential-good}
-I prove the result for the heterogeneous technologies in
-Appendix~\ref{subsec:rewrite-complementary-goods}.
+I first allow for the heterogeneous technologies in Appendix~\ref{subsec:rewrite-complementary-goods}.
+Step 9 specializes the wage formula to Section~\ref{subsec:rewrite-labor-bottleneck}.
 Write $H=AN$, $k=K/H$, $y=Y/H$, $c_H=C/H$ and $d=\delta+n+\gamma$.
 Since $Y/N=Ay$,
 \[
@@ -386,8 +386,14 @@ unique maximizer. Therefore, uniformly in $B$ and across all global choices,
  x_*(B)=[(1-\alpha)^2 B b_\varepsilon^{1-\alpha}]^{1/\alpha},
  \quad r-\mathcal R_J(B)\to0.
 \]
-Here $\mathcal R_J(B)=\alpha[b_\varepsilon x_*(B)]^{1-\alpha}-\delta$,
-so $\mathcal R_J(\mathcal B_J(\varepsilon))=\rho+\gamma$.
+Substitution gives
+\[
+ \mathcal R_J(B)=\alpha[b_\varepsilon x_*(B)]^{1-\alpha}-\delta
+ =\alpha[(1-\alpha)^2B b_\varepsilon]^{(1-\alpha)/\alpha}-\delta.
+\]
+In Section~\ref{subsec:rewrite-labor-bottleneck}, $b_\varepsilon=\omega_X^{\sigma/(\sigma-1)}(1-\lambda_h)^{1/\theta}$, where $\theta=(1-\alpha)(\varepsilon-1)$.
+Equation~\eqref{eq:rewrite-ai-terminal-ratio} therefore gives $\mathcal R_J(B)=\mathcal R(B(1-\lambda_h)^{1/\theta})$.
+Solving $\mathcal R_J(\mathcal B_J(\varepsilon))=\rho+\gamma$ gives $\mathcal B_J(\varepsilon)=\mathcal B(\sigma)/(1-\lambda_h)^{1/\theta}$.
 
 \emph{5. Equilibrium growth rates.}
 Monotonicity gives $B_t\to B_\infty\leq\overline B$.
@@ -455,6 +461,8 @@ As $H/X\to0$, these ratios imply $z\to0$.
 In $P^\theta$ the terms for $j\in\mathcal S$ approach positive constants
 with positive leading corrections of order $z^{\sigma_j-1}$.
 For $\sigma_j<1$ the leading terms are proportional to $z^\theta$.
+For $\sigma_j=1$ they are proportional to $z^{\theta\omega_{Lj}}$.
+All leading coefficients are positive, so terms of the same order add even when several exponents coincide.
 Put
 \[
  \nu=\min\big(\{\theta\}\cup\{\sigma_j-1:j\in\mathcal S\}
@@ -577,6 +585,46 @@ Log consumption per person grows at most linearly, and the household
 optimality argument in the proof of Proposition~\ref{prop:rewrite-equilibrium-regimes}
 applies. Competitive input allocation, the global monopoly optimum in Step 6
 and the resource constraint complete the equilibrium.
+
+\emph{9. Wage growth and the allocation of labor.}
+Along the paths constructed in Step 7, $X/Y\to x_*(\overline B)/y_*>0$ and $H/X\to0$.
+Since $H=AN$ and $G_T\to g=r_*-\rho>\gamma$, it follows that
+\[
+ \lim_{T\to\infty}\frac{1}{T}\log\frac{H_T/X_T}{H_0/X_0}=\gamma-g .
+\]
+By Step 6, $H/X=a_2z^{1+\nu}(1+o(1))$ and $wN/Y=(1-\alpha)\ell$.
+Eliminating $z$ gives
+\[
+ \frac{wN}{Y}=(1-\alpha)a_2^{1/(1+\nu)}
+ \left(\frac H X\right)^{\nu/(1+\nu)}(1+o(1))\longrightarrow0 .
+\]
+Since $w=(Y/N)(wN/Y)$, taking log differences between dates $0$ and $T$, dividing by $T$ and passing to the limit gives
+\[
+ g_w=g-\frac{\nu}{1+\nu}(g-\gamma)
+     =\gamma+\frac{g-\gamma}{1+\nu}.
+\]
+In Section~\ref{subsec:rewrite-labor-bottleneck}, $\nu=\min\{\sigma-1,\theta\}$ with $\theta=(1-\alpha)(\varepsilon-1)$.
+Hence $1+\nu=\min\{\sigma,\,1+(1-\alpha)(\varepsilon-1)\}>1$ and $\gamma<g_w<g$.
+
+To see where workers are employed, let $\ell_j$ denote activity $j$'s contribution to $\ell$.
+Activity $j$ accounts for a fraction $\lambda_j a_j^{-\theta}/P^\theta$ of spending on $Z$.
+Its labor cost share within $Z_j$ is $-za'_j/a_j$.
+Multiplying these shares gives
+\[
+ \ell_j=\frac{wL_j}{(1-\alpha)Y}
+       =\frac{\lambda_j z}{\theta P(z)^\theta}
+         \frac{\mathrm d}{\mathrm dz}\big[a_j(z)^{-\theta}\big],
+ \qquad \frac{L_j}{N}=\frac{\ell_j}{\ell}.
+\]
+For the technologies in Section~\ref{subsec:rewrite-labor-bottleneck}, Step 6 implies
+\[
+ \ell_h\sim d_h z^\theta,\qquad \sum_{j\ne h}\ell_j\sim d_S z^{\sigma-1}
+ \qquad(d_h,d_S>0).
+\]
+For $j\ne h$, the relative price $p_h/p_j=(a_h/a_j)^{1-\alpha}$ diverges since $a_h$ is asymptotic to a positive constant times $1/z$ and $a_j$ has a finite positive limit.
+Since $L_j/Y=(1-\alpha)\ell_j/w$, the ratio $L_h/\sum_{j\ne h}L_j$ is asymptotic to $(d_h/d_S)z^{\theta-(\sigma-1)}$.
+Thus $L_h/N$ tends to one if $\theta<\sigma-1$, to zero if $\theta>\sigma-1$ and to $d_h/(d_h+d_S)\in(0,1)$ at equality.
+In all three cases $Y_h/Y\to0$ because $H_h/K\leq H/K\to0$, $K_h/K\leq1$, $X_h/K$ is bounded, $\sigma_h<1$ and $Y/K\to y_*>0$.
 \end{proof}
 
 % \paragraph{Cobb--Douglas aggregation with an essential intermediate good.}
