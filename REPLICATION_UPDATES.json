@@ -1,0 +1,46 @@
+{
+  "simulation_scripts": {
+    "date": "2026-12-02",
+    "commit": "df88a0c890e8dc54a1e7f111d1245c971e08edbb",
+    "change": "Convert CRLF line endings to LF, including files with mixed line endings. The Python statements are unchanged.",
+    "files": [
+      {
+        "path": "scripts/audit_rewrite_equilibria.py",
+        "previous_sha256": "ca43a3f06dc3c4ab8045107b17bfc2281611ab606697530ae02df8345baaf4c1",
+        "current_sha256": "d00399fac3204648d7553f67c7ff547063ff50068ff3dc03822845bb7d74aad0"
+      },
+      {
+        "path": "scripts/audit_rewrite_hamiltonian_support.py",
+        "previous_sha256": "60a27b9a50a5d8917c2ada20eda77cf447735991333daeecfc7ce9204c7ffa9b",
+        "current_sha256": "ae18f9250fd7c1417aeb42fc7621bc68005798502b2dd34d1564f8f7372b69dc"
+      },
+      {
+        "path": "scripts/plot_rewrite_equilibria.py",
+        "previous_sha256": "ea921c31158a9c79fac3d44c1d28c33d696f1b5b5224cf6923676e0ff6f2c9af",
+        "current_sha256": "e1dfbf7f06b8d47e9b45f16eaeb2339fc59c871c875df5688929abad3a2ee95c"
+      },
+      {
+        "path": "scripts/simulate_rewrite_finite_frontier.py",
+        "previous_sha256": "aa4ac5427014be17842a2fe9e2d00925136d5bd2e861101a723752ef7a01ca7e",
+        "current_sha256": "193d8551cd07fd9124ba16010f65c792fd1ffba561e841c14fee8e9b5ea24729"
+      },
+      {
+        "path": "scripts/solve_positive_ai_bvp.py",
+        "previous_sha256": "838ad35f7ae11aba66aca1d21d77105a9554cfcaa5c18ab495eb007ee4c330e9",
+        "current_sha256": "8c4fa9b1abca873b52961e4db289215c186164e678ad8a9ceec1e62cf1f5c34f"
+      }
+    ]
+  },
+  "supplemental_figures": {
+    "date": "2026-09-30",
+    "commit": "bbdab9ae5cbcf351eb359fd7b884568dd56447a0",
+    "change": "Use Path.as_posix() for three relative figure paths written to JSON. The paths use forward slashes on every platform. No data or plotting instructions changed.",
+    "files": [
+      {
+        "path": "scripts/report_competitive_to_monopoly.py",
+        "previous_sha256": "d0a72eb86e6c1bef11092fc5a5364864cd17b1fbbf3b465b6f891a5965c40668",
+        "current_sha256": "5c394fdbd204bd604af096d90dd65d375de7413cf10268d0788a893b974fdd67"
+      }
+    ]
+  }
+}

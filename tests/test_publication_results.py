@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
 from simulate_rewrite_illustrative_rsi import make_design, SIGMAS, key, design_initial_stocks
 from report_rewrite_illustrative_rsi import admitted_data
+from reproduce_rewrite_results import expected_hashes
 
 
 class PublicationResults(unittest.TestCase):
@@ -62,15 +63,14 @@ class PublicationResults(unittest.TestCase):
         manifest = json.loads((ROOT/'PUBLICATION_MANIFEST.json').read_text())
         extensions = {v['path']:v for v in json.loads(
             (ROOT/'SIMULATION_EXTENSIONS.json').read_text())['files']}
-        for item in manifest['files']:
-            if item['path'].startswith('scripts/'):
-                expected = item['source_sha256']
-                if item['path'] in extensions:
-                    change = extensions[item['path']]
-                    self.assertEqual(change['migration_sha256'], expected)
-                    expected = change['current_sha256']
-                self.assertEqual(hashlib.sha256((ROOT/item['path']).read_bytes()).hexdigest(),
-                                 expected, item['path'])
+        historical = {item['path']: item['source_sha256'] for item in manifest['files']
+                      if item['path'].startswith('scripts/')}
+        for path, change in extensions.items():
+            self.assertEqual(change['migration_sha256'], historical[path], path)
+            historical[path] = change['current_sha256']
+        for path, digest in expected_hashes('simulation_scripts', historical).items():
+            with self.subTest(path=path):
+                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
 
     def test_all_active_tex_inputs_and_graphics_are_present(self):
         seen = set()

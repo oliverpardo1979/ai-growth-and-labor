@@ -30,7 +30,8 @@ python scripts/reproduce_rewrite_results.py --check
 
 This checks all eight saved admission reports, the initial BGP conditions,
 the common parameters, and the hashes linking the reported data to the figures.
-It is a check of stored evidence, not an independent new solution.
+It also verifies the script revisions and the archived figures for the transition
+from competition to monopoly. It uses stored results throughout.
 
 ```sh
 python -m unittest discover -s tests -v
@@ -38,6 +39,34 @@ python -m unittest discover -s tests -v
 
 The regression suite additionally checks the underlying equations, analytical
 Jacobians, limiting regimes, and selected boundary-value solutions.
+
+### How to verify the six script revisions
+
+The check reads the original hashes from [the migration manifest](PUBLICATION_MANIFEST.json),
+[the simulation extensions](SIMULATION_EXTENSIONS.json) and
+[the figure manifest](figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_sigma_1_5_levels_manifest.json).
+[REPLICATION_UPDATES.json](REPLICATION_UPDATES.json) records the previous
+and current SHA-256 digest of each revised script, with its date and Git commit.
+
+* [September 30, 2026](https://github.com/oliverpardo1979/ai-growth-and-labor/commit/bbdab9ae5cbcf351eb359fd7b884568dd56447a0).
+  `report_competitive_to_monopoly.py` now uses `Path.as_posix()` to write
+  relative paths for PNG files, individual PDFs and the combined PDF.
+  This keeps the path separator consistent across operating systems.
+* [December 2, 2026](https://github.com/oliverpardo1979/ai-growth-and-labor/commit/df88a0c890e8dc54a1e7f111d1245c971e08edbb).
+  Five scripts changed only in their line endings (CRLF to LF).
+  They are `audit_rewrite_equilibria.py`, `audit_rewrite_hamiltonian_support.py`,
+  `plot_rewrite_equilibria.py`, `simulate_rewrite_finite_frontier.py` and
+  `solve_positive_ai_bvp.py`. The equations, solver settings and numerical
+  tolerances are unchanged.
+
+For each revision, `--check` first matches the previous digest against
+the historical record. For `simulate_rewrite_finite_frontier.py`, this
+includes the earlier simulation extension. It then checks the exact bytes
+of the current script against the new digest. All other scripts, data and
+figures covered by these tests retain their original checks. The checks work
+with a downloaded copy of the repository and require no Git history.
+
+### Reproducing the sensitivity figures and first-decade table
 
 To regenerate the two analytical sensitivity figures, the table of first-decade
 growth rates and changes in the labor share, and the supporting results in `numerical_rewrite/growth_sensitivity/`,

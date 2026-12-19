@@ -8,6 +8,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import report_competitive_main_comparison as report
+from reproduce_rewrite_results import expected_hashes
 
 
 class CompetitiveMainComparison(unittest.TestCase):
@@ -172,8 +173,12 @@ class CompetitiveMainComparison(unittest.TestCase):
                          report.competitive_benchmark(self.datasets, "ai_revenue_output_share"))
         self.assertEqual(len(manifest["files"]), 4)
         self.assertTrue(set(revenue["files"]) <= set(manifest["files"]))
-        for path, digest in manifest["preserved_supplemental_files"].items():
-            self.assertEqual(report.sha256(ROOT / path), digest)
+        preserved = manifest["preserved_supplemental_files"]
+        self.assertEqual(set(preserved), {p.relative_to(ROOT).as_posix()
+                                          for p in report.PRESERVED_SUPPLEMENTAL_FILES})
+        for path, digest in expected_hashes("supplemental_figures", preserved).items():
+            with self.subTest(path=path):
+                self.assertEqual(report.sha256(ROOT / path), digest)
         for entry in manifest["sources"].values():
             for path, digest in entry["files"].items():
                 self.assertEqual(report.sha256(ROOT / path), digest)
