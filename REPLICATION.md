@@ -100,10 +100,93 @@ at years 0 and 10, divided by ten. For each series measured per unit of
 effective labor, the script adds the growth rate of labor efficiency to recover
 growth in output per worker and in the real wage. For each of the eight paths,
 the change in labor’s share in percentage points is 100 times the difference
-between the shares at years 10 and 0. The CES normalization uses
-the competitive allocation immediately before the grant for the elasticity of 1.50,
-shared across research productivities. The script evaluates the
-long-run formulas without solving new transition paths.
+between the shares at years 10 and 0.
+
+### CES normalization for Figure 9
+
+Panel B of Figure 9 in Appendix B.4 compares two ways of varying the
+elasticity of substitution between labor and AI. Both use the upper bound
+on AI efficiency in Table 2, $\overline B=1360.992139\ldots$. Panel A varies
+the AI weight in the original specification at $\sigma=1.50$.
+
+**Reference allocation.** In [the sensitivity script](scripts/report_rewrite_growth_sensitivity.py),
+`ces_reference` reads the competitive allocation just before the monopoly
+grant from `sigma_1_50` in [the stored reference data](numerical_rewrite/competitive_to_monopoly_chi_7_5/competitive_reference.json).
+The same allocation applies at both research productivities. Let $H=AL$
+denote effective labor and $X$ AI services. A star denotes the reference
+value. Since $Y=K^\alpha Z^{1-\alpha}$, the composite and the share of
+AI services in spending on the two inputs are
+
+$$
+Z_*=\left(\frac{Y_*}{K_*^\alpha}\right)^{1/(1-\alpha)},
+\qquad
+s_*=\frac{p_{X*}X_*}{w_*L_*+p_{X*}X_*}
+    =\frac{p_{X*}X_*}{(1-\alpha)Y_*}.
+$$
+
+The data give $H_*=1$, $X_*\simeq2.31394$, $Z_*\simeq1.09996$ and
+$s_*\simeq0.12813$. The calculations use the unrounded values.
+
+**Common starting point.** Following [Klump, McAdam and Willman (2012)](https://doi.org/10.1111/j.1467-6419.2012.00730.x),
+set $\nu=(\sigma-1)/\sigma$ for each $\sigma>1$ and use
+
+$$
+Z_\sigma(H,X)=Z_*\left[
+(1-s_*)\left(\frac{H}{H_*}\right)^\nu+
+s_*\left(\frac{X}{X_*}\right)^\nu
+\right]^{1/\nu}.
+$$
+
+At the reference inputs, $Z_\sigma(H_*,X_*)=Z_*$ for every $\sigma>1$.
+Differentiating at that point gives
+
+$$
+\frac{\partial Z_\sigma}{\partial H}(H_*,X_*)=(1-s_*)\frac{Z_*}{H_*},
+\qquad
+\frac{\partial Z_\sigma}{\partial X}(H_*,X_*)=s_*\frac{Z_*}{X_*}.
+$$
+
+With the same capital stock, these equalities preserve output and all
+three marginal products. The initial competitive allocation and factor
+prices therefore remain the same. The elasticity governs how the input
+ratio responds to a change in relative prices. At $\sigma=1.50$ the two
+production functions coincide for every input pair.
+
+**Long-run calculation.** Divide the composite by $X$ and let $X/H$
+tend to infinity. The coefficient that enters equation (34) is
+
+$$
+b_\sigma=\lim_{X/H\to\infty}\frac{Z}{X}
+=\begin{cases}
+\omega_X^{1/\nu} & \text{original CES, }\omega_X=0.10,\\
+(Z_*/X_*)\,s_*^{1/\nu} & \text{normalized CES}.
+\end{cases}
+$$
+
+The function `limit` substitutes this coefficient into the limiting net
+return under monopoly,
+
+$$
+\mathcal R(\overline B)=
+\alpha\left[(1-\alpha)^2\overline B\,b_\sigma\right]^{(1-\alpha)/\alpha}-\delta.
+$$
+
+For the regimes in Proposition 1, annual growth in output per worker is
+$\gamma$ if $\mathcal R(\overline B)<\rho+\gamma$ and
+$\mathcal R(\overline B)-\rho$ if $\mathcal R(\overline B)>\rho+\gamma$.
+Figure 9 joins the branches by continuity at equality.
+
+| Elasticity | Original CES | Normalized CES |
+|---:|---:|---:|
+| 1.48 | 1.00% | 1.00% |
+| 1.50 | 3.13% | 3.13% |
+| 1.52 | 8.39% | 7.73% |
+
+The function `cutoffs` inverts the return formula. Growth lies strictly
+between 1% and 10% for elasticities in approximately $(1.4899,1.5252)$
+under the original CES and $(1.4887,1.5284)$ under the normalized CES.
+The [analytical results](numerical_rewrite/growth_sensitivity/analytical_rates.json)
+record the reference allocation and both pairs of cutoffs.
 
 ### Comparing transitions and welfare in Section 5
 

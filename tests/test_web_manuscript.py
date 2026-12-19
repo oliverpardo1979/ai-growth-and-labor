@@ -449,7 +449,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
                          "Sensitivity of long-run growth rates")
         figure_ids = {item["id"] for item in self.meta["figures"]}
         self.assertIn('id="tab:rewrite-first-decade"', self.content)
-        self.assertIn('id="eq:rewrite-normalized-ces"', self.content)
+        self.assertNotIn('id="eq:rewrite-normalized-ces"', self.content)
+        self.assertNotIn('href="#eq:rewrite-normalized-ces"', self.content)
         for key in ("fig:rewrite-growth-sensitivity", "fig:rewrite-ces-sensitivity",
                     "fig:rewrite-monopoly-growth-reversal-growth",
                     "fig:rewrite-monopoly-growth-reversal-technology",
@@ -581,8 +582,6 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(number, bound)
             self.assertNotIn(number, welfare)
         self.assertIn("consumption losses during the transition", self.content)
-        for cutoff in ("1.4887", "1.5284"):
-            self.assertIn(cutoff, self.content)
         supplement = self.content.index('id="subsec:rewrite-monopoly-growth-reversal"')
         end = self.content.index('id="app:rewrite-growth-reversal-numerics"')
         for number in ("60.7", "65.0"):
@@ -599,8 +598,19 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertLess(appendix.index('id="fig:rewrite-growth-sensitivity"'),
                         appendix.index('id="fig:rewrite-ces-sensitivity"'))
         self.assertEqual(appendix.count("<figure "), 2)
-        for detail in ("91 times", "100 times", "8.39", "48.65", "17 months", "1.4887", "1.5284"):
+        for detail in ("91 times", "100 times", "48.65", "17 months", "1.48", "1.52",
+                       "7.73", "8.39", "factor prices are identical across elasticities",
+                       'href="#ref-klumpmcadamwillman2012"'):
             self.assertIn(detail, appendix)
+        self.assertNotIn("The reference bundle need not be an equilibrium", appendix)
+        caption = appendix.split('id="fig:rewrite-ces-sensitivity"', 1)[1].split("</figure>", 1)[0]
+        self.assertIn("REPLICATION.md#ces-normalization-for-figure-9", caption)
+        guide = (ROOT / "REPLICATION.md").read_text(encoding="utf-8")
+        normalization = guide.split("### CES normalization for Figure 9", 1)[1].split("\n### ", 1)[0]
+        for detail in ("1.4887", "1.5284", "7.73%", "8.39%"):
+            self.assertIn(detail, normalization)
+            if detail in ("1.4887", "1.5284"):
+                self.assertNotIn(detail, appendix)
 
     def test_growth_and_wages_with_multiple_activities(self):
         headings = {item["id"]: item for item in self.meta["sections"]}

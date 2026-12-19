@@ -70,6 +70,12 @@ class GrowthSensitivityTests(unittest.TestCase):
         p, b, ref = report['parameters'], report['bounds'][1], report['reference']
         self.assertAlmostEqual(reporter.limit(p, 1.5, b)['growth'],
                                reporter.limit(p, 1.5, b, reference=ref)['growth'])
+        for sigma, original, normalized in ((1.48, 1.00, 1.00), (1.50, 3.13, 3.13),
+                                             (1.52, 8.39, 7.73)):
+            with self.subTest(sigma=sigma):
+                for anchor, rate in ((None, original), (ref, normalized)):
+                    cell = reporter.limit(p, sigma, b, reference=anchor)
+                    self.assertEqual(round(100 * cell['growth'], 2), rate)
         for cut in report['cutoffs']:
             for k, anchor in [('sigma', None), ('normalized_sigma', ref)]:
                 rate = reporter.limit(p, cut[k], b, reference=anchor)
