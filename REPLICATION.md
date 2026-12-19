@@ -33,13 +33,6 @@ the common parameters, and the hashes linking the reported data to the figures.
 It also verifies the script revisions and the archived figures for the transition
 from competition to monopoly. It uses stored results throughout.
 
-```sh
-python -m unittest discover -s tests -v
-```
-
-The regression suite additionally checks the underlying equations, analytical
-Jacobians, limiting regimes, and selected boundary-value solutions.
-
 ### How to verify the six script revisions
 
 The check reads the original hashes from [the migration manifest](PUBLICATION_MANIFEST.json),
@@ -65,6 +58,31 @@ includes the earlier simulation extension. It then checks the exact bytes
 of the current script against the new digest. All other scripts, data and
 figures covered by these tests retain their original checks. The checks work
 with a downloaded copy of the repository and require no Git history.
+
+### Running all 156 tests from a fresh download
+
+The full suite also checks the equations, analytical Jacobians, limiting
+regimes, selected boundary-value solutions and the digital edition.
+A fresh download omits `docs/generated/`. Build the reader for its 20
+integration tests and export the stored simulation paths for the data
+check. The quick `--check` command above works without these build steps.
+
+With the simulation dependencies from Section 1 and Tectonic installed,
+run these commands from the repository root. Compile the paper first
+and retain its intermediate files for the supplement.
+
+```sh
+python -m pip install -r requirements-web.txt
+tectonic --keep-intermediates main_rewrite.tex
+tectonic --keep-intermediates online_appendix.tex
+python scripts/build_web_manuscript.py --build-dir .
+python scripts/build_web_data.py
+python -m unittest discover -s tests -v
+```
+
+The [digital edition guide](WEB_EDITION.md#local-build-and-checks) gives
+the equivalent LaTeX build with `latexmk`. A complete run reports
+`Ran 156 tests` and `OK` with no skips.
 
 ### Reproducing the sensitivity figures and first-decade table
 
