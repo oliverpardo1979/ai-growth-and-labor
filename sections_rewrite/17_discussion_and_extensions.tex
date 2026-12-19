@@ -692,48 +692,12 @@ When $\sigma>1$ and $\eta>\alpha$, a sufficiently large temporary increase in re
 Each such plan keeps AI efficiency finite, yet no plan maximizes discounted net profit.
 For $\sigma>1$ and $\eta\leq\alpha$, I leave open whether an equilibrium exists without the bound.
 
-\subsection{Labor mobility frictions}
-\label{subsec:rewrite-labor-reallocation}
-
-I now restore the finite upper bound on AI efficiency and allow AI to substitute for labor in some activities while complementing it in others.
-Which workers experience faster wage growth?
-
-Consider two activities, $S$ and $C$, that produce the same final good, so $Y=Y_S+Y_C$.
-Both use the technology in equations~\eqref{eq:rewrite-output} and~\eqref{eq:rewrite-ces}, with a common capital share $\alpha$ and activity-specific CES parameters.
-AI and labor are substitutes in $S$ ($\sigma_S>1$) and complements in $C$ ($0<\sigma_C<1$).
-Capital moves freely between activities. The monopolist charges both activities the same price for AI services.
-
-I first assume that workers cannot switch activities, so each activity employs a fixed positive fraction of the population.
-Let $\mathcal R_S(B)$ denote the limiting net return on capital in equation~\eqref{eq:rewrite-ai-terminal-ratio}, evaluated at the elasticity and CES weights of activity $S$.
-In what follows, $g_V$ denotes the long-run average growth rate of a positive variable $V$, defined as $\lim_{t\to\infty}t^{-1}\log(V_t/V_0)$ whenever the limit exists.
-Appendix~\ref{sec:rewrite-labor-heterogeneity} describes how firms allocate capital and AI services between activities.
-
-\Needspace{10\baselineskip}
-\begin{proposition}[Wage growth with sector-specific labor]
-\label{prop:rewrite-heterogeneous-wages}
-If $\mathcal R_S(\overline B)\leq\rho+\gamma$, output per worker grows at the long-run average rate $\gamma$ in every monopoly equilibrium.
-If $\mathcal R_S(\overline B)>\rho+\gamma$, there is a nonempty open set of initial stocks $(A_0,N_0,K_0,B_0)$ for which a monopoly equilibrium exists with
-\[
- g=\mathcal R_S(\overline B)-\rho>\gamma.
-\]
-In any monopoly equilibrium with long-run growth in output per worker above $\gamma$, the growth rate is $g$ and wages grow at rates
-\begin{equation}
- g_{w_S}=\gamma+\frac{g-\gamma}{\sigma_S},\qquad g_{w_C}=\gamma.
- \label{eq:rewrite-heterogeneous-wage-growth}
-\end{equation}
-The wage ratio $w_S/w_C$ tends to infinity.
-Each activity's wage bill as a share of aggregate output converges to zero. Activity $C$ produces at all sufficiently late dates, but its share of output also converges to zero.
-\end{proposition}
-\begin{proof}
-See Appendix~\ref{app:rewrite-labor-heterogeneity}.
-\end{proof}
-
-In the faster-growing equilibria of Proposition~\ref{prop:rewrite-heterogeneous-wages}, wages grow faster in the activity where AI can more readily replace workers.
-In $C$, capital and AI services per unit of effective labor converge to finite positive levels, so wages grow at $\gamma$.
-In $S$, capital per unit of effective labor grows without bound.
-Wages there grow faster than $\gamma$ but more slowly than aggregate output per worker.
-
-What if workers can switch activities? As long as both activities employ workers, labor mobility equalizes wages across activities. With perfectly substitutable goods and frictionless factor mobility, the distinction between activities becomes immaterial, and the economy collapses to the baseline model.
+% Previous transition to multiple intermediate goods (2026-12-19).
+% In Section~\ref{subsec:rewrite-labor-reallocation}, both activities produce the same good.
+% With mobile labor, production can shift entirely to the activity in which labor and AI are substitutes.
+% Suppose instead that each activity produces a different intermediate good.
+% Can complementarity between labor and AI in one activity then limit aggregate growth?
+% The answer depends on how readily firms can substitute other goods for its output \citep{aghionjonesjones2019,jonestonetti2026}.
 
 % Previous Section 6.2 before the four cases and the wage-growth result (2026-12-18).
 % \subsection{Multiple intermediate goods}
@@ -1295,10 +1259,9 @@ What if workers can switch activities? As long as both activities employ workers
 \subsection{Multiple intermediate goods}
 \label{subsec:rewrite-labor-bottleneck}
 
-In Section~\ref{subsec:rewrite-labor-reallocation}, both activities produce the same good.
-With mobile labor, production can shift entirely to the activity in which labor and AI are substitutes.
-Suppose instead that each activity produces a different intermediate good.
-Can complementarity between labor and AI in one activity then limit aggregate growth?
+Suppose AI substitutes for labor in some activities and complements it in others.
+Each activity produces a different intermediate good.
+Can complementarity between labor and AI in a single activity limit aggregate growth?
 The answer depends on how readily firms can substitute other goods for its output \citep{aghionjonesjones2019,jonestonetti2026}.
 
 Competitive firms combine a fixed number $J\geq2$ of intermediate goods to produce the final good.
@@ -1326,6 +1289,7 @@ The capital share $\alpha$ is common to all activities, but the elasticity of su
 Capital and labor move freely across activities.
 A monopolist supplies AI services at a common price.
 Appendix~\ref{app:rewrite-intermediate-goods} describes the allocation of inputs across activities.
+In this subsection and the next, $g_V$ denotes the long-run average growth rate of a positive variable $V$, defined as $\lim_{t\to\infty}t^{-1}\log(V_t/V_0)$ whenever the limit exists.
 
 Labor and AI are complements in $\mathcal C=\{j:\sigma_j<1\}$ and substitutes in $\mathcal S=\{j:\sigma_j>1\}$.
 Let $\underline{\sigma}=\min_{j\in\mathcal S}\sigma_j$ denote the lowest elasticity among activities in $\mathcal S$.
@@ -1473,3 +1437,66 @@ Capital per worker in $h$ grows at $g_w$, while the composite of effective labor
 When $\alpha+(1-\alpha)\varepsilon\leq\underline{\sigma}$, the fraction of workers employed in $h$ converges to a positive constant.
 Output of good $h$ per capita therefore grows at the same rate as output per worker in $h$, namely $\alpha g_w+(1-\alpha)\gamma$.
 Final output per worker grows even faster.
+
+% Previous opening and closing of the labor mobility subsection (2026-12-19).
+% I now restore the finite upper bound on AI efficiency and allow AI to substitute for labor in some activities while complementing it in others.
+% Which workers experience faster wage growth?
+%
+% Consider two activities, $S$ and $C$, that produce the same final good, so $Y=Y_S+Y_C$.
+% Both use the technology in equations~\eqref{eq:rewrite-output} and~\eqref{eq:rewrite-ces}, with a common capital share $\alpha$ and activity-specific CES parameters.
+% AI and labor are substitutes in $S$ ($\sigma_S>1$) and complements in $C$ ($0<\sigma_C<1$).
+% Capital moves freely between activities. The monopolist charges both activities the same price for AI services.
+%
+% I first assume that workers cannot switch activities, so each activity employs a fixed positive fraction of the population.
+% Let $\mathcal R_S(B)$ denote the limiting net return on capital in equation~\eqref{eq:rewrite-ai-terminal-ratio}, evaluated at the elasticity and CES weights of activity $S$.
+% In what follows, $g_V$ denotes the long-run average growth rate of a positive variable $V$, defined as $\lim_{t\to\infty}t^{-1}\log(V_t/V_0)$ whenever the limit exists.
+% Appendix~\ref{sec:rewrite-labor-heterogeneity} describes how firms allocate capital and AI services between activities.
+%
+% What if workers can switch activities? As long as both activities employ workers, labor mobility equalizes wages across activities. With perfectly substitutable goods and frictionless factor mobility, the distinction between activities becomes immaterial, and the economy collapses to the baseline model.
+
+\subsection{Labor mobility frictions}
+\label{subsec:rewrite-labor-reallocation}
+
+The preceding analysis assumes that workers can move freely across activities and therefore earn the same wage.
+What happens to wage inequality when workers cannot move between activities?
+
+To isolate the role of labor mobility, I consider two activities, $S$ and $C$, that produce the same final good, so $Y=Y_S+Y_C$.
+Both use the technology in equations~\eqref{eq:rewrite-output} and~\eqref{eq:rewrite-ces}, with a common capital share $\alpha$ and activity-specific CES parameters.
+AI and labor are substitutes in $S$ ($\sigma_S>1$) and complements in $C$ ($0<\sigma_C<1$).
+Capital moves freely between activities.
+AI efficiency has a finite upper bound, and the monopolist charges both activities the same price for AI services.
+
+I first assume that workers cannot switch activities, so each activity employs a fixed positive fraction of the population.
+Let $\mathcal R_S(B)$ denote the limiting net return on capital in equation~\eqref{eq:rewrite-ai-terminal-ratio}, evaluated at the elasticity and CES weights of activity $S$.
+For an initially zero wage, I measure long-run growth starting at any sufficiently late date when the wage is positive.
+Appendix~\ref{sec:rewrite-labor-heterogeneity} describes how firms allocate capital and AI services between activities.
+
+\Needspace{10\baselineskip}
+\begin{proposition}[Wage growth with sector-specific labor]
+\label{prop:rewrite-heterogeneous-wages}
+If $\mathcal R_S(\overline B)\leq\rho+\gamma$, output per worker grows at the long-run average rate $\gamma$ in every monopoly equilibrium.
+If $\mathcal R_S(\overline B)>\rho+\gamma$, there is a nonempty open set of initial stocks $(A_0,N_0,K_0,B_0)$ for which a monopoly equilibrium exists with
+\[
+ g=\mathcal R_S(\overline B)-\rho>\gamma.
+\]
+In any monopoly equilibrium with long-run growth in output per worker above $\gamma$, the growth rate is $g$ and wages grow at rates
+\begin{equation}
+ g_{w_S}=\gamma+\frac{g-\gamma}{\sigma_S},\qquad g_{w_C}=\gamma.
+ \label{eq:rewrite-heterogeneous-wage-growth}
+\end{equation}
+The wage ratio $w_S/w_C$ tends to infinity.
+Each activity's wage bill as a share of aggregate output converges to zero. Activity $C$ produces at all sufficiently late dates, but its share of output also converges to zero.
+\end{proposition}
+\begin{proof}
+See Appendix~\ref{proof:rewrite-heterogeneous-wages}.
+\end{proof}
+
+In the faster-growing equilibria of Proposition~\ref{prop:rewrite-heterogeneous-wages}, wages grow faster in the activity where AI can more readily replace workers.
+In $C$, capital and AI services per unit of effective labor converge to finite positive levels, so wages grow at $\gamma$.
+In $S$, capital per unit of effective labor grows without bound.
+Wages there grow faster than $\gamma$ but more slowly than aggregate output per worker.
+
+What if workers can switch activities?
+As long as both activities employ workers, labor mobility equalizes wages across activities.
+Appendix~\ref{proof:rewrite-mobile-labor-threshold} shows that if AI services per unit of effective labor exceed a finite threshold, firms allocate all inputs to $S$.
+Production then coincides with that of the single-activity model.

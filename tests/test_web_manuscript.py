@@ -609,8 +609,9 @@ class GeneratedManuscriptTests(unittest.TestCase):
             ("sec:rewrite-regimes", "3", "Equilibrium characterization"),
             ("sec:rewrite-discussion", "6", "Extensions"),
             ("sec:rewrite-uncapped", "6.1", "Unbounded AI efficiency"),
-            ("subsec:rewrite-labor-reallocation", "6.2", "Labor mobility frictions"),
-            ("subsec:rewrite-labor-bottleneck", "6.3", "Multiple intermediate goods"),
+            ("subsec:rewrite-labor-bottleneck", "6.2", "Multiple intermediate goods"),
+            ("subsec:rewrite-labor-reallocation", "6.3", "Labor mobility frictions"),
+            ("app:rewrite-labor-heterogeneity", "A.4", "Intermediate goods and labor mobility"),
             ("app:rewrite-extensions", "C", "Technical details of the extensions"),
         ):
             with self.subTest(key=key):
@@ -618,14 +619,21 @@ class GeneratedManuscriptTests(unittest.TestCase):
                 self.assertEqual(headings[key]["title"], title)
         discussion = self.content.split('id="sec:rewrite-discussion"', 1)[1].split(
             'id="sec:rewrite-conclusion"', 1)[0]
-        _, rest = discussion.split('id="subsec:rewrite-labor-reallocation"', 1)
-        wages, goods = rest.split('id="subsec:rewrite-labor-bottleneck"', 1)
+        _, rest = discussion.split('id="subsec:rewrite-labor-bottleneck"', 1)
+        goods, wages = rest.split('id="subsec:rewrite-labor-reallocation"', 1)
         self.assertNotIn("subsec:rewrite-interpreting-simulations", headings)
         self.assertEqual(discussion.count('<h2 '), 3)
-        self.assertIn("Which workers experience faster wage growth?", wages)
+        self.assertIn("What happens to wage inequality when workers cannot move between activities?", wages)
+        self.assertIn("In this subsection and the next", goods)
+        self.assertIn(r"\log(V_t/V_0)", html.unescape(goods))
+        self.assertIn("exceed a finite threshold", wages)
+        self.assertNotIn("the economy collapses to the baseline model", wages)
         self.assertNotIn(r"Z_S+Z_C", wages)
-        self.assertIn('href="#subsec:rewrite-labor-reallocation">6.2</a>', goods)
-        self.assertIn('href="#subsec:rewrite-labor-bottleneck">6.3</a>', self.content)
+        self.assertNotIn('href="#subsec:rewrite-labor-reallocation"', goods)
+        self.assertIn('href="#subsec:rewrite-labor-bottleneck">6.2</a>', self.content)
+        self.assertIn('href="#subsec:rewrite-labor-reallocation">6.3</a>', self.content)
+        self.assertIn('href="#prop:rewrite-heterogeneous-wages">7</a>', wages)
+        self.assertIn('href="#cor:rewrite-goods-output">3</a>', self.content)
         competition = self.content.split('id="subsec:rewrite-competitive-equilibrium"', 1)[1].split(
             'id="subsec:rewrite-monopoly-threshold"', 1)[0]
         self.assertIn('href="#ref-azoulayetal2025"', competition)
@@ -635,7 +643,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for key in ("prop:rewrite-heterogeneous-wages", "eq:rewrite-heterogeneous-wage-growth"):
             self.assertIn(f'id="{key}"', wages)
         self.assertIn('href="#sec:rewrite-labor-heterogeneity"', wages)
-        self.assertIn('href="#app:rewrite-labor-heterogeneity"', wages)
+        self.assertIn('href="#proof:rewrite-heterogeneous-wages">A.4</a>', wages)
+        self.assertIn('href="#proof:rewrite-mobile-labor-threshold">A.4</a>', wages)
         for anchor in ("app:rewrite-intermediate-goods", "subsec:rewrite-complementary-goods",
                        "subsec:rewrite-essential-growth", "proof:rewrite-essential-good"):
             self.assertIn(f'href="#{anchor}"', goods)
@@ -670,8 +679,16 @@ class GeneratedManuscriptTests(unittest.TestCase):
                        r"g_w=\gamma+\frac{g_{Y/N}-\gamma}{\min\{\underline{\sigma},\,\alpha+(1-\alpha)\varepsilon\}}",
                        r"\gamma<g_w<g_{Y/N}", r"\frac{w_tN_t}{Y_t}\to0"):
             self.assertIn(detail, parts[3])
-        proof = html.unescape(self.content.split('id="proof:rewrite-essential-good"', 1)[1]
-                              .split('id="proof:rewrite-essential-growth"', 1)[0])
+        appendix = self.content.split('id="app:rewrite-labor-heterogeneity"', 1)[1].split(
+            'id="app:rewrite-algorithm"', 1)[0]
+        anchors = ["proof:rewrite-essential-good", "proof:rewrite-goods-output",
+                   "app:rewrite-joint-demand", "proof:rewrite-heterogeneous-wages",
+                   "proof:rewrite-mobile-labor-threshold"]
+        positions = [appendix.index(f'id="{key}"') for key in anchors]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn('href="#prop:rewrite-essential-good">6</a>', appendix[positions[3]:positions[4]])
+        self.assertNotIn('>6</a> below', appendix[positions[3]:positions[4]])
+        proof = html.unescape(appendix[positions[0]:positions[2]])
         for detail in (r"\nu=\min\{\theta,\underline{\sigma}-1\}", r"\frac{g_{Y/N}-\gamma}{1+\nu}",
                        r"\frac{L_j}{N}", r"\dot k\leq m_h k^\alpha-dk", r"\mathcal I=\{j:\nu_j=\nu\}",
                        r"\sum_{i\in\mathcal I}\lambda_i d_i", "their union at equality"):
@@ -720,7 +737,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(detail, proof)
         for key, part in (("bounded-bottleneck", "i"), ("goods-unit", "ii"),
                           ("complementary-goods", "iii"), ("goods-ai", "iv")):
-            self.assertIn(f'href="#prop:rewrite-{key}">7({part})</a>', self.content)
+            self.assertIn(f'href="#prop:rewrite-{key}">6({part})</a>', self.content)
         for item in ("Substitution across goods and long-run growth", r"\sigma_j\ne1",
                      r"\varepsilon<1", r"\varepsilon=1", r"\varepsilon>1",
                      r"\overline B\leq\mathcal B_J(\varepsilon)",
@@ -769,7 +786,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
 
     def test_unbounded_efficiency_proposition_and_supplementary_proofs(self):
         section = self.content.split('id="sec:rewrite-uncapped"', 1)[1].split(
-            'id="subsec:rewrite-labor-reallocation"', 1)[0]
+            'id="subsec:rewrite-labor-bottleneck"', 1)[0]
         self.assertEqual(section.count('class="theorem proposition"'), 1)
         self.assertIn('id="prop:rewrite-uncapped"', section)
         self.assertIn('href="#app:rewrite-uncapped-details">C.1</a>', section)

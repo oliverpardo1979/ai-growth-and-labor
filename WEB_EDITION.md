@@ -21,11 +21,13 @@ Section 4.1 discusses model weights and research incentives. Section 5.2
 illustrates how long-run growth varies with the elasticity of substitution.
 Appendix B.4 contains both sensitivity figures and retains the links to the
 former Section 5.4 and the earlier simulation discussion.
-Section 6.1 studies labor mobility and wage growth. Section 6.2 examines
-growth bottlenecks in production with intermediate goods. Appendix A.4 gives
-the proofs. C.2 and C.3 give the technologies, allocation conditions and the
-growth threshold for heterogeneous activities and the formal uncapped Cobb–Douglas example. C.1 analyzes the single-activity model without
-an upper bound on AI efficiency, with proofs in supplementary section S4.
+Section 6.1 removes the upper bound on AI efficiency. Appendix C.1 gives the
+derivations and supplementary section S4 gives the proofs. Section 6.2 studies
+growth with multiple intermediate goods (Proposition 6 and Corollary 3).
+Section 6.3 examines wage inequality when workers cannot switch activities
+(Proposition 7). Appendix A.4 presents the proofs in that order. Appendices
+C.2 and C.3 give the technical details for sector-specific labor and multiple
+intermediate goods, respectively, including the uncapped Cobb–Douglas example.
 
 `online_appendix.tex` and its active inputs supply supplementary material in the
 HTML reader: S1/S2 contain the additional simulations, S3 the bounded-efficiency
