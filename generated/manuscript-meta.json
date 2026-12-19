@@ -1,7 +1,7 @@
 {
   "title": "The Upside of Being Replaceable:\nAI, Market Structure, and Growth",
   "author": "Oliver Pardo\nDepartamento de Administración\nPontificia Universidad Javeriana",
-  "date": "January 2027",
+  "date": "December 2026",
   "abstract": "I develop an endogenous-growth model in which a monopolistic AI developer supplies AI services and invests in recursive AI self-improvement. I characterize two long-run regimes when AI efficiency—the quantity of AI services produced per unit of compute—is bounded. The first is a labor-bottleneck regime. It arises when AI and labor are complements or when the upper bound on AI efficiency is sufficiently low. In this regime, both output per worker and wages grow at the exogenous rate of labor-augmenting technological progress. The second is an AI-dominated regime. It arises when AI and labor are substitutes and the upper bound on AI efficiency is sufficiently high. In this regime, capital accumulates faster than effective labor, sustaining permanently faster wage growth. However, greater substitutability does not always raise wage growth. Long-run wage growth peaks at a unique finite elasticity of substitution between labor and AI. Even at this elasticity, output per worker grows faster than wages, while AI revenue grows faster than total labor income. Labor’s income share therefore converges to zero. Monopoly rents can help an economy reach the AI-dominated regime by financing research, but they are not necessary to sustain it. A competitive economy can sustain this regime without further research if AI is already sufficiently efficient. Furthermore, because monopoly pricing restricts AI use, the economy can grow faster under competition even if the monopolist develops more efficient AI.",
   "schema_version": 2,
   "sections": [
@@ -468,10 +468,10 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "902c9028a4dd184e3cc1489b7ec1103b9974f0d85f2d89976467fe71cec3d212",
+  "source_sha256": "04764a844b191abedf9fc4a4b6783bbc6c96d26d94332107f3ae2b7e8b574ea8",
   "supplement": {
     "source": "online_appendix.tex",
-    "source_sha256": "4920f9d982d1356b8b2d882947b3bc2c5adc15ac68d35c35df629dca26702e1c",
+    "source_sha256": "416f8a6a8e907247cc3f4409c20590317d0cb8ba568321c9a18f0a0206c143c5",
     "source_files": [
       "online_appendix.tex",
       "sections_rewrite/appendix_competitive_transition.tex",
@@ -489,8 +489,8 @@
       "sections_rewrite/first_decade_growth.tex"
     ],
     "build_inputs": {
-      "aux": "a774143a251981695f5674372695c96a1f45e96983bafe6a85ea756ac9d38a28",
-      "pdf": "d129f5c01d8172483567adb298358b0d5d0abc61bbce1d27ca30f94b8282fbd0"
+      "aux": "dbae01b6a4559db8e8157929b85d145480376d0ddfa748a144bc1201ff2ec391",
+      "pdf": "9a7c1b8dae3feab7ef81da778c0387089c8ce456c99d66b678f87eb87e3a7949"
     }
   },
   "source_files": [
@@ -766,6 +766,6 @@
   "build_inputs": {
     "aux": "e6d5cca9f176e3429d8202dbaac89e50d59c2c8b0c3387aa17f917abc500c271",
     "bbl": "ec946f7f7ff2e1c5ce87db903cdbf8267194adbb295e18cc5f0d8cb7de77a4d0",
-    "pdf": "f391015b4982db01d8c981eba7c8ed72b6c4962cb5b46c00dd6408c468756970"
+    "pdf": "c7d87f5e36f742e913fceff9cd19cad39b4e62b831db753298f41e80d49a9973"
   }
 }
