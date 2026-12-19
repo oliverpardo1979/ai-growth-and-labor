@@ -627,19 +627,81 @@
 \section{Extensions}
 \label{sec:rewrite-discussion}
 
-In the baseline model, a single elasticity governs the scope for substitution between labor and AI throughout the economy.
-In practice, AI may readily substitute for labor in some activities while complementing it in others.
-This raises two questions.
-Which workers experience faster wage growth?
-And can complementarity between labor and AI in a single activity prevent a permanent acceleration in aggregate growth?
+% Previous opening of Section 6 and heading of the first extension.
+% In the baseline model, a single elasticity governs the scope for substitution between labor and AI throughout the economy.
+% In practice, AI may readily substitute for labor in some activities while complementing it in others.
+% This raises two questions.
+% Which workers experience faster wage growth?
+% And can complementarity between labor and AI in a single activity prevent a permanent acceleration in aggregate growth?
+%
+% \subsection{Labor mobility frictions}
+% \label{subsec:rewrite-labor-reallocation}
+%
+% End of previous opening.
+
+I first remove the upper bound on AI efficiency. I then consider two extensions in which the elasticity of substitution between labor and AI varies across activities.
+
+\subsection{Unbounded AI efficiency}
+\label{sec:rewrite-uncapped}
+
+In Proposition~\ref{prop:rewrite-equilibrium-regimes}, wages grow permanently faster than labor-augmenting technology only when labor's income share converges to zero.
+Does this result depend on the upper bound on AI efficiency?
+With $\overline B=\infty$, the law of motion for AI efficiency becomes $\dot B=\chi(BM)^\eta$.
+
+\Needspace{21\baselineskip}
+\begin{proposition}[Growth and wages without an upper bound on AI efficiency]
+\label{prop:rewrite-uncapped}
+Consider the monopoly economy with $\overline B=\infty$.
+\begin{enumerate}[label=(\roman*),ref=\theproposition(\roman*),leftmargin=*,itemsep=0.5em]
+ \item \textnormal{\textbf{Complementarity.}}
+ \label{prop:rewrite-uncapped-complements-bounds}
+ If $\sigma<1$, every feasible path satisfies
+ \begin{equation}
+  \limsup_{t\to\infty}\frac{1}{t}\log\left(\frac{Y_t/N_t}{Y_0/N_0}\right)\leq\gamma.
+  \label{eq:rewrite-uncapped-complements-growth-bound}
+ \end{equation}
+ \item \textnormal{\textbf{Unit elasticity.}}
+ \label{prop:rewrite-uncapped-unit-bgp}
+ If $\sigma=1$ and $\eta+\omega_X<1$, there is a balanced-growth equilibrium with
+ \begin{equation}
+  g_{Y/N}=g_w=\gamma+\frac{\eta\omega_X}{1-\eta-\omega_X}(n+\gamma)>\gamma,
+  \qquad \frac{wN}{Y}=(1-\alpha)\omega_L>0.
+  \label{eq:rewrite-uncapped-unit-wage-growth}
+ \end{equation}
+ \item \textnormal{\textbf{Substitution.}}
+ \label{prop:rewrite-research-scale}
+ If $\sigma>1$ and $\eta>\alpha$, the developer's discounted net profit is unbounded above even over a fixed finite horizon.
+ Consequently, no equilibrium exists.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+See Appendix~\ref{app:rewrite-uncapped-details} and Section~\href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#app:rewrite-uncapped-proofs}{S4} of the online appendix.
+\end{proof}
+
+When labor and AI are complements, even unlimited AI services cannot raise output above a constant multiple of $K^\alpha(AN)^{1-\alpha}$.
+Diminishing returns to capital therefore prevent long-run average growth in output per worker from exceeding $\gamma$.
+
+At unit elasticity, labor receives a constant share of output, so wages keep pace with output per worker.
+With a finite upper bound on AI efficiency, both growth rates converge to $\gamma$ (Proposition~\ref{prop:rewrite-capped-unit-existence}).
+Along the balanced-growth path in Proposition~\ref{prop:rewrite-uncapped-unit-bgp}, the developer spends a constant positive share of output on research.
+As output grows, the developer purchases more research compute.
+The resulting gains in AI efficiency raise the productivity of compute in both production and research, sustaining a common growth rate for wages and output per worker above $\gamma$.
+
+The developer takes the paths of capital, effective labor, and the interest rate as given.
+When $\sigma>1$ and $\eta>\alpha$, a sufficiently large temporary increase in research spending raises subsequent operating profits more than proportionately.
+Each such plan keeps AI efficiency finite, yet no plan maximizes discounted net profit.
+For $\sigma>1$ and $\eta\leq\alpha$, I leave open whether an equilibrium exists without the bound.
 
 \subsection{Labor mobility frictions}
 \label{subsec:rewrite-labor-reallocation}
 
+I now restore the finite upper bound on AI efficiency and allow AI to substitute for labor in some activities while complementing it in others.
+Which workers experience faster wage growth?
+
 Consider two activities, $S$ and $C$, that produce the same final good, so $Y=Y_S+Y_C$.
 Both use the technology in equations~\eqref{eq:rewrite-output} and~\eqref{eq:rewrite-ces}, with a common capital share $\alpha$ and activity-specific CES parameters.
 AI and labor are substitutes in $S$ ($\sigma_S>1$) and complements in $C$ ($0<\sigma_C<1$).
-Capital moves freely between activities. A monopolist supplies AI services to both at a common price and faces a finite upper bound $\overline B$ on AI efficiency.
+Capital moves freely between activities. The monopolist charges both activities the same price for AI services.
 
 I first assume that workers cannot switch activities, so each activity employs a fixed positive fraction of the population.
 Let $\mathcal R_S(B)$ denote the limiting net return on capital in equation~\eqref{eq:rewrite-ai-terminal-ratio}, evaluated at the elasticity and CES weights of activity $S$.

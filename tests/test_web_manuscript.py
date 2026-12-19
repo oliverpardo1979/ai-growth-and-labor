@@ -608,8 +608,9 @@ class GeneratedManuscriptTests(unittest.TestCase):
             ("subsec:rewrite-equilibrium", "2.5", "Equilibrium"),
             ("sec:rewrite-regimes", "3", "Equilibrium characterization"),
             ("sec:rewrite-discussion", "6", "Extensions"),
-            ("subsec:rewrite-labor-reallocation", "6.1", "Labor mobility frictions"),
-            ("subsec:rewrite-labor-bottleneck", "6.2", "Multiple intermediate goods"),
+            ("sec:rewrite-uncapped", "6.1", "Unbounded AI efficiency"),
+            ("subsec:rewrite-labor-reallocation", "6.2", "Labor mobility frictions"),
+            ("subsec:rewrite-labor-bottleneck", "6.3", "Multiple intermediate goods"),
             ("app:rewrite-extensions", "C", "Technical details of the extensions"),
         ):
             with self.subTest(key=key):
@@ -617,14 +618,14 @@ class GeneratedManuscriptTests(unittest.TestCase):
                 self.assertEqual(headings[key]["title"], title)
         discussion = self.content.split('id="sec:rewrite-discussion"', 1)[1].split(
             'id="sec:rewrite-conclusion"', 1)[0]
-        opening, rest = discussion.split('id="subsec:rewrite-labor-reallocation"', 1)
+        _, rest = discussion.split('id="subsec:rewrite-labor-reallocation"', 1)
         wages, goods = rest.split('id="subsec:rewrite-labor-bottleneck"', 1)
         self.assertNotIn("subsec:rewrite-interpreting-simulations", headings)
-        self.assertEqual(discussion.count('<h2 '), 2)
-        self.assertIn("Which workers experience faster wage growth?", opening)
+        self.assertEqual(discussion.count('<h2 '), 3)
+        self.assertIn("Which workers experience faster wage growth?", wages)
         self.assertNotIn(r"Z_S+Z_C", wages)
-        self.assertIn('href="#subsec:rewrite-labor-reallocation">6.1</a>', goods)
-        self.assertIn('href="#subsec:rewrite-labor-bottleneck">6.2</a>', self.content)
+        self.assertIn('href="#subsec:rewrite-labor-reallocation">6.2</a>', goods)
+        self.assertIn('href="#subsec:rewrite-labor-bottleneck">6.3</a>', self.content)
         competition = self.content.split('id="subsec:rewrite-competitive-equilibrium"', 1)[1].split(
             'id="subsec:rewrite-monopoly-threshold"', 1)[0]
         self.assertIn('href="#ref-azoulayetal2025"', competition)
@@ -719,7 +720,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(detail, proof)
         for key, part in (("bounded-bottleneck", "i"), ("goods-unit", "ii"),
                           ("complementary-goods", "iii"), ("goods-ai", "iv")):
-            self.assertIn(f'href="#prop:rewrite-{key}">6({part})</a>', self.content)
+            self.assertIn(f'href="#prop:rewrite-{key}">7({part})</a>', self.content)
         for item in ("Substitution across goods and long-run growth", r"\sigma_j\ne1",
                      r"\varepsilon<1", r"\varepsilon=1", r"\varepsilon>1",
                      r"\overline B\leq\mathcal B_J(\varepsilon)",
@@ -745,7 +746,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
     def test_technical_details_and_formal_example_are_in_appendix_c(self):
         headings = {item["id"]: item for item in self.meta["sections"]}
         for key, number in {
-            "sec:rewrite-uncapped": "C.1",
+            "app:rewrite-uncapped-details": "C.1",
             "subsec:rewrite-uncapped-complements": "C.1.1",
             "subsec:rewrite-uncapped-unit-bgp": "C.1.2",
             "subsec:rewrite-uncapped": "C.1.3",
@@ -758,16 +759,39 @@ class GeneratedManuscriptTests(unittest.TestCase):
         }.items():
             with self.subTest(key=key):
                 self.assertEqual(headings[key]["number"], number)
-        appendix = self.content.index('id="sec:rewrite-uncapped"')
+        appendix = self.content.index('id="app:rewrite-uncapped-details"')
         self.assertGreater(appendix, self.content.index('id="app:rewrite-algorithm"'))
         self.assertLess(appendix, self.content.index('id="additional-results"'))
-        for label in ("uncapped-complements-bounds", "uncapped-unit-bgp", "research-scale",
-                      "essential-growth"):
-            with self.subTest(result=label):
-                self.assertGreater(self.content.index(f'id="prop:rewrite-{label}"'), appendix)
-                self.assertLess(self.content.index(f'id="prop:rewrite-{label}"'),
-                                self.content.index('id="additional-results"'))
+        goods = self.content.index('id="prop:rewrite-essential-growth"')
+        self.assertGreater(goods, appendix)
+        self.assertLess(goods, self.content.index('id="additional-results"'))
         self.assertEqual(headings["app:rewrite-uncapped-proofs"]["number"], "S4")
+
+    def test_unbounded_efficiency_proposition_and_supplementary_proofs(self):
+        section = self.content.split('id="sec:rewrite-uncapped"', 1)[1].split(
+            'id="subsec:rewrite-labor-reallocation"', 1)[0]
+        self.assertEqual(section.count('class="theorem proposition"'), 1)
+        self.assertIn('id="prop:rewrite-uncapped"', section)
+        self.assertIn('href="#app:rewrite-uncapped-details">C.1</a>', section)
+        self.assertIn('href="#app:rewrite-uncapped-proofs">S4</a>', section)
+        parts = html.unescape(section.split("</ol>", 1)[0]).split("<li>")[1:]
+        self.assertEqual(len(parts), 3)
+        supplement = self.content.split('id="app:rewrite-uncapped-proofs"', 1)[1].split(
+            'id="app:rewrite-numerical-details"', 1)[0]
+        for part, (label, number, condition) in zip(parts, (
+            ("uncapped-complements-bounds", "5(i)", r"\limsup"),
+            ("uncapped-unit-bgp", "5(ii)", r"\eta+\omega_X<1"),
+            ("research-scale", "5(iii)", r"\eta>\alpha"),
+        )):
+            with self.subTest(label=label):
+                self.assertIn(f'id="prop:rewrite-{label}"', part)
+                self.assertIn(condition, part)
+                self.assertIn(f'id="proof:rewrite-{label}"', supplement)
+                self.assertIn(f'href="#prop:rewrite-{label}">{number}</a>', supplement)
+        self.assertIn(r"g_{Y/N}=g_w=\gamma+\frac{\eta\omega_X}{1-\eta-\omega_X}(n+\gamma)", parts[1])
+        self.assertIn(r"\frac{wN}{Y}=(1-\alpha)\omega_L>0", parts[1])
+        self.assertIn(r"\eta\leq\alpha", section)
+        self.assertIn('id="proof:rewrite-uncapped-unit-local"', supplement)
 
     def test_supplement_is_integrated_with_separate_provenance(self):
         seen = []
