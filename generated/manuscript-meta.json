@@ -156,14 +156,14 @@
       "number": "6.1"
     },
     {
-      "id": "subsec:rewrite-labor-reallocation",
-      "title": "Labor mobility frictions",
+      "id": "subsec:rewrite-labor-bottleneck",
+      "title": "Multiple intermediate goods",
       "level": 2,
       "number": "6.2"
     },
     {
-      "id": "subsec:rewrite-labor-bottleneck",
-      "title": "Multiple intermediate goods",
+      "id": "subsec:rewrite-labor-reallocation",
+      "title": "Labor mobility frictions",
       "level": 2,
       "number": "6.3"
     },
@@ -205,21 +205,9 @@
     },
     {
       "id": "app:rewrite-labor-heterogeneity",
-      "title": "Labor mobility and intermediate goods",
+      "title": "Intermediate goods and labor mobility",
       "level": 2,
       "number": "A.4"
-    },
-    {
-      "id": "joint-demand-and-global-monopoly-supply.",
-      "title": "Joint demand and global monopoly supply.",
-      "level": 4,
-      "number": ""
-    },
-    {
-      "id": "a-finite-supply-threshold-for-mobile-labor.",
-      "title": "A finite supply threshold for mobile labor.",
-      "level": 4,
-      "number": ""
     },
     {
       "id": "substitution-across-goods-and-long-run-growth.",
@@ -230,6 +218,18 @@
     {
       "id": "output-growth-and-expenditure-shares.",
       "title": "Output growth and expenditure shares.",
+      "level": 4,
+      "number": ""
+    },
+    {
+      "id": "app:rewrite-joint-demand",
+      "title": "Joint demand and global monopoly supply with sector-specific labor.",
+      "level": 4,
+      "number": ""
+    },
+    {
+      "id": "proof:rewrite-mobile-labor-threshold",
+      "title": "A finite supply threshold for mobile labor.",
       "level": 4,
       "number": ""
     },
@@ -468,7 +468,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "17bec46b106f8b29bea664443b85c422c58106950df00b8dbd2303cc8577dae4",
+  "source_sha256": "4e04c15252f96e71d75a97ff54d30fd441729f54e3dd9f4ab6822a53b771a3f4",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "4920f9d982d1356b8b2d882947b3bc2c5adc15ac68d35c35df629dca26702e1c",
@@ -490,7 +490,7 @@
     ],
     "build_inputs": {
       "aux": "a774143a251981695f5674372695c96a1f45e96983bafe6a85ea756ac9d38a28",
-      "pdf": "a3166bc1fc915e3a66c309c565435e7253f852f107d9550a4296d85701f7503b"
+      "pdf": "ecf2065b08d0c817ddd61d350a8216833b2b35116c922105d8812a3326f03a19"
     }
   },
   "source_files": [
@@ -745,7 +745,7 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 295,
+    "labels": 298,
     "numbered_equation_rows": 155,
     "display_math": 286,
     "figures": 28,
@@ -759,13 +759,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 29736,
+    "visible_text_tokens_verified": 29780,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "0febe3e537fe79720415a4a6d701603a5031dc4eab71728952ec156e45ee1401",
+    "aux": "e6d5cca9f176e3429d8202dbaac89e50d59c2c8b0c3387aa17f917abc500c271",
     "bbl": "ec946f7f7ff2e1c5ce87db903cdbf8267194adbb295e18cc5f0d8cb7de77a4d0",
-    "pdf": "563caeeef1232175b111e0945b86ca382a357d77cf5e0eb725775ede13228f37"
+    "pdf": "347763512a5e2538077bed559a8304a2559b88e79c45ca4c04d1b7ad5cc0e8f6"
   }
 }
