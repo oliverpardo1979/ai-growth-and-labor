@@ -1,0 +1,130 @@
+\subsection{A task-based foundation for the aggregate production function}
+\label{app:rewrite-task-aggregation}
+
+I show that the CES production function in equation~\eqref{eq:rewrite-ces} admits a task-based foundation in which workers and AI are perfect substitutes within tasks that both can perform, tasks are complements, and the allocation of tasks between workers and AI is endogenous.
+
+The analysis builds on the task-based representation in \citet{jonestonetti2026} and the aggregation result in Appendix~B of \citet{jonesetal2026rsi}.
+The latter establishes an exact CES representation with an aggregate elasticity of substitution greater than one.
+I extend the analysis to all positive aggregate elasticities.
+
+\paragraph{Production at the task level.}
+Suppose that producing the composite input $Z$ requires a continuum of tasks indexed by $i$, with a finite measure $\nu$.
+Task outputs are combined according to
+\begin{equation}
+ Z=\left[\int z_i^{(\tau-1)/\tau}\dd\nu(i)\right]^{\tau/(\tau-1)},
+ \qquad 0<\tau<1,
+ \label{eq:rewrite-task-composite}
+\end{equation}
+where $\tau$ is the elasticity of substitution across tasks.
+Each task is produced according to
+\begin{equation}
+ z_i=a_i h_i+b_i x_i,
+ \label{eq:rewrite-task-technology}
+\end{equation}
+where $h_i$ and $x_i$ denote effective labor and AI services allocated to task $i$, respectively.
+The task-specific productivity parameters satisfy $a_i,b_i\geq0$ and $a_i+b_i>0$.
+The firm allocates its available inputs across tasks subject to
+\begin{equation}
+ \int h_i\dd\nu(i)=AL,\qquad
+ \int x_i\dd\nu(i)=X.
+ \label{eq:rewrite-task-resources}
+\end{equation}
+Whenever both inputs can perform a task, they are perfect substitutes in its production.
+The firm therefore assigns each task to whichever input can perform it at a lower cost.
+
+\Needspace{10\baselineskip}
+\begin{lemma}[Aggregation across tasks]
+\label{lem:rewrite-task-aggregation}
+Fix $\sigma>0$, an elasticity of substitution across tasks $0<\tau<\min\{1,\sigma\}$, and positive weights satisfying $\omega_L+\omega_X=1$.
+There exists a distribution of task-specific productivities such that the optimal allocation of effective labor and AI services across tasks yields
+\[
+ Z=\left[\omega_L(AL)^{(\sigma-1)/\sigma}
+ +\omega_X X^{(\sigma-1)/\sigma}\right]^{\sigma/(\sigma-1)}
+\]
+for all $AL,X>0$.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+ \item If $\sigma\geq1$, there exists such a distribution under which workers and AI can each perform every task.
+ \item If $0<\sigma<1$, an exact representation for all positive input quantities requires a set of tasks of positive measure that only workers can perform and another that only AI can perform.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:rewrite-task-aggregation}]
+Let $u=w/A$ and $v=p_X$ denote the prices of effective labor and AI services, respectively.
+The unit cost of performing task $i$ is
+\[
+ c_i(u,v)=\min\left\{\frac{u}{a_i},\frac{v}{b_i}\right\},
+\]
+with the convention that division by a zero productivity parameter yields an infinite cost.
+Cost minimization under~\eqref{eq:rewrite-task-composite} implies that the unit cost of producing $Z$ is
+\begin{equation}
+ c_Z(u,v)=\left[\int c_i(u,v)^{1-\tau}\dd\nu(i)\right]^{1/(1-\tau)}.
+ \label{eq:rewrite-task-unit-cost}
+\end{equation}
+By duality, it suffices to establish that for all $u,v>0$,
+\begin{equation}
+ c_Z(u,v)=\left[\omega_L^\sigma u^{1-\sigma}
+ +\omega_X^\sigma v^{1-\sigma}\right]^{1/(1-\sigma)}.
+ \label{eq:rewrite-task-target-cost}
+\end{equation}
+Let $d=1-\tau$, $\kappa=(1-\sigma)/d$, and $s=(v/u)^d$. Define
+\[
+ G(s)=\left[\omega_L^\sigma+\omega_X^\sigma s^\kappa\right]^{1/\kappa}.
+\]
+At unit elasticity, I take continuous limits throughout, so $G(s)=s^{\omega_X}(\omega_L^{\omega_L}\omega_X^{\omega_X})^{-d}$.
+Since $\kappa<1$, $G$ is increasing and strictly concave.
+Equation~\eqref{eq:rewrite-task-target-cost} is equivalent to $(c_Z(u,v)/u)^d=G(s)$.
+
+Consider a continuum of tasks indexed by $q>0$, with productivity profiles
+\[
+ a(q)=\min\{1,q^{-1/d}\},\qquad
+ b(q)=\min\{1,q^{1/d}\},
+\]
+and measure
+\[
+ \dd\nu(q)=\min\{1,q\}[-G''(q)]\dd q.
+\]
+Since $b(q)/a(q)=q^{1/d}$, the firm assigns tasks with $q>s$ to AI and tasks with $q<s$ to workers.
+Extend $G$ continuously to zero and let
+\[
+ m_L=G(0),\qquad m_X=\lim_{s\to\infty}G'(s)
+\]
+denote the measures of tasks with productivity pairs $(1,0)$ and $(0,1)$, respectively.
+
+For a task that both inputs can perform,
+\[
+ \frac{c_q(u,v)^d}{u^d}=\frac{\min\{s,q\}}{\min\{1,q\}}.
+\]
+Substituting into~\eqref{eq:rewrite-task-unit-cost} gives
+\begin{equation}
+ \frac{c_Z(u,v)^d}{u^d}
+ =m_L+m_Xs+\int_0^\infty\min\{s,q\}[-G''(q)]\dd q.
+ \label{eq:rewrite-task-integrated-cost}
+\end{equation}
+Integrating the identity $G'(t)=m_X+\int_t^\infty[-G''(q)]\dd q$ from zero to $s$ and changing the order of integration establishes that the right-hand side of~\eqref{eq:rewrite-task-integrated-cost} equals $G(s)$.
+The total measure of tasks is finite because it equals $G(1)$.
+This establishes the desired CES representation.
+
+When $\sigma\geq1$, both $m_L$ and $m_X$ equal zero.
+When $0<\sigma<1$, both are strictly positive.
+To establish necessity in the latter case, suppose that AI can perform almost every task.
+Holding $u>0$ fixed, each task's unit cost converges to zero almost everywhere as $v\to0$.
+For $0<v\leq v_0$, the integrand in~\eqref{eq:rewrite-task-unit-cost} is bounded above by $c_i(u,v_0)^{1-\tau}$, which is integrable by~\eqref{eq:rewrite-task-target-cost}.
+By dominated convergence, $c_Z(u,v)\to0$.
+However, equation~\eqref{eq:rewrite-task-target-cost} implies
+\[
+ \lim_{v\to0}c_Z(u,v)=\omega_L^{\sigma/(1-\sigma)}u>0.
+\]
+This contradiction establishes that a positive measure of tasks must require human labor.
+The symmetric argument establishes that a positive measure of tasks must require AI.
+\end{proof}
+
+\paragraph{Economic interpretation.}
+The aggregate elasticity of substitution reflects two margins of adjustment.
+First, firms can vary the relative quantities of task outputs while holding the assignment of tasks fixed.
+Second, they can reassign tasks from one input to the other as relative input prices change.
+The second margin increases the scope for substitution between workers and AI in aggregate production.
+Consequently, even strong complementarity across tasks is consistent with an aggregate elasticity of substitution greater than one.
+
+The representation also clarifies the role of improvements in AI efficiency.
+A decline in the relative price of AI services induces firms to assign additional tasks to AI, even though the aggregate CES weights and the elasticity of substitution remain constant.
+The model therefore accommodates an endogenous extensive margin of AI use while abstracting from changes in the set of tasks that AI is technologically capable of performing.

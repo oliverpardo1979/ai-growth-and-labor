@@ -410,10 +410,11 @@ class GeneratedManuscriptTests(unittest.TestCase):
 
     def test_proofs_are_grouped_by_economic_problem(self):
         headings = {h["id"]: h for h in self.meta["sections"]}
-        keys = ("developer", "bounded", "competitive")
+        labels = ("app:rewrite-task-aggregation", "app:rewrite-developer-proofs",
+                  "app:rewrite-bounded-proofs", "app:rewrite-competitive-proofs",
+                  "app:rewrite-labor-heterogeneity")
         positions = []
-        for number, key in enumerate(keys, 1):
-            label = f"app:rewrite-{key}-proofs"
+        for number, label in enumerate(labels, 1):
             self.assertEqual(headings[label]["number"], f"A.{number}")
             positions.append(self.content.index(f'id="{label}"'))
         self.assertEqual(positions, sorted(positions))
@@ -423,7 +424,17 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertLess(supplementary, low_cap)
         self.assertLess(supplementary, self.content.index('id="rem:rewrite-efficiency-nonattainment"'))
         self.assertEqual(self.content.count('id="eq:rewrite-cap-gap"'), 1)
-        self.assertLess(self.content.index('id="eq:rewrite-cap-gap"'), positions[1])
+        tasks, developer, bounded = positions[:3]
+        self.assertIn('id="eq:rewrite-cap-gap"', self.content[developer:bounded])
+        production = self.content.split('id="subsec:rewrite-final-production"', 1)[1].split(
+            'id="subsec:rewrite-developer"', 1)[0]
+        self.assertIn('href="#app:rewrite-task-aggregation">A.1</a>', production)
+        for part in (production, self.content[tasks:developer]):
+            self.assertIn('href="#eq:rewrite-ces">(8)</a>', part)
+            self.assertIn('href="#ref-jonestonetti2026"', part)
+            self.assertIn('href="#ref-jonesetal2026rsi"', part)
+        self.assertIn('id="lem:rewrite-task-aggregation"', self.content[tasks:developer])
+        self.assertIn('href="#lem:rewrite-task-aggregation">1</a>', self.content[tasks:developer])
 
     def test_competitive_section_exercises_and_appendix_are_present(self):
         headings = {item["id"]: item for item in self.meta["sections"]}
@@ -560,11 +571,11 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('href="#prop:rewrite-complements-welfare"', welfare)
         self.assertNotIn("subsec:rewrite-market-structure-complements", headings)
         self.assertEqual(headings["subsec:rewrite-competition-policy"]["number"], "4.3")
-        self.assertEqual(headings["app:rewrite-competitive-proofs"]["number"], "A.3")
-        a3 = self.content.split('id="app:rewrite-competitive-proofs"', 1)[1].split(
+        self.assertEqual(headings["app:rewrite-competitive-proofs"]["number"], "A.4")
+        competitive_proofs = self.content.split('id="app:rewrite-competitive-proofs"', 1)[1].split(
             'id="app:rewrite-labor-heterogeneity"', 1)[0]
         for kind in ("prop", "proof"):
-            self.assertEqual(a3.count(f'id="{kind}:rewrite-complements-welfare"'), 1)
+            self.assertEqual(competitive_proofs.count(f'id="{kind}:rewrite-complements-welfare"'), 1)
             self.assertNotIn(f"{kind}:rewrite-relative-welfare", self.content)
         self.assertIn('href="#app:rewrite-competitive-proofs"', welfare)
         self.assertIn("35 parameter combinations", welfare)
@@ -621,7 +632,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
             ("sec:rewrite-uncapped", "6.1", "Unbounded AI efficiency"),
             ("subsec:rewrite-labor-bottleneck", "6.2", "Multiple intermediate goods"),
             ("subsec:rewrite-labor-reallocation", "6.3", "Labor mobility frictions"),
-            ("app:rewrite-labor-heterogeneity", "A.4", "Intermediate goods and labor mobility"),
+            ("app:rewrite-labor-heterogeneity", "A.5", "Intermediate goods and labor mobility"),
             ("app:rewrite-extensions", "C", "Technical details of the extensions"),
         ):
             with self.subTest(key=key):
@@ -653,8 +664,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for key in ("prop:rewrite-heterogeneous-wages", "eq:rewrite-heterogeneous-wage-growth"):
             self.assertIn(f'id="{key}"', wages)
         self.assertIn('href="#sec:rewrite-labor-heterogeneity"', wages)
-        self.assertIn('href="#proof:rewrite-heterogeneous-wages">A.4</a>', wages)
-        self.assertIn('href="#proof:rewrite-mobile-labor-threshold">A.4</a>', wages)
+        self.assertIn('href="#proof:rewrite-heterogeneous-wages">A.5</a>', wages)
+        self.assertIn('href="#proof:rewrite-mobile-labor-threshold">A.5</a>', wages)
         for anchor in ("app:rewrite-intermediate-goods", "subsec:rewrite-complementary-goods",
                        "subsec:rewrite-essential-growth", "proof:rewrite-essential-good"):
             self.assertIn(f'href="#{anchor}"', goods)
