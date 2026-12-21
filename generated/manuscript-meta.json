@@ -486,10 +486,10 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "a5c11770575889c1e0b1f2ef3e3fe0f2d67e7b0a1de690b8afcee472b71a5d11",
+  "source_sha256": "11972637193bfc267860deffca91e80e0d6316234db2264acb167778c42a9381",
   "supplement": {
     "source": "online_appendix.tex",
-    "source_sha256": "416f8a6a8e907247cc3f4409c20590317d0cb8ba568321c9a18f0a0206c143c5",
+    "source_sha256": "75e8797261d8934db04cac73aa14c7f4d8f25d26ca456a71b2f1c7d379c7b69e",
     "source_files": [
       "online_appendix.tex",
       "sections_rewrite/appendix_competitive_transition.tex",
@@ -497,7 +497,6 @@
       "sections_rewrite/15_monopoly_growth_reversal.tex",
       "sections_rewrite/growth_reversal_numerics.tex",
       "sections_rewrite/supplement_bounded_results.tex",
-      "sections_rewrite/appendix_low_cap_complements.tex",
       "sections_rewrite/supplement_uncapped_proofs.tex",
       "sections_rewrite/appendix_uncapped_complements_proofs.tex",
       "sections_rewrite/appendix_uncapped_unit_proofs.tex",
@@ -507,8 +506,8 @@
       "sections_rewrite/first_decade_growth.tex"
     ],
     "build_inputs": {
-      "aux": "dbae01b6a4559db8e8157929b85d145480376d0ddfa748a144bc1201ff2ec391",
-      "pdf": "6fa09234366b0b6076b04abd7913bae635f2398a422968fdd2ff9c1a404ca260"
+      "aux": "f4fb5b5a10131352753367da61175c2e58b2acdb4002ff8425ece060b5fdfd8a",
+      "pdf": "16b7c8343268aa986b75cdc513bc82035f66b1b998581a95a384e881e631cb8f"
     }
   },
   "source_files": [
@@ -566,12 +565,12 @@
       "number": "3",
       "asset": "generated/assets/fig-rewrite-frontier-regimes.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 16,
+      "pdf_page": 15,
       "crop": [
         85.77465057373047,
-        427.67828369140625,
+        315.5489501953125,
         525.7593994140625,
-        669.2753295898438
+        557.14599609375
       ]
     },
     {
@@ -579,12 +578,12 @@
       "number": "4",
       "asset": "generated/assets/fig-rewrite-competitive-thresholds.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 21,
+      "pdf_page": 19,
       "crop": [
         85.364013671875,
-        70.1702880859375,
+        378.39666748046875,
         526.2105102539062,
-        322.0142822265625
+        630.2406616210938
       ]
     },
     {
@@ -764,13 +763,13 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 304,
-    "numbered_equation_rows": 160,
-    "display_math": 299,
+    "labels": 301,
+    "numbered_equation_rows": 157,
+    "display_math": 294,
     "figures": 28,
     "tables": 8,
-    "bibliography_entries": 40,
-    "citation_keys": 40
+    "bibliography_entries": 39,
+    "citation_keys": 39
   },
   "validation": {
     "all_active_labels_present": true,
@@ -778,13 +777,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 30809,
+    "visible_text_tokens_verified": 30050,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "7c423b213668776798947601c6713fc0e95c26669cad2a6110eae37349d11fdb",
-    "bbl": "d67c86f5683d8ea2fa6463520009e24f1bbd39e36a776749c63703c0e4cdf706",
-    "pdf": "d4ff5c590ac2f3000b61c392fda658a849cfeba6f3f2ab35554e5fa704f40229"
+    "aux": "f808fafaff717faf0351f35c087fcf8a08298e1949d9cd6422c34bf7414a84b6",
+    "bbl": "ca64ba979e6c9885307799e77365519536f1f13fdd9796f8bea5a872325b09b5",
+    "pdf": "29324334f93011ad86479e71ea00313a73bd502c2baabe9a1c06e1b03aa9c42c"
   }
 }
