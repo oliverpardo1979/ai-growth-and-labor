@@ -420,9 +420,16 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertEqual(positions, sorted(positions))
         self.assertEqual(headings["app:rewrite-uncapped-proofs"]["number"], "S4")
         supplementary = self.content.index('id="additional-results"')
-        low_cap = self.content.index('id="prop:rewrite-low-cap-complements"')
-        self.assertLess(supplementary, low_cap)
-        self.assertLess(supplementary, self.content.index('id="rem:rewrite-efficiency-nonattainment"'))
+        self.assertNotIn('id="prop:rewrite-low-cap-complements"', self.content)
+        self.assertNotIn("sections_rewrite/appendix_low_cap_complements.tex",
+                         self.meta["supplement"]["source_files"])
+        bounded_results = self.content.index('id="app:rewrite-additional-bounded-results"')
+        uncapped_proofs = self.content.index('id="app:rewrite-uncapped-proofs"')
+        self.assertLess(supplementary, bounded_results)
+        section_s3 = self.content[bounded_results:uncapped_proofs]
+        self.assertIn("Remark S1 (Initial conditions and the efficiency bound)", section_s3)
+        self.assertIn('id="rem:rewrite-efficiency-nonattainment"', section_s3)
+        self.assertIn('id="proof:rewrite-efficiency-nonattainment"', section_s3)
         self.assertEqual(self.content.count('id="eq:rewrite-cap-gap"'), 1)
         tasks, developer, bounded = positions[:3]
         self.assertIn('id="eq:rewrite-cap-gap"', self.content[developer:bounded])
@@ -434,7 +441,11 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn('href="#ref-jonestonetti2026"', part)
             self.assertIn('href="#ref-jonesetal2026rsi"', part)
         self.assertIn('id="lem:rewrite-task-aggregation"', self.content[tasks:developer])
-        self.assertIn('href="#lem:rewrite-task-aggregation">1</a>', self.content[tasks:developer])
+        self.assertIn('href="#lem:rewrite-task-aggregation">2</a>', self.content[tasks:developer])
+        self.assertIn('id="lem:rewrite-limiting-return"', self.content[:tasks])
+        bounded_proofs = self.content[bounded:positions[3]]
+        self.assertIn('id="proof:rewrite-limiting-return"', bounded_proofs)
+        self.assertIn('href="#lem:rewrite-limiting-return">1</a>', bounded_proofs)
 
     def test_competitive_section_exercises_and_appendix_are_present(self):
         headings = {item["id"]: item for item in self.meta["sections"]}

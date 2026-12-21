@@ -1,3 +1,50 @@
+\Needspace{6\baselineskip}
+\phantomsection
+\label{proof:rewrite-limiting-return}
+\begin{proof}[Proof of Lemma~\ref{lem:rewrite-limiting-return}]
+By equation~\eqref{eq:rewrite-capability-law}, $B_t$ is nondecreasing and converges to some $b\in[B_0,\overline B]$.
+Since $AL$ grows at rate $n+\gamma>0$, $X/(AL)\to\infty$ implies $X\to\infty$.
+With $\sigma>1$, equations~\eqref{eq:rewrite-sx} and~\eqref{eq:rewrite-inverse-demand-elasticity} give $s_X\to1$ and $e_X\to\alpha$.
+The pricing conditions~\eqref{eq:rewrite-ai-price} and~\eqref{eq:rewrite-monopoly-foc}, $X=BU$, and the production technology~\eqref{eq:rewrite-output}--\eqref{eq:rewrite-ces} give
+\begin{align}
+ \frac{X}{Y}
+ &=B\frac{p_X X}{Y}\frac{U}{p_X X}
+ =B(1-\alpha)s_X(1-e_X)
+ \longrightarrow b(1-\alpha)^2,
+ \label{eq:rewrite-ai-output-limit}\\
+ \frac{Z}{X}
+ &=\left(\frac{\omega_X}{s_X}\right)^{\sigma/(\sigma-1)}
+ \longrightarrow\omega_X^{\sigma/(\sigma-1)},
+ \label{eq:rewrite-composite-ai-limit}\\
+ \frac{Y}{K}
+ &=\left(\frac{Z}{X}\frac{X}{Y}\right)^{(1-\alpha)/\alpha}
+ \longrightarrow
+ \left[(1-\alpha)^2 b\,\omega_X^{\sigma/(\sigma-1)}\right]^{(1-\alpha)/\alpha}.
+ \label{eq:rewrite-output-capital-limit}
+\end{align}
+Hence $r_t\to\mathcal R(b)$ by equation~\eqref{eq:rewrite-capital-return}.
+In particular, interest rates are bounded at all sufficiently late dates.
+
+The developer's equilibrium payoff is finite.
+With $D_t=\exp(-\int_0^t r_s\dd s)$, equations~\eqref{eq:rewrite-household-budget}--\eqref{eq:rewrite-household-tvc} imply
+\[
+ \int_0^T D_t\Pi_t\dd t
+ \le D_TK_T-K_0+\int_0^T D_tC_t\dd t
+ \longrightarrow \frac{C_0}{\rho-n}-K_0.
+\]
+The developer can always earn a nonnegative payoff by forgoing research.
+
+Suppose $b<\overline B$ and fix $b'\in(b,\overline B)$.
+Taking $K,A,L$ and $r$ as given, let the developer maintain its original sales and add one unit of research compute per unit of time on $[T,T+h]$, leaving research unchanged thereafter.
+While the modified efficiency is below $b'$ on this interval, it increases at a rate of at least $\chi B_0^\eta\psi(b')>0$.
+Thus $h=(b'-B_0)/[\chi B_0^\eta\psi(b')]$ suffices to reach $b'$ for every $T$.
+
+The modified path never reduces efficiency and saves at least $(1/b-1/b')X_t$ units of inference compute per unit of time after $T+h$.
+Discounted to $T$, the extra research cost is bounded uniformly in $T$ for all large $T$, whereas the savings on $[T+h,T+h+1]$ alone diverge as $T\to\infty$, since $X_t\to\infty$ and interest rates are bounded.
+This contradicts optimality in~\eqref{eq:rewrite-developer-reduced}.
+Hence $b=\overline B$ and $r_t\to\mathcal R(\overline B)$.
+\end{proof}
+
 \Needspace{4\baselineskip}
 \phantomsection
 \label{app:rewrite-finite-existence}
@@ -29,9 +76,9 @@ $\varphi=(\sigma-1)/\sigma$ and define
 \]
 Here $m(s)=1-e_X$ is the marginal-revenue factor, not research compute.
 The static monopoly optimum has $m(s_X)>0$ by
-Lemma~\ref{lem:rewrite-monopoly-choice}. The CES share, monopoly condition,
-and production function, equations~\eqref{eq:rewrite-eq-sx},
-\eqref{eq:rewrite-eq-monopoly}, and \eqref{eq:rewrite-eq-y}, imply
+Lemma~\ref{lem:rewrite-monopoly-choice}. The definition of $s_X$ and the identities in
+\eqref{eq:rewrite-ai-output-limit}--\eqref{eq:rewrite-output-capital-limit}
+before taking limits give
 \begin{align}
  \frac{X}{AN}
  &=\left[\frac{\omega_Ls_X}{\omega_X(1-s_X)}\right]^{1/\varphi},
@@ -40,10 +87,6 @@ and production function, equations~\eqref{eq:rewrite-eq-sx},
  \frac{Y}{K}&=B^\theta\mathcal H_\sigma(s_X).
  \label{eq:rewrite-frontier-share-map}
 \end{align}
-The identities $Z=X(\omega_X/s_X)^{1/\varphi}$ and
-$X=B(1-\alpha)s_Xm(s_X)Y$ give the output--capital ratio in
-\eqref{eq:rewrite-frontier-share-map}.
-
 If $0<\sigma<1$, positive marginal revenue requires
 \[
  s>s_{\min}\equiv\frac{1-\sigma}{1-\alpha\sigma}.
@@ -77,9 +120,7 @@ $a(\sigma-2)<(1-\sigma^{-1})(2-\sigma)<\varphi$.
 The map therefore decreases from infinity to $\mathcal H_\sigma(1)$.
 Equation~\eqref{eq:rewrite-terminal-share-root} has exactly one interior
 solution if and only if $\overline B<\mathcal B(\sigma)$.
-Since $\mathcal R(B)=\alpha B^\theta\mathcal H_\sigma(1)-\delta$,
-these calculations also derive
-\eqref{eq:rewrite-ai-terminal-ratio}--\eqref{eq:rewrite-critical-frontier}.
+By~\eqref{eq:rewrite-ai-terminal-ratio}, $\mathcal R(B)=\alpha B^\theta\mathcal H_\sigma(1)-\delta$.
 The interior-share condition is therefore
 $\mathcal R(\overline B)>\rho+\gamma$ for $\sigma<1$, but
 $\mathcal R(\overline B)<\rho+\gamma$ for $\sigma>1$.

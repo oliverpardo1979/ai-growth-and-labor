@@ -1,9 +1,9 @@
 \section{Equilibrium characterization}
 \label{sec:rewrite-regimes}
 
-I first characterize long-run equilibria when AI efficiency has a finite upper bound $\overline B$. The key finding is that long-run output-per-worker growth can exceed the rate of labor-augmenting technological change when the elasticity of substitution between AI production services and labor exceeds one and the upper bound on AI efficiency is sufficiently high.
-
-To identify this threshold, I calculate the net return on capital implied by the production and pricing conditions as AI efficiency approaches its upper bound and labor's income share tends to zero. I compare this return with $\rho+\gamma$, the interest rate that sustains consumption-per-person growth at the exogenous rate $\gamma$. When the former exceeds the latter and AI and labor are substitutes, the model supports equilibrium paths along which capital and AI production services grow faster than effective labor, even though AI efficiency converges to a finite limit.
+I first characterize long-run equilibria when AI efficiency has a finite upper bound $\overline B$.
+I show that when labor and AI are substitutes and $\overline B$ is sufficiently high, output per worker can grow permanently faster than labor-augmenting technology.
+In these equilibria, capital and AI services continue to expand faster than effective labor even as AI efficiency converges to its upper bound.
 %The parameter restrictions used in all three propositions are
 %\begin{equation}
 % \begin{gathered}
@@ -23,72 +23,75 @@ To identify this threshold, I calculate the net return on capital implied by the
 \subsection{The return to capital and the efficiency threshold}
 \label{subsec:rewrite-return-threshold}
 
-An upper bound restricts AI efficiency, but not the compute used to supply AI production services. To identify the return when labor's income share vanishes, fix $B>0$ and consider $s_X\to1$. Since $wL/Y=(1-\alpha)(1-s_X)$, this is the zero-labor-share limit.
+Suppose output per worker grows permanently faster than labor-augmenting technology.
+Since consumption per person and output per worker grow at the same rate in the long run, the household's Euler equation~\eqref{eq:rewrite-euler} implies that the net return on capital must converge to a value above $\rho+\gamma$.
 
-Combine the final-good firm's demand for AI services in
-equation~\eqref{eq:rewrite-ai-price} with the developer's pricing condition in equation~\eqref{eq:rewrite-monopoly-foc}. The result is:
+To sustain such a return, the composite input $Z$ must keep pace with output.
+Indeed, equations~\eqref{eq:rewrite-output} and~\eqref{eq:rewrite-capital-return} imply that
+\[
+ r+\delta=\alpha\left(\frac{Z}{Y}\right)^{(1-\alpha)/\alpha}.
+\]
+Hence, if output grows permanently faster than effective labor, so must the composite input $Z$.
+
+When labor and AI are complements, this is impossible.
+Regardless of how many AI services firms employ, equation~\eqref{eq:rewrite-ces} implies that $Z/(AL)$ cannot exceed $\omega_L^{\sigma/(\sigma-1)}$.
+
+When labor and AI are substitutes, $Z/(AL)$ can grow without bound, but only if AI services become increasingly abundant relative to effective labor.
+As $X/(AL)\to\infty$, equations~\eqref{eq:rewrite-sx} and~\eqref{eq:rewrite-wage} imply that labor's income share converges to zero.
+The following lemma gives the limiting values of AI efficiency and the net return on capital.
+
+\Needspace{10\baselineskip}
+\begin{lemma}[AI efficiency and the limiting return on capital]
+\label{lem:rewrite-limiting-return}
+Suppose $\sigma>1$ and $\overline B<\infty$.
+In any equilibrium in which $X/(AL)\to\infty$,
+\[
+ B\to\overline B
+ \qquad\mathrm{and}\qquad
+ r\to\mathcal R(\overline B),
+\]
+where
 \begin{equation}
- \frac XY=B(1-\alpha)s_X(1-e_X)
- \longrightarrow B(1-\alpha)^2.
- \label{eq:rewrite-ai-output-limit}
-\end{equation}
-The limit uses $e_X\to\alpha$ from Equation
-\eqref{eq:rewrite-inverse-demand-elasticity}. %One factor $1-\alpha$ comes from the marginal product of AI services; the other comes from the developer's marginal-revenue condition. 
-The CES aggregator in equation~\eqref{eq:rewrite-ces} and the definition of
-$s_X$ in equation~\eqref{eq:rewrite-sx} imply
-\begin{equation}
- \frac ZX=\left(\frac{\omega_X}{s_X}\right)^{\sigma/(\sigma-1)}
- \longrightarrow\omega_X^{\sigma/(\sigma-1)}.
- \label{eq:rewrite-composite-ai-limit}
-\end{equation}
-%Dividing the production function in equation~\eqref{eq:rewrite-output} by $Y$ gives $1=(K/Y)^\alpha(Z/Y)^{1-\alpha}$. 
-Using $Z/Y=(Z/X)(X/Y)$ and the limits
-in equations~\eqref{eq:rewrite-ai-output-limit} and
-\eqref{eq:rewrite-composite-ai-limit}, I obtain
-\begin{equation}
- \frac YK=\left(\frac ZY\right)^{(1-\alpha)/\alpha}
- \longrightarrow
- \left[(1-\alpha)^2B\,\omega_X^{\sigma/(\sigma-1)}\right]^{(1-\alpha)/\alpha}.
- \label{eq:rewrite-output-capital-limit}
-\end{equation}
-Let $\mathcal R(B)$ denote the net return on capital in this zero-labor-share limit at a given $B$. Substituting the limiting output--capital ratio in
-equation~\eqref{eq:rewrite-output-capital-limit} into $r=\alpha Y/K-\delta$ gives
-\begin{equation}
- \mathcal R(B)
- \equiv\alpha\left[(1-\alpha)^2B\,
- \omega_X^{\sigma/(\sigma-1)}\right]^{(1-\alpha)/\alpha}-\delta.
+ \mathcal R(B)\equiv
+ \alpha\left[(1-\alpha)^2B\,\omega_X^{\sigma/(\sigma-1)}\right]^{(1-\alpha)/\alpha}-\delta.
  \label{eq:rewrite-ai-terminal-ratio}
 \end{equation}
-This is a return at a particular limit of the production and pricing conditions, not necessarily an equilibrium interest rate. %The actual interest rate also depends on capital relative to effective labor. 
-For $\sigma>1$, $s_X\to1$ means that AI production services become arbitrarily large relative to effective labor. For $\sigma<1$, $s_X\to1$ means that effective labor services become arbitrarily large relative to AI production services. Whether the equilibrium interest rate converges to $\mathcal R(\overline B)$ depends on both $\sigma$ and $\overline B$, as shown below.
+\end{lemma}
 
-By the Euler equation \eqref{eq:rewrite-euler}, consumption per person grows at $r-\rho$. If this growth rate converges to $\gamma$, the interest rate must converge to $\rho+\gamma$. Define $\mathcal B(\sigma)$ as the AI-efficiency level at which the zero-labor-share return equals this benchmark:
+\begin{proof}
+See Appendix~\ref{app:rewrite-bounded-proofs},
+\hyperref[proof:rewrite-limiting-return]{Proof of Lemma~\ref*{lem:rewrite-limiting-return}}.
+\end{proof}
+
+By Lemma~\ref{lem:rewrite-limiting-return}, sustained growth in output per worker above $\gamma$ requires $\mathcal R(\overline B)>\rho+\gamma$.
+Since $\mathcal R(B)$ is strictly increasing in $B$, there is a unique level of AI efficiency $\mathcal B(\sigma)$ at which $\mathcal R(B)=\rho+\gamma$.
+Solving for $B$ gives
 \begin{equation}
- \begin{aligned}
- \mathcal R(\mathcal B(\sigma))&=\rho+\gamma,\\
  \mathcal B(\sigma)
- &=\frac{[(\rho+\gamma+\delta)/\alpha]^{\alpha/(1-\alpha)}}
+ \equiv\frac{[(\rho+\gamma+\delta)/\alpha]^{\alpha/(1-\alpha)}}
  {(1-\alpha)^2\omega_X^{\sigma/(\sigma-1)}}.
- \end{aligned}
  \label{eq:rewrite-critical-frontier}
 \end{equation}
+
+Thus, even when labor and AI are substitutes, sustained growth in output per worker above $\gamma$ requires $\overline B>\mathcal B(\sigma)$.
+A similar restriction on the limiting marginal product of capital arises in the CES growth model discussed by \citet{duffypapageorgiou2000}.
+%One factor $1-\alpha$ comes from the marginal product of AI services; the other comes from the developer's marginal-revenue condition.
+%Dividing the production function in equation~\eqref{eq:rewrite-output} by $Y$ gives $1=(K/Y)^\alpha(Z/Y)^{1-\alpha}$.
+%The actual interest rate also depends on capital relative to effective labor.
 %The first line equates the zero-labor-share return to the return that sustains growth at $\gamma$; the second solves for AI efficiency. I interpret this threshold as a boundary between growth regimes only for $\sigma>1$. With complementarity, it instead enters a sufficient condition for the construction below. At $\sigma=1$, \eqref{eq:rewrite-ai-terminal-ratio} is undefined and I use the Cobb--Douglas limit of the CES aggregator.
-The inequalities between $\overline B$ and $\mathcal B(\sigma)$ --whether AI can attain sufficient efficiency-- and between $\sigma$ and $1$ --whether labor and AI are substitutes or complements-- distinguish the long-run equilibrium regimes characterized below. As \citet{duffypapageorgiou2000} explain for CES models of capital and labor, an elasticity above one permits sustained growth only if the limiting return on capital is sufficiently high.
 
 \subsection{Equilibrium existence and long-run regimes}
 \label{subsec:rewrite-equilibrium-existence}
 
-Define $g_{Y/N}$ as the growth rate of output per worker and $g_w$ as the wage growth rate. The next proposition characterizes the long-run behavior of equilibrium trajectories.
+I now show that when labor and AI are substitutes, the condition $\overline B>\mathcal B(\sigma)$ derived in Section~\ref{subsec:rewrite-return-threshold} is also sufficient for the existence of an AI-dominated equilibrium.
+Let $g_{Y/N}$ and $g_w$ denote the growth rates of output per worker and wages, respectively.
 
 \Needspace{7\baselineskip}
 \begin{proposition}[Equilibrium existence and long-run characterization]
 \label{prop:rewrite-equilibrium-regimes}
-Fix $\overline B<\infty$.
-For each parameter configuration covered by
-a case below, there exists a nonempty open set of initial conditions
-$(A_0,N_0,K_0,B_0)$ such that every initial state in that set has an
-equilibrium trajectory with $B_t\to\overline B$ as $t\to\infty$ and the
-following properties:
+For each parameter configuration below, there is a nonempty open set of
+initial conditions $(A_0,N_0,K_0,B_0)$ for which the economy admits an
+equilibrium with $B_t\to\overline B$ and the following properties:
 \begin{enumerate}[label=(\roman*),ref=\theproposition(\roman*),leftmargin=*,itemsep=0.5em]
  \item \textnormal{\textbf{Complementarity.}}
  \label{prop:rewrite-capped-complements-existence}
@@ -137,76 +140,21 @@ See Appendix~\ref{app:rewrite-proofs},
 Proposition~\ref*{prop:rewrite-equilibrium-regimes}}.
 \end{proof}
 
-I omit the case $0<\sigma<1$ with
-$\overline B<\mathcal B(\sigma)$ from
-Proposition~\ref{prop:rewrite-equilibrium-regimes} because it describes
-an AI production bottleneck induced by a sufficiently low upper bound
-on AI efficiency.
-\href{https://oliverpardo1979.github.io/ai-growth-and-labor/#prop:rewrite-low-cap-complements}
-{Proposition~S1} in Section~S3 of the online appendix shows that, in any equilibrium
-in this region, AI services become scarce relative to effective labor
-and long-run average output-per-worker growth is below the exogenous
-rate $\gamma$ of labor-augmenting technological progress.
-
 %RSI operates in all four cases of the proposition. Its presence alone therefore does not eliminate labor as a production bottleneck.
 
-The labor-bottleneck cases of Proposition~\ref{prop:rewrite-equilibrium-regimes}
-show that autonomous AI research need not eliminate the production
-bottleneck, a constraint also emphasized by \citet{aghionjonesjones2019}.
-AI efficiency improves in each of these cases, including complementarity.
-In the complementary labor-bottleneck equilibria, expanding AI services
-cannot substitute for the continued expansion of effective labor. As
-AI-efficiency growth tends to zero, output per worker and wages therefore return
-to growth at $\gamma$. A positive limiting labor share and the absence
-of a permanent growth acceleration are two consequences of this
-production bottleneck.
-Substitution is needed for a permanent increase in growth under an upper
-bound, not for research to improve AI efficiency.
-Moreover, $\sigma>1$ is not sufficient to escape the labor bottleneck: if
-$\mathcal R(\overline B)<\rho+\gamma$, the return at a vanishing labor
-share is too low to sustain growth faster than effective labor.
-
-The AI-dominated regime has an asymptotically linear production structure,
-as in the capital-accumulation mechanisms of
-\citet{rebelo1991} and \citet{jonesmanuelli1990}.
-Equation~\eqref{eq:rewrite-output-capital-limit} gives a positive limiting
-output--capital ratio even as $B$ approaches the upper bound.
-Capital and inference compute can expand together, sustaining output-per-worker growth above
-$\gamma$ even when $B$ is arbitrarily close to $\overline B$ and further
-AI-efficiency gains vanish, as in the compute-expansion mechanism of
-\citet{restrepo2025agi}.
+In the AI-dominated regime, the output--capital ratio converges to a positive constant even as capital per unit of effective labor grows without bound.
+This asymptotically linear relationship between output and capital is central to the endogenous-growth models of \citet{jonesmanuelli1990} and \citet{rebelo1991}.
+The share of output spent on inference compute converges to a positive constant.
+As output grows in proportion to the capital stock, the developer therefore purchases more compute, allowing the supply of AI services to keep pace with capital accumulation even as AI efficiency approaches its upper bound.
+A similar role for the expansion of compute in sustaining growth appears in \citet{restrepo2025agi}.
 %\citet{erdiletal2025gate} also discuss how expanding digital-worker services alongside physical capital can generate $AK$-type dynamics. Here, the corresponding growth regime arises under fixed aggregate production weights and private research and pricing decisions.
-RSI can help the economy reach an efficiency at which this mechanism
-supports growth faster than $\gamma$. However, continuing efficiency improvements
-are not necessary to sustain it. Section~\ref{sec:rewrite-competition}
-shows that sufficiently high initial efficiency also allows this growth
-mechanism to operate under competition without RSI.
-
-This joint expansion also explains the higher long-run interest rate.
-In the labor-bottleneck regime, the interest rate converges to
-$\rho+\gamma$. In the AI-dominated regime, however, AI
-services expand alongside capital, so production need not be constrained
-by the growth of effective labor. The output--capital ratio converges to
-a level at which $r=\alpha Y/K-\delta$ remains above $\rho+\gamma$:
-accumulating more capital does not restore the labor-bottleneck return.
+RSI can therefore help the economy reach the AI-dominated regime, but further improvements in AI efficiency are not necessary to sustain it.
 %\citet{casellimanning2019} also discuss the possibility that technological progress raises growth and the interest rate together, but their comparison of steady states does not determine the resulting wage dynamics.
-
-The proof of Proposition~\ref{prop:rewrite-equilibrium-regimes} first removes the long-run trends from growing quantities and shrinking efficiency gaps. For each parameter configuration covered by the proposition, I identify candidate stationary values of these normalized variables. I then construct equilibrium trajectories from every sufficiently nearby initial state and verify convergence to those values. These analytical results guide the algorithm's boundary conditions, as described in
-Appendix~\ref{app:rewrite-algorithm}.%, but do not determine the duration or shape of the transition
 
 %The initial stocks need not lie on a balanced-growth path.
 %This result is local in initial states, not in time. Closeness concerns capital, the remaining AI-efficiency gap, and the scale of effective labor jointly; $B_0$ close to $\overline B$ alone is not sufficient.
 %The precise sets and l
 %Local uniqueness results are given in the proof. %Existence from arbitrary initial states and global uniqueness are not established. 
-
-Convergence to the upper bound is not guaranteed from arbitrary initial
-states. Under complementarity and positive depreciation, sufficiently
-low initial AI efficiency can make output insufficient to replace
-depreciating capital. If the initial capital stock is also sufficiently
-low, the resources available for research cannot raise AI efficiency
-enough to reverse the decline in capital. \href{https://oliverpardo1979.github.io/ai-growth-and-labor/#rem:rewrite-efficiency-nonattainment}
-{Remark~S1} in Section~S3 of the online appendix gives a counterexample
-to convergence even when $\overline B>\mathcal B(\sigma)$.
 
 \begin{remark}[Wages and AI revenue in the AI-dominated regime]
 \label{rem:rewrite-ai-revenue-share}
@@ -217,7 +165,8 @@ faster than labor-augmenting technological progress:
 \[
  \lim_{t\to\infty}g_{Y/N}>\lim_{t\to\infty}g_w>\gamma.
 \]
-Labor's income share therefore converges to zero, while the AI industry's revenue as a share of output converges to $1-\alpha$.
+Labor's income share therefore converges to zero.
+Since the gross capital income share remains constant at $\alpha$, the AI developer's revenue as a share of output converges to $1-\alpha$.
 %\[
 % \frac{p_XX}{Y}%=1-\alpha-\frac{wL}{Y}
 % \longrightarrow1-\alpha.
@@ -225,14 +174,10 @@ Labor's income share therefore converges to zero, while the AI industry's revenu
 %Equations~\eqref{eq:rewrite-capital-return}and~\eqref{eq:rewrite-final-zero-profit} imply a constant gross capital income share, $(r+\delta)K/Y=\alpha$. AI revenue is not the developer'sprofit: it also finances inference and research compute.
 \end{remark}
 
-Figure~\ref{fig:rewrite-frontier-regimes} shows where the long-run regimes
-characterized in Proposition~\ref{prop:rewrite-equilibrium-regimes} lie
-relative to $\mathcal B(\sigma)$. For $0<\sigma<1$, the equilibria above
-the threshold have output-per-worker growth converging to $\gamma$ and a
-positive limiting labor income share. For $\sigma>1$, these same long-run
-outcomes occur below the threshold. Above it, the regime is AI-dominated:
-output per worker grows asymptotically faster than $\gamma$ and labor's
-income share converges to zero.
+Figure~\ref{fig:rewrite-frontier-regimes} illustrates how the role of the upper bound on AI efficiency depends on the elasticity of substitution.
+When labor and AI are complements, labor remains a bottleneck even for arbitrarily high values of $\overline B$.
+When they are substitutes, AI-dominated growth becomes possible above $\mathcal B(\sigma)$.
+The more easily firms can substitute AI for labor, the lower this threshold.
 
 \begin{figure}[H]
 \centering
@@ -284,7 +229,7 @@ income share converges to zero.
 \end{figure}
 
 
-Table~\ref{tab:rewrite-finite-existence} summarizes the four cases of Proposition~\ref{prop:rewrite-equilibrium-regimes}. For $\sigma>1$, an upper bound below $\mathcal B(\sigma)$ makes the return on capital at a vanishing labor share too low for capital and AI services to outgrow effective labor. Above the threshold, that return supports their faster growth along the AI-dominated equilibria. Across these equilibrium regimes, long-run wage growth exceeds $\gamma$ if and only if labor's income share converges to zero. %Proposition~\ref{prop:rewrite-output-wage-wedge} in Appendix~\ref{app:rewrite-proofs} derives the exact relationship between the wage-growth premium and the decline in labor's income share.
+Table~\ref{tab:rewrite-finite-existence} summarizes the four cases of Proposition~\ref{prop:rewrite-equilibrium-regimes}. Across these equilibrium regimes, long-run wage growth exceeds $\gamma$ if and only if labor's income share converges to zero. %Proposition~\ref{prop:rewrite-output-wage-wedge} in Appendix~\ref{app:rewrite-proofs} derives the exact relationship between the wage-growth premium and the decline in labor's income share.
 
 
 \begin{table}[H]
@@ -314,44 +259,45 @@ $\sigma>1$ & $\overline B>\mathcal B(\sigma)$ & $\mathcal R(\overline B) -\rho$ 
 \subsection{Substitution and wage growth}
 \label{subsec:rewrite-substitution-wage-growth}
 
-\citet{korineksuh2024} show that when automation outpaces capital accumulation, wages can fall even while some tasks still require labor. In the interior balanced growth equilibrium of \citet{acemoglurestrepo2018}, a permanent increase in automation induces capital accumulation and raises the long-run wage level even as labor's share falls. \citet{raymookherjee2022} show that wages can rise without bound even as labor's income share converges to zero. I ask when substitution between labor and AI can permanently raise the growth rate of wages.
+\citet{korineksuh2024} show that when automation outpaces capital accumulation, wages can fall even while some tasks still require labor. \citet{acemoglurestrepo2018} show that when firms automate tasks as soon as technology permits, a permanent increase in automation induces capital accumulation and raises the long-run wage level even as labor's income share falls. In \citet{raymookherjee2022}, wages can rise without bound even as labor's income share converges to zero. I examine how the elasticity of substitution between labor and AI affects long-run wage growth.
 
-When AI and labor are substitutes, cheaper AI reduces labor demand at a given wage and budget for labor and AI services. But this fixed-budget comparison misses the expansion of production in equilibrium. With sufficiently efficient AI, capital and AI services can grow faster than effective labor while maintaining a return high enough to sustain capital accumulation. Because substitution is imperfect, this joint expansion raises workers' marginal products and sustains wage growth above the rate of labor-augmenting technological progress, even as labor's income share vanishes. With complementarity, by contrast, additional AI cannot compensate sufficiently for effective labor growing more slowly. The resulting decline in the return to capital prevents that faster expansion from continuing indefinitely. Wage growth in the labor-bottleneck regime therefore returns to the rate of labor-augmenting technological progress as AI-efficiency gains vanish.
-
-To see why wages accelerate even as labor's share vanishes, I rewrite the wage condition~\eqref{eq:rewrite-wage} using the CES aggregator in equation~\eqref{eq:rewrite-ces}:
+To understand why wages grow faster than labor-augmenting technology in the AI-dominated regime, I combine equations~\eqref{eq:rewrite-ces} and~\eqref{eq:rewrite-wage} to express the wage per unit of effective labor as
 \begin{equation}
- w=(1-\alpha)\omega_L A
+ \frac{w}{A}=(1-\alpha)\omega_L
  \left(\frac KZ\right)^\alpha
  \left(\frac Z{AL}\right)^{1/\sigma}.
  \label{eq:rewrite-wage-scale}
 \end{equation}
-In the AI-dominated regime, capital and AI services expand together, so $K/Z$ converges to a positive constant while $Z/(AL)$ keeps growing.
-Although labor accounts for a declining share of output, its marginal product grows faster than $A$: workers participate in an expanding production process and remain imperfectly replaceable by AI.
+In both regimes, $K/Z$ converges to a positive constant, so the composite input $Z$ grows at the same rate as capital in the long run.
+In the labor-bottleneck regime, capital per unit of effective labor converges to a constant, and so does $w/A$.
+In the AI-dominated regime, capital accumulates faster than effective labor.
+Since $Z$ keeps pace with capital, $Z/(AL)$ grows over time.
+Equation~\eqref{eq:rewrite-wage-scale} then implies that wages grow faster than labor-augmenting technology.
 %The joint expansion of capital and AI services is essential to this argument; it is not the effect of increasing AI services while holding capital fixed.
 
-Equations~\eqref{eq:rewrite-substitutes-ai-limits}
-and~\eqref{eq:rewrite-substitutes-wage-growth} make the distribution of
-this growth acceleration explicit:
+Equations~\eqref{eq:rewrite-substitutes-ai-limits} and~\eqref{eq:rewrite-substitutes-wage-growth} show how much of the additional growth in output per worker translates into faster wage growth.
 \begin{equation}
  \lim_{t\to\infty}g_w
  =\gamma+ \frac{1}{\sigma}
  \left(\lim_{t\to\infty}g_{Y/N}-\gamma\right).
  \label{eq:rewrite-wage-growth-premium}
 \end{equation}
-For $1<\sigma<\infty$, only a fraction $1/\sigma$ of output-per-worker growth above $\gamma$ translates into wage growth above $\gamma$. %This fractionThis explains both their permanent acceleration and the vanishing labor share.
-For example, long-run output-per-worker growth of $4.0\%$, with $\gamma=1.0\%$ and $\sigma=1.5$, implies wage growth of $3.0\%$.
+For example, if $\sigma=1.5$ and growth in output per worker exceeds $\gamma$ by three percentage points, wage growth exceeds $\gamma$ by two.
+%This fractionThis explains both their permanent acceleration and the vanishing labor share.
 
 %Combining their production function with marginal-product wage determination implies that wages grow at a fraction $1/\sigma$ of output-per-worker growth, while labor's share vanishes.
 %In their setting, substitution is between capital and labor, and technology is fixed. Here the analogous relationship applies to growth above $\gamma$, and AI efficiency and pricing determine whether that additional growth can be sustained.
 
-A higher elasticity has two opposing effects on long-run wage growth. On one hand, it raises the limiting return in equation~\eqref{eq:rewrite-ai-terminal-ratio} and therefore output-per-worker growth in the AI-dominated regime. On the other, it reduces the fraction $1/\sigma$ of the additional growth that reaches wages. This hints at the existence of an elasticity of substitution that maximizes long-run wage growth.
+Greater substitutability between labor and AI has two opposing effects on long-run wage growth.
+In the AI-dominated regime, it raises the return on capital and thereby accelerates growth in output per worker.
+However, it also reduces the fraction $1/\sigma$ of the additional growth that translates into faster wage growth.
+This trade-off suggests that long-run wage growth may peak at an intermediate elasticity of substitution.
 
 %\Needspace{8\baselineskip}
 \begin{proposition}[Substitution and wage growth]
 \label{prop:rewrite-wage-growth-maximizer}
-If $\overline B>\mathcal B(\sigma)$ for some $\sigma>1$, then long-run
-wage growth is maximized at a unique finite elasticity of substitution
-$\sigma^\star>1$.
+Suppose $\overline B>\mathcal B(\sigma)$ for some $\sigma>1$.
+Within the AI-dominated regime, long-run wage growth increases strictly with $\sigma$ up to a finite elasticity $\sigma^\star>1$ and decreases strictly thereafter.
 \end{proposition}
 \begin{proof}
 See Appendix~\ref{app:rewrite-proofs},
@@ -362,5 +308,3 @@ Proposition~\ref*{prop:rewrite-wage-growth-maximizer}}.
 %Beyond $\sigma^\star$, greater substitution continues to raise long-run output-per-worker growth but reduces long-run wage growth. Perfect substitution clarifies why. Holding the other parameters fixed and taking $\sigma\to\infty$ across the AI-dominated limits, the return $\mathcal R(\overline B)$ remains bounded, so equation~\eqref{eq:rewrite-wage-growth-premium} gives $g_w\to\gamma$ in this limit of long-run growth rates. In the corresponding linear aggregator, $Z=\omega_L AL+\omega_X X$, the input-price conditions imply $w/A=(\omega_L/\omega_X)p_X$: effective labor and AI services can replace each other at a fixed rate. As AI efficiency and the price of AI services approach constants, additional AI use no longer raises the relative price of effective labor. Wage growth then reflects labor-augmenting technological progress alone. This is a limiting production and pricing argument, not an equilibrium-existence result at $\sigma=\infty$.
 
 %I compare long-run wage growth across equilibria, not welfare or wage levels during the transition. The initial states admitted by Proposition~\ref{prop:rewrite-equilibrium-regimes} may differ across elasticities.
-
-The association between permanently faster wage growth and a vanishing labor share depends on bounded AI efficiency. Proposition~\ref{prop:rewrite-uncapped-unit-bgp} in Section~\ref{sec:rewrite-uncapped} shows that, without this bound, continued AI improvement at unit elasticity can sustain a common growth rate for wages and output per worker above $\gamma$, while preserving a constant positive labor share.
