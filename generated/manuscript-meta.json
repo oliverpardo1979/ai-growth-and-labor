@@ -43,7 +43,7 @@
     },
     {
       "id": "subsubsec:rewrite-ai-services",
-      "title": "Effective AI production and research services",
+      "title": "AI production and research services",
       "level": 3,
       "number": "2.4.1"
     },
@@ -55,7 +55,7 @@
     },
     {
       "id": "subsubsec:rewrite-market-structure",
-      "title": "Supply of effective AI production services",
+      "title": "Supply of AI production services",
       "level": 3,
       "number": "2.4.3"
     },
@@ -180,22 +180,40 @@
       "number": "A"
     },
     {
+      "id": "app:rewrite-task-aggregation",
+      "title": "A task-based foundation for the aggregate production function",
+      "level": 2,
+      "number": "A.1"
+    },
+    {
+      "id": "production-at-the-task-level.",
+      "title": "Production at the task level.",
+      "level": 4,
+      "number": ""
+    },
+    {
+      "id": "economic-interpretation.",
+      "title": "Economic interpretation.",
+      "level": 4,
+      "number": ""
+    },
+    {
       "id": "app:rewrite-developer-proofs",
       "title": "Developer optimization",
       "level": 2,
-      "number": "A.1"
+      "number": "A.2"
     },
     {
       "id": "app:rewrite-bounded-proofs",
       "title": "Equilibria with bounded AI efficiency",
       "level": 2,
-      "number": "A.2"
+      "number": "A.3"
     },
     {
       "id": "app:rewrite-competitive-proofs",
       "title": "Competitive equilibrium and comparison with monopoly",
       "level": 2,
-      "number": "A.3"
+      "number": "A.4"
     },
     {
       "id": "welfare-under-complementarity.",
@@ -207,7 +225,7 @@
       "id": "app:rewrite-labor-heterogeneity",
       "title": "Intermediate goods and labor mobility",
       "level": 2,
-      "number": "A.4"
+      "number": "A.5"
     },
     {
       "id": "substitution-across-goods-and-long-run-growth.",
@@ -468,7 +486,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "69eb12a8cf9c470eceab6f648ed5a93dea3d2c80af08dafcc66aa7d11958ff3a",
+  "source_sha256": "a5c11770575889c1e0b1f2ef3e3fe0f2d67e7b0a1de690b8afcee472b71a5d11",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "416f8a6a8e907247cc3f4409c20590317d0cb8ba568321c9a18f0a0206c143c5",
@@ -490,7 +508,7 @@
     ],
     "build_inputs": {
       "aux": "dbae01b6a4559db8e8157929b85d145480376d0ddfa748a144bc1201ff2ec391",
-      "pdf": "57236b77ef28cf4892db68debd0d11bd32705bc81d2a0deca6b4fbec02632606"
+      "pdf": "6fa09234366b0b6076b04abd7913bae635f2398a422968fdd2ff9c1a404ca260"
     }
   },
   "source_files": [
@@ -506,6 +524,7 @@
     "sections_rewrite/17_discussion_and_extensions.tex",
     "sections_rewrite/06_conclusion.tex",
     "sections_rewrite/appendix.tex",
+    "sections_rewrite/appendix_task_aggregation.tex",
     "sections_rewrite/appendix_finite_frontier.tex",
     "sections_rewrite/appendix_competitive_equilibrium.tex",
     "sections_rewrite/appendix_labor_heterogeneity.tex",
@@ -521,12 +540,12 @@
       "number": "1",
       "asset": "generated/assets/fig-rewrite-model-flow.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 7,
+      "pdf_page": 8,
       "crop": [
         104.12882995605469,
-        506.96484375,
+        199.3154296875,
         507.8712158203125,
-        664.007568359375
+        356.35821533203125
       ]
     },
     {
@@ -534,12 +553,12 @@
       "number": "2",
       "asset": "generated/assets/fig-rewrite-capability-flow.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 8,
+      "pdf_page": 9,
       "crop": [
         132.209716796875,
-        243.1860809326172,
+        66.7005615234375,
         479.688720703125,
-        351.4459228515625
+        174.96041870117188
       ]
     },
     {
@@ -550,9 +569,9 @@
       "pdf_page": 16,
       "crop": [
         85.77465057373047,
-        73.06316375732422,
+        427.67828369140625,
         525.7593994140625,
-        314.6602478027344
+        669.2753295898438
       ]
     },
     {
@@ -560,12 +579,12 @@
       "number": "4",
       "asset": "generated/assets/fig-rewrite-competitive-thresholds.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 20,
+      "pdf_page": 21,
       "crop": [
         85.364013671875,
-        378.39666748046875,
+        70.1702880859375,
         526.2105102539062,
-        630.2406616210938
+        322.0142822265625
       ]
     },
     {
@@ -745,13 +764,13 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 297,
-    "numbered_equation_rows": 154,
-    "display_math": 285,
+    "labels": 304,
+    "numbered_equation_rows": 160,
+    "display_math": 299,
     "figures": 28,
     "tables": 8,
-    "bibliography_entries": 43,
-    "citation_keys": 43
+    "bibliography_entries": 40,
+    "citation_keys": 40
   },
   "validation": {
     "all_active_labels_present": true,
@@ -759,13 +778,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 29864,
+    "visible_text_tokens_verified": 30809,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "2d5aca2707231b6637604676c1bc1e0a04489bfe6ada2eb6e15ae474d6bd428e",
-    "bbl": "ec946f7f7ff2e1c5ce87db903cdbf8267194adbb295e18cc5f0d8cb7de77a4d0",
-    "pdf": "60963e2c236653804b168feb54f975b9583ec3ff67aeddd045394f9e2cabfd39"
+    "aux": "7c423b213668776798947601c6713fc0e95c26669cad2a6110eae37349d11fdb",
+    "bbl": "d67c86f5683d8ea2fa6463520009e24f1bbd39e36a776749c63703c0e4cdf706",
+    "pdf": "d4ff5c590ac2f3000b61c392fda658a849cfeba6f3f2ab35554e5fa704f40229"
   }
 }
