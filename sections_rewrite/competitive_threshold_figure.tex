@@ -4,50 +4,49 @@
 \definecolor{thresholdMonopoly}{RGB}{180,85,0}
 \resizebox{0.94\textwidth}{!}{%
 \begin{tikzpicture}[
- x=1.00cm,y=0.80cm,
+ x=1.00cm,y=0.85cm,
  every node/.style={font=\small},
  region/.style={align=center,inner sep=3pt}
 ]
- \draw[->] (0,0) -- (12.25,0) node[right] {$\sigma$};
- \draw[->] (0,0) -- (0,7.75) node[above] {$B$};
- \node[below] at (0,0) {$1$};
- \node[below] at (5.40,-0.12) {$\sigma>1$};
-
+ \draw[->] (0,0) -- (11.45,0) node[right] {$\sigma$};
+ \draw[->] (0,0) -- (0,7.75);
+ \node[rotate=90] at (-1.09,3.87) {Long-run AI efficiency};
+ \node[below=1pt] at (0,0) {$1$};
+ \node[below=1pt] at (7.30,0) {Elasticity of substitution};
  % Schematic coordinates only. The vertical ratio uses alpha=0.33,
  % the illustration in the preceding paragraph; no simulation is used.
  % Both branches diverge as sigma approaches one from above.
  \begin{scope}
   \clip (0,0) rectangle (10.80,7.30);
-  \path[fill=black!7]
+  \path[fill=black!6]
    plot[domain=0.80:10.80,samples=150] (\x,{3.7*exp(1/\x)})
    -- plot[domain=10.80:0.80,samples=150]
       (\x,{0.67*3.7*exp(1/\x)}) -- cycle;
  \end{scope}
 
- \draw[semithick,dashed,thresholdMonopoly,<-]
+  \coordinate (initial) at (3.05,3.83066);
+  \coordinate (bound) at (3.05,4.74583);
+  \coordinate (high) at (3.05,5.13563);
+  \coordinate (low) at (3.05,3.44087);
+  \coordinate (foot) at (3.05,0);
+ \draw[black!57,line width=0.48pt,dash pattern=on 1.4pt off 1.65pt] (foot) -- (high);
+ \draw[black,line width=0.55pt] (foot) -- ++(0,-0.105) node[below=1.0pt] {$\tilde{\sigma}$};
+ \draw[black!50,line width=0.44pt,dash pattern=on 1.4pt off 1.65pt] (0,0 |- bound) -- (bound) (0,0 |- initial) -- (initial);
+ \node[left=0.9pt,text=thresholdMonopoly] at (0,0 |- bound) {$\overline B$};
+ \node[left=0.9pt,text=thresholdCompetition] at (0,0 |- initial) {$B_0$};
+ \draw[thick,dashed,thresholdMonopoly,<-]
   plot[domain=1.47:10.80,samples=150] (\x,{3.7*exp(1/\x)});
- \draw[semithick,thresholdCompetition,<-]
+ \draw[thick,thresholdCompetition,<-]
   plot[domain=0.927:10.80,samples=150] (\x,{0.67*3.7*exp(1/\x)});
-
- \node[anchor=west,text=thresholdMonopoly] at (10.90,4.06) {$\mathcal B(\sigma)$};
- \node[anchor=west,text=thresholdCompetition] at (10.90,2.72) {$\mathcal B^{\mathrm{mc}}(\sigma)$};
-
- \node[region] at (6.20,5.95)
-  {AI-dominated\\under both market structures};
- \node[region] at (6.20,3.65)
-  {\textcolor{thresholdCompetition}{Competition: AI-dominated}\\[0.15em]
-   \textcolor{thresholdMonopoly}{Monopoly: labor-bottleneck}};
- \node[region] at (6.20,1.25)
-  {Labor-bottleneck\\under both market structures};
+ \node[anchor=south east,inner sep=0pt,text=thresholdMonopoly] at (10.8,4.85) {Monopoly threshold $\mathcal B(\sigma)$};
+ \node[anchor=north east,inner sep=0pt,text=thresholdCompetition] at (10.8,2.37) {Competitive threshold $\mathcal B^{\mathrm{mc}}(\sigma)$};
+ \filldraw[draw=white,fill=thresholdMonopoly,line width=0.6pt] (bound) circle[radius=2.7pt];
+ \filldraw[draw=white,fill=thresholdCompetition,line width=0.6pt] (initial) circle[radius=2.7pt];
 \end{tikzpicture}%
 }
-\caption{Long-run regimes under monopoly and competition ($\sigma>1$).
-The blue solid curve is the competitive threshold; the orange dashed
-curve is the monopoly threshold. Their relationship is
-$\mathcal B^{\mathrm{mc}}(\sigma)=(1-\alpha)\mathcal B(\sigma)$
-(Proposition~\ref{prop:rewrite-monopoly-threshold}).
-Read the vertical axis as $B_0$ under competition and as $\overline B$
-under monopoly. %The labels describe the characterized equilibria,not a comparison from common initial states.
-}
+\caption{AI-efficiency thresholds under competition and monopoly.
+Both economies have the same elasticity of substitution $\tilde{\sigma}>1$ and initial AI efficiency $B_0$.
+Under competition, efficiency remains at $B_0$ (blue dot), above the competitive threshold (solid curve).
+Under monopoly, it converges to $\overline B$ (orange dot), below the monopoly threshold (dashed curve).}
 \label{fig:rewrite-competitive-thresholds}
 \end{figure}

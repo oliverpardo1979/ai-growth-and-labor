@@ -486,8 +486,10 @@ def diagram_clip(page: Any, caption_top: float) -> Any:
     initial = fitz.Rect(clip)
     for block in page.get_text("blocks"):
         rect = fitz.Rect(block[:4])
+        # A rotated y-axis title can sit beyond the tick labels, as in Figure 4.
+        left_gap = 40 if rect.height > 2 * rect.width and initial.y0 <= rect.y0 and rect.y1 <= initial.y1 else 25
         if (rect.y1 >= initial.y0 - 2 and rect.y0 <= initial.y1 + 24
-                and rect.y1 < caption_top - 5 and rect.x1 >= initial.x0 - 25
+                and rect.y1 < caption_top - 5 and rect.x1 >= initial.x0 - left_gap
                 and rect.x0 <= initial.x1 + 25):
             clip |= rect
     clip += (-5, -5, 5, 5)

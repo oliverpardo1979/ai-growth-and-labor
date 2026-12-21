@@ -336,7 +336,9 @@ class DiagramCropTests(unittest.TestCase):
             page.draw_line((70, 200), (70, 400))
             page.draw_line((70, 400), (350, 400))
             page.draw_rect(fitz.Rect(90, 220, 320, 300))
+            page.insert_text((35, 360), "Long-run AI efficiency", rotate=90)
             clip = web.diagram_clip(page, 440)
+            self.assertTrue(clip.contains(page.search_for("Long-run AI efficiency")[0]))
             self.assertLess(clip.y0, 200)
             self.assertGreater(clip.y1, 400)
 
@@ -634,6 +636,19 @@ class GeneratedManuscriptTests(unittest.TestCase):
             if detail in ("1.4887", "1.5284"):
                 self.assertNotIn(detail, appendix)
 
+    def test_competitive_pricing_and_research_incentives(self):
+        competition = self.content.split('id="subsec:rewrite-competitive-equilibrium"', 1)[1].split(
+            'id="subsec:rewrite-monopoly-threshold"', 1)[0]
+        self.assertIn("without royalties or other compensation to its developer", competition)
+        self.assertIn("no supplier invests in research", competition)
+        remainder = self.content.split('id="subsec:rewrite-monopoly-threshold"', 1)[1].split(
+            'id="sec:rewrite-quantitative"', 1)[0]
+        comparison, policy = remainder.split('id="subsec:rewrite-competition-policy"', 1)
+        self.assertIn("Long-run price under monopoly", comparison)
+        self.assertIn("Price under competition", comparison)
+        self.assertIn('href="#prop:rewrite-competitive-equilibrium">3</a>', policy)
+        self.assertIn('href="#ref-kremer1998"', policy)
+
     def test_growth_and_wages_with_multiple_activities(self):
         headings = {item["id"]: item for item in self.meta["sections"]}
         for key, number, title in (
@@ -666,10 +681,6 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('href="#subsec:rewrite-labor-reallocation">6.3</a>', self.content)
         self.assertIn('href="#prop:rewrite-heterogeneous-wages">7</a>', wages)
         self.assertIn('href="#cor:rewrite-goods-output">3</a>', self.content)
-        competition = self.content.split('id="subsec:rewrite-competitive-equilibrium"', 1)[1].split(
-            'id="subsec:rewrite-monopoly-threshold"', 1)[0]
-        self.assertIn('href="#ref-azoulayetal2025"', competition)
-        self.assertIn("open- and closed-weight models", competition)
         for detail in ("1.86", "1.23", "3.13", "open- and closed-weight models", "58.42"):
             self.assertNotIn(detail, discussion)
         for key in ("prop:rewrite-heterogeneous-wages", "eq:rewrite-heterogeneous-wage-growth"):

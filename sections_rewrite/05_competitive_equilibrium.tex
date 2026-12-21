@@ -2,8 +2,10 @@
 \label{sec:rewrite-competition}
 
 I now replace the monopolistic developer with competitive AI suppliers.
-This comparison separates the incentive to improve AI from the use of
-technology already developed. I focus on $\sigma>1$, where both
+At a given level of AI efficiency, monopoly pricing restricts the use of AI services.
+Yet the prospect of monopoly profits encourages research that raises AI efficiency.
+I examine how these two opposing effects shape long-run growth.
+I focus on $\sigma>1$, where both
 labor-bottleneck and AI-dominated growth are possible. I first characterize
 the competitive equilibrium and then compare it with the monopoly
 equilibria in Section~\ref{sec:rewrite-regimes}.
@@ -11,59 +13,43 @@ equilibria in Section~\ref{sec:rewrite-regimes}.
 \subsection{Characterization}
 \label{subsec:rewrite-competitive-equilibrium}
 
-Open weights do not imply perfect competition, nor do closed weights imply monopoly.
-Using data from OpenRouter, \citet{demirerfradkintadelis2026} document differences in prices and processing speeds across providers serving the same open-weight model.
-Providers using the same weights may retain market power if their services differ in speed or reliability.
-Developers of closed-weight models can compete with one another when users regard their services as substitutes.
-
-\citet{chen2026sharing} studies a developer's decision to release a model's code and weights.
-Disclosure can broaden adoption but also facilitate imitation.
-A developer may release a model's weights and charge for access to its successor.
-It may also earn rents on complementary assets \citep{azoulayetal2025} if, for instance, adoption raises demand for cloud services it sells at a markup.
-The growth and welfare comparisons in this paper therefore imply no general ranking of open- and closed-weight models.
-
-I take the terms of access as given.
-In the competitive benchmark, any firm can enter and use the same algorithms and model weights without paying a license fee.
-I assume that all suppliers attain the same AI efficiency $B$.
+I assume free entry into the market for AI services.
+All suppliers can use the same algorithms and model weights without paying a license fee and attain the same AI efficiency $B$.
 Every improvement becomes immediately available to all suppliers without royalties or other compensation to its developer.
-There are no research subsidies or publicly financed research.
-Suppliers, households, and firms take prices as given.
+I rule out research subsidies and publicly financed research.
+All agents take prices as given.
 
-Competition sets $p_X=1/B$. Since $X=BU$, revenue then exactly covers
-inference compute: $p_XX=U$. A supplier that invests in research bears
-its cost but earns neither operating profit nor royalties on the
-improvement. It therefore chooses $M=0$, leaving $B=B_0$.
-Final-good firms continue to solve
-problem~\eqref{eq:rewrite-final-firm-problem}, with production given by
-equations~\eqref{eq:rewrite-output}--\eqref{eq:rewrite-ces}.
-Their demand for AI services in equation~\eqref{eq:rewrite-ai-price}
-then implies $U=(1-\alpha)s_XY$, since $X=B_0U$. The household continues to choose consumption and saving according to
-the Euler equation~\eqref{eq:rewrite-euler} and the transversality
-condition~\eqref{eq:rewrite-household-tvc}. Capital accumulation follows
-the resource constraint~\eqref{eq:rewrite-resource} with $M=0$.
-Competitive suppliers' optimality replaces
-the monopolist's pricing, research, and shadow-price conditions.
+Competition drives the price of AI services down to marginal cost, $p_X=1/B$.
+Since $X=BU$, revenue exactly covers expenditure on inference compute, $p_X X=U$.
+Any improvement in AI efficiency lowers marginal cost for all suppliers.
+The entire cost reduction is therefore passed on to final-good firms through a lower price.
+Since the innovator receives no royalties, it cannot recover its research expenditure.
+Consequently, no supplier invests in research, and AI efficiency remains at its initial level.
 
-As labor's income share vanishes, the net return on capital under
-marginal-cost pricing approaches
+Final-good firms continue to solve problem~\eqref{eq:rewrite-final-firm-problem}.
+Equation~\eqref{eq:rewrite-ai-price} implies that they spend a fraction $(1-\alpha)s_X$ of output on AI services.
+Under competition, suppliers spend all of this revenue on inference compute, so $U=(1-\alpha)s_XY$.
+The household's Euler equation~\eqref{eq:rewrite-euler} and transversality condition~\eqref{eq:rewrite-household-tvc} remain unchanged.
+Capital accumulation follows the resource constraint~\eqref{eq:rewrite-resource} with $M=0$.
+
+As in Section~\ref{subsec:rewrite-return-threshold}, consider the limit as $X/(AL)\to\infty$.
+Since $s_X\to1$, marginal-cost pricing implies $X/Y=BU/Y\to(1-\alpha)B$.
+The net return on capital then converges to
 \begin{equation}
  \mathcal R^{\mathrm{mc}}(B)
  =\alpha\left[(1-\alpha)B\,
  \omega_X^{\sigma/(\sigma-1)}\right]^{(1-\alpha)/\alpha}-\delta.
  \label{eq:rewrite-marginal-cost-return}
 \end{equation}
-Let $\mathcal B^{\mathrm{mc}}(\sigma)$ be the unique efficiency at which
-$\mathcal R^{\mathrm{mc}}(\mathcal B^{\mathrm{mc}}(\sigma))=\rho+\gamma$.
-Unlike the monopoly economy, the competitive economy cannot improve
-from $B_0$ toward $\overline B$. Its long-run regime depends on the
-efficiency inherited at the initial date.
+Let $\mathcal B^{\mathrm{mc}}(\sigma)$ denote the unique level of AI efficiency at which the net return on capital in equation~\eqref{eq:rewrite-marginal-cost-return} equals $\rho+\gamma$.
+Since AI efficiency remains at $B_0$ under competition, the long-run growth regime depends on whether $B_0$ lies above or below this threshold.
 
 %\Needspace{24\baselineskip}
 \begin{proposition}[Competitive equilibrium]
 \label{prop:rewrite-competitive-equilibrium}
 Suppose $\sigma>1$.
-A unique competitive equilibrium exists from every admissible initial
-state $(A_0,N_0,K_0,B_0)$. At every date,
+For any $A_0,N_0,K_0\!>\!0$ and $0<B_0\leq\overline B$, there exists a unique competitive equilibrium.
+At every date,
 \begin{equation}
  M=0,\qquad B=B_0,\qquad p_{X}=1/B_0,\qquad \Pi=0.
  \label{eq:rewrite-competitive-no-research}
@@ -99,27 +85,22 @@ When $B_0$ exceeds the competitive threshold
 $\mathcal B^{\mathrm{mc}}(\sigma)$, capital and AI services
 grow together faster than effective labor. This is the capital-accumulation
 mechanism identified in Section~\ref{subsec:rewrite-equilibrium-existence},
-now sustained without private research. Below the threshold, diminishing
-returns bring the interest rate back to $\rho+\gamma$. %Since $B=B_0$, the competitive economy cannot escape this bottleneck.
+now sustained without private research. Below the threshold, capital per unit of effective labor converges to a finite, positive level at which the net return on capital equals $\rho+\gamma$. %Since $B=B_0$, the competitive economy cannot escape this bottleneck.
 
 %AI-industry revenue remains distinct from profit. In the competitive AI-dominated regime, $p_XX/Y\to1-\alpha$, just as under monopoly. Here, however, all of that revenue pays for inference compute, and net AI-industry profit is zero. A large AI revenue share therefore need not represent monopoly rents.
 
 \subsection{Comparison with monopoly}
 \label{subsec:rewrite-monopoly-threshold}
 
-In the standard decentralized equilibrium of \citet{liuwan2026}, a higher markup on general-purpose AI raises growth. Here a change in market structure affects both the price of AI services and the developer's ability to appropriate the returns to research.
-I first hold AI efficiency fixed to isolate the effect of pricing on the return to capital.
+I first hold AI efficiency fixed to isolate the effect of monopoly pricing on the return to capital.
+I then examine whether the efficiency gains from monopoly-financed research are sufficiently large for output per worker and wages to grow faster under monopoly than under competition.
 
 \Needspace{12\baselineskip}
 \begin{proposition}[Monopoly pricing and the AI-efficiency threshold]
 \label{prop:rewrite-monopoly-threshold}
-Suppose AI and labor are substitutes $(\sigma>1)$. Let
-$\mathcal B(\sigma)$ and $\mathcal B^{\mathrm{mc}}(\sigma)$ denote the
-AI-efficiency thresholds under monopoly pricing and marginal-cost
-pricing, respectively.
-These thresholds identify the efficiency needed for the return on
-capital to reach $\rho+\gamma$ in the limit where labor's income share
-vanishes. Monopoly pricing requires a higher AI efficiency:
+Suppose $\sigma>1$.
+For any given level of AI efficiency $B$, the limiting net return on capital is lower under monopoly pricing than under marginal-cost pricing, $\mathcal R(B)<\mathcal R^{\mathrm{mc}}(B)$.
+Monopoly pricing therefore raises the AI-efficiency threshold for AI-dominated growth.
 \begin{equation}
  \mathcal B^{\mathrm{mc}}(\sigma)
  =(1-\alpha)\mathcal B(\sigma)<\mathcal B(\sigma).
@@ -132,22 +113,15 @@ See Appendix~\ref{app:rewrite-proofs},
 Proposition~\ref*{prop:rewrite-monopoly-threshold}}.
 \end{proof}
 
-To understand why monopoly pricing raises the threshold, compare the
-same AI technology with the same capital and effective labor under the
-two pricing rules. At marginal cost, AI services are cheaper, so final-good
-firms use more of them and produce more with the same capital. This raises
-the output--capital ratio and therefore the return on capital. For the
-threshold comparison, evaluate both returns as labor's income share
-tends to zero. In this limit, monopoly pricing requires a higher AI
-efficiency for the return on capital to reach the benchmark $\rho+\gamma$.
-With $\alpha=0.33$, marginal-cost pricing reaches this benchmark at only
-$67.0\%$ of the AI efficiency required under monopoly pricing.
+The monopoly markup makes AI services more expensive, so final-good firms use fewer of them.
+For given levels of AI efficiency, capital, and effective labor, this lowers the output--capital ratio and hence the net return on capital.
+With $\alpha=0.33$, for example, the competitive threshold is $67\%$ of the monopoly threshold.
 
-Figure~\ref{fig:rewrite-competitive-thresholds} adds the competitive
-threshold to the substitution region of
-Figure~\ref{fig:rewrite-frontier-regimes}. Efficiencies between the
-curves exceed the competitive threshold but remain below the monopoly
-threshold.
+\Needspace{5\baselineskip}
+Figure~\ref{fig:rewrite-competitive-thresholds} compares the two efficiency thresholds.
+For a given elasticity of substitution $\tilde{\sigma}>1$, suppose that both $B_0$ and $\overline B$ lie in the shaded region.
+Under competition, initial AI efficiency is high enough to sustain AI-dominated growth.
+Under monopoly, even the upper bound on AI efficiency falls short of the threshold required to escape the labor bottleneck.
 
 \input{sections_rewrite/competitive_threshold_figure}
 
@@ -159,7 +133,7 @@ Suppose $\sigma>1$ and
  \mathcal B^{\mathrm{mc}}(\sigma)<\overline B<\mathcal B(\sigma).
  \label{eq:rewrite-competition-escapes-bottleneck}
 \end{equation}
-There is a set of initial states with
+There is a nonempty open set of initial conditions $(A_0,N_0,K_0,B_0)$ with
 $\mathcal B^{\mathrm{mc}}(\sigma)<B_0<\overline B$ from which the
 competitive equilibrium converges to AI-dominated growth, while a
 monopoly equilibrium converges to the labor-bottleneck regime.
@@ -172,19 +146,16 @@ See Appendix~\ref{app:rewrite-proofs},
 Corollary~\ref*{cor:rewrite-monopoly-bottleneck}}.
 \end{proof}
 
-In this case, the efficiency gains generated by monopoly-led research
-do not compensate for the reduction in AI use caused by monopoly pricing. Competition sustains
-permanently faster output-per-worker and wage growth despite retaining
-a less efficient AI technology. AI services per unit of effective labor
-converge to a positive constant under monopoly but grow without bound
-under competition. 
+In this case, the efficiency gains from monopoly-financed research are insufficient to offset the reduction in AI use caused by monopoly pricing.
+Both output per worker and wages grow permanently faster under competition.
+Moreover, AI services per unit of effective labor converge to a positive constant under monopoly but grow without bound under competition.
+Thus, the economy with less efficient AI eventually uses more AI services.
 
 \Needspace{12\baselineskip}
 \begin{corollary}[Growth under competition and monopoly]
 \label{cor:rewrite-competitive-monopoly-growth}
-Suppose $\sigma>1$. Consider competitive and monopoly equilibria with
-the same parameters and initial stocks, both converging to AI-dominated
-growth, with AI efficiency approaching $\overline B$ under monopoly.
+Consider a competitive equilibrium and a monopoly equilibrium with the same parameters and initial conditions.
+Suppose that $\sigma>1$ and that both equilibria converge to the AI-dominated regime.
 Monopoly delivers a higher long-run return to capital and faster long-run
 growth in output per worker and wages if and only if
 \begin{equation}
@@ -200,6 +171,15 @@ See Appendix~\ref{app:rewrite-proofs},
 Corollary~\ref*{cor:rewrite-competitive-monopoly-growth}}.
 \end{proof}
 
+In the AI-dominated regime, the monopolist's marginal cost converges to $1/\overline B$ and its markup to $1/(1-\alpha)$.
+Condition~\eqref{eq:rewrite-competitive-monopoly-growth-comparison} can therefore be rewritten as
+\[
+ \underbrace{\frac{1}{(1-\alpha)\overline B}}_{\text{Long-run price under monopoly}}
+ <
+ \underbrace{\frac{1}{B_0}}_{\text{Price under competition}}.
+\]
+Thus, when both economies converge to the AI-dominated regime, output per worker and wages grow faster in the economy in which firms pay less for AI services in the long run.
+
 %The efficiency gains generated by monopoly-led research must be large enough to offset the reduction in AI use caused by its markup. With $\alpha=0.33$, monopoly requires an eventual efficiency gain of more than $49.3\%$ relative to $B_0$ to deliver faster long-run growth than competition, provided both equilibria are AI-dominated. This follows from rewriting equation~\eqref{eq:rewrite-competitive-monopoly-growth-comparison} as $\overline B/B_0>1/(1-\alpha)$.
 
 There is therefore no universal growth ranking between competition and
@@ -210,10 +190,6 @@ $\overline B>\mathcal B(\sigma)$.
 Corollary~\ref{cor:rewrite-monopoly-bottleneck} establishes the opposite
 ranking. Section~\href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#subsec:rewrite-monopoly-growth-reversal}{S2}
 of the online appendix illustrates this case numerically.
-Corollary~\ref{cor:rewrite-competitive-monopoly-growth} shows what determines
-the ranking when both economies are AI-dominated.
-The relevant comparison is not efficiency alone, but whether monopoly's
-efficiency gains compensate for the reduction in AI use caused by its markup.
 
 % BEGIN PRESERVED OUTPUT AND WAGE COMPARISON AND ORIGINAL INTRODUCTION TO WELFARE (2026-12-15)
 % \subsection{Market structure under complementarity}
@@ -872,14 +848,23 @@ efficiency gains compensate for the reduction in AI use caused by its markup.
 \subsection{Research incentives and policy}
 \label{subsec:rewrite-competition-policy}
 
-At given AI efficiency, capital, and effective labor, marginal-cost pricing maximizes $Y-X/B$ and leaves more resources available for consumption or capital accumulation than monopoly pricing. However, the competitive arrangement studied here also removes the private return to research. This raises a classic time-inconsistency problem \citep{kydlandprescott1977}. A government may promise monopoly protection to encourage research, but later wish to remove the markup once the technology has been developed.
-Anticipating this policy reversal can weaken the developer's incentive to invest in research. 
+Under monopoly, the marginal product of AI services exceeds the marginal cost of supplying them.
+Expanding AI use would therefore increase output by more than the cost of the additional compute.
+A government that promises monopoly protection to encourage research may wish to withdraw it once the technology has been developed.
+Anticipating this policy reversal, the developer may invest less in research.
+This is the classic problem of time inconsistency \citep{kydlandprescott1977}.
 
-An announced rule that ends monopoly protection at a specified efficiency level is different from reneging on a promise. It nevertheless changes the developer's problem. Without compensation, reaching that level would remove future monopoly rents, potentially giving the developer an incentive to delay reaching it. The threshold $\mathcal B^{\mathrm{mc}}(\sigma)$ identifies the AI efficiency at which the
-limiting return on capital under marginal-cost pricing reaches $\rho+\gamma$. It does not identify the optimal time to end monopoly protection.
-Choosing that time requires accounting for the
-research response and comparing consumption paths under alternative rules.
+\begingroup
+\setlength{\emergencystretch}{2em}
+Proposition~\ref{prop:rewrite-competitive-equilibrium} shows that once AI efficiency exceeds $\mathcal B^{\mathrm{mc}}(\sigma)$, competition can sustain AI-dominated growth without further research.
+The government might therefore commit in advance to ending monopoly protection when AI efficiency reaches a target above this threshold.
+The faster the developer improves AI efficiency, however, the sooner it loses its monopoly profits.
+Without compensation, the developer may therefore have an incentive to delay reaching the target.
 
-Patent buyouts offer a possible way to reward innovation without retaining the monopoly markup. \citet{kremer1998} studies government purchases of patents that are generally placed in the public domain. Applied here, the idea would be to compensate the developer for the rights to an existing AI technology and allow competing suppliers to use it. Competitive supply at the same efficiency would require access to the algorithms and model weights.
-The buyout would also need a credible valuation and payment rule, a source of financing, and arrangements to reward subsequent improvements. Incentives for further development depend on whether developers can appropriate its benefits. These issues are
-particularly important for RSI, where today's efficiency is also an input into tomorrow's research. In this paper I leave aside the design of such a policy, including its effects on research and welfare.
+\endgroup
+
+\citet{kremer1998} proposes that governments purchase patents and place most of them in the public domain.
+In the present context, the government could offer the developer a fixed payment upon reaching the efficiency target in exchange for granting competing suppliers free access to its algorithms and model weights.
+Reaching the target sooner would shorten the period over which the developer earns monopoly profits but would also bring forward the payment.
+The size of the payment would therefore affect the developer's incentive to invest in research.
+Designing such a policy and assessing its welfare implications are beyond the scope of this paper.
