@@ -486,7 +486,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "11972637193bfc267860deffca91e80e0d6316234db2264acb167778c42a9381",
+  "source_sha256": "95efc499b25f935ec1f8eb38c68fb5927c9e1ae9d05bc1a57496b0edaf8e9a0a",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "75e8797261d8934db04cac73aa14c7f4d8f25d26ca456a71b2f1c7d379c7b69e",
@@ -507,7 +507,7 @@
     ],
     "build_inputs": {
       "aux": "f4fb5b5a10131352753367da61175c2e58b2acdb4002ff8425ece060b5fdfd8a",
-      "pdf": "16b7c8343268aa986b75cdc513bc82035f66b1b998581a95a384e881e631cb8f"
+      "pdf": "aa6237eaac8205d26c96640abc0ddc1d209b0d0cd651b8a9b7b7e290403e8a32"
     }
   },
   "source_files": [
@@ -580,10 +580,10 @@
       "kind": "tikz-pdf-crop",
       "pdf_page": 19,
       "crop": [
-        85.364013671875,
-        378.39666748046875,
-        526.2105102539062,
-        630.2406616210938
+        84.23225402832031,
+        142.64732360839844,
+        526.30322265625,
+        389.4320373535156
       ]
     },
     {
@@ -765,11 +765,11 @@
   "counts": {
     "labels": 301,
     "numbered_equation_rows": 157,
-    "display_math": 294,
+    "display_math": 295,
     "figures": 28,
     "tables": 8,
-    "bibliography_entries": 39,
-    "citation_keys": 39
+    "bibliography_entries": 35,
+    "citation_keys": 35
   },
   "validation": {
     "all_active_labels_present": true,
@@ -777,13 +777,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 30050,
+    "visible_text_tokens_verified": 29863,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "f808fafaff717faf0351f35c087fcf8a08298e1949d9cd6422c34bf7414a84b6",
-    "bbl": "ca64ba979e6c9885307799e77365519536f1f13fdd9796f8bea5a872325b09b5",
-    "pdf": "29324334f93011ad86479e71ea00313a73bd502c2baabe9a1c06e1b03aa9c42c"
+    "aux": "2e2a3cd47efcbf578d1e65d7c19b2e34ffc6d25ebf5ba04646a94ddccc967a93",
+    "bbl": "7f9db42450270e86195398cd356a89d52f2e7770414e7d327e2803ea4acb8cd8",
+    "pdf": "63f2d0022a3a267fa0209ec0badf9d778d5464a79ca96c9237a0d8547dc9086f"
   }
 }
