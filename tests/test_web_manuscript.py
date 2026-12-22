@@ -626,26 +626,28 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for kind in ("prop", "proof"):
             self.assertEqual(self.content.count(f'id="{kind}:rewrite-complements-welfare"'), 1)
             self.assertNotIn(f"{kind}:rewrite-relative-welfare", self.content)
-        self.assertIn("seven elasticities of substitution between labor and AI", welfare)
-        self.assertIn("five levels of research productivity, including the eight economies", welfare)
-        timing = welfare.split('id="eq:rewrite-welfare-equivalent"', 1)[1].split(
+        results = welfare.split('id="eq:rewrite-welfare-equivalent"', 1)[1].split(
             'id="fig:rewrite-welfare-grid"', 1)[0]
-        for detail in ("65.8", "-2.9", "+11.3", "year 49", "more than three decades",
-                       "smaller share of output to inference compute", "firms use fewer AI services",
-                       "more AI services with less compute", "before output per worker catches up"):
-            self.assertIn(detail, timing)
-        self.assertIn('href="#fig:rewrite-grant-selected">5</a>', timing)
-        self.assertIn('href="#fig:rewrite-welfare-grid">6</a>', timing)
-        self.assertNotIn("18 years", timing)
-        self.assertNotIn("#tab:rewrite-market-growth", timing)
-        self.assertIn("In these simulations, the CEV increases with either parameter, holding the other fixed.", timing)
-        for detail in ("a smaller markup and sells more AI services", "the incentive to invest in research",
-                       "downward slope of the dashed indifference curve", "the less productive research needs to be"):
-            self.assertIn(detail, timing)
-        self.assertIn("dashed line", welfare)
-        closing = welfare.rsplit("</figure>", 1)[1]
-        self.assertIn("at all five levels of research productivity", closing)
-        self.assertIn("labor remains a bottleneck under either market structure", closing)
+        self.assertNotIn('href="#app:rewrite-welfare-numerics"', results)
+        self.assertNotIn("#tab:rewrite-market-growth", results)
+        self.assertNotIn("18 years", results)
+        sequence = ('href="#fig:rewrite-welfare-grid">6</a>', "seven elasticities of substitution between labor and AI",
+                    "five levels of research productivity", "Positive values indicate", "dashed line",
+                    r"\sigma=0.90", "nearly 21 times", 'href="#prop:rewrite-complements-welfare">5</a>',
+                    r"\sigma=1.00", r"\sigma=1.10", "-2.9", "+11.3", "65.8",
+                    'href="#tab:rewrite-grant-qualitative">3</a>', "year 49", "throughout the transition",
+                    "smaller share of output to inference compute", "more AI services with less compute",
+                    "before output per worker catches up", r"\sigma=1.20", "1.30", "1.40", "1.50",
+                    "prefers monopoly at all five levels", "labor remains a bottleneck under both market structures",
+                    "leaves long-run growth unchanged", "the CEV increases with either parameter",
+                    "a smaller markup and sells more AI services", "the incentive to invest in research",
+                    "downward slope of the dashed indifference curve", "the less productive research needs to be")
+        position = 0
+        for fragment in sequence:
+            with self.subTest(fragment=fragment):
+                self.assertIn(fragment, results[position:])
+                position = results.index(fragment, position) + len(fragment)
+        self.assertNotIn("<p>", welfare.rsplit("</figure>", 1)[1])
         bound = self.content.split('id="app:rewrite-welfare-numerics"', 1)[1].split(
             'id="app:rewrite-ces-sensitivity"', 1)[0]
         for number in ("13.61", "0.65", "73.6", "26.4"):
