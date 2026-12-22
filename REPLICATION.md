@@ -102,9 +102,11 @@ growth in output per worker and in the real wage. For each of the eight paths,
 the change in labor’s share in percentage points is 100 times the difference
 between the shares at years 10 and 0.
 
-### CES normalization for Figure 9
+<a id="ces-normalization-for-figure-9"></a>
 
-Panel B of Figure 9 in Appendix B.4 compares two ways of varying the
+### CES normalization
+
+Panel B of Figure 8 in Appendix B.4 compares two ways of varying the
 elasticity of substitution between labor and AI. Both use the upper bound
 on AI efficiency in Table 2, $\overline B=1360.992139\ldots$. Panel A varies
 the AI weight in the original specification at $\sigma=1.50$.
@@ -174,7 +176,7 @@ $$
 For the regimes in Proposition 1, annual growth in output per worker is
 $\gamma$ if $\mathcal R(\overline B)<\rho+\gamma$ and
 $\mathcal R(\overline B)-\rho$ if $\mathcal R(\overline B)>\rho+\gamma$.
-Figure 9 joins the branches by continuity at equality.
+Figure 8 joins the branches by continuity at equality.
 
 | Elasticity | Original CES | Normalized CES |
 |---:|---:|---:|
@@ -198,12 +200,19 @@ python scripts/report_grant_transition.py
 python scripts/report_grant_transition.py --check
 ```
 
-The first command writes Figures 5 and 6 in Section 5.2, welfare Table 3
-in Section 5.3, the recovery times in Table S2 of the online appendix,
-and the archived impact table for the commented version of Section 5.2.
-The second validates all inputs and table rows without writing files.
-Each figure has eight panels, with years 0–10 on the left and years 10–500
-on the right. Only panels B and D have logarithmic vertical axes. Panels E
+The first command writes Figure 5 in Section 5.2, Table 4 in Section 5.3,
+Table S2 in the online appendix, and the archived impact table.
+The second command checks the stored paths and the generated tables.
+Figure 5 uses four of the eight economies. The short dashes, dash-dot
+line, long dashes, and solid line denote (sigma, chi) pairs (0.90, 1.5),
+(1.10, 1.5), (1.10, 7.5), and (1.50, 1.5), respectively.
+Table 3 in `sections_rewrite/numerical_simulations.tex` reports levels
+relative to continued competition for all eight economies. Table 4 reports
+consumption and welfare for the same eight economies.
+Use `--archived-figures` to reproduce the two plots in the previous version.
+
+The left column covers years 0–10 and the right column years 10–500.
+Only panels B and D have logarithmic vertical axes. Panels E
 and F display each path on two scales. The left axis gives the instantaneous
 net real interest rate. Subtracting the discount rate from the left axis
 gives annual consumption growth per person on the right axis. The script
@@ -221,7 +230,7 @@ as `1 - C/Y - U/Y - M/Y` and as
 uses a common denominator, pre-grant output. The Euler-equation ten-year
 yield is checked against the average of instantaneous rates. The first
 crossing of each contemporaneous competitive level is checked against
-`comparison_summary.json`. Table 3 compares consumption per person with its
+`comparison_summary.json`. Table 4 compares consumption per person with its
 competitive counterpart at 0+ and year 10. For equal limiting growth rates,
 the terminal log ratio of the full welfare solution gives the limiting gap,
 checked against the previous refinement. A positive long-run growth advantage

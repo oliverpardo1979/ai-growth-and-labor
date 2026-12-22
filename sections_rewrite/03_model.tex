@@ -77,6 +77,307 @@ Its transversality condition is
 \end{equation}
 %These conditions use only objects in the household's problem. Production-side conditions determining $r,w,$ and \(\Pi\) are introduced below.
 
+% BEGIN PRESERVED SECTION 2.3 BEFORE THE IMPACT AND LONG-RUN WAGE COMPARISON
+% \subsection{Final-good production}
+% \label{subsec:rewrite-final-production}
+%
+% Let $X$ denote the flow of AI services that the developer sells to competitive final-good firms.
+% These firms combine $X$ with physical capital $K$ and effective labor $AL$ to produce the final good.
+% Let $0<\alpha<1$ denote the capital share, $\delta\geq0$ the depreciation rate, and $\sigma>0$ the elasticity of substitution between effective labor and AI production services. The parameters $\omega_L$ and $\omega_X$ denote the CES weights on effective labor and AI production services, respectively. Both weights are positive and sum to one. Production is
+% \begin{align}
+%  Y&=K^\alpha Z^{1-\alpha},
+%  \label{eq:rewrite-output}\\
+%  Z&=\left[\omega_L(AL)^{(\sigma-1)/\sigma}
+%  +\omega_XX^{(\sigma-1)/\sigma}\right]^{
+%  \sigma/(\sigma-1)}.
+%  \label{eq:rewrite-ces}
+% \end{align}
+% % The composite input $Z$ combines effective labor and AI production services.
+% %At the continuous unit-elasticity limit,
+% %$Z=(AL)^{\omega_L}X^{\omega_X}$.
+%
+% %To illustrate this production technology, consider a researcher writing an academic paper. The researcher contributes time and expertise to formulate questions, evaluate arguments, and interpret results. AI assists with derivations, programming, and drafting, while physical capital, such as a computer, runs numerical calculations and produces figures. AI can replace some of the work the researcher would otherwise do, but it can also make the researcher's expertise more productive by helping test conjectures or communicate arguments more clearly. The researcher may revise an argument drafted by AI or ask AI to check an argument written by the researcher. A numerical result may similarly combine a question formulated by the researcher, code developed with AI assistance, and calculations executed on the computer.
+%
+% %An early model of mechanization is \citet{zeira1998}, in which producers can use more capital to reduce the labor required to produce individual intermediate goods.
+% %I model labor and AI services as aggregate inputs, not as alternative ways of performing a single task.
+% % I use the CES specification in equation~\eqref{eq:rewrite-ces} to
+% % represent how labor and AI services combine, either within a single
+% % task or as aggregate inputs across multiple tasks. The latter
+% % interpretation connects to \citet{jonestonetti2026}, who show how a
+% % task-based production process can admit a CES-like aggregate
+% % representation. In their model, when the set of automated tasks changes,
+% % the aggregate elasticity of substitution between capital and labor can
+% % differ from the elasticity across tasks.
+%
+% A job typically comprises several tasks, some of which AI can perform more efficiently than humans.
+% A law firm, for instance, may use AI to draft contracts while relying on lawyers to review them.
+% As AI services become cheaper relative to labor, the firm may find it profitable to assign additional tasks to AI.
+% I abstract from how tasks are bundled into jobs and model directly the aggregate services that workers and AI jointly provide.
+%
+% \citet{jonestonetti2026} show how a task-based production technology admits an aggregate representation resembling a CES production function.
+% Building on \citet{jonesetal2026rsi}, I show in Appendix~\ref{app:rewrite-task-aggregation} that equation~\eqref{eq:rewrite-ces} can be derived from a model in which firms optimally allocate tasks between workers and AI.
+% Under this interpretation, $\sigma$ measures the elasticity of substitution between effective labor and AI services after firms adjust the allocation of tasks.
+% Even when tasks are complements, this elasticity can exceed one.
+% The law firm still needs every contract to be drafted and reviewed, but neither task necessarily requires human labor.
+%
+% Let \(p_X\) denote the price of one unit of AI production services. Taking the input prices \(r+\delta,w,\) and \(p_X\) as given, a final-good firm solves
+% \begin{equation}
+%  \max_{K,L,X\geq0}
+%  \left\{K^\alpha Z(AL,X)^{1-\alpha}-(r+\delta)K-wL-p_XX\right\}.
+%  \label{eq:rewrite-final-firm-problem}
+% \end{equation}
+% Define $s_X$ as the elasticity of $Z$ with respect to $X$:
+% \begin{equation}
+%  s_X=\frac{\omega_XX^{(\sigma-1)/\sigma}}
+%  {\omega_L(AL)^{(\sigma-1)/\sigma}
+%  +\omega_XX^{(\sigma-1)/\sigma}}.
+%  \label{eq:rewrite-sx}
+% \end{equation}
+% The first-order conditions are
+% \begin{align}
+%  r&=\alpha\frac{Y}{K}-\delta,
+%  \label{eq:rewrite-capital-return}\\
+%  w&=(1-\alpha)(1-s_X)\frac{Y}{L},
+%  \label{eq:rewrite-wage}\\
+%  p_X&=(1-\alpha)s_X\frac{Y}{X}.
+%  \label{eq:rewrite-ai-price}
+% \end{align}
+% The elasticity of $Z$ with respect to $X$, $s_X$, is also the share of AI services in the cost of producing $Z$.
+% Thus, AI revenue accounts for a fraction $(1-\alpha)s_X$ of output, while labor's income share is $(1-\alpha)(1-s_X)$.
+%
+% Constant returns and these conditions imply
+% \begin{equation}
+%  Y=(r+\delta)K+wL+p_XX.
+%  \label{eq:rewrite-final-zero-profit}
+% \end{equation}
+%
+% At each date, the aggregate capital stock is predetermined and labor supply is inelastic.
+% Given $K$, $A$, and $L=N$, equation~\eqref{eq:rewrite-ai-price} yields the inverse demand schedule $p_X(X)$ faced by the AI developer. %This notation conditions on the current values of $K,A,$ and $L$; I display those arguments only when the time dependence matters.
+% The absolute elasticity of inverse demand is
+% \begin{equation}
+%  e_X\equiv-
+%  \frac{\partial\ln p_X(X)}{\partial\ln X}
+%  =\frac{1-s_X}{\sigma}+\alpha s_X.
+%  \label{eq:rewrite-inverse-demand-elasticity}
+% \end{equation}
+%
+% Equation~\eqref{eq:rewrite-inverse-demand-elasticity} implies that a reduction in the supply of AI services raises their price.
+% When labor and AI are substitutes, it also raises labor's income share.
+% At the same time, however, output per worker falls.
+% Equation~\eqref{eq:rewrite-wage} implies that wages rise only if the increase in labor's income share more than offsets the decline in output per worker.
+%
+% \begin{remark}[AI services and the marginal product of labor]
+% \label{rem:rewrite-ai-marginal-product}
+% Holding capital, employment, and labor-augmenting technology constant, equations~\eqref{eq:rewrite-output}, \eqref{eq:rewrite-ces}, and~\eqref{eq:rewrite-wage} imply that
+% \[
+%  \left.\frac{\partial\ln w}{\partial\ln X}\right|_{K,L,A}
+%  =s_X\left(\frac{1}{\sigma}-\alpha\right).
+% \]
+% Greater use of AI raises the marginal product of labor when $\sigma<1/\alpha$ and reduces it when $\sigma>1/\alpha$.
+%
+% To understand the role of the threshold $1/\alpha$, consider the case where $\sigma=1/\alpha$.
+% The production function reduces to
+% \[
+%  Y=K^\alpha\left[\omega_L(AL)^{1-\alpha}+\omega_X X^{1-\alpha}\right].
+% \]
+% For a given capital stock, the production function is additively separable in labor and AI services.
+% The marginal product of labor is therefore independent of AI use.
+%
+% In particular, when $1<\sigma<1/\alpha$, restricting the supply of AI services raises labor's income share but lowers wages.
+% \end{remark}
+%
+% END PRESERVED SECTION 2.3 BEFORE THE IMPACT AND LONG-RUN WAGE COMPARISON
+
+% BEGIN PRESERVED SECTION 2.3 BEFORE RESTORING THE LONG-RUN WAGE DISCUSSION
+% \subsection{Final-good production}
+% \label{subsec:rewrite-final-production}
+%
+% Let $X$ denote the flow of AI services that the developer sells to competitive final-good firms.
+% These firms combine $X$ with physical capital $K$ and effective labor $AL$ to produce the final good.
+% Let $0<\alpha<1$ denote the capital share, $\delta\geq0$ the depreciation rate, and $\sigma>0$ the elasticity of substitution between effective labor and AI production services. The parameters $\omega_L$ and $\omega_X$ denote the CES weights on effective labor and AI production services, respectively. Both weights are positive and sum to one. Production is
+% \begin{align}
+%  Y&=K^\alpha Z^{1-\alpha},
+%  \label{eq:rewrite-output}\\
+%  Z&=\left[\omega_L(AL)^{(\sigma-1)/\sigma}
+%  +\omega_XX^{(\sigma-1)/\sigma}\right]^{
+%  \sigma/(\sigma-1)}.
+%  \label{eq:rewrite-ces}
+% \end{align}
+% % The composite input $Z$ combines effective labor and AI production services.
+% %At the continuous unit-elasticity limit,
+% %$Z=(AL)^{\omega_L}X^{\omega_X}$.
+%
+% %To illustrate this production technology, consider a researcher writing an academic paper. The researcher contributes time and expertise to formulate questions, evaluate arguments, and interpret results. AI assists with derivations, programming, and drafting, while physical capital, such as a computer, runs numerical calculations and produces figures. AI can replace some of the work the researcher would otherwise do, but it can also make the researcher's expertise more productive by helping test conjectures or communicate arguments more clearly. The researcher may revise an argument drafted by AI or ask AI to check an argument written by the researcher. A numerical result may similarly combine a question formulated by the researcher, code developed with AI assistance, and calculations executed on the computer.
+%
+% %An early model of mechanization is \citet{zeira1998}, in which producers can use more capital to reduce the labor required to produce individual intermediate goods.
+% %I model labor and AI services as aggregate inputs, not as alternative ways of performing a single task.
+% % I use the CES specification in equation~\eqref{eq:rewrite-ces} to
+% % represent how labor and AI services combine, either within a single
+% % task or as aggregate inputs across multiple tasks. The latter
+% % interpretation connects to \citet{jonestonetti2026}, who show how a
+% % task-based production process can admit a CES-like aggregate
+% % representation. In their model, when the set of automated tasks changes,
+% % the aggregate elasticity of substitution between capital and labor can
+% % differ from the elasticity across tasks.
+%
+% A job typically comprises several tasks, some of which AI can perform more efficiently than humans.
+% A law firm, for instance, may use AI to draft contracts while relying on lawyers to review them.
+% As AI services become cheaper relative to labor, the firm may find it profitable to assign additional tasks to AI.
+% I abstract from how tasks are bundled into jobs and model directly the aggregate services that workers and AI jointly provide.
+%
+% \citet{jonestonetti2026} show how a task-based production technology admits an aggregate representation resembling a CES production function.
+% Building on \citet{jonesetal2026rsi}, I show in Appendix~\ref{app:rewrite-task-aggregation} that equation~\eqref{eq:rewrite-ces} can be derived from a model in which firms optimally allocate tasks between workers and AI.
+% Under this interpretation, $\sigma$ measures the elasticity of substitution between effective labor and AI services after firms adjust the allocation of tasks.
+% Even when tasks are complements, this elasticity can exceed one.
+% The law firm still needs every contract to be drafted and reviewed, but neither task necessarily requires human labor.
+%
+% Let \(p_X\) denote the price of one unit of AI production services. Taking the input prices \(r+\delta,w,\) and \(p_X\) as given, a final-good firm solves
+% \begin{equation}
+%  \max_{K,L,X\geq0}
+%  \left\{K^\alpha Z(AL,X)^{1-\alpha}-(r+\delta)K-wL-p_XX\right\}.
+%  \label{eq:rewrite-final-firm-problem}
+% \end{equation}
+% Define $s_X$ as the elasticity of $Z$ with respect to $X$:
+% \begin{equation}
+%  s_X=\frac{\omega_XX^{(\sigma-1)/\sigma}}
+%  {\omega_L(AL)^{(\sigma-1)/\sigma}
+%  +\omega_XX^{(\sigma-1)/\sigma}}.
+%  \label{eq:rewrite-sx}
+% \end{equation}
+% The first-order conditions are
+% \begin{align}
+%  r&=\alpha\frac{Y}{K}-\delta,
+%  \label{eq:rewrite-capital-return}\\
+%  w&=(1-\alpha)(1-s_X)\frac{Y}{L},
+%  \label{eq:rewrite-wage}\\
+%  p_X&=(1-\alpha)s_X\frac{Y}{X}.
+%  \label{eq:rewrite-ai-price}
+% \end{align}
+% The elasticity of $Z$ with respect to $X$, $s_X$, is also the share of AI services in the cost of producing $Z$.
+% Thus, AI revenue accounts for a fraction $(1-\alpha)s_X$ of output, while labor's income share is $(1-\alpha)(1-s_X)$.
+%
+% Constant returns and these conditions imply
+% \begin{equation}
+%  Y=(r+\delta)K+wL+p_XX.
+%  \label{eq:rewrite-final-zero-profit}
+% \end{equation}
+%
+% At each date, the aggregate capital stock is predetermined and labor supply is inelastic.
+% Given $K$, $A$, and $L=N$, equation~\eqref{eq:rewrite-ai-price} yields the inverse demand schedule $p_X(X)$ faced by the AI developer. %This notation conditions on the current values of $K,A,$ and $L$; I display those arguments only when the time dependence matters.
+% The absolute elasticity of inverse demand is
+% \begin{equation}
+%  e_X\equiv-
+%  \frac{\partial\ln p_X(X)}{\partial\ln X}
+%  =\frac{1-s_X}{\sigma}+\alpha s_X.
+%  \label{eq:rewrite-inverse-demand-elasticity}
+% \end{equation}
+%
+% END PRESERVED SECTION 2.3 BEFORE RESTORING THE LONG-RUN WAGE DISCUSSION
+
+% BEGIN PRESERVED SECTION 2.3 WITH THE WAGE REMARK AFTER EQUATION (15)
+% \subsection{Final-good production}
+% \label{subsec:rewrite-final-production}
+%
+% Let $X$ denote the flow of AI services that the developer sells to competitive final-good firms.
+% These firms combine $X$ with physical capital $K$ and effective labor $AL$ to produce the final good.
+% Let $0<\alpha<1$ denote the capital share, $\delta\geq0$ the depreciation rate, and $\sigma>0$ the elasticity of substitution between effective labor and AI production services. The parameters $\omega_L$ and $\omega_X$ denote the CES weights on effective labor and AI production services, respectively. Both weights are positive and sum to one. Production is
+% \begin{align}
+%  Y&=K^\alpha Z^{1-\alpha},
+%  \label{eq:rewrite-output}\\
+%  Z&=\left[\omega_L(AL)^{(\sigma-1)/\sigma}
+%  +\omega_XX^{(\sigma-1)/\sigma}\right]^{
+%  \sigma/(\sigma-1)}.
+%  \label{eq:rewrite-ces}
+% \end{align}
+% % The composite input $Z$ combines effective labor and AI production services.
+% %At the continuous unit-elasticity limit,
+% %$Z=(AL)^{\omega_L}X^{\omega_X}$.
+%
+% %To illustrate this production technology, consider a researcher writing an academic paper. The researcher contributes time and expertise to formulate questions, evaluate arguments, and interpret results. AI assists with derivations, programming, and drafting, while physical capital, such as a computer, runs numerical calculations and produces figures. AI can replace some of the work the researcher would otherwise do, but it can also make the researcher's expertise more productive by helping test conjectures or communicate arguments more clearly. The researcher may revise an argument drafted by AI or ask AI to check an argument written by the researcher. A numerical result may similarly combine a question formulated by the researcher, code developed with AI assistance, and calculations executed on the computer.
+%
+% %An early model of mechanization is \citet{zeira1998}, in which producers can use more capital to reduce the labor required to produce individual intermediate goods.
+% %I model labor and AI services as aggregate inputs, not as alternative ways of performing a single task.
+% % I use the CES specification in equation~\eqref{eq:rewrite-ces} to
+% % represent how labor and AI services combine, either within a single
+% % task or as aggregate inputs across multiple tasks. The latter
+% % interpretation connects to \citet{jonestonetti2026}, who show how a
+% % task-based production process can admit a CES-like aggregate
+% % representation. In their model, when the set of automated tasks changes,
+% % the aggregate elasticity of substitution between capital and labor can
+% % differ from the elasticity across tasks.
+%
+% A job typically comprises several tasks, some of which AI can perform more efficiently than humans.
+% A law firm, for instance, may use AI to draft contracts while relying on lawyers to review them.
+% As AI services become cheaper relative to labor, the firm may find it profitable to assign additional tasks to AI.
+% I abstract from how tasks are bundled into jobs and model directly the aggregate services that workers and AI jointly provide.
+%
+% \citet{jonestonetti2026} show how a task-based production technology admits an aggregate representation resembling a CES production function.
+% Building on \citet{jonesetal2026rsi}, I show in Appendix~\ref{app:rewrite-task-aggregation} that equation~\eqref{eq:rewrite-ces} can be derived from a model in which firms optimally allocate tasks between workers and AI.
+% Under this interpretation, $\sigma$ measures the elasticity of substitution between effective labor and AI services after firms adjust the allocation of tasks.
+% Even when tasks are complements, this elasticity can exceed one.
+% The law firm still needs every contract to be drafted and reviewed, but neither task necessarily requires human labor.
+%
+% Let \(p_X\) denote the price of one unit of AI production services. Taking the input prices \(r+\delta,w,\) and \(p_X\) as given, a final-good firm solves
+% \begin{equation}
+%  \max_{K,L,X\geq0}
+%  \left\{K^\alpha Z(AL,X)^{1-\alpha}-(r+\delta)K-wL-p_XX\right\}.
+%  \label{eq:rewrite-final-firm-problem}
+% \end{equation}
+% Define $s_X$ as the elasticity of $Z$ with respect to $X$:
+% \begin{equation}
+%  s_X=\frac{\omega_XX^{(\sigma-1)/\sigma}}
+%  {\omega_L(AL)^{(\sigma-1)/\sigma}
+%  +\omega_XX^{(\sigma-1)/\sigma}}.
+%  \label{eq:rewrite-sx}
+% \end{equation}
+% The first-order conditions are
+% \begin{align}
+%  r&=\alpha\frac{Y}{K}-\delta,
+%  \label{eq:rewrite-capital-return}\\
+%  w&=(1-\alpha)(1-s_X)\frac{Y}{L},
+%  \label{eq:rewrite-wage}\\
+%  p_X&=(1-\alpha)s_X\frac{Y}{X}.
+%  \label{eq:rewrite-ai-price}
+% \end{align}
+% The elasticity of $Z$ with respect to $X$, $s_X$, is also the share of AI services in the cost of producing $Z$.
+% Thus, AI revenue accounts for a fraction $(1-\alpha)s_X$ of output, while labor's income share is $(1-\alpha)(1-s_X)$.
+%
+% Constant returns and these conditions imply
+% \begin{equation}
+%  Y=(r+\delta)K+wL+p_XX.
+%  \label{eq:rewrite-final-zero-profit}
+% \end{equation}
+%
+% At each date, the aggregate capital stock is predetermined and labor supply is inelastic.
+% Given $K$, $A$, and $L=N$, equation~\eqref{eq:rewrite-ai-price} yields the inverse demand schedule $p_X(X)$ faced by the AI developer. %This notation conditions on the current values of $K,A,$ and $L$; I display those arguments only when the time dependence matters.
+% The absolute elasticity of inverse demand is
+% \begin{equation}
+%  e_X\equiv-
+%  \frac{\partial\ln p_X(X)}{\partial\ln X}
+%  =\frac{1-s_X}{\sigma}+\alpha s_X.
+%  \label{eq:rewrite-inverse-demand-elasticity}
+% \end{equation}
+%
+% Equation~\eqref{eq:rewrite-inverse-demand-elasticity} implies that a reduction in the supply of AI services raises their price.
+% When labor and AI are substitutes, it also raises labor's income share.
+% At the same time, however, output per worker falls.
+% Equation~\eqref{eq:rewrite-wage} implies that wages rise only if the increase in labor's income share more than offsets the decline in output per worker.
+%
+% \begin{remark}[AI services and the marginal product of labor]
+% \label{rem:rewrite-ai-marginal-product}
+% Holding capital, employment, and labor-augmenting technology constant, equations~\eqref{eq:rewrite-output}, \eqref{eq:rewrite-ces}, and~\eqref{eq:rewrite-wage} imply that
+% \[
+%  \left.\frac{\partial\ln w}{\partial\ln X}\right|_{K,L,A}
+%  =s_X\left(\frac{1}{\sigma}-\alpha\right).
+% \]
+% Greater use of AI raises the marginal product of labor when $\sigma<1/\alpha$ and reduces it when $\sigma>1/\alpha$.
+% At $\sigma=1/\alpha$, production is additively separable in labor and AI services for a given capital stock, so the marginal product of labor is independent of AI use.
+%
+% In particular, when $1<\sigma<1/\alpha$, restricting the supply of AI services raises labor's income share but lowers wages.
+% \end{remark}
+%
+% END PRESERVED SECTION 2.3 WITH THE WAGE REMARK AFTER EQUATION (15)
+
 \subsection{Final-good production}
 \label{subsec:rewrite-final-production}
 
@@ -143,8 +444,8 @@ The first-order conditions are
 \end{align}
 The elasticity of $Z$ with respect to $X$, $s_X$, is also the share of AI services in the cost of producing $Z$.
 Thus, AI revenue accounts for a fraction $(1-\alpha)s_X$ of output, while labor's income share is $(1-\alpha)(1-s_X)$.
-
-Constant returns and these conditions imply
+By equation~\eqref{eq:rewrite-capital-return}, payments for capital account for the remaining fraction $\alpha$.
+Final-good firms therefore earn zero profits.
 \begin{equation}
  Y=(r+\delta)K+wL+p_XX.
  \label{eq:rewrite-final-zero-profit}

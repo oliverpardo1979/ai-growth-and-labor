@@ -229,7 +229,8 @@ The more easily firms can substitute AI for labor, the lower this threshold.
 \end{figure}
 
 
-Table~\ref{tab:rewrite-finite-existence} summarizes the four cases of Proposition~\ref{prop:rewrite-equilibrium-regimes}. Across these equilibrium regimes, long-run wage growth exceeds $\gamma$ if and only if labor's income share converges to zero. %Proposition~\ref{prop:rewrite-output-wage-wedge} in Appendix~\ref{app:rewrite-proofs} derives the exact relationship between the wage-growth premium and the decline in labor's income share.
+Table~\ref{tab:rewrite-finite-existence} summarizes the four cases of Proposition~\ref{prop:rewrite-equilibrium-regimes}. Across these equilibrium regimes, long-run wage growth exceeds $\gamma$ if and only if labor's income share converges to zero.
+\citet{raymookherjee2022} also show that wages can rise without bound as labor's share vanishes. %Proposition~\ref{prop:rewrite-output-wage-wedge} in Appendix~\ref{app:rewrite-proofs} derives the exact relationship between the wage-growth premium and the decline in labor's income share.
 
 
 \begin{table}[H]
@@ -256,24 +257,238 @@ $\sigma>1$ & $\overline B>\mathcal B(\sigma)$ & $\mathcal R(\overline B) -\rho$ 
 
 %Section~\ref{sec:rewrite-uncapped} studies the economy without an upper bound on AI efficiency. Those results require a separate equilibrium analysis.
 
+% BEGIN PRESERVED SECTION 3.3 BEFORE MOVING THE REMARK TO SECTION 2.3
+% \subsection{Substitution and wage growth}
+% \label{subsec:rewrite-substitution-wage-growth}
+%
+% \begingroup
+% \setstretch{1.08}
+% \setlength{\abovedisplayskip}{4pt}
+% \setlength{\belowdisplayskip}{4pt}
+% \setlength{\belowdisplayshortskip}{4pt}
+% In the AI-dominated regime, wages grow permanently faster than labor-augmenting technology.
+% This result holds even when greater use of AI would reduce the marginal product of labor at a given capital stock and level of employment.
+% Capital accumulation explains how these two results can coexist.
+% To see why, I combine equations~\eqref{eq:rewrite-output}, \eqref{eq:rewrite-ces}, and~\eqref{eq:rewrite-wage} to express the wage per unit of effective labor as
+% \begin{equation}
+%  \frac{w}{A}=(1-\alpha)\omega_L
+%  \left(\frac K{AL}\right)^\alpha
+%  \left(\frac Z{AL}\right)^{1/\sigma-\alpha}.
+%  \label{eq:rewrite-wage-scale}
+% \end{equation}
+%
+% \begin{remark}[AI services and the marginal product of labor]
+% \label{rem:rewrite-ai-marginal-product}
+% Holding capital, employment, and labor-augmenting technology constant, greater use of AI affects wages only through its effect on the composite input $Z$.
+% Since $s_X$ is the elasticity of $Z$ with respect to $X$, equation~\eqref{eq:rewrite-wage-scale} implies that
+% \[
+%  \left.\frac{\partial\ln w}{\partial\ln X}\right|_{K,L,A}
+%  =s_X\left(\frac{1}{\sigma}-\alpha\right).
+% \]
+% To understand the role of the threshold $1/\alpha$, consider the case where $\sigma=1/\alpha$.
+% The production function reduces to
+% \[
+%  Y=K^\alpha\left[\omega_L(AL)^{1-\alpha}+\omega_X X^{1-\alpha}\right].
+% \]
+% For a given capital stock, the production function is additively separable in labor and AI services.
+% The marginal product of labor is therefore independent of AI use.
+% Greater use of AI raises the marginal product of labor when $\sigma<1/\alpha$ and reduces it when $\sigma>1/\alpha$.
+%
+% In particular, when $1<\sigma<1/\alpha$, firms can use more AI to produce the same output with fewer workers, even though greater use of AI raises the marginal product of labor at a given level of employment.
+% \end{remark}
+%
+% As in the task-based models of \citet{acemoglurestrepo2018} and \citet{korineksuh2024}, the long-run response of wages to automation depends on the pace of capital accumulation.
+% Log differentiation of equation~\eqref{eq:rewrite-wage-scale} with respect to time gives
+% \[
+%  g_w-\gamma
+%  =\alpha g_{K/(AL)}
+%  +\left(\frac{1}{\sigma}-\alpha\right)g_{Z/(AL)}.
+% \]
+%
+% In the AI-dominated regime, capital accumulates faster than effective labor.
+% Since $K/Z$ converges to a positive constant, $K/(AL)$ and $Z/(AL)$ grow at the same positive rate in the long run.
+% Even when $\sigma>1/\alpha$, the increase in $K/(AL)$ more than offsets the adverse effect of the increase in $Z/(AL)$ on wages.
+% This follows directly from equation~\eqref{eq:rewrite-wage-scale}, since the two exponents sum to
+% \[
+%  \alpha+\left(\frac{1}{\sigma}-\alpha\right)=\frac{1}{\sigma}>0.
+% \]
+% %The joint expansion of capital and AI services is essential to this argument; it is not the effect of increasing AI services while holding capital fixed.
+%
+% Equation~\eqref{eq:rewrite-output} implies that output grows at the same rate as capital and $Z$ in the long run.
+% Since $L=N$, the common growth rate of $K/(AL)$ and $Z/(AL)$ equals the difference between long-run growth in output per worker and $\gamma$.
+% Taking limits in the expression for $g_w-\gamma$, or equivalently combining equations~\eqref{eq:rewrite-substitutes-ai-limits} and~\eqref{eq:rewrite-substitutes-wage-growth}, yields
+% \begin{equation}
+%  \lim_{t\to\infty}g_w
+%  =\gamma+ \frac{1}{\sigma}
+%  \left(\lim_{t\to\infty}g_{Y/N}-\gamma\right).
+%  \label{eq:rewrite-wage-growth-premium}
+% \end{equation}
+% For example, if $\sigma=1.5$ and growth in output per worker exceeds $\gamma$ by three percentage points, wage growth exceeds $\gamma$ by two.
+% %This fractionThis explains both their permanent acceleration and the vanishing labor share.
+%
+% %Combining their production function with marginal-product wage determination implies that wages grow at a fraction $1/\sigma$ of output-per-worker growth, while labor's share vanishes.
+% %In their setting, substitution is between capital and labor, and technology is fixed. Here the analogous relationship applies to growth above $\gamma$, and AI efficiency and pricing determine whether that additional growth can be sustained.
+%
+% Greater substitutability between labor and AI has two opposing effects on long-run wage growth.
+% In the AI-dominated regime, it raises the return on capital and thereby accelerates growth in output per worker.
+% However, it also reduces the fraction $1/\sigma$ of the additional growth that translates into faster wage growth.
+% This trade-off suggests that long-run wage growth may peak at an intermediate elasticity of substitution.
+% \par
+% \endgroup
+%
+% %\Needspace{8\baselineskip}
+% \begin{proposition}[Substitution and wage growth]
+% \label{prop:rewrite-wage-growth-maximizer}
+% Suppose $\overline B>\mathcal B(\sigma)$ for some $\sigma>1$.
+% Within the AI-dominated regime, long-run wage growth increases strictly with $\sigma$ up to a finite elasticity $\sigma^\star>1$ and decreases strictly thereafter.
+% \end{proposition}
+% \begin{proof}
+% See Appendix~\ref{app:rewrite-proofs},
+% \hyperref[proof:rewrite-wage-growth-maximizer]{Proof of
+% Proposition~\ref*{prop:rewrite-wage-growth-maximizer}}.
+% \end{proof}
+%
+% %Beyond $\sigma^\star$, greater substitution continues to raise long-run output-per-worker growth but reduces long-run wage growth. Perfect substitution clarifies why. Holding the other parameters fixed and taking $\sigma\to\infty$ across the AI-dominated limits, the return $\mathcal R(\overline B)$ remains bounded, so equation~\eqref{eq:rewrite-wage-growth-premium} gives $g_w\to\gamma$ in this limit of long-run growth rates. In the corresponding linear aggregator, $Z=\omega_L AL+\omega_X X$, the input-price conditions imply $w/A=(\omega_L/\omega_X)p_X$: effective labor and AI services can replace each other at a fixed rate. As AI efficiency and the price of AI services approach constants, additional AI use no longer raises the relative price of effective labor. Wage growth then reflects labor-augmenting technological progress alone. This is a limiting production and pricing argument, not an equilibrium-existence result at $\sigma=\infty$.
+%
+% %I compare long-run wage growth across equilibria, not welfare or wage levels during the transition. The initial states admitted by Proposition~\ref{prop:rewrite-equilibrium-regimes} may differ across elasticities.
+% END PRESERVED SECTION 3.3
+
+% BEGIN PRESERVED SECTION 3.3 BEFORE THE IMPACT AND LONG-RUN WAGE COMPARISON
+% \subsection{Substitution and wage growth}
+% \label{subsec:rewrite-substitution-wage-growth}
+%
+% In the AI-dominated regime, greater substitutability between labor and AI raises long-run growth in output per worker.
+% Whether it also raises long-run wage growth depends on how easily firms can already substitute AI for labor.
+% Combining equations~\eqref{eq:rewrite-substitutes-ai-limits} and~\eqref{eq:rewrite-substitutes-wage-growth} gives
+% \begin{equation}
+%  \lim_{t\to\infty}g_w
+%  =\gamma+ \frac{1}{\sigma}
+%  \left(\lim_{t\to\infty}g_{Y/N}-\gamma\right).
+%  \label{eq:rewrite-wage-growth-premium}
+% \end{equation}
+% Only a fraction $1/\sigma$ of the growth in output per worker above $\gamma$ translates into wage growth above $\gamma$.
+% For example, if $\sigma=1.5$ and growth in output per worker exceeds $\gamma$ by three percentage points, wage growth exceeds $\gamma$ by two.
+%
+% As in the task-based models of \citet{acemoglurestrepo2018} and \citet{korineksuh2024}, the long-run response of wages to automation depends on the pace of capital accumulation.
+% In my model, greater substitutability raises the return on capital, accelerating capital accumulation and growth in output per worker.
+% At the same time, it reduces the fraction of this additional growth that translates into faster wage growth.
+% This trade-off suggests that long-run wage growth may peak at an intermediate elasticity of substitution.
+%
+% \begin{proposition}[Substitution and wage growth]
+% \label{prop:rewrite-wage-growth-maximizer}
+% Suppose $\overline B>\mathcal B(\sigma)$ for some $\sigma>1$.
+% Within the AI-dominated regime, long-run wage growth increases strictly with $\sigma$ up to a finite elasticity $\sigma^\star>1$ and decreases strictly thereafter.
+% \end{proposition}
+% \begin{proof}
+% See Appendix~\ref{app:rewrite-proofs},
+% \hyperref[proof:rewrite-wage-growth-maximizer]{Proof of
+% Proposition~\ref*{prop:rewrite-wage-growth-maximizer}}.
+% \end{proof}
+% END PRESERVED SECTION 3.3 BEFORE THE IMPACT AND LONG-RUN WAGE COMPARISON
+
+% BEGIN PRESERVED SECTION 3.3 BEFORE RESTORING THE LONG-RUN WAGE DISCUSSION
+% \subsection{Substitution and wage growth}
+% \label{subsec:rewrite-substitution-wage-growth}
+%
+% In the AI-dominated regime, greater substitutability between labor and AI raises long-run growth in output per worker.
+% Whether it also raises long-run wage growth depends on how easily firms can already substitute AI for labor.
+% To understand the role of capital accumulation in this relationship, I first examine how greater use of AI affects wages before the capital stock adjusts.
+%
+% Combining equations~\eqref{eq:rewrite-output}, \eqref{eq:rewrite-ces}, and~\eqref{eq:rewrite-wage}, I express the wage per unit of effective labor as
+% \begin{equation}
+%  \frac{w}{A}=(1-\alpha)\omega_L
+%  \left(\frac{K}{AL}\right)^\alpha
+%  \left(\frac{Z}{AL}\right)^{1/\sigma-\alpha}.
+%  \label{eq:rewrite-wage-scale}
+% \end{equation}
+%
+% \begin{remark}[AI services and the marginal product of labor]
+% \label{rem:rewrite-ai-marginal-product}
+% Holding capital, employment, and labor-augmenting technology constant, greater use of AI raises output per worker.
+% By equations~\eqref{eq:rewrite-output} and~\eqref{eq:rewrite-wage-scale}, the corresponding change in wages is
+% \[
+%  \dd\ln w
+%  =\left(\frac{1}{\sigma}-\alpha\right)\dd\ln Z
+%  =\frac{1/\sigma-\alpha}{1-\alpha}\dd\ln(Y/N).
+% \]
+% When $1<\sigma<1/\alpha$, greater use of AI raises wages proportionately less than output per worker, reducing labor's income share.
+% When $\sigma>1/\alpha$, greater use of AI reduces wages even as output per worker rises.
+%
+% To understand the role of the threshold $1/\alpha$, consider the case where $\sigma=1/\alpha$.
+% The production function reduces to
+% \[
+%  Y=K^\alpha\left[\omega_L(AL)^{1-\alpha}+\omega_X X^{1-\alpha}\right].
+% \]
+% For a given capital stock, production is additively separable in labor and AI services.
+% The marginal product of labor is therefore independent of AI use.
+% \end{remark}
+%
+% \Needspace{6\baselineskip}
+% As in the task-based models of \citet{acemoglurestrepo2018} and \citet{korineksuh2024}, the long-run response of wages to automation depends on the pace of capital accumulation.
+% Log differentiation of equation~\eqref{eq:rewrite-wage-scale} with respect to time gives
+% \[
+%  g_w-\gamma
+%  =\alpha g_{K/(AL)}
+%  +\left(\frac{1}{\sigma}-\alpha\right)g_{Z/(AL)}.
+% \]
+%
+% \Needspace{6\baselineskip}
+% In the AI-dominated regime, capital and output grow at the same long-run rate, faster than effective labor.
+% Equation~\eqref{eq:rewrite-output} implies that $Z$ grows at this rate as well.
+% The two ratios $K/(AL)$ and $Z/(AL)$ therefore grow at the same positive rate in the long run.
+% Even when $\sigma>1/\alpha$, the increase in $K/(AL)$ more than offsets the adverse effect of the increase in $Z/(AL)$ on wages, since the exponents in equation~\eqref{eq:rewrite-wage-scale} sum to
+% \[
+%  \alpha+\left(\frac{1}{\sigma}-\alpha\right)=\frac{1}{\sigma}>0.
+% \]
+%
+% Since $L=N$, the common long-run growth rate of the two ratios is $\lim_{t\to\infty}g_{Y/N}-\gamma$.
+% Taking limits in the expression for $g_w-\gamma$, or equivalently combining equations~\eqref{eq:rewrite-substitutes-ai-limits} and~\eqref{eq:rewrite-substitutes-wage-growth}, yields
+% \begin{equation}
+%  \lim_{t\to\infty}g_w
+%  =\gamma+ \frac{1}{\sigma}
+%  \left(\lim_{t\to\infty}g_{Y/N}-\gamma\right).
+%  \label{eq:rewrite-wage-growth-premium}
+% \end{equation}
+% For example, suppose $\alpha=0.33$ and $\sigma=1.5$.
+% If AI use increases marginally, the initial percentage increase in wages is about half that in output per worker.
+% In the long run, two-thirds of the growth in output per worker above $\gamma$ translates into wage growth above $\gamma$.
+% Thus, if growth in output per worker exceeds $\gamma$ by three percentage points, wage growth exceeds $\gamma$ by two.
+%
+% Greater substitutability between labor and AI thus has two opposing effects on long-run wage growth.
+% It raises the return on capital, accelerating capital accumulation and growth in output per worker.
+% At the same time, it reduces the fraction $1/\sigma$ of this additional growth that translates into faster wage growth.
+% This trade-off suggests that long-run wage growth may peak at an intermediate elasticity of substitution.
+%
+% \begin{proposition}[Substitution and wage growth]
+% \label{prop:rewrite-wage-growth-maximizer}
+% Suppose $\overline B>\mathcal B(\sigma)$ for some $\sigma>1$.
+% Within the AI-dominated regime, long-run wage growth increases strictly with $\sigma$ up to a finite elasticity $\sigma^\star>1$ and decreases strictly thereafter.
+% \end{proposition}
+% \begin{proof}
+% See Appendix~\ref{app:rewrite-proofs},
+% \hyperref[proof:rewrite-wage-growth-maximizer]{Proof of
+% Proposition~\ref*{prop:rewrite-wage-growth-maximizer}}.
+% \end{proof}
+% END PRESERVED SECTION 3.3 BEFORE RESTORING THE LONG-RUN WAGE DISCUSSION
+
 \subsection{Substitution and wage growth}
 \label{subsec:rewrite-substitution-wage-growth}
 
-\citet{korineksuh2024} show that when automation outpaces capital accumulation, wages can fall even while some tasks still require labor. \citet{acemoglurestrepo2018} show that when firms automate tasks as soon as technology permits, a permanent increase in automation induces capital accumulation and raises the long-run wage level even as labor's income share falls. In \citet{raymookherjee2022}, wages can rise without bound even as labor's income share converges to zero. I examine how the elasticity of substitution between labor and AI affects long-run wage growth.
-
-To understand why wages grow faster than labor-augmenting technology in the AI-dominated regime, I combine equations~\eqref{eq:rewrite-ces} and~\eqref{eq:rewrite-wage} to express the wage per unit of effective labor as
+In the AI-dominated regime, greater substitutability between labor and AI raises long-run growth in output per worker.
+Whether it also raises long-run wage growth depends on how easily firms can already substitute AI for labor.
+To see why, I combine equations~\eqref{eq:rewrite-output}, \eqref{eq:rewrite-ces}, and~\eqref{eq:rewrite-wage} to express the wage per unit of effective labor as
 \begin{equation}
  \frac{w}{A}=(1-\alpha)\omega_L
  \left(\frac KZ\right)^\alpha
  \left(\frac Z{AL}\right)^{1/\sigma}.
  \label{eq:rewrite-wage-scale}
 \end{equation}
-In both regimes, $K/Z$ converges to a positive constant, so the composite input $Z$ grows at the same rate as capital in the long run.
+As in the task-based models of \citet{acemoglurestrepo2018} and \citet{korineksuh2024}, the long-run response of wages to automation depends on the pace of capital accumulation.
+In both regimes, $K/Z$ converges to a positive constant and the composite input $Z$ grows at the same rate as capital in the long run.
 In the labor-bottleneck regime, capital per unit of effective labor converges to a constant, and so does $w/A$.
 In the AI-dominated regime, capital accumulates faster than effective labor.
 Since $Z$ keeps pace with capital, $Z/(AL)$ grows over time.
 Equation~\eqref{eq:rewrite-wage-scale} then implies that wages grow faster than labor-augmenting technology.
-%The joint expansion of capital and AI services is essential to this argument; it is not the effect of increasing AI services while holding capital fixed.
 
 Equations~\eqref{eq:rewrite-substitutes-ai-limits} and~\eqref{eq:rewrite-substitutes-wage-growth} show how much of the additional growth in output per worker translates into faster wage growth.
 \begin{equation}
@@ -283,17 +498,12 @@ Equations~\eqref{eq:rewrite-substitutes-ai-limits} and~\eqref{eq:rewrite-substit
  \label{eq:rewrite-wage-growth-premium}
 \end{equation}
 For example, if $\sigma=1.5$ and growth in output per worker exceeds $\gamma$ by three percentage points, wage growth exceeds $\gamma$ by two.
-%This fractionThis explains both their permanent acceleration and the vanishing labor share.
-
-%Combining their production function with marginal-product wage determination implies that wages grow at a fraction $1/\sigma$ of output-per-worker growth, while labor's share vanishes.
-%In their setting, substitution is between capital and labor, and technology is fixed. Here the analogous relationship applies to growth above $\gamma$, and AI efficiency and pricing determine whether that additional growth can be sustained.
 
 Greater substitutability between labor and AI has two opposing effects on long-run wage growth.
 In the AI-dominated regime, it raises the return on capital and thereby accelerates growth in output per worker.
 However, it also reduces the fraction $1/\sigma$ of the additional growth that translates into faster wage growth.
 This trade-off suggests that long-run wage growth may peak at an intermediate elasticity of substitution.
 
-%\Needspace{8\baselineskip}
 \begin{proposition}[Substitution and wage growth]
 \label{prop:rewrite-wage-growth-maximizer}
 Suppose $\overline B>\mathcal B(\sigma)$ for some $\sigma>1$.
@@ -304,7 +514,3 @@ See Appendix~\ref{app:rewrite-proofs},
 \hyperref[proof:rewrite-wage-growth-maximizer]{Proof of
 Proposition~\ref*{prop:rewrite-wage-growth-maximizer}}.
 \end{proof}
-
-%Beyond $\sigma^\star$, greater substitution continues to raise long-run output-per-worker growth but reduces long-run wage growth. Perfect substitution clarifies why. Holding the other parameters fixed and taking $\sigma\to\infty$ across the AI-dominated limits, the return $\mathcal R(\overline B)$ remains bounded, so equation~\eqref{eq:rewrite-wage-growth-premium} gives $g_w\to\gamma$ in this limit of long-run growth rates. In the corresponding linear aggregator, $Z=\omega_L AL+\omega_X X$, the input-price conditions imply $w/A=(\omega_L/\omega_X)p_X$: effective labor and AI services can replace each other at a fixed rate. As AI efficiency and the price of AI services approach constants, additional AI use no longer raises the relative price of effective labor. Wage growth then reflects labor-augmenting technological progress alone. This is a limiting production and pricing argument, not an equilibrium-existence result at $\sigma=\infty$.
-
-%I compare long-run wage growth across equilibria, not welfare or wage levels during the transition. The initial states admitted by Proposition~\ref{prop:rewrite-equilibrium-regimes} may differ across elasticities.

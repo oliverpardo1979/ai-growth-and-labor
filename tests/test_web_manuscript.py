@@ -492,31 +492,41 @@ class GeneratedManuscriptTests(unittest.TestCase):
         transition = self.content[start:welfare]
         self.assertNotIn("<h3", transition)
         self.assertNotIn("tab:rewrite-grant-decade", self.content)
-        self.assertNotIn("<table ", transition)
-        first = transition.index('id="fig:rewrite-grant-complements"')
-        second = transition.index('id="fig:rewrite-grant-substitutes"')
-        self.assertEqual(transition[:first].count("<p>"), 5)
-        sensitivity = transition[:first].rsplit("<p>", 1)[1]
-        for detail in ("1.48", "1.52", "8.39", 'href="#app:rewrite-ces-sensitivity"'):
-            self.assertIn(detail, sensitivity)
-        self.assertLess(transition.index("3.13"), transition.index("8.39"))
-        self.assertLess(first, second)
-        self.assertEqual(transition.count("<figure "), 2)
-        self.assertEqual(transition.count("panels B and D"), 2)
-        self.assertEqual(transition.count("Panels E and F"), 2)
-        for suffix in ("complements", "substitutes"):
-            self.assertIn(f'href="#fig:rewrite-grant-{suffix}"', transition)
-        for wording in ("left axis", "right axis", "Panels G and H", "four percentage points"):
-            self.assertEqual(transition.count(wording), 2)
-        self.assertIn("gross investment", transition[:first])
-        self.assertIn("marginal product of capital", transition[:first])
-        self.assertIn('href="#eq:rewrite-euler"', transition)
-        for number in ("8.15", "9.54", "18.42", "1.86", "1.23", "0.38", "0.13", "3.13"):
-            self.assertIn(number, transition[:first])
+        figure = transition.index('id="fig:rewrite-grant-selected"')
+        levels = transition.index('id="tab:rewrite-grant-qualitative"')
+        self.assertLess(levels, figure)
+        self.assertEqual(transition.count("<table "), 1)
+        self.assertEqual(transition.count("<figure "), 1)
+        self.assertIn("Figure 5:", transition[figure:])
+        self.assertIn("Table 3:", transition[levels:figure])
+        self.assertIn('href="#fig:rewrite-grant-selected">5</a>', transition)
+        for old in ("complements", "substitutes"):
+            self.assertNotIn(f"fig:rewrite-grant-{old}", transition)
+        for wording in ("left axis", "right axis", "Panels G and H", "four percentage points",
+                        "panels B and D", "Panels E and F", "long-run monopoly limits"):
+            self.assertEqual(transition[figure:].count(wording), 1)
+        self.assertIn("all eight economies", transition[:levels])
+        self.assertNotIn('href="#fig:rewrite-grant-selected"', transition[:levels])
+        mechanism = transition.index("return on existing capital")
+        bridge = transition.index("same initial decline in output per worker")
+        paths = transition.index('href="#fig:rewrite-grant-selected"')
+        self.assertLess(levels, mechanism)
+        self.assertLess(mechanism, bridge)
+        self.assertLess(bridge, paths)
+        self.assertLess(paths, figure)
+        self.assertIn('href="#eq:rewrite-euler"', transition[mechanism:bridge])
+        for detail in ("15.1", "6.0"):
+            self.assertIn(detail, transition[bridge:paths])
+        for detail in ("long-dashed line", "solid line", "gross investment", "panel A", "panel B"):
+            self.assertIn(detail, transition[paths:figure])
+        design = self.content.split('id="subsec:rewrite-rsi-activation"', 1)[1].split(
+            'id="subsec:rewrite-rsi-dynamics"', 1)[0]
+        self.assertIn('href="#app:rewrite-ces-sensitivity"', design)
+        self.assertIn('href="#app:rewrite-algorithm"', transition)
         self.assertNotIn("13.89", transition)
         self.assertNotIn("6.74", transition)
         self.assertNotIn('id="tab:rewrite-first-decade"', transition)
-        for suffix, groups in (("market-growth", [2, 2]), ("welfare", [3])):
+        for suffix, groups in (("grant-qualitative", [3, 3, 3]), ("market-growth", [2, 2]), ("welfare", [3])):
             body = self.content.split(f'id="tab:rewrite-{suffix}"', 1)[1].split("</table>", 1)[0]
             self.assertEqual(body.count("<tr"), 10)  # two heading rows and eight cases
             self.assertEqual([int(n) for n in re.findall(r'colspan="(\d+)"', body)], groups)
@@ -524,7 +534,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         closing = transition[transition.rindex("</figure>"):]
         self.assertEqual(closing.count("<p>"), 1)
         self.assertIn('href="#tab:rewrite-market-growth">S2</a>', closing)
-        for number in ("87 years", "18.2", "18.7"):
+        for number in ("18 years", "1.10", "7.5", "long dashes in panel E"):
             self.assertIn(number, closing)
         s1 = self.content.index('id="app:rewrite-competitive-transition"')
         s2 = self.content.index('id="subsec:rewrite-monopoly-growth-reversal"')
@@ -576,7 +586,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(detail, opening)
         table = welfare.split('id="tab:rewrite-welfare"', 1)[1].split("</table>", 1)[0]
         self.assertIn("consumption-equivalent variation (CEV)", welfare)
-        self.assertIn("Table 3:", table)
+        self.assertIn("Table 4:", table)
+        self.assertIn('href="#fig:rewrite-welfare-grid">6</a>', welfare)
         for cell in ("Impact", "Year 10", "Long run", "CEV", "-29.9", "+1.9", "+65.8",
                      "-2.9", "+11.3", "+130.3", "+11.1"):
             self.assertIn(cell, table)
@@ -628,9 +639,9 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(detail, appendix)
         self.assertNotIn("The reference bundle need not be an equilibrium", appendix)
         caption = appendix.split('id="fig:rewrite-ces-sensitivity"', 1)[1].split("</figure>", 1)[0]
-        self.assertIn("REPLICATION.md#ces-normalization-for-figure-9", caption)
+        self.assertIn("REPLICATION.md#ces-normalization", caption)
         guide = (ROOT / "REPLICATION.md").read_text(encoding="utf-8")
-        normalization = guide.split("### CES normalization for Figure 9", 1)[1].split("\n### ", 1)[0]
+        normalization = guide.split("### CES normalization", 1)[1].split("\n### ", 1)[0]
         for detail in ("1.4887", "1.5284", "7.73%", "8.39%"):
             self.assertIn(detail, normalization)
             if detail in ("1.4887", "1.5284"):

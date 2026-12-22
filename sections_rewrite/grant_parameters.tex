@@ -5,27 +5,29 @@
 \small\setstretch{1.0}
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.14}
-\begin{tabular}{P{0.08\textwidth}P{0.12\textwidth}P{0.30\textwidth}P{0.36\textwidth}}
+\begin{tabular}{P{0.08\textwidth}P{0.12\textwidth}P{0.30\textwidth}*{4}{P{0.076\textwidth}}}
 \toprule
-Symbol & Value & Interpretation & Source\\
+Symbol & Value & Interpretation & \multicolumn{4}{P{0.36\textwidth}}{Source}\\
 \midrule
-$\alpha$ & 0.33 & Capital share & Standard calibration value.\\
-$\delta$ & 0.05 & Depreciation rate & Standard calibration value.\\
-$\rho$ & 0.04 & Discount rate & Standard calibration value.\\
-$n$ & 0.003 & Population growth rate & Approximation to the UN world population projection for 2024--2100 \citep{unwpp2024}.\\
-$\gamma$ & 0.01 & Growth of labor-augmenting technology & OECD labor-productivity projections \citep{oecdlongrun2025}.\\
-$\eta$ & 0.20 & Research exponent & Illustrative.\\
-$\omega_X$ & 0.10 & AI production weight & Illustrative.\\
-$\omega_L$ & 0.90 & Effective-labor weight & $1-\omega_X$.\\
-$\chi$ & 1.5; 7.5 & Research productivity & Illustrative.\\
-$\sigma$ & 0.90;\newline 1.00;\newline 1.10;\newline 1.50. & Elasticity of substitution & Illustrative.\\
-$\overline B$ & 1,361 & AI-efficiency upper bound & $1.10 \times \mathcal B(1.50)$.\\
+$\alpha$ & 0.33 & Capital share & \multicolumn{4}{P{0.36\textwidth}}{Standard calibration value.}\\
+$\delta$ & 0.05 & Depreciation rate & \multicolumn{4}{P{0.36\textwidth}}{Standard calibration value.}\\
+$\rho$ & 0.04 & Discount rate & \multicolumn{4}{P{0.36\textwidth}}{Standard calibration value.}\\
+$n$ & 0.003 & Population growth rate & \multicolumn{4}{P{0.36\textwidth}}{Approximation to the UN world population projection for 2024--2100 \citep{unwpp2024}.}\\
+$\gamma$ & 0.01 & Growth of labor-augmenting technology & \multicolumn{4}{P{0.36\textwidth}}{OECD labor-productivity projections \citep{oecdlongrun2025}.}\\
+$\eta$ & 0.20 & Research exponent & \multicolumn{4}{P{0.36\textwidth}}{Illustrative.}\\
+$\omega_X$ & 0.10 & AI production weight & \multicolumn{4}{P{0.36\textwidth}}{Illustrative.}\\
+$\omega_L$ & 0.90 & Effective-labor weight & \multicolumn{4}{P{0.36\textwidth}}{$1-\omega_X$.}\\
+$\chi$ & 1.5; 7.5 & Research productivity & \multicolumn{4}{P{0.36\textwidth}}{Illustrative.}\\
+$\overline B$ & 1,361 & AI-efficiency upper bound & \multicolumn{4}{P{0.36\textwidth}}{$1.10 \times \mathcal B(1.50)$.}\\
 \midrule
-$A_0$ & 1 & Initial labor productivity & Normalization.\\
-$N_0$ & 1 & Initial population & Normalization.\\
-$B_0$ & 13.6 & Initial AI efficiency & $0.01 \times \overline B$.\\
-$K_0$ & 6.235;\newline 6.278;\newline 6.324;\newline 6.535. & Initial capital & Competitive balanced growth path, in the order of $\sigma$ shown above.\\
+$A_0$ & 1 & Initial labor productivity & \multicolumn{4}{P{0.36\textwidth}}{Normalization.}\\
+$N_0$ & 1 & Initial population & \multicolumn{4}{P{0.36\textwidth}}{Normalization.}\\
+$B_0$ & 13.6 & Initial AI efficiency & \multicolumn{4}{P{0.36\textwidth}}{$0.01 \times \overline B$.}\\
+\midrule
+\multicolumn{3}{l}{Elasticity of substitution, $\sigma$} & 0.90 & 1.00 & 1.10 & 1.50\\
+\multicolumn{3}{l}{Initial capital stock, $K_0$} & 6.235 & 6.278 & 6.324 & 6.535\\
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}
+\parbox{\dimexpr0.86\textwidth+32pt\relax}{\footnotesize\emph{Note.} All rates are expressed in annual terms.}
 \end{table}

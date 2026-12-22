@@ -1,4 +1,4 @@
-"""Figures 5--6 and Tables 3 and S2 from the eight archived monopoly grants.
+"""Figure 5 and Tables 4 and S2 from the eight archived monopoly grants.
 
 No new equilibria are computed. Growth is measured after the discrete
 repricing. The continued-competition path uses exactly the inherited stocks.
@@ -7,10 +7,12 @@ The archived impact table remains reproducible for the commented version of Sect
 import argparse
 import math
 import numpy as np
+from matplotlib.ticker import FuncFormatter, NullLocator
 
 from report_section5_comparisons import (
     CHIS, COMPLEMENTS_AND_UNIT, SUBSTITUTES, DATA, ROOT, activation_limits,
-    column, dates, plot_transition, plt, read_json, read_rows, verify,
+    REF, column, consumption_growth_axis, dates, format_axes, plot_transition,
+    plt, read_json, read_rows, save, verify,
 )
 
 
@@ -209,9 +211,96 @@ def tables(results):
         r'Positive values favor monopoly.')
 
 
+# Keys are (sigma, chi). Each path also has its own dash pattern in grayscale.
+TRANSITION_STYLES = {
+    (0.90, 1.5): ('#197467', (0, (2.0, 1.65))),
+    (1.10, 1.5): ('#265C93', (0, (5.2, 1.6, 1.0, 1.6))),
+    (1.10, 7.5): ('#265C93', (0, (7.0, 2.6))),
+    (1.50, 1.5): ('#AF5415', '-'),
+}
+
+
+def plot_selected_transition(paths, limits, rates, balance, initial, discount):
+    """Plot four of the eight verified paths. Only panels B and D use log scales."""
+    def pct(y, _):
+        return f'{100*y:g}%'.replace('-', '−')
+
+    # Include the theoretical limits among the right-hand tick marks. The last
+    # point on a simulated path need not be close to its limiting growth rate.
+    g, w = [round(100*x, 2) for x in limits[1.50]]
+    r, i = [round(100*x, 2) for x in balance[1.50]]
+    i0 = round(100*initial[3], 2)
+    scales = [
+        ((-.87, 2.57), [-.5, 0, .5, 1, 1.5, 2, 2.5]),
+        ((.276, 5.07), [.3, .5, 1, 1.5, 2, g, 4.5]),
+        ((-.84, 2.20), [-.5, 0, .5, 1, 1.5, 2]),
+        ((.28, 3.74), [.3, .5, 1, 1.5, w, 3.5]),
+        ((1.44, 5.74), [2, 3, 4, 5]),
+        ((3.26, 8.70), [3.5, 4, 5, 6, r, 8]),
+        ((3.65, 22.05), [5, 10, 15, 20]),
+        ((14.6, 24.85), [15, 17, 19, i0, i, 24.5]),
+    ]
+    fig, axes = plt.subplots(4, 2, figsize=(9.5, 10.75))
+    fig.subplots_adjust(left=.089, right=.919, bottom=.063, top=.877,
+                        hspace=.59, wspace=.31)
+    names = ('Growth in output per worker', 'Real wage growth',
+             'Interest rate', 'Gross investment / output')
+    periods = ([0, 2, 4, 6, 8, 10], [10, 100, 200, 300, 400, 500])
+    for col, years in enumerate(periods):
+        box = axes[0, col].get_position()
+        fig.text((box.x0 + box.x1) / 2, .925, ('First decade', 'Years 10–500')[col],
+                 ha='center', fontsize=13.5, weight='bold')
+        for row, name in enumerate(names):
+            ax = axes[row, col]
+            j = 2*row + col
+            format_axes(ax, f"{'ABCDEFGH'[j]}. {name}", years)
+            ax.tick_params(labelsize=10.2)
+            if col and row < 2:
+                ax.set_yscale('log')
+                ax.yaxis.set_minor_locator(NullLocator())
+                ax.set_title('Log scale', loc='right', fontsize=9.6,
+                             fontstyle='italic', color='#4a5053', pad=8)
+            bounds, ticks = scales[j]
+            ax.set_ylim(np.asarray(bounds)/100)
+            ax.set_yticks(np.asarray(ticks)/100)
+            ax.yaxis.set_major_formatter(FuncFormatter(pct))
+            if row == 2:
+                consumption_growth_axis(ax, discount)
+            if row == 3:
+                ax.set_xlabel('Years since the grant', fontsize=11)
+            data, ends = (paths, limits) if row < 2 else (rates, balance)
+            var = row % 2
+            if col:
+                for value in sorted({ends[s][var] for s, _ in TRANSITION_STYLES}):
+                    ax.axhline(value, color=REF, lw=1.26, ls=':')
+            else:
+                base = initial[row]
+                ax.set_xlim(-1, 10)
+                ax.axvline(0, color='#bbb', lw=.75)
+                ax.plot([0, 10], [base, base], color=REF, lw=1.26, ls=':')
+                ax.plot([-1, 0], [base, base], color=REF, lw=1.55)
+                ax.plot(0, base, 'o', ms=4.9, mec=REF, mfc='white', zorder=8)
+            for (sigma, chi), (color, pattern) in TRANSITION_STYLES.items():
+                series = data[sigma, chi]
+                t = series[0]
+                mask = (t >= years[0]) & (t <= years[-1])
+                v = series[var+1][mask]
+                assert bounds[0] < 100*v.min() and 100*v.max() < bounds[1], name
+                ax.plot(t[mask], v, color=color, ls=pattern, lw=1.95,
+                        label=rf'$\sigma={sigma:.2f},\ \chi={chi:.1f}$')
+                if not col:
+                    ax.plot(0, v[0], 'o', ms=4.7, mec='white', mew=.45, mfc=color, zorder=7)
+    lines, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(lines, labels, loc='upper center', ncol=4, frameon=False,
+               fontsize=11.05, columnspacing=1.2, handlelength=3.7, handletextpad=.5)
+    save(fig, 'grant_transition_selected')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='Verify the stored tables without writing files.')
+    parser.add_argument('--archived-figures', action='store_true',
+                        help='Also regenerate the two figures in the commented Section 5.2.')
     args = parser.parse_args()
     values, series = summarize()
     for name, source in tables(values):
@@ -224,8 +313,10 @@ def main():
     if not args.check:
         plt.rcParams.update({'font.family': 'DejaVu Serif', 'font.size': 10,
                              'mathtext.fontset': 'dejavuserif', 'pdf.fonttype': 42})
-        for group, suffix in ((COMPLEMENTS_AND_UNIT, 'complements'), (SUBSTITUTES, 'substitutes')):
-            plot_transition(group, 'grant_rates_investment_'+suffix, *series)
+        plot_selected_transition(*series)
+        if args.archived_figures:
+            for group, suffix in ((COMPLEMENTS_AND_UNIT, 'complements'), (SUBSTITUTES, 'substitutes')):
+                plot_transition(group, 'grant_rates_investment_'+suffix, *series)
 
 
 if __name__ == '__main__':
