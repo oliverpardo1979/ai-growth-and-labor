@@ -17,15 +17,18 @@ material, and uses the compiled AUX and bibliography to retain equation,
 proposition, section, figure, table, and citation references. The TikZ
 diagrams are extracted from the compiled paper; simulation figures in the main
 text and appendices use the existing figure PDFs. No simulation is rerun by the web build.
-Section 4.1 discusses model weights and research incentives. Section 5.2
-illustrates how long-run growth varies with the elasticity of substitution.
+Section 4.1 discusses model weights and research incentives. Section 4.3
+presents the welfare comparison under complementarity (Proposition 5).
+Appendix A.4 gives the threshold and proof. Section 5.2 illustrates how
+long-run growth varies with the elasticity of substitution.
 Appendix B.4 contains both sensitivity figures and retains the links to the
 former Section 5.4 and the earlier simulation discussion.
-Section 6.1 removes the upper bound on AI efficiency. Appendix C.1 gives the
-derivations and supplementary section S4 gives the proofs. Section 6.2 studies
-growth with multiple intermediate goods (Proposition 6 and Corollary 3).
+Section 6.1 removes the upper bound on AI efficiency (Proposition 6).
+Appendix C.1 gives the derivations and supplementary section S4 gives the
+proofs. Section 6.2 studies growth with multiple intermediate goods
+(Proposition 7 and Corollary 3).
 Section 6.3 examines wage inequality when workers cannot switch activities
-(Proposition 7). Appendix A.4 presents the proofs in that order. Appendices
+(Proposition 8). Appendix A.5 presents the proofs in that order. Appendices
 C.2 and C.3 give the technical details for sector-specific labor and multiple
 intermediate goods, respectively, including the uncapped Cobb–Douglas example.
 

@@ -724,6 +724,10 @@ def clean_layout(source: str) -> str:
     source = command_rewrite(source, "tikzset", lambda value: "")
     source = re.sub(r"\\(?:clearpage|newpage|onehalfspacing|singlespacing|phantomsection|tableofcontents|maketitle|begingroup|endgroup|appendix|small|footnotesize|centering|medskip|smallskip|noindent)\b", "", source)
     source = re.sub(r"\\bibliographystyle\{[^}]+\}|\\bibliography\{[^}]+\}", "", source)
+    # Ignore the booktabs spacing between groups of table rows.
+    source = re.sub(r"\\addlinespace\b(?:\[[^]]*\])?", "", source)
+    # Join the short two-line column labels in the transition table for the reader.
+    source = command_rewrite(source, "shortstack", lambda value: value.replace(r"\\", " "))
     # Drop only the booktabs rules between groups of column headings.
     source = re.sub(r"\\cmidrule\(lr\)\{\d+-\d+\}", "", source)
     # minipage is layout only; keep all its contents.

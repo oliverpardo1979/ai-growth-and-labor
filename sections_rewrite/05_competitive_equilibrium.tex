@@ -845,12 +845,56 @@ of the online appendix illustrates this case numerically.
 % of substitution and does not require an initial balanced growth path.
 % END PRESERVED SECTION 4.3 ON MARKET STRUCTURE AND WELFARE
 
+% BEGIN PRESERVED SECTION 4.3 BEFORE THE ELASTICITY OF INFERENCE COMPUTE EXPENDITURE
+% \subsection{Research incentives and policy}
+% \label{subsec:rewrite-competition-policy}
+%
+% \begingroup
+% \setlength{\emergencystretch}{2em}
+% \setstretch{1.12}
+% When labor and AI are substitutes, competition can sustain AI-dominated growth without further research once AI efficiency exceeds $\mathcal B^{\mathrm{mc}}(\sigma)$ (Proposition~\ref{prop:rewrite-competitive-equilibrium}).
+% A government that promised monopoly protection to encourage research may therefore wish to withdraw it once AI efficiency is sufficiently high, allowing firms to purchase AI services at marginal cost.
+% Anticipating this policy reversal, the developer may invest less in research.
+% This is a classic problem of time inconsistency \citep{kydlandprescott1977}.
+%
+% Suppose instead that the government credibly commits to ending monopoly protection when AI efficiency reaches a target above $\mathcal B^{\mathrm{mc}}(\sigma)$.
+% The developer may still have an incentive to delay reaching the target.
+% The faster it innovates, the sooner it loses its monopoly profits.
+% A buyout inspired by \citet{kremer1998} could mitigate this incentive.
+% The government could offer the developer a fixed payment upon reaching the target in exchange for granting competitors free access to its technology.
+% Faster innovation would then bring forward both the payment and the loss of monopoly profits.
+%
+% Perpetual monopoly rights over the existing AI technology and all subsequent improvements would remove this incentive to delay innovation.
+% They would also allow the developer to charge a markup on AI services indefinitely.
+% To assess whether the gains from research justify this cost, I now consider granting such rights in an initially competitive economy in which labor and AI are complements.
+%
+% \Needspace{10\baselineskip}
+% \begin{proposition}[Welfare under complementarity]
+% \label{prop:rewrite-complements-welfare}
+% Suppose the economy is initially on a competitive balanced growth path.
+% For any given elasticity of substitution $0<\sigma<1$, there exists a threshold for initial AI efficiency at or above which the household strictly prefers continued competition to an unexpected grant of perpetual monopoly rights, regardless of research productivity or the upper bound on AI efficiency.
+% \end{proposition}
+% \begin{proof}
+% See Appendix~\ref{app:rewrite-competitive-proofs},
+% \hyperref[proof:rewrite-complements-welfare]{Proof of
+% Proposition~\ref*{prop:rewrite-complements-welfare}}.
+% \end{proof}
+%
+% Even if research were free and drove the marginal cost of AI services to zero, the developer would still restrict sales.
+% When labor and AI are complements, cutting the price beyond a certain point costs the developer more in revenue on existing sales than it earns on additional sales.
+% If AI is already sufficiently efficient, the resulting loss of output net of capital rentals is at least as large as the entire cost of inference under competition.
+% In equilibrium, the developer still pays for compute.
+% At competitive prices, the household could therefore follow the same capital accumulation path as under monopoly and consume more at every date.
+% \endgroup
+% END PRESERVED SECTION 4.3 BEFORE THE ELASTICITY OF INFERENCE COMPUTE EXPENDITURE
+
 \subsection{Research incentives and policy}
 \label{subsec:rewrite-competition-policy}
 
 \begingroup
 \setlength{\emergencystretch}{2em}
-Proposition~\ref{prop:rewrite-competitive-equilibrium} shows that once AI efficiency exceeds $\mathcal B^{\mathrm{mc}}(\sigma)$, competition can sustain AI-dominated growth without further research.
+\setstretch{1.12}
+When labor and AI are substitutes, competition can sustain AI-dominated growth without further research once AI efficiency exceeds $\mathcal B^{\mathrm{mc}}(\sigma)$ (Proposition~\ref{prop:rewrite-competitive-equilibrium}).
 A government that promised monopoly protection to encourage research may therefore wish to withdraw it once AI efficiency is sufficiently high, allowing firms to purchase AI services at marginal cost.
 Anticipating this policy reversal, the developer may invest less in research.
 This is a classic problem of time inconsistency \citep{kydlandprescott1977}.
@@ -862,4 +906,50 @@ A buyout inspired by \citet{kremer1998} could mitigate this incentive.
 The government could offer the developer a fixed payment upon reaching the target in exchange for granting competitors free access to its technology.
 Faster innovation would then bring forward both the payment and the loss of monopoly profits.
 
+Perpetual monopoly rights over the existing AI technology and all subsequent improvements would remove this incentive to delay innovation.
+They would also allow the developer to charge a markup on AI services indefinitely.
+To assess whether the gains from research justify this cost, I first examine how much of its output a competitive economy devotes to supplying AI services.
+
+Consider economies with different levels of initial AI efficiency, $B_0$, each on a competitive balanced growth path along which output per worker grows at rate $\gamma$.
+AI efficiency remains constant within each economy.
+Since $r=\rho+\gamma$, equations~\eqref{eq:rewrite-output} and~\eqref{eq:rewrite-capital-return} imply that $K/Y$ and $Y/Z$ are the same across economies.
+At $p_X=1/B_0$, equations~\eqref{eq:rewrite-sx} and~\eqref{eq:rewrite-ai-price} then imply that $X/Y$ is proportional to $B_0^\sigma$.
+Since $U=X/B_0$,
+\[
+ \frac{\partial\ln(U/Y)}{\partial\ln B_0}
+ =\frac{\partial\ln(X/Y)}{\partial\ln B_0}-1
+ =\sigma-1.
+\]
+
+More efficient AI reduces the amount of compute needed to supply each AI service.
+At the same time, cheaper AI services induce firms to use more of them per unit of output.
+When labor and AI are substitutes, the second effect dominates, and economies with more efficient AI devote a larger share of output to supplying AI services.
+When the elasticity of substitution is one, the two effects exactly offset each other.
+When labor and AI are complements, the first effect dominates, and economies with more efficient AI devote a smaller share of output to supplying AI services.
+
+\Needspace{14\baselineskip}
+\begin{proposition}[Welfare under complementarity]
+\label{prop:rewrite-complements-welfare}
+Suppose $0<\sigma<1$ and the economy is initially on a competitive balanced growth path.
+Let
+\[
+ \mathcal B^W(\sigma)\equiv
+ \frac{(1-\alpha)\mathcal B(\sigma)}
+ {\left[1-\left(\dfrac{(1-\alpha)\sigma}{1-\alpha\sigma}\right)^\sigma
+ \right]^{1/(1-\sigma)}},
+\]
+where $\mathcal B(\sigma)$ is defined in equation~\eqref{eq:rewrite-critical-frontier}.
+If $B_0\geq\mathcal B^W(\sigma)$, the household strictly prefers continued competition to an unexpected grant of perpetual monopoly rights, regardless of research productivity or the upper bound on AI efficiency.
+\end{proposition}
+\begin{proof}
+See Appendix~\ref{app:rewrite-competitive-proofs},
+\hyperref[proof:rewrite-complements-welfare]{Proof of
+Proposition~\ref*{prop:rewrite-complements-welfare}}.
+\end{proof}
+
+The most that research can save the economy on inference compute is the amount it already spends under competition.
+When labor and AI are complements, these potential savings become increasingly small relative to output at higher levels of initial AI efficiency.
+Yet the monopolist's incentive to restrict sales persists.
+Beyond a certain point, a price cut would reduce revenue on existing sales by more than it would generate from additional sales.
+If AI is sufficiently efficient to begin with, the welfare losses from restricting AI use outweigh the gains from research, however productive that research may be.
 \endgroup

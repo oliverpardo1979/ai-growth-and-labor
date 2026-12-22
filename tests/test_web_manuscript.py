@@ -503,7 +503,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for old in ("complements", "substitutes"):
             self.assertNotIn(f"fig:rewrite-grant-{old}", transition)
         for wording in ("left axis", "right axis", "Panels G and H", "four percentage points",
-                        "panels B and D", "Panels E and F", "long-run monopoly limits"):
+                        "Panels B, D, G, and H", "Panels E and F", "long-run monopoly limits",
+                        "relative to the competitive price", "normalized to one"):
             self.assertEqual(transition[figure:].count(wording), 1)
         self.assertIn("all eight economies", transition[:levels])
         self.assertNotIn('href="#fig:rewrite-grant-selected"', transition[:levels])
@@ -518,7 +519,9 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertLess(paths, figure)
         for detail in ("15.1", "6.0"):
             self.assertIn(detail, transition[bridge:paths])
-        for detail in ("long-dashed line", "solid line", "gross investment", "panel A", "panel B"):
+        self.assertNotIn("gross investment", transition)
+        for detail in ("long-dashed line", "solid line", "price of AI services", "panel A", "panel B",
+                       "14 years", "82 years"):
             self.assertIn(detail, transition[paths:figure])
         design = self.content.split('id="subsec:rewrite-rsi-activation"', 1)[1].split(
             'id="subsec:rewrite-rsi-dynamics"', 1)[0]
@@ -527,10 +530,24 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertNotIn("13.89", transition)
         self.assertNotIn("6.74", transition)
         self.assertNotIn('id="tab:rewrite-first-decade"', transition)
-        for suffix, groups in (("grant-qualitative", [3, 3, 3]), ("market-growth", [2, 2]), ("welfare", [3])):
+        for suffix, groups in (("grant-qualitative", [3, 3, 3, 3]), ("market-growth", [2, 2])):
             body = self.content.split(f'id="tab:rewrite-{suffix}"', 1)[1].split("</table>", 1)[0]
             self.assertEqual(body.count("<tr"), 10)  # two heading rows and eight cases
             self.assertEqual([int(n) for n in re.findall(r'colspan="(\d+)"', body)], groups)
+        table = transition[levels:].split("</table>", 1)[0]
+        headings = ("AI service price ratio", "Real wage (%)", "Output per worker (%)",
+                    "Consumption per person (%)")
+        positions = [table.index(label) for label in headings]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn("the price of AI services, real wages, output per worker, and consumption per person",
+                      transition[:levels])
+        for horizon in ("On impact", "Year 10", "Long run"):
+            self.assertEqual(table.count(horizon), 4)
+        for ratio in ("56.581", "0.149", "0.058", "0.015"):
+            self.assertEqual(table.count(ratio), 2)
+        for cell in ("-29.9", "+1.9", "-6.0", "+65.8", "131.139", "110.502", "1.351", "0.327"):
+            self.assertIn(cell, table)
+        self.assertEqual(table.count(r"\infty"), 6)
         self.assertNotIn("Experiment B", self.content[start:discussion])
         closing = transition[transition.rindex("</figure>"):]
         self.assertNotIn("<p>", closing)
@@ -576,38 +593,55 @@ class GeneratedManuscriptTests(unittest.TestCase):
         headings = {item["id"]: item for item in self.meta["sections"]}
         self.assertEqual(headings["subsec:rewrite-welfare"]["number"], "5.3")
         self.assertEqual(headings["app:rewrite-welfare-numerics"]["number"], "B.3")
-        for label in ("eq:rewrite-welfare-equivalent", "tab:rewrite-welfare",
+        for label in ("eq:rewrite-welfare-equivalent", "tab:rewrite-grant-qualitative",
                       "app:rewrite-welfare-numerics"):
             self.assertIn(f'id="{label}"', self.content)
         self.assertEqual(headings["subsec:rewrite-welfare"]["title"], "Welfare comparison")
         welfare = self.content.split('id="subsec:rewrite-welfare"', 1)[1].split(
             'id="sec:rewrite-discussion"', 1)[0]
         opening = welfare.split("</p>", 1)[0]
-        for detail in ("18 years", "1.9", "6.0", "inference compute"):
+        for detail in ("lifetime utility", "six of the eight economies", "only four"):
             self.assertIn(detail, opening)
-        table = welfare.split('id="tab:rewrite-welfare"', 1)[1].split("</table>", 1)[0]
+        self.assertIn('href="#tab:rewrite-grant-qualitative">3</a>', opening)
+        self.assertNotIn("18 years", opening)
         self.assertIn("consumption-equivalent variation (CEV)", welfare)
-        self.assertIn("Table 4:", table)
+        self.assertNotIn('id="tab:rewrite-welfare"', self.content)
+        self.assertNotIn("sections_rewrite/grant_consumption_welfare.tex", self.meta["source_files"])
+        self.assertNotIn("<table ", welfare)
         self.assertIn('href="#fig:rewrite-welfare-grid">6</a>', welfare)
-        for cell in ("Impact", "Year 10", "Long run", "CEV", "-29.9", "+1.9", "+65.8",
-                     "-2.9", "+11.3", "+130.3", "+11.1"):
-            self.assertIn(cell, table)
-        self.assertEqual(table.count(r"\infty"), 2)
-        self.assertIn('href="#prop:rewrite-complements-welfare"', welfare)
+        self.assertIn('href="#tab:rewrite-grant-qualitative">3</a>', welfare)
+        self.assertIn('href="#prop:rewrite-complements-welfare">5</a>', welfare)
         self.assertNotIn("subsec:rewrite-market-structure-complements", headings)
         self.assertEqual(headings["subsec:rewrite-competition-policy"]["number"], "4.3")
         self.assertEqual(headings["app:rewrite-competitive-proofs"]["number"], "A.4")
         competitive_proofs = self.content.split('id="app:rewrite-competitive-proofs"', 1)[1].split(
             'id="app:rewrite-labor-heterogeneity"', 1)[0]
+        policy = self.content.split('id="subsec:rewrite-competition-policy"', 1)[1].split(
+            'id="sec:rewrite-quantitative"', 1)[0]
+        self.assertIn('id="prop:rewrite-complements-welfare"', policy)
+        self.assertIn('href="#proof:rewrite-complements-welfare"', policy)
+        self.assertIn('href="#app:rewrite-competitive-proofs"', policy)
+        self.assertNotIn('id="prop:rewrite-complements-welfare"', competitive_proofs)
+        self.assertIn('id="proof:rewrite-complements-welfare"', competitive_proofs)
         for kind in ("prop", "proof"):
-            self.assertEqual(competitive_proofs.count(f'id="{kind}:rewrite-complements-welfare"'), 1)
+            self.assertEqual(self.content.count(f'id="{kind}:rewrite-complements-welfare"'), 1)
             self.assertNotIn(f"{kind}:rewrite-relative-welfare", self.content)
-        self.assertIn('href="#app:rewrite-competitive-proofs"', welfare)
-        self.assertIn("35 parameter combinations", welfare)
-        timing = welfare.split("</table>", 1)[1].split('href="#fig:rewrite-welfare-grid"', 1)[0]
-        self.assertIn("65.8", timing)
-        self.assertIn("within the first year and remains below it for nearly five decades", timing)
-        self.assertIn("increases with both research productivity and the elasticity of substitution", welfare)
+        self.assertIn("seven elasticities of substitution between labor and AI", welfare)
+        self.assertIn("five levels of research productivity, including the eight economies", welfare)
+        timing = welfare.split('id="eq:rewrite-welfare-equivalent"', 1)[1].split(
+            'id="fig:rewrite-welfare-grid"', 1)[0]
+        for detail in ("65.8", "-2.9", "+11.3", "year 49", "more than three decades",
+                       "smaller share of output to inference compute", "firms use fewer AI services",
+                       "more AI services with less compute", "before output per worker catches up"):
+            self.assertIn(detail, timing)
+        self.assertIn('href="#fig:rewrite-grant-selected">5</a>', timing)
+        self.assertIn('href="#fig:rewrite-welfare-grid">6</a>', timing)
+        self.assertNotIn("18 years", timing)
+        self.assertNotIn("#tab:rewrite-market-growth", timing)
+        self.assertIn("In these simulations, the CEV increases with either parameter, holding the other fixed.", timing)
+        for detail in ("a smaller markup and sells more AI services", "the incentive to invest in research",
+                       "downward slope of the dashed indifference curve", "the less productive research needs to be"):
+            self.assertIn(detail, timing)
         self.assertIn("dashed line", welfare)
         closing = welfare.rsplit("</figure>", 1)[1]
         self.assertIn("at all five levels of research productivity", closing)
@@ -691,7 +725,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertNotIn('href="#subsec:rewrite-labor-reallocation"', goods)
         self.assertIn('href="#subsec:rewrite-labor-bottleneck">6.2</a>', self.content)
         self.assertIn('href="#subsec:rewrite-labor-reallocation">6.3</a>', self.content)
-        self.assertIn('href="#prop:rewrite-heterogeneous-wages">7</a>', wages)
+        self.assertIn('href="#prop:rewrite-heterogeneous-wages">8</a>', wages)
         self.assertIn('href="#cor:rewrite-goods-output">3</a>', self.content)
         for detail in ("1.86", "1.23", "3.13", "open- and closed-weight models", "58.42"):
             self.assertNotIn(detail, discussion)
@@ -741,8 +775,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
                    "proof:rewrite-mobile-labor-threshold"]
         positions = [appendix.index(f'id="{key}"') for key in anchors]
         self.assertEqual(positions, sorted(positions))
-        self.assertIn('href="#prop:rewrite-essential-good">6</a>', appendix[positions[3]:positions[4]])
-        self.assertNotIn('>6</a> below', appendix[positions[3]:positions[4]])
+        self.assertIn('href="#prop:rewrite-essential-good">7</a>', appendix[positions[3]:positions[4]])
+        self.assertNotIn('>7</a> below', appendix[positions[3]:positions[4]])
         proof = html.unescape(appendix[positions[0]:positions[2]])
         for detail in (r"\nu=\min\{\theta,\underline{\sigma}-1\}", r"\frac{g_{Y/N}-\gamma}{1+\nu}",
                        r"\frac{L_j}{N}", r"\dot k\leq m_h k^\alpha-dk", r"\mathcal I=\{j:\nu_j=\nu\}",
@@ -792,7 +826,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(detail, proof)
         for key, part in (("bounded-bottleneck", "i"), ("goods-unit", "ii"),
                           ("complementary-goods", "iii"), ("goods-ai", "iv")):
-            self.assertIn(f'href="#prop:rewrite-{key}">6({part})</a>', self.content)
+            self.assertIn(f'href="#prop:rewrite-{key}">7({part})</a>', self.content)
         for item in ("Substitution across goods and long-run growth", r"\sigma_j\ne1",
                      r"\varepsilon<1", r"\varepsilon=1", r"\varepsilon>1",
                      r"\overline B\leq\mathcal B_J(\varepsilon)",
@@ -851,9 +885,9 @@ class GeneratedManuscriptTests(unittest.TestCase):
         supplement = self.content.split('id="app:rewrite-uncapped-proofs"', 1)[1].split(
             'id="app:rewrite-numerical-details"', 1)[0]
         for part, (label, number, condition) in zip(parts, (
-            ("uncapped-complements-bounds", "5(i)", r"\limsup"),
-            ("uncapped-unit-bgp", "5(ii)", r"\eta+\omega_X<1"),
-            ("research-scale", "5(iii)", r"\eta>\alpha"),
+            ("uncapped-complements-bounds", "6(i)", r"\limsup"),
+            ("uncapped-unit-bgp", "6(ii)", r"\eta+\omega_X<1"),
+            ("research-scale", "6(iii)", r"\eta>\alpha"),
         )):
             with self.subTest(label=label):
                 self.assertIn(f'id="prop:rewrite-{label}"', part)

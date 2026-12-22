@@ -824,43 +824,13 @@ applies to both growth rates, including the equality case.
 % \end{proof}
 % END PRESERVED PROPOSITION 5 PROOF INCLUDING THE SHAPE OF THE THRESHOLD
 
-\Needspace{19\baselineskip}
-\paragraph{Welfare under complementarity.}
-Consider the unexpected grant of perpetual monopoly rights described
-in Section~\ref{subsec:rewrite-rsi-activation}. Under continued competition,
-suppliers charge $1/B_0$ per unit of AI services and undertake no research.
-When labor and AI are complements, even a developer facing zero marginal
-cost would limit sales. The following result gives a sufficient condition
-under which the resulting loss of output net of capital rentals outweighs
-any savings on inference in a monopoly equilibrium.
-
-Using the threshold $\mathcal B(\sigma)$ from
-equation~\eqref{eq:rewrite-critical-frontier}, I define
-\[
- \mathcal B^W(\sigma)\equiv
- \frac{(1-\alpha)\mathcal B(\sigma)}
- {\left[1-\left(\dfrac{(1-\alpha)\sigma}{1-\alpha\sigma}\right)^\sigma
- \right]^{1/(1-\sigma)}}.
-\]
-
-\Needspace{10\baselineskip}
-\begin{proposition}[Initial AI efficiency and welfare under complementarity]
-\label{prop:rewrite-complements-welfare}
-Suppose $0<\sigma<1$ and the economy initially follows a competitive
-balanced growth path with AI efficiency $B_0$. If
-\[
- B_0\geq\mathcal B^W(\sigma),
-\]
-then, for any $\overline B\in(B_0,\infty]$ and any research productivity
-$\chi>0$, the household attains strictly higher lifetime utility under
-continued competition than in any equilibrium following the grant of
-perpetual monopoly rights over existing AI technology and all subsequent
-improvements.
-\end{proposition}
-\Needspace{7\baselineskip}
+\Needspace{13\baselineskip}
 \begin{proof}[Proof of Proposition~\ref{prop:rewrite-complements-welfare}]
 \phantomsection
 \label{proof:rewrite-complements-welfare}
+Suppose $0<\sigma<1$ and the economy is initially on a competitive
+balanced growth path with $B_0\geq\mathcal B^W(\sigma)$.
+Fix any $\overline B\in(B_0,\infty]$ and $\chi>0$.
 Let $H=AN$. Superscripts $C$ and $M$ denote competition and monopoly.
 On the competitive balanced growth path, $r^C=\rho+\gamma$.
 Let $D=r^C+\delta$ be the competitive rental rate of capital. For any

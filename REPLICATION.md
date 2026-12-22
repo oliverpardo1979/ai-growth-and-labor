@@ -200,25 +200,31 @@ python scripts/report_grant_transition.py
 python scripts/report_grant_transition.py --check
 ```
 
-The first command writes Figure 5 in Section 5.2, Table 4 in Section 5.3,
-Table S2 in the online appendix, and the archived impact table.
+The first command writes Table 3 and Figure 5 in Section 5.2, Table S2 in the
+online appendix, and the archived impact and welfare tables.
 The second command checks the stored paths and the generated tables.
 Figure 5 uses four of the eight economies. The short dashes, dash-dot
 line, long dashes, and solid line denote (sigma, chi) pairs (0.90, 1.5),
 (1.10, 1.5), (1.10, 7.5), and (1.50, 1.5), respectively.
-Table 3 in `sections_rewrite/numerical_simulations.tex` reports levels
-relative to continued competition for all eight economies. Table 4 reports
-consumption and welfare for the same eight economies.
+Table 3 in `sections_rewrite/grant_levels_prices.tex` reports the relative
+price of AI services, real wages, output per worker, and consumption per
+person on impact, at year 10, and in the long run for all eight economies.
+The first group gives monopoly prices divided by the corresponding competitive
+prices. The other three groups report percentage differences from continued
+competition.
 Use `--archived-figures` to reproduce the two plots in the previous version.
 
 The left column covers years 0–10 and the right column years 10–500.
-Only panels B and D have logarithmic vertical axes. Panels E
+Panels B, D, G, and H have logarithmic vertical axes. Panels E
 and F display each path on two scales. The left axis gives the instantaneous
 net real interest rate. Subtracting the discount rate from the left axis
 gives annual consumption growth per person on the right axis. The script
 checks this identity at every date against the stored growth of consumption
 per unit of effective labor plus labor productivity growth. Panels G and H
-show gross investment in physical capital as a share of output.
+divide each path's `ai_service_price` by the constant price in
+`competitive_reference.json`. The dotted line at one marks price parity.
+Table 3 uses the analytical monopoly price limit in `comparison_summary.json`
+with the same denominator. The simulated path can still be converging at year 500.
 First-decade growth starts immediately after the initial drop in
 levels. Adding ten times the log of the ratio of the post-grant to pre-grant
 levels to the annual percentage growth rate includes the initial drop.
@@ -230,17 +236,21 @@ as `1 - C/Y - U/Y - M/Y` and as
 uses a common denominator, pre-grant output. The Euler-equation ten-year
 yield is checked against the average of instantaneous rates. The first
 crossing of each contemporaneous competitive level is checked against
-`comparison_summary.json`. Table 4 compares consumption per person with its
+`comparison_summary.json`. Table 3 compares consumption per person with its
 competitive counterpart at 0+ and year 10. For equal limiting growth rates,
 the terminal log ratio of the full welfare solution gives the limiting gap,
 checked against the previous refinement. A positive long-run growth advantage
-implies an unbounded consumption ratio. The last column uses the eight
-consumption-equivalent variations (CEVs) in `welfare_results.json`. The script also
-checks the initial AI efficiency threshold and the welfare bound under complementarity at sigma=0.90 (Appendix A.3).
+implies an unbounded consumption ratio. When growth rates coincide, the script
+recovers long-run output per unit of effective labor from consumption and the
+limiting expenditure shares using `C/Y = 1 - I/Y - U/Y - M/Y`. The labor share
+then gives the real wage per unit of labor productivity. In the two economies
+with higher long-run growth under monopoly, the three level ratios diverge.
+The script also checks the initial AI efficiency threshold and the welfare
+bound under complementarity at sigma=0.90 (Appendix A.4).
 
 Run `python scripts/report_section5_comparisons.py` for the two original
-RSI figures in online Appendix S6 and the consumption comparison in
-Section 5.3. The S6 paths start at a monopoly balanced growth path. Their
+RSI figures in online Appendix S6 and the archived consumption comparison
+from Section 5.3. The S6 paths start at a monopoly balanced growth path. Their
 initial stocks come from `pre_rsi_reference.json`, so output and the
 price of AI services are continuous at the introduction of RSI.
 
@@ -419,8 +429,11 @@ Those cases use zero limiting growth difference in the tail, rather than
 the AI-dominated growth formula. No new equilibrium is solved for this extension.
 `welfare_results.json` records the results and checks, and
 `sections_rewrite/welfare_table.tex` preserves the joint table for replication.
-The paper uses `sections_rewrite/grant_consumption_welfare.tex` for the eight baseline
-cases. The two growth-reversal cases appear in online Appendix S2.
+Figure 6 includes the eight baseline consumption-equivalent variations (CEVs)
+from `welfare_results.json`. The input for the former Table 4 is commented out
+in Section 5.3. Its source, `sections_rewrite/grant_consumption_welfare.tex`,
+is regenerated for comparison with the eight matching cells in Figure 6.
+The two growth-reversal cases appear in online Appendix S2.
 
 The heatmap extends Experiment A to the approved grid
 sigma={0.9,1.0,1.1,1.2,1.3,1.4,1.5} and chi={1.5,3.0,4.5,6.0,7.5}.

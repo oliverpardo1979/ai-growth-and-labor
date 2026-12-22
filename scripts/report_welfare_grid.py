@@ -192,16 +192,16 @@ def write_diagnostics(report):
 
 
 def audit_displays(report):
-    """Scope: 35 heatmap cells and their eight overlaps with Table 4."""
+    """Scope: 35 heatmap cells and their eight overlaps with the archived welfare table."""
     import subprocess
     manifest=read_json(FIGURES/'welfare_heatmap_manifest.json')
     lookup={(c['sigma'],c['chi']):c for c in report['cases']}
     table={}
     for line in (ROOT/'sections_rewrite/grant_consumption_welfare.tex').read_text(encoding='utf-8').splitlines():
-        fields=[field.strip() for field in line.split('&')]
-        if len(fields)!=6 or fields[1] not in ('7.5','1.5'):
+        fields=[field.strip().strip('$') for field in line.removesuffix(r'\\').split('&')]
+        if len(fields)!=7 or fields[1] not in ('7.5','1.5'):
             continue
-        table[(float(fields[0]),float(fields[1]))]=float(fields[-1].removesuffix(r'\\'))
+        table[(float(fields[0]),float(fields[1]))]=float(fields[-1])
     claims=[]
     failures=[]
     for cell in manifest['cells']:
@@ -218,7 +218,7 @@ def audit_displays(report):
             computed_value=computed,absolute_difference=abs(reported-computed),
             tolerance_percentage_points=.1,source='scripts.simulate_welfare_grid.calculate_cell(sigma,chi)',
             source_field='stages.long.consumption_equivalent * 100',
-            displays=['figure vector PDF','figure PNG','heatmap_cells.csv']+(['Table 4'] if table_value is not None else []),
+            displays=['figure vector PDF','figure PNG','heatmap_cells.csv']+(['archived welfare table'] if table_value is not None else []),
             vertical='PASS' if vertical else 'FAIL',horizontal='PASS' if horizontal else 'FAIL')
         claims.append(claim)
         if not vertical or not horizontal:
@@ -233,11 +233,11 @@ def audit_displays(report):
     quality=ROOT/'quality_reports'
     quality.mkdir(exist_ok=True)
     write_json(quality/'reproducibility_claims_welfare_grid.json',dict(
-        date='2026-11-23',revision=revision,scope='35 heatmap percentages and eight overlapping table entries',claims=claims))
+        date='2026-11-23',revision=revision,scope='35 heatmap percentages and eight archived welfare table entries',claims=claims))
     lines=['# Reproducibility audit of the welfare grid','',
            'Date: 2026-11-23. Revision: '+revision+'.','',
-           'Scope is the new heatmap, its source data, and its eight overlaps with Table 4. This is not an audit of every numeric claim in the manuscript.','',
-           f'Vertical comparisons: {sum(c["vertical"]=="PASS" for c in claims)}/35 PASS. Horizontal comparisons: {sum(c["horizontal"]=="PASS" for c in claims)}/35 PASS, including all eight table overlaps. No unmatched or explained discrepancies.','',
+           'Scope is the new heatmap, its source data, and its eight overlaps with the archived welfare table. This is not an audit of every numeric claim in the manuscript.','',
+           f'Vertical comparisons: {sum(c["vertical"]=="PASS" for c in claims)}/35 PASS. Horizontal comparisons: {sum(c["horizontal"]=="PASS" for c in claims)}/35 PASS, including all eight archived table overlaps. No unmatched or explained discrepancies.','',
            'Percentages use the replication protocol tolerance of 0.1 percentage point. The displayed values agree exactly after rounding to one decimal. All 35 printed signed labels are also extracted from the vector PDF and checked against the source labels. Both image formats are saved from the same checked figure.','',
            'The existing eight baselines were recomputed from their committed consumption splines before extending the grid. Their unrounded values and provenance are unchanged. Mtime alone is not treated as staleness because those older baselines are intentionally reused and their input hashes are checked.','',
            'Environment is recorded in numerical_rewrite/welfare_grid/environment.json. No empirical estimate, standard error or p-value is part of this calculation.','',
@@ -253,14 +253,14 @@ def audit_displays(report):
         log.write_text('# Replication log\n\nAppend-only record of scoped numerical reproducibility checks.\n\n',encoding='utf-8',newline='\n')
     with log.open('a',encoding='utf-8',newline='\n') as stream:
         stream.write('## 2026-11-23 — welfare heatmap @ '+revision+'\n\n')
-        stream.write('Outputs: numerical_rewrite/welfare_grid. Scope: 35 figure cells and eight overlapping table entries. Verdict: '+('FAIL' if failures else 'PASS')+'.\n\n')
+        stream.write('Outputs: numerical_rewrite/welfare_grid. Scope: 35 figure cells and eight archived welfare table entries. Verdict: '+('FAIL' if failures else 'PASS')+'.\n\n')
         stream.write('| Claim | Reported (%) | Computed (%) | How computed | Tolerance | Verdict |\n|---|---|---|---|---|---|\n')
         for c in claims:
             stream.write(f'| {c["claim_id"]} | {c["reported_value"]:+.1f} | {c["computed_value"]:+.9f} | `simulate_welfare_grid.calculate_cell({c["sigma"]}, {c["chi"]})["stages"]["long"]["consumption_equivalent"] * 100` | 0.1 pp, exact display rounding | {c["vertical"]}/{c["horizontal"]} |\n')
         stream.write('\n')
     if failures:
         raise ValueError(f'Reproducibility failures: {failures}')
-    print('Scoped reproducibility audit PASS: 35 figure percentages and eight table overlaps.')
+    print('Scoped reproducibility audit PASS: 35 figure percentages and eight archived table overlaps.')
 
 
 if __name__=='__main__':
