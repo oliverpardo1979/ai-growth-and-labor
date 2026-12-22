@@ -565,7 +565,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertNotIn(source, self.meta["source_files"])
         self.assertIn(source, self.meta["supplement"]["source_files"])
         self.assertNotIn("fig:rewrite-welfare-consumption", self.content)
-        self.assertIn('65.8', self.content[welfare:discussion])
+        self.assertIn('the household may prefer competition in the economy where research is less productive',
+                      self.content[welfare:discussion])
         self.assertIn('id="fig:rewrite-welfare-grid"', self.content[welfare:discussion])
         self.assertNotIn('id="fig:rewrite-growth-sensitivity"', self.content[start:discussion])
         self.assertNotIn("sections_rewrite/growth_sensitivity.tex", self.meta["source_files"])
@@ -631,27 +632,24 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertNotIn('href="#app:rewrite-welfare-numerics"', results)
         self.assertNotIn("#tab:rewrite-market-growth", results)
         self.assertNotIn("18 years", results)
-        self.assertEqual(re.findall(r"\\sigma=([0-9.]+)", results), ["1.10"])
-        sections = ("Above the curve, the household prefers monopoly",
-                    "Below the curve, the household prefers continued competition",
-                    "The two economies in Table", "The downward slope of the indifference curve")
-        intro, rest = results.split(sections[0], 1)
-        above, rest = rest.split(sections[1], 1)
-        below, rest = rest.split(sections[2], 1)
-        example, slope = rest.split(sections[3], 1)
+        for detail in (r"\sigma=1.10", "65.8", "year 49", "-2.9", "+11.3"):
+            self.assertNotIn(detail, results)
+        intro, rest = results.split("Above the curve, the household prefers monopoly", 1)
+        above, rest = rest.split("Below the curve, the household prefers continued competition", 1)
+        below, rest = rest.split("Greater substitutability between labor and AI", 1)
+        substitution, productivity = rest.split("The monopolist restricts the supply of AI services", 1)
         self.assertIn('href="#fig:rewrite-welfare-grid">6</a>', intro)
         self.assertIn(r"\mathrm{CEV}=0", intro)
         self.assertIn(r"\mathrm{CEV}&gt;0", above)
         self.assertIn("leaves long-run growth unchanged", above)
         self.assertIn(r"\mathrm{CEV}&lt;0", below)
         self.assertIn('href="#prop:rewrite-complements-welfare">5</a>', below)
-        self.assertIn('href="#tab:rewrite-grant-qualitative">3</a>', example)
-        for detail in ("opposite sides of the curve", "65.8", r"\chi=1.5", "year 49",
-                       r"\chi=7.5", "throughout the transition", "-2.9", "+11.3"):
-            self.assertIn(detail, example)
         for detail in ("a smaller markup", "the incentive to invest in research",
                        "the less productive research needs to be"):
-            self.assertIn(detail, slope)
+            self.assertIn(detail, substitution)
+        for detail in ("For a given research expenditure", "consumption gains arrive sooner",
+                       "identical long-run consumption gains", "where it is more productive"):
+            self.assertIn(detail, productivity)
         self.assertNotIn("<p>", welfare.rsplit("</figure>", 1)[1])
         bound = self.content.split('id="app:rewrite-welfare-numerics"', 1)[1].split(
             'id="app:rewrite-ces-sensitivity"', 1)[0]
