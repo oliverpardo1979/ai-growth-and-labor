@@ -486,7 +486,7 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "e45ab91a3be0a3f818f9eb52312713ff682186a05781431c6493f7c468ababe4",
+  "source_sha256": "6f0bb19ac4452b7852735a636d3263307d1407f714329e0df4fbe396dd758232",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "75e8797261d8934db04cac73aa14c7f4d8f25d26ca456a71b2f1c7d379c7b69e",
@@ -507,7 +507,7 @@
     ],
     "build_inputs": {
       "aux": "f4fb5b5a10131352753367da61175c2e58b2acdb4002ff8425ece060b5fdfd8a",
-      "pdf": "395a28e69502857795a72258d5e8b0e3eecb1c23941610e23d90854022e6f6e7"
+      "pdf": "f934bc3af9eddc134e5a9b0db4bec7155b13fb83ee429cd882290d1fc369786a"
     }
   },
   "source_files": [
@@ -587,36 +587,29 @@
       ]
     },
     {
-      "id": "fig:rewrite-grant-complements",
+      "id": "fig:rewrite-grant-selected",
       "number": "5",
-      "asset": "generated/assets/fig-rewrite-grant-complements.svg",
+      "asset": "generated/assets/fig-rewrite-grant-selected.svg",
       "kind": "pdf-figure",
-      "source": "figures_rewrite/grant_rates_investment_complements.pdf"
-    },
-    {
-      "id": "fig:rewrite-grant-substitutes",
-      "number": "6",
-      "asset": "generated/assets/fig-rewrite-grant-substitutes.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/grant_rates_investment_substitutes.pdf"
+      "source": "figures_rewrite/grant_transition_selected.pdf"
     },
     {
       "id": "fig:rewrite-welfare-grid",
-      "number": "7",
+      "number": "6",
       "asset": "generated/assets/fig-rewrite-welfare-grid.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/welfare_grid/welfare_heatmap.pdf"
     },
     {
       "id": "fig:rewrite-growth-sensitivity",
-      "number": "8",
+      "number": "7",
       "asset": "generated/assets/fig-rewrite-growth-sensitivity.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/growth_sensitivity.pdf"
     },
     {
       "id": "fig:rewrite-ces-sensitivity",
-      "number": "9",
+      "number": "8",
       "asset": "generated/assets/fig-rewrite-ces-sensitivity.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/ces_sensitivity.pdf"
@@ -766,10 +759,10 @@
     "labels": 301,
     "numbered_equation_rows": 157,
     "display_math": 295,
-    "figures": 28,
-    "tables": 8,
-    "bibliography_entries": 35,
-    "citation_keys": 35
+    "figures": 27,
+    "tables": 9,
+    "bibliography_entries": 36,
+    "citation_keys": 36
   },
   "validation": {
     "all_active_labels_present": true,
@@ -777,13 +770,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 29780,
+    "visible_text_tokens_verified": 29990,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "2e2a3cd47efcbf578d1e65d7c19b2e34ffc6d25ebf5ba04646a94ddccc967a93",
-    "bbl": "7f9db42450270e86195398cd356a89d52f2e7770414e7d327e2803ea4acb8cd8",
-    "pdf": "5ea99e80db5b81f0cc14391799b37fc23aeaf95fcec0aad2c0ca9aa9b9afc1e6"
+    "aux": "f06157cd5e8520ba5a3b94719231359dbfdd1b27d241418e035637d3443dfb37",
+    "bbl": "ae5b2969e12561a459a94f026a5433a2a963929bec5b1cc5ebd51d9089cd08b6",
+    "pdf": "f833f3e405b13a875f21b56d3c84bcb81c27e90086b12c229a222c5e85fca903"
   }
 }
