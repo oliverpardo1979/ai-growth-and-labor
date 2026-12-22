@@ -507,14 +507,15 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertEqual(transition[figure:].count(wording), 1)
         self.assertIn("all eight economies", transition[:levels])
         self.assertNotIn('href="#fig:rewrite-grant-selected"', transition[:levels])
-        mechanism = transition.index("return on existing capital")
+        mechanism = transition.index("scale effect outweighs the substitution effect")
         bridge = transition.index("same initial decline in output per worker")
         paths = transition.index('href="#fig:rewrite-grant-selected"')
-        self.assertLess(levels, mechanism)
-        self.assertLess(mechanism, bridge)
+        self.assertIn("raises the price of AI services above marginal cost", transition[:mechanism])
+        self.assertIn("wages fall even when labor and AI are substitutes", transition[mechanism:levels])
+        self.assertLess(mechanism, levels)
+        self.assertLess(levels, bridge)
         self.assertLess(bridge, paths)
         self.assertLess(paths, figure)
-        self.assertIn('href="#eq:rewrite-euler"', transition[mechanism:bridge])
         for detail in ("15.1", "6.0"):
             self.assertIn(detail, transition[bridge:paths])
         for detail in ("long-dashed line", "solid line", "gross investment", "panel A", "panel B"):
@@ -532,10 +533,10 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertEqual([int(n) for n in re.findall(r'colspan="(\d+)"', body)], groups)
         self.assertNotIn("Experiment B", self.content[start:discussion])
         closing = transition[transition.rindex("</figure>"):]
-        self.assertEqual(closing.count("<p>"), 1)
-        self.assertIn('href="#tab:rewrite-market-growth">S2</a>', closing)
-        for number in ("18 years", "1.10", "7.5", "long dashes in panel E"):
-            self.assertIn(number, closing)
+        self.assertNotIn("<p>", closing)
+        self.assertNotIn("long dashes in panel E", transition)
+        self.assertIn("first economy grows faster throughout that decade", transition[paths:figure])
+        self.assertIn("second grows faster in the long run", transition[paths:figure])
         s1 = self.content.index('id="app:rewrite-competitive-transition"')
         s2 = self.content.index('id="subsec:rewrite-monopoly-growth-reversal"')
         recovery = 'id="tab:rewrite-market-growth"'
