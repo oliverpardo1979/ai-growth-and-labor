@@ -1,21 +1,46 @@
-\section{Numerical implementation and accuracy checks}
+\section{Numerical methods, welfare and sensitivity analysis}
 \label{app:rewrite-numerical-details}
 
-This section supplements the numerical method in
-Appendix~\ref{app:rewrite-algorithm} of the main paper. I describe the
-computational coordinates, the construction of numerical initial guesses,
-and the checks used to accept the simulated trajectories.
+\subsection{Numerical solution}
+\label{app:rewrite-algorithm}
 
-\subsection{Computational coordinates and initial guesses}
+For the transition to monopoly in Section~\ref{sec:rewrite-quantitative},
+I compute numerical approximations to equilibrium trajectories by solving
+a boundary-value problem (BVP). Initial capital $K_0$ and AI efficiency
+$B_0$ are given, whereas initial consumption $C_0$ and the developer's
+shadow price $q_0$ are determined jointly with the transition.
+I solve the equilibrium differential equations~\eqref{eq:rewrite-equilibrium-dynamics} over a finite horizon,
+using the given stocks as initial conditions and the long-run
+characterization in Proposition~\ref{prop:rewrite-equilibrium-regimes}
+to construct terminal conditions.
 
-For the RSI experiment in Section~\ref{app:rewrite-rsi-paths}, I first solve the monopoly economy at each $\sigma$ with efficiency
-fixed at $B_0$ and research unavailable. A scalar root search in $\log K_0$
-solves Equation~\eqref{eq:rewrite-rsi-initial-ratio} using the production
-and monopoly equations. The resource constraint~\eqref{eq:rewrite-resource},
-with $M=0$ and $\dot K=(n+\gamma)K$, gives pre-event consumption.
-The post-activation problem inherits the stocks but selects consumption,
+\phantomsection\label{app:rewrite-competitive-transition-numerics}
+For each $\sigma$, I obtain $K_0$ from equation~\eqref{eq:rewrite-rsi-initial-ratio} with marginal-cost pricing $p_X=1/B_0$.
+For example, $K_0=6.535$ at $\sigma=1.50$.
+For the introduction of RSI under an existing monopoly in Section~\ref{app:rewrite-rsi-paths},
+I use the same capital--output ratio under monopoly pricing. A scalar
+root search in $\log K_0$ solves equation~\eqref{eq:rewrite-rsi-initial-ratio}
+using the production and monopoly equations.
+In both cases, the resource constraint
+with $M=0$ and $\dot K=(n+\gamma)K$ gives pre-event consumption.
+The post-event monopoly BVP inherits the stocks but selects consumption,
 research, and the shadow price anew.
 
+In the normalized coordinates of Appendix~\ref{app:rewrite-finite-existence},
+I require the terminal deviation from the limiting point to lie in the
+stable subspace of the linearized dynamics. The resulting two terminal
+restrictions, together with the initial stocks, select initial consumption
+and the shadow price without requiring the economy to reach its long-run
+limit at a finite date.
+
+I solve this BVP with \texttt{scipy.integrate.solve\_bvp} from the
+open-source Python library SciPy \citep{virtanenetal2020}. The solver
+implements fourth-order collocation with residual control similar to that
+of \citet{kierzenkashampine2001}. At each trial state, I solve the static
+monopoly problem and recover research expenditure from its first-order
+condition.
+
+\paragraph{Computational coordinates and initial guesses.}
 To represent positive variables and keep AI efficiency below its upper
 bound, I use the computational coordinates
 \[
@@ -38,17 +63,15 @@ each solution as the initial guess for the next. This procedure changes
 the initial conditions of the numerical problem, not the dates on the
 economic trajectory.
 
-For the grant of monopoly rights in Section~\ref{paper-subsec:rewrite-rsi-activation} of the main paper, I instead obtain
-$K_0$ from $r=\rho+\gamma$ with marginal-cost pricing $p_X=1/B_0$;
-at $\sigma=1.5$, $K_0=6.535$. Pre-event consumption follows from the same
-resource constraint. I then solve the monopoly BVP at these initial
-stocks, using the RSI-activation trajectories only as numerical initial
-guesses, not as restrictions on consumption or research. This procedure
-also applies to the four-elasticity comparisons in
-Section~\ref{app:rewrite-competitive-transition}.
+For the grant of monopoly rights in Section~\ref{paper-subsec:rewrite-rsi-activation}
+of the main paper, I use the RSI-activation trajectories as initial guesses.
+These guesses do not restrict consumption or research along the equilibrium path.
+I follow the same procedure for the comparisons in Section~\ref{app:rewrite-competitive-transition}.
 
-\subsection{Residuals and horizon checks}
+\subsection{Accuracy and equilibrium checks}
+\label{app:rewrite-accuracy-checks}
 
+I apply the same checks to the transition to monopoly and to the introduction of RSI under an existing monopoly.
 To check whether the computed transition depends on the terminal date or
 solver accuracy, I extend each computational horizon twice by 500 years and tighten the
 collocation tolerance from $2\times10^{-6}$ to $10^{-8}$ and $10^{-9}$.
@@ -81,22 +104,46 @@ horizon comparison, this check measures proximity to the limiting
 equilibrium, not agreement between two numerical solutions.
 I check the initial equilibrium and continuity of capital and AI efficiency in both exercises. Output and the price of AI services are continuous when RSI becomes available under an existing monopoly. They jump when the developer receives monopoly rights.
 
-Small equation residuals do not establish that the developer prefers the
-computed research path to every feasible alternative. I therefore check
-feasibility and the sufficient conditions for global optimality in
-Lemma~\ref{lem:rewrite-developer-verification}. The parameter condition
-\eqref{eq:rewrite-research-optimality-condition} is verified in
-Appendix~\ref{app:rewrite-numerical-support-checks} of the main paper for
-all eight configurations.
+Beyond the terminal date, I use the asymptotic decay of both transversality expressions at rate $n-\rho<0$.
 
-To assess the behavior of the paths beyond the computational horizon, I check proximity
-to the analytical limiting equilibrium at the terminal date and use the
-asymptotic decay of both transversality
-expressions at rate $n-\rho<0$. These checks support the numerical
-approximation over an infinite horizon; they do not constitute a proof
-of equilibrium existence from arbitrary initial stocks.
-The competitive-to-monopoly paths satisfy the same residual,
-horizon-refinement, transversality, and developer-optimality criteria.
+\paragraph{Optimality of research.}
+\phantomsection\label{app:rewrite-numerical-support-checks}
+Small equation residuals do not establish global developer optimality.
+All eight economies in Section~\ref{sec:rewrite-quantitative} have $\alpha=0.33$, $\eta=0.20$,
+and $B_0/\overline B=0.01$. For each of the four elasticities
+$\sigma\in\{0.90,1.00,1.10,1.50\}$,
+condition~\eqref{eq:rewrite-research-optimality-condition} holds because
+\[
+ \eta\left(1-\frac{B_0}{\overline B}\right)
+ =0.20(1-0.01)=0.198<0.33
+ =\min\left\{\alpha,\frac1\sigma\right\}.
+\]
+This condition does not depend on the dated values of capital and
+effective labor or on research productivity $\chi$.
+The welfare grid and the supplementary RSI experiment use the same parameters and initial efficiency ratio, so the same
+calculation applies.
+The growth reversal in Section~\ref{subsec:rewrite-monopoly-growth-reversal} has
+$B_0/\overline B=0.90$, giving $0.20(1-0.90)=0.02<0.33$.
 
-The following table reports the checks for the eight trajectories under an existing monopoly in Section~\ref{app:rewrite-rsi-paths}.
+The long-run limits used to construct the terminal conditions imply a
+finite present value of net profit for any feasible trajectory attaining
+those limits. Let $D_t=\exp(-\int_0^t r_s\,\dd s)$.
+Discounted output $D_tY_t$ has limiting logarithmic growth $n-\rho<0$,
+and operating profit is bounded above by output. Research expenditure
+converges to a finite level, while the interest rate converges to a
+positive limit. Both discounted operating profit and discounted research
+expenditure are therefore integrable.
+
+Together with the parameter restriction verified above, these properties
+allow Lemma~\ref{lem:rewrite-developer-verification} to establish global
+developer optimality for a feasible trajectory satisfying the research
+condition, costate equation, and transversality condition.
+The numerical checks assess how closely the computed paths satisfy these
+conditions over the solved horizon and approach the required long-run
+limits. They do not prove equilibrium existence from arbitrary initial
+stocks.
+
+Table~\ref{tab:rewrite-rsi-illustrative-accuracy} reports the checks for the eight trajectories under an existing monopoly in Section~\ref{app:rewrite-rsi-paths}.
 \input{sections_rewrite/rsi_illustrative_accuracy}
+
+\input{sections_rewrite/appendix_rsi_illustrative}

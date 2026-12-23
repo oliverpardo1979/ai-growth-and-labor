@@ -381,7 +381,7 @@
 % % END COMMENTED PREVIOUS SECTION 5.3
 % End of previous Appendix C.1.
 
-\subsection{Derivations for unbounded AI efficiency}
+\subsection{Unbounded AI efficiency}
 \label{app:rewrite-uncapped-details}
 
 For Proposition~\ref{prop:rewrite-uncapped}, I set $\psi(B)=1$ and $\psi'(B)=0$
@@ -407,10 +407,9 @@ When $\sigma<1$, effective labor remains necessary even if AI becomes arbitraril
 \end{align}
 The resource constraint~\eqref{eq:rewrite-resource} then bounds $K/(AN)$
 and hence $Y/(AN)$ along every feasible path with $L=N$.
-The proof of Proposition~\ref{prop:rewrite-uncapped-complements-bounds} in
-Section~\href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#proof:rewrite-uncapped-complements-bounds}{S4}
-of the online appendix gives the bound explicitly.
-It allows growth in output per worker to exceed $\gamma$ temporarily.
+This bound allows growth in output per worker to exceed $\gamma$ temporarily.
+
+\input{sections_rewrite/appendix_uncapped_complements_proofs}
 
 \subsubsection{Unit elasticity}
 \label{subsec:rewrite-uncapped-unit-bgp}
@@ -453,13 +452,12 @@ In \citet{jones1995}, long-run growth depends on an expanding research workforce
 Here, labor contributes to research indirectly through the output used to finance compute.
 
 \phantomsection\label{prop:rewrite-uncapped-unit-local}
-The proof of Proposition~\ref{prop:rewrite-uncapped-unit-bgp} in
-Section~\href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#proof:rewrite-uncapped-unit-bgp}{S4}
-of the online appendix establishes global optimality on the BGP
-and \href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#proof:rewrite-uncapped-unit-local}{local convergence}.
+The following proof establishes global optimality on the BGP and local convergence.
 For every initial state $(A_0,N_0,K_0,B_0)$ in an open neighborhood of the
 reference initial state, there exists an equilibrium trajectory converging
 in normalized variables to the BGP associated with its own $A_0,N_0$.
+
+\input{sections_rewrite/appendix_uncapped_unit_proofs}
 
 \subsubsection{Substitution}
 \label{subsec:rewrite-uncapped}
@@ -509,7 +507,7 @@ Proposition~\ref{prop:rewrite-research-scale} concerns the developer's optimizat
 Fix $B_0>0$, a finite horizon $T>0$, positive continuous paths of $K,A,L$,
 and an integrable interest-rate path on $[0,T]$.
 When $\sigma>1$ and $\eta>\alpha$, the
-\href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#proof:rewrite-research-scale}{proof in Section~S4 of the online appendix}
+following proof
 constructs a sequence of research plans for which discounted net profit
 in problem~\eqref{eq:rewrite-developer-reduced} grows without bound.
 Each plan involves finite expenditure and keeps AI efficiency finite.

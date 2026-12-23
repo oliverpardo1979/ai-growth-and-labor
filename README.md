@@ -7,7 +7,7 @@ returns, and AI-industry income when a monopolistic AI developer invests in
 recursive self-improvement.
 
 - [Read the paper](https://oliverpardo1979.github.io/ai-growth-and-labor/paper/the-future-of-growth-and-human-labor-under-recursive-ai-self-improvement.pdf)
-- [Supplementary simulations in the digital edition](https://oliverpardo1979.github.io/ai-growth-and-labor/#additional-results) · [PDF download](https://oliverpardo1979.github.io/ai-growth-and-labor/paper/online-appendix.pdf)
+- [Online appendix with proofs, numerical methods and supplementary simulations](https://oliverpardo1979.github.io/ai-growth-and-labor/#additional-results) · [PDF download](https://oliverpardo1979.github.io/ai-growth-and-labor/paper/online-appendix.pdf)
 - [Digital edition and simulation explorer](https://oliverpardo1979.github.io/ai-growth-and-labor/)
 - [Replication guide](REPLICATION.md)
 - [Manuscript source](main_rewrite.tex)
@@ -31,13 +31,13 @@ python scripts/reproduce_rewrite_results.py --solve
 
 The paper compares research productivity **7.5** and **1.5**, each with substitution
 elasticities **0.9, 1.0, 1.1, 1.5**. These are illustrative scenarios, not estimated
-forecasts. The numerical appendix explains the equilibrium algorithm and its checks.
+forecasts. [Section S5 of the online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-numerical-details) explains the algorithm and its checks.
 
 ## Files
 
 | Location | Contents |
 | --- | --- |
-| `main_rewrite.tex`, `sections_rewrite/`, `references.bib` | Current paper and its appendices |
+| `main_rewrite.tex`, `online_appendix.tex`, `sections_rewrite/`, `references.bib` | Paper, online appendix and bibliography |
 | `scripts/` | Solver, numerical checks, and figure generation |
 | `numerical_rewrite/rsi_chi_7_5/` | Higher-productivity scenario, paths, and audits |
 | `numerical_rewrite/rsi_chi_1_5/` | Lower-productivity scenario, paths, and audits |

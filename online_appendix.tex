@@ -8,11 +8,11 @@
 \usepackage{xr-hyper}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
 \IfFileExists{main_rewrite.aux}{%
-  \externaldocument{main_rewrite}[https://oliverpardo1979.github.io/ai-growth-and-labor/paper/the-future-of-growth-and-human-labor-under-recursive-ai-self-improvement.pdf]%
-  \externaldocument[paper-]{main_rewrite}[https://oliverpardo1979.github.io/ai-growth-and-labor/paper/the-future-of-growth-and-human-labor-under-recursive-ai-self-improvement.pdf]%
+  \externaldocument[][nocite]{main_rewrite}[https://oliverpardo1979.github.io/ai-growth-and-labor/paper/the-future-of-growth-and-human-labor-under-recursive-ai-self-improvement.pdf]%
+  \externaldocument[paper-][nocite]{main_rewrite}[https://oliverpardo1979.github.io/ai-growth-and-labor/paper/the-future-of-growth-and-human-labor-under-recursive-ai-self-improvement.pdf]%
 }{%
-  \externaldocument{output/pdf/main_rewrite}[https://oliverpardo1979.github.io/ai-growth-and-labor/paper/the-future-of-growth-and-human-labor-under-recursive-ai-self-improvement.pdf]%
-  \externaldocument[paper-]{output/pdf/main_rewrite}[https://oliverpardo1979.github.io/ai-growth-and-labor/paper/the-future-of-growth-and-human-labor-under-recursive-ai-self-improvement.pdf]%
+  \externaldocument[][nocite]{output/pdf/main_rewrite}[https://oliverpardo1979.github.io/ai-growth-and-labor/paper/the-future-of-growth-and-human-labor-under-recursive-ai-self-improvement.pdf]%
+  \externaldocument[paper-][nocite]{output/pdf/main_rewrite}[https://oliverpardo1979.github.io/ai-growth-and-labor/paper/the-future-of-growth-and-human-labor-under-recursive-ai-self-improvement.pdf]%
 }
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
@@ -56,10 +56,20 @@
 \input{sections_rewrite/15_monopoly_growth_reversal}
 \clearpage
 \input{sections_rewrite/supplement_bounded_results}
+\Needspace{15\baselineskip}
+\section{Proofs and derivations for the extensions}
+\label{app:rewrite-uncapped-proofs}
+\phantomsection\label{app:rewrite-extensions}
 \input{sections_rewrite/supplement_uncapped_proofs}
+\input{sections_rewrite/appendix_labor_heterogeneity}
+\input{sections_rewrite/appendix_extension_details}
 \clearpage
 \input{sections_rewrite/supplement_numerical_details}
 \clearpage
 % With the previous Section 5 restored, omit this input to avoid repeating its figures.
 \input{sections_rewrite/supplement_rsi_paths}
+\bibliographystyle{apalike}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliography{references}
 \end{document}

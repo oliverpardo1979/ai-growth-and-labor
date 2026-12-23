@@ -1,4 +1,4 @@
-\subsection{Factor allocation and wages in two activities}
+\subsection{Labor mobility frictions}
 \label{sec:rewrite-labor-heterogeneity}
 
 In Section~\ref{subsec:rewrite-labor-reallocation}, both activities produce the same good and AI efficiency has a finite upper bound.
@@ -38,7 +38,7 @@ between activities. It takes aggregate capital and the exogenous paths as
 given, as before, and maximizes operating profit globally. The original
 single-activity condition~\eqref{eq:rewrite-monopoly-foc} cannot be used
 with either sector's demand elasticity in place of the joint elasticity.
-Appendix~\ref{app:rewrite-joint-demand} derives the joint demand
+Section~\ref{subsec:rewrite-sector-specific-labor} derives joint demand
 and the limiting global supply choice.
 
 \subsubsection{Sector-specific labor}
@@ -61,255 +61,244 @@ expressions apply when $K/(AN)\to\infty$ and $C/K$ tends to a positive constant,
 the marginal-cost return obtained by replacing $(1-\alpha)^2$ in
 equation~\eqref{eq:rewrite-heterogeneous-return} with $1-\alpha$.
 
+\Needspace{6\baselineskip}
+\paragraph{Joint demand and global monopoly supply with sector-specific labor.}
+\phantomsection
+\label{app:rewrite-joint-demand}
+Write $H=AN$ and $H_j=AL_j$. At fixed positive sectoral labor supplies,
+define the optimized composite at total AI supply $X$ by
+\[
+ G(X)=\max_{x_S+x_C=X,\ x_j\geq0}
+ \{Z_S(H_S,x_S)+Z_C(H_C,x_C)\}.
+\]
+Capital allocation in equation~\eqref{eq:rewrite-heterogeneous-capital}
+then gives $Y=K^\alpha G(X)^{1-\alpha}$.
+Both CES functions are concave, and their marginal products of AI decrease
+strictly on the positive domain. The allocation is therefore unique.
+Let $\mu=G'(X)$ denote their common marginal product when both use AI.
+Set
+\[
+ c_S=\omega_{XS}^{\sigma_S/(\sigma_S-1)}<1,\qquad
+ b_C=\omega_{XC}^{\sigma_C/(\sigma_C-1)}>1.
+\]
+Solving $\partial Z_j/\partial x_j=\mu$ yields
+\begin{equation}
+ x_j(\mu)=H_j\left[
+ \frac{\omega_{Lj}}{(\mu/\omega_{Xj})^{\sigma_j-1}-\omega_{Xj}}
+ \right]^{\sigma_j/(\sigma_j-1)}.
+ \label{eq:rewrite-heterogeneous-allocation}
+\end{equation}
+For $S$, use this expression for every $\mu>c_S$. For $C$, use it only
+when $\mu<b_C$, and set $x_C=0$ otherwise. Total supply decreases
+continuously from infinity to zero as $\mu$ runs from $c_S$ to infinity.
+The resulting inverse demand is
+\[
+ P(X)=(1-\alpha)[K/G(X)]^\alpha G'(X).
+\]
+It is strictly decreasing. Its elasticity must account for the changing
+allocation of services, rather than hold sectoral capital fixed.
+
+Operating profit $P(X)X-X/B$ has a positive finite global maximum.
+At small $X$, only $S$ uses AI, and revenue is proportional to
+$X^{1-1/\sigma_S}$ to leading order. This dominates compute cost $X/B$.
+At large $X$, equation~\eqref{eq:rewrite-heterogeneous-allocation} gives
+$x_C/H$ a finite limit, $x_S/X\to1$, $G(X)/X\to c_S$, and
+$G'(X)\to c_S$. Revenue is then of order $X^{1-\alpha}$, whereas cost
+is linear. Profit is continuous, vanishes at zero and tends to minus infinity
+at infinity, establishing the claim. This argument does not assert uniqueness
+at all states, so the developer must select a global maximum.
+
+For the limiting supply, let $k=K/H$ and $G(X)=H\mathcal G(X/H)$.
+At a fixed supply-to-capital ratio $y=X/K>0$, profit divided by $K$ converges,
+as $k\to\infty$ and $B\to B_\infty$, to
+\begin{equation}
+ f_\infty(y)=(1-\alpha)c_S^{1-\alpha}y^{1-\alpha}-y/B_\infty.
+ \label{eq:rewrite-heterogeneous-profit-limit}
+\end{equation}
+To verify uniform convergence on a compact positive interval of $y$,
+expand the substituting CES at large AI use. With
+$\nu=(\sigma_S-1)/\sigma_S>0$, the expansion and the bounded complementary
+allocation give $\mathcal G(x)=c_Sx+O(x^{1-\nu})$ and
+$\mathcal G'(x)=c_S+O(x^{-\nu})$. For $y$ bounded away from zero,
+these errors vanish uniformly after setting $x=ky$ and normalizing profit.
+All global
+maximizers lie in such an interval for large $k$. To verify this last step,
+use concavity to obtain $x\mathcal G'(x)\leq\mathcal G(x)$ and a supporting
+bound $\mathcal G(x)\leq a+bx$ with finite positive constants. Normalized
+profit is bounded above by
+\[
+ (1-\alpha)(a/k+by)^{1-\alpha}-y/B.
+\]
+This excludes arbitrarily large $y$. It also shows that $y\to0$ gives
+limiting normalized profit at most zero, whereas a fixed positive $y$ can
+give positive profit in equation~\eqref{eq:rewrite-heterogeneous-profit-limit}.
+The limit objective has a unique maximum. Uniform convergence on the
+remaining compact interval therefore implies, for every global selection,
+\begin{equation}
+ \frac{X}{K}\to
+ [B_\infty(1-\alpha)^2c_S^{1-\alpha}]^{1/\alpha},\qquad
+ p_X\to p_*\equiv\frac1{B_\infty(1-\alpha)}.
+ \label{eq:rewrite-heterogeneous-supply-limit}
+\end{equation}
+This proof requires no assumption of global concavity of the finite-state
+monopoly objective.
+
+\begin{proof}[Proof of Proposition~\ref{prop:rewrite-heterogeneous-wages}]
+\phantomsection
+\label{proof:rewrite-heterogeneous-wages}
+\emph{1. Growth in any equilibrium.}
+Write $k=K/H$, $y=Y/H$, $c_H=C/H$ and $\ell_j=H_j/H$.
+The bounds in Step 2 of the proof of Proposition~\ref{prop:rewrite-essential-good} apply here.
+Indeed, replace $wN$ by $w_SL_S+w_CL_C$ in the household budget.
+Operating profit is nonnegative, so $X\leq\overline B Y$, and the supporting bound above gives $G\leq aH+bX$.
+Even with no AI, activity $S$ can use all capital with its own workers, so
+\[
+ y\geq k^\alpha\big(\ell_S\omega_{LS}^{1/\nu}\big)^{1-\alpha}.
+\]
+Thus $r=\alpha y/k-\delta\to\infty$ as $k\to0$.
+Step 2 therefore bounds $k$ and $y$ away from zero and gives
+$(\rho-n)k\leq c_H\leq L'(1+k)$ and $y\leq L(1+k)$.
+
+Since $B$ is nondecreasing and bounded, $B\to B_\infty\in[B_0,\overline B]$.
+Along any sequence of late dates with $k\to\infty$, equation~\eqref{eq:rewrite-heterogeneous-supply-limit} gives
+$Y/K\to[c_S x_*(B_\infty)]^{1-\alpha}$ and $r\to\mathcal R_S(B_\infty)$,
+where $x_*(b)=[b(1-\alpha)^2 c_S^{1-\alpha}]^{1/\alpha}$.
+If $\mathcal R_S(B_\infty)\leq\rho+\gamma$, then for each $\xi>0$ the Euler equation gives
+$\dot c_H/c_H=r-\rho-\gamma\leq\xi$ at late dates whenever $c_H$ is sufficiently large.
+Integrating from the last crossing of that level gives $\limsup_{T\to\infty}T^{-1}\log c_{H,T}\leq0$ as $\xi\downarrow0$.
+The bounds above imply $T^{-1}\log y_T\to0$. This covers $\mathcal R_S(\overline B)\leq\rho+\gamma$ by monotonicity.
+
+Otherwise $\dot c_H/c_H$ is bounded below by a positive constant at late dates whenever $c_H$ is sufficiently large.
+Either $c_H$ stays bounded, giving growth $\gamma$ again, or it crosses this level and diverges, hence $k\to\infty$.
+In the latter case $c_H/k$ stays between positive constants and $y/k$ has a positive limit.
+The Euler equation therefore gives $g_{Y/N}=\mathcal R_S(B_\infty)-\rho>\gamma$ without assuming convergence of $C/K$.
+Moreover $B_\infty=\overline B$ by the research deviation in Step 5 of the proof of Proposition~\ref{prop:rewrite-essential-good}.
+Indeed, the research law is unchanged, sales can be held fixed, $X/K\to x_*(B_\infty)>0$, $K\to\infty$ and $r$ is bounded.
+If efficiency stayed below its cap, the saving on inference compute in the following unit interval would eventually exceed the cost of one extra unit of research per unit time for one interval.
+
+\emph{2. Smooth monopoly supply near the limit.}
+Put $h=H/K$, $s=h^\nu$, $x=X/K$ and $u=X_C/H$.
+For $x$ near $x_*(\overline B)$ define
+\[
+ F(s,v)=[\omega_{LS}\ell_S^\nu s+\omega_{XS}v^\nu]^{1/\nu},\qquad D(u)=Z_C(\ell_C,u).
+\]
+Then $G/K=F(s,x-hu)+hD(u)$ at the maximizing allocation.
+For $h>0$ its interior condition is $D'(u)=F_v(s,x-hu)$.
+At $s=h=0$ this becomes $D'(u_*)=c_S$.
+Since $D'(0+)=b_C>c_S$, $D'(\infty)=0$ and $D''(u_*)<0$, there is a unique positive solution.
+Treating $s,h$ as independent, the implicit function theorem gives a smooth $u(s,h,x)$ near this point.
+Strict concavity identifies it with the optimum for physical states.
+Write $W=F(s,x-hu)+hD(u)$. Normalized operating profit at efficiency $b$ is
+\[
+ (1-\alpha)xW^{-\alpha}F_v(s,x-hu)-x/b.
+\]
+This expression is smooth in the independent arguments. Substituting $h=s^{1/\nu}$ preserves continuous differentiability of the objective and its first two $x$ derivatives up to $s=0$, since $1/\nu>1$.
+The limiting objective in equation~\eqref{eq:rewrite-heterogeneous-profit-limit} has strictly negative second derivative at $x_*(\overline B)$.
+All global maximizers approach this point as $(s,b)\to(0,\overline B)$ by the localization proved above.
+The implicit function theorem applied to the supply condition thus gives a unique global maximizer $x(s,b)$ near the limit, with both $x$ and $Y/K=W^{1-\alpha}$ continuously differentiable and bounded away from zero.
+
+\emph{3. Existence and optimality.}
+Suppose $r_*=\mathcal R_S(\overline B)>\rho+\gamma$ and put $g_*=n+r_*-\rho$.
+Steps 7 and 8 of the proof of Proposition~\ref{prop:rewrite-essential-good} apply with $\varphi=\nu$, $b_\varepsilon=c_S$ and the supply and output functions just derived.
+To verify the substitution, the capital share is still $\alpha$, $x_*(\overline B)/\overline B=(1-\alpha)^2(r_*+\delta)/\alpha$, and the envelope derivative of operating profit is $X/B^2$.
+Thus the resource, Euler and research equations give exactly the system in Step 7, where $Q$ denotes the transformed research shadow price.
+At the boundary the two state eigenvalues are $\nu(n+\gamma-g_*)<0$ and $-g_*<0$, the consumption eigenvalue is $c_*=(1-\alpha)(r_*+\delta)+\rho-n>0$, and the research block has determinant $-r_*g_*\eta/(1-\eta)<0$.
+The stable graph therefore projects onto an open set of $(s,1/K,(\overline B-B)K)$ as in Step 7.
+Taking positive $s,1/K$ gives a nonempty open set of initial stocks with $k\to\infty$, $B\to\overline B$ and $C/K\to c_*$.
+For all alternative efficiencies $b\in[B_0,\overline B)$, $bx_b/x$ is uniformly bounded by Step 2 above when $B_0$ is sufficiently close to the cap and $s$ stays small.
+Hence Step 8 gives global research optimality and both transversality conditions, with pooled wages in the household budget. This constructs the required equilibrium.
+
+\emph{4. Wages on every faster-growing path.}
+By Step 1, $k\to\infty$ and $B\to\overline B$. Evaluate the supply and price limits above at $B_\infty=\overline B$.
+Here $Q$ again denotes the marginal value of the composite.
+
+Equation~\eqref{eq:rewrite-heterogeneous-allocation} gives $X_C/H_C$
+a finite positive limit because $c_S<b_C$. Hence $Z_C/H_C$ converges to
+a positive constant. Also $Q\to Q_*=p_*/c_S>0$.
+Since $w_C/A$ converges to a positive constant by equation~\eqref{eq:rewrite-heterogeneous-prices}, $w_C$ is eventually positive.
+Measuring wage growth from any such date gives $g_{w_C}=\gamma$.
+Since $Q=(1-\alpha)(K/G)^\alpha$, $K/G$ converges to a positive constant.
+Equation~\eqref{eq:rewrite-heterogeneous-capital} then implies that $K_C/H_C=(K/G)(Z_C/H_C)$ also converges to a positive constant.
+Thus $Y_C/H_C=(K_C/H_C)^\alpha(Z_C/H_C)^{1-\alpha}$ has a positive finite limit and $g_{Y_C/L_C}=\gamma$.
+
+Since $Z_C=O(H)$ and $G/H\to\infty$, $Z_C/G\to0$ and
+$Z_S/G\to1$. Thus $Z_S$ has average growth $n+g_{Y/N}$.
+Taking logarithms of the wage equation for $S$ gives
+\[
+ g_{w_S}=\gamma+\frac{g_{Y/N}-\gamma}{\sigma_S}.
+\]
+Both wages grow more slowly than output per worker, and their employment
+shares are fixed. Each labor-income share in aggregate output therefore
+vanishes. Since capital is allocated proportionally to composites,
+$Y_C/Y=Z_C/G\to0$. The positive limiting ratios in activity $C$ imply
+that it remains active at sufficiently late dates, despite its vanishing share.
+For competitive provision, replace the monopoly condition with $P(X)=1/B_0$.
+The same allocation argument gives the stated marginal-cost return and wages.
+\end{proof}
+
 \subsubsection{Mobile labor}
 \label{subsec:rewrite-mobile-labor}
 
 When workers move freely between activities, the allocation maximizes $Z_S+Z_C$ subject to $L_S+L_C=N$ and $X_S+X_C=X$.
 Complementarity bounds $Z_C$ per unit of effective labor even if AI services are arbitrarily abundant.
 At $L_S=N$ and $X_S=X$, the marginal contribution of effective labor to $Z_S$ rises without bound as $X/(AN)$ increases.
-Appendix~\ref{proof:rewrite-mobile-labor-threshold} derives a sufficient threshold for $X/(AN)$ above which this maximum is attained at $L_S=N$ and $X_S=X$.
-If $K/(AN)\to\infty$ and $B\to B_\infty>0$, the argument in Appendix~\ref{proof:rewrite-mobile-labor-threshold} shows that the economy eventually crosses this threshold and remains above it.
+The argument below gives a sufficient threshold for $X/(AN)$ above which this maximum is attained at $L_S=N$ and $X_S=X$.
+If $K/(AN)\to\infty$ and $B\to B_\infty>0$, the economy eventually crosses this threshold and remains above it.
 
-\subsection{Production with intermediate goods}
-\label{app:rewrite-intermediate-goods}
-
-In Section~\ref{subsec:rewrite-labor-bottleneck}, a fixed, finite number $J\geq2$ of intermediate goods enter final production.
-Competitive firms produce the final and intermediate goods according to
+\paragraph{A finite supply threshold for mobile labor.}
+\phantomsection
+\label{proof:rewrite-mobile-labor-threshold}
+Let
 \[
- Y=F(Y_1,\ldots,Y_J),\qquad Y_j=T_j(K_j,AL_j,X_j),\qquad X_j=BU_j.
+ b_L=\omega_{LC}^{\sigma_C/(\sigma_C-1)}.
 \]
-The functions $F$ and $T_j$ are time invariant, continuous, nondecreasing,
-and homogeneous of degree one. Population $N$ and labor-augmenting technology $A$
-grow at rates $n\geq 0$ and $\gamma>0$ as in Section~\ref{sec:rewrite-model}. With inference
-compute $U_j$ in activity $j$, research compute $M$, and depreciation
-rate $\delta\geq 0$, feasibility requires
+For every feasible pair $(H_C,x_C)$, complementarity gives
+$Z_C(H_C,x_C)\leq b_L H_C$.
+The marginal product of effective labor in $S$, evaluated using all
+effective labor and all AI there, is
 \[
- \sum_{j=1}^J K_j=K,\qquad \sum_{j=1}^J L_j=N,\qquad
- U=\sum_{j=1}^J U_j,\qquad C+\dot K+\delta K+U+M=Y.
+ Z_{S,H}(H,X)=\omega_{LS}
+ [\omega_{LS}+\omega_{XS}(X/H)^{(\sigma_S-1)/\sigma_S}]^{1/(\sigma_S-1)}.
 \]
-% Previous assumptions and sufficient conditions for the two earlier bounds.
-% The monopolist charges a common price for AI services and chooses research
-% expenditure as in Section~\ref{sec:rewrite-model}. Under competition,
-% suppliers have free access to AI models and their improvements as in
-% Section~\ref{sec:rewrite-competition}.
-%
-% % Good $h$ is \emph{essential} if $F(\mathbf z)=0$ for every nonnegative
-% % input vector $\mathbf z$ with $z_h=0$. Labor is essential in $h$ if
-% % $T_h(K_h,0,X_h)=0$ for all $K_h,X_h\geq 0$.
-% The proof of Proposition~\ref{prop:rewrite-bounded-bottleneck} in Appendix~\ref{app:rewrite-labor-heterogeneity} applies to a broader class of technologies.
-% Under competition, and under monopoly with a finite upper bound on AI efficiency, the same bounds on $K/(AN)$, $Y/(AN)$, and long-run average growth in output per worker hold if, for some activity $h$,
-% \[
-%  T_h(K_h,0,X_h)=0,\qquad F(Y_1,\ldots,Y_{h-1},0,Y_{h+1},\ldots,Y_J)=0
-% \]
-% for all nonnegative values of the other arguments.
-%
-% % \subsubsection{Complementarity across intermediate goods}
-% \subsubsection{Substitution across and within activities}
-% \label{subsec:rewrite-complementary-goods}
-%
-% % For Proposition~\ref{prop:rewrite-complementary-goods}, let $\varepsilon$ denote the elasticity of substitution across goods and $\sigma_h$ the elasticity of substitution between labor and AI in activity $h$.
-% In Proposition~\ref{prop:rewrite-essential-good}, $\varepsilon$ is the elasticity of substitution across intermediate goods and $\sigma_h$ is the elasticity of substitution between labor and AI within activity $h$.
-% The two technologies are
-% \begin{align*}
-%  Y&=\left[\sum_{j=1}^J\lambda_j
-%  \left(\frac{Y_j}{\lambda_j}\right)^u\right]^{1/u},
-%  &u&=\frac{\varepsilon-1}{\varepsilon},\\
-%  Y_h&=K_h^\alpha
-%  \big[\omega_{Lh}(AL_h)^v+\omega_{Xh}X_h^v\big]^{(1-\alpha)/v},
-%  &v&=\frac{\sigma_h-1}{\sigma_h}.
-% \end{align*}
-% Here $0<\alpha<1$. The weights in each CES are fixed, positive, and
-% % sum to one. Dividing $Y_j$ by $\lambda_j$ normalizes units. At unit
-% % elasticity I take the Cobb--Douglas limit.
-% sum to one. Dividing $Y_j$ by $\lambda_j$ normalizes units. At unit
-% elasticity I take the Cobb--Douglas limit. With $0<\sigma_h\leq 1$, the composite of labor and AI tends to zero as $L_h\to0$ for fixed $X_h$. Likewise, when $0<\varepsilon\leq 1$, final output tends to zero as $Y_h\to0$ for fixed quantities of the other goods.
-%
-% Each term in the final CES is nonnegative. When $\varepsilon<1$, retaining only the term for good $h$ gives $Y_h/Y\geq\lambda_h^{1/(1-\varepsilon)}$ for positive output.
-% For fixed $\lambda_h\in(0,1)$, this lower bound approaches zero as $\varepsilon$ approaches one from below.
+It exceeds $b_L$ at every $X/H$ above the finite threshold
+\begin{equation}
+ x_{\mathrm{mob}}=
+ \left[
+ \frac{(b_L/\omega_{LS})^{\sigma_S-1}-\omega_{LS}}{\omega_{XS}}
+ \right]^{\sigma_S/(\sigma_S-1)}.
+ \label{eq:rewrite-mobile-threshold}
+\end{equation}
+For any alternative allocation with $H_C>0$, monotonicity in AI and
+concavity in labor imply
+\begin{align*}
+ Z_S(H-H_C,X-x_C)+Z_C(H_C,x_C)
+ &\leq Z_S(H-H_C,X)+b_LH_C\\
+ &\leq Z_S(H,X)-[Z_{S,H}(H,X)-b_L]H_C.
+\end{align*}
+Above the threshold, the final expression is strictly below $Z_S(H,X)$.
+An allocation with $H_C=0$ and $x_C>0$ also wastes services, because the
+complementary activity produces zero without labor. Thus the unique
+efficient allocation above this sufficient threshold assigns labor and AI
+entirely to $S$, and optimal capital allocation assigns all capital there too.
 
-The monopolist charges a common price $p_X$ to all firms. Write $H=AN$,
-$H_j=AL_j$ and $X=BU$. Let $\mathcal F(K,H,X)$ be the maximum of $F$ over
-feasible allocations of these inputs across activities.
-The developer faces inverse demand $\mathcal F_X$ after this allocation
-and maximizes $X\mathcal F_X-X/B$ globally at each date.
-The research problem, household problem, market clearing and transversality
-conditions are those of Section~\ref{sec:rewrite-model}, with this joint demand.
-In particular, the household owns the developer and
-$r=\alpha Y/K-\delta$ because each producer spends a fraction $\alpha$ of its revenue on capital.
-
-\subsubsection{Substitution across and within activities}
-\label{subsec:rewrite-complementary-goods}
-
-As in Section~\ref{subsec:rewrite-labor-bottleneck}, $\mathcal C$ and $\mathcal S$ are nonempty.
-Fix any $h\in\mathcal C$.
-% I allow additional activities with $\sigma_j=1$.
-Assume $\sigma_j\ne1$ for every $j$.
-The weights are positive and satisfy $\omega_{Lj}+\omega_{Xj}=1$.
-With $u=(\varepsilon-1)/\varepsilon$ and $v_j=(\sigma_j-1)/\sigma_j$,
-\[
- Y=\left[\sum_j\lambda_j(Y_j/\lambda_j)^u\right]^{1/u},
- \qquad Y_j=K_j^\alpha Z_j^{1-\alpha},\qquad
- Z_j=\left[\omega_{Lj}H_j^{v_j}+\omega_{Xj}X_j^{v_j}\right]^{1/v_j}.
-\]
-At $\varepsilon=1$, $Y=\prod_j(Y_j/\lambda_j)^{\lambda_j}$.
-When $\varepsilon<1$, retaining the term for good $h$ and raising it to
-the negative power $1/u$ gives $Y\leq\lambda_h^{-1/(1-\varepsilon)}Y_h$.
-This is the minimum input requirement discussed after Proposition~\ref{prop:rewrite-bounded-bottleneck}.
-
-For $\varepsilon>1$, set $\theta=(1-\alpha)(\varepsilon-1)>0$.
-Maximizing the final CES over capital allocations gives
-\[
- \mathcal F(K,H,X)=K^\alpha Z(H,X)^{1-\alpha},\qquad
- Z(H,X)=\max_{\sum H_j=H,\ \sum X_j=X}
- \left[\sum_j\lambda_j^{1/(1+\theta)}Z_j^{\theta/(1+\theta)}\right]^{(1+\theta)/\theta}.
-\]
-The optimal capital shares are proportional to the terms in this last sum.
-To compute the limiting return when $H/K\to0$, evaluate the technology
-at $H=0$. Only activities in $\mathcal S$ can produce. In each,
-$Z_j=b_j X_j$ with $b_j=\omega_{Xj}^{\sigma_j/(\sigma_j-1)}$.
-Maximizing over AI allocations gives $X_j/X$ proportional to
-$\lambda_j b_j^\theta$ on $\mathcal S$. Hence
-\[
- Z(0,X)=b_\varepsilon X,\qquad
- b_\varepsilon=\left(\sum_{j\in\mathcal S}\lambda_j b_j^\theta\right)^{1/\theta}.
-\]
-At zero labor input, the optimal allocation of capital and AI services gives the same fraction $\lambda_j b_j^\theta/b_\varepsilon^\theta$ of each input to activity $j\in\mathcal S$.
-Appendix~\ref{proof:rewrite-essential-good}, Step 4, derives the limiting return in Proposition~\ref{prop:rewrite-goods-ai}.
-Equating it to $\rho+\gamma$ gives the threshold in Proposition~\ref{prop:rewrite-complementary-goods}.
-Since $b_j=0$ for $j\notin\mathcal S$, $b_\varepsilon$ is the weighted power mean of all $J$ coefficients $b_j$, with their original weights.
-For $0<\theta_1<\theta_2$, strict convexity of $x^{\theta_2/\theta_1}$ gives
-\[
- \left(\sum_j\lambda_j b_j^{\theta_1}\right)^{1/\theta_1}
- <
- \left(\sum_j\lambda_j b_j^{\theta_2}\right)^{1/\theta_2}.
-\]
-The inequality is strict because some $b_j$ are zero and others are positive.
-As $\theta\downarrow0$, the sum over $\mathcal S$ tends to $\sum_{j\in\mathcal S}\lambda_j<1$, so $b_\varepsilon\to0$.
-As $\theta\to\infty$, $b_\varepsilon\to\max_j b_j$.
-The threshold is inversely proportional to this mean.
-
-% Previous extension to unit elasticity within an activity (2026-12-18).
-% \emph{Unit elasticity within an activity.}
-% Allow additional activities with $\sigma_j=1$, keeping $\mathcal C$ and $\mathcal S$ nonempty.
-% Since their Cobb--Douglas composites vanish at zero labor, set $b_j=0$ for those activities.
-% The four conclusions about output growth continue to hold.
-% By Steps 6 and 9 in Appendix~\ref{proof:rewrite-essential-good}, each such activity adds $1+\theta\omega_{Lj}$ to the set of terms over which the minimum in the wage formula is taken.
-% Along the paths in Proposition~\ref{prop:rewrite-goods-ai}, the wage formula becomes $g_w=\gamma+(g-\gamma)/(1+\nu)$, where
-% \[
-%  \nu=\min\left(\{\theta,\underline{\sigma}-1\}\cup
-%                  \{\theta\omega_{Lj}:\sigma_j=1\}\right).
-% \]
-% The employment shares derived in Step 9 apply with this value of $\nu$.
-
-% Derivation for the former Figure 9 (2026-12-18).
-% \emph{The special case in Figure~\ref{fig:rewrite-intermediate-frontier}.}
-% Suppose activity $h$ is the only one outside $\mathcal S$ and all $j\in\mathcal S$ use the same technology $T_S$.
-% Write $\mu_j=\lambda_j/(1-\lambda_h)$ for $j\in\mathcal S$.
-% For any allocation, the power-mean inequality, concavity and constant returns give
-% \[
-%  Y_S\equiv\left[\sum_{j\in\mathcal S}\mu_j(Y_j/\mu_j)^u\right]^{1/u}
-%  \leq\sum_{j\in\mathcal S}Y_j\leq T_S(K_S,H_S,X_S),
-% \]
-% where $K_S,H_S,X_S$ are the inputs allocated to $\mathcal S$.
-% Both inequalities hold with equality when activity $j$ receives fraction $\mu_j$ of each input.
-% Thus at every date the two goods $Y_h$ and $Y_S$ can be aggregated with weights $\lambda_h$ and $1-\lambda_h$, including in the Cobb--Douglas limit.
-% For $\varepsilon>1$,
-% \[
-%  b_\varepsilon=\omega_X^{\sigma/(\sigma-1)}(1-\lambda_h)^{1/\theta},\qquad
-%  \mathcal B_J(\varepsilon)=\mathcal B(\sigma)/(1-\lambda_h)^{1/\theta}.
-% \]
-% For fixed capital and AI services at $H=0$, the ratio of output to that obtained if all activities used $T_S$ is $(1-\lambda_h)^{1/(\varepsilon-1)}$.
-% For $\overline B>\mathcal B(\sigma)$, solving
-% $\overline B>\mathcal B_J(\varepsilon)$ for $\varepsilon$ gives the shaded region
-% in Figure~\ref{fig:rewrite-intermediate-frontier},
-% \[
-%  \varepsilon>1+\frac{-\log(1-\lambda_h)}
-%  {(1-\alpha)\log(\overline B/\mathcal B(\sigma))}.
-% \]
-% If $\overline B\leq\mathcal B(\sigma)$, no finite $\varepsilon>1$ satisfies the inequality.
-% For Figure~\ref{fig:rewrite-intermediate-frontier}, I use the unrounded ratio $\overline B/\mathcal B(1.50)=1.10$.
-%
-\subsubsection{Cobb--Douglas aggregation}
-\label{subsec:rewrite-essential-growth}
-
-% For the example in Section~\ref{subsec:rewrite-labor-bottleneck}, I remove the upper bound on AI efficiency and set $\varepsilon=1$.
-I now relax the finite upper bound on AI efficiency in Proposition~\ref{prop:rewrite-goods-unit}.
-The following example shows that at $\varepsilon=1$ the long-run growth rate can then exceed $\gamma$.
-The final good is now produced according to
-\[
- Y=\prod_{j=1}^J\left(\frac{Y_j}{\lambda_j}\right)^{\lambda_j},
- \qquad \lambda_j>0,\qquad \sum_{j=1}^J\lambda_j=1,\qquad
- \lambda_h=\frac12 .
-\]
-% The final producer spends half its revenue on good $h$ and the other half on the remaining $J-1$
-% goods. Every good is essential.
-The final producer spends half its revenue on good $h$ and the other half on the remaining $J-1$ goods.
-
-Each activity produces $Y_j=K_j^\alpha Z_j^{1-\alpha}$, where $Z_j$
-combines effective labor and AI services as in
-equation~\eqref{eq:rewrite-heterogeneous-ces} with
-$\omega_{Lj}=\omega_{Xj}=1/2$.
-Labor and AI are complements in $h$ and substitutes in every other
-activity. I set $\sigma_h=1/2$ and $\sigma_j=3/2$ for $j\ne h$.
-These elasticities and expenditure shares yield an exact solution for
-any $J\geq 2$.
-
-\Needspace{14\baselineskip}
-% \begin{proposition}[Growth and wages when labor is essential]
-\begin{proposition}[Growth and wages under Cobb--Douglas aggregation]
-\label{prop:rewrite-essential-growth}
-In the economy just described, let capital and labor be freely mobile
-across activities. Suppose a monopolist supplies AI services and
-improves AI efficiency according to $\dot B=\chi(BM)^\eta$, with
-$\chi>0$ and $0<\eta<1/2$. For suitable initial stocks $K_0,B_0>0$,
-there exists a monopoly equilibrium in which
-\[
- g_{Y/N}=g_w=g\equiv\gamma+\frac{\eta}{1-2\eta}(n+\gamma)>\gamma,
- \qquad \frac{wN}{Y}=\frac{1-\alpha}{2},\qquad
- \frac{L_h}{N}\longrightarrow 1.
-\]
-Let $p_h$ denote the price of good $h$ in units of the final good.
-The long-run growth rates of this price and the wage in units of good
-$h$ satisfy
-\[
- g_{p_h}=(1-\alpha)(g-\gamma)>0,\qquad
- g_{w/p_h}=\gamma+\alpha(g-\gamma)>\gamma.
-\]
-\end{proposition}
-\begin{proof}
-See Appendix~\ref{proof:rewrite-essential-growth}.
+\begin{proof}[Reduction to the single-activity model with mobile labor]
+Suppose $K/(AN)\to\infty$, $B\to B_\infty>0$, and $C/K$ converges to a positive constant.
+With mobile labor, maximize $Z_S+Z_C$ over both labor and AI allocation.
+This frontier is concave and homogeneous in total effective labor and AI.
+By the finite threshold above, it equals $Z_S(H,X)$ whenever
+$X/H>x_{\mathrm{mob}}$. Its high-supply slope is therefore $c_S$,
+and it admits a supporting affine bound per unit of $H$.
+The compactness and limiting-profit argument leading to
+equation~\eqref{eq:rewrite-heterogeneous-supply-limit} applies to this
+frontier as well. Hence any global monopoly choice has $X/K$ converging
+to the same strictly positive constant. Since $K/H\to\infty$, $X/H$
+eventually exceeds $x_{\mathrm{mob}}$ and stays above it.
+There is therefore a finite date after which $L_C=X_C=K_C=0$.
+Production and the dated input prices then coincide with the original
+single-activity technology using $\sigma_S,\omega_{LS},\omega_{XS}$.
+The limiting return and the household Euler equation give $g_{Y/N}=\mathcal R_S(B_\infty)-\rho$,
+and the wage equation with $L_S=N$ gives $g_w=\gamma+(g_{Y/N}-\gamma)/\sigma_S$.
+This identifies dated allocations and limiting rates along the assumed
+equilibrium. It does not transfer an existence theorem or a global
+research-verification argument from the original model.
 \end{proof}
-
-% How much of good $h$ does a unit of final output require? In
-% Proposition~\ref{prop:rewrite-complementary-goods}, the ratio
-% $Y_h/Y$ is bounded away from zero. Here the final producer can use
-% the other goods in ever larger proportions. Although good $h$ remains
-% essential and accounts for half of expenditure, its quantity per unit
-% of final output satisfies $Y_h/Y=1/(2p_h)\to0$.
-% In Proposition~\ref{prop:rewrite-complementary-goods}, $\varepsilon<1$ bounds $Y_h/Y$ away from zero.
-With $\varepsilon<1$, the input requirement in Appendix~\ref{subsec:rewrite-complementary-goods} bounds $Y_h/Y$ away from zero.
-With Cobb--Douglas aggregation, $p_hY_h/Y=1/2$ in this example.
-Since $g_{p_h}>0$, the quantity of good $h$ per unit of final output satisfies $Y_h/Y=1/(2p_h)\to0$.
-
-As AI efficiency improves, AI services become cheaper relative to
-effective labor. In $h$, a one percent fall in their relative price
-raises AI services per unit of effective labor by about half a percent.
-Spending on AI services therefore falls relative to the wage bill.
-In the other activities, the same price change raises AI services per
-unit of effective labor by about one and a half percent, so spending on
-AI rises relative to the wage bill. Eventually, almost all workers
-produce good $h$, and they earn nearly all its revenue net of capital
-costs.
-
-The relative price of good $h$ rises as in \citet{baumol1967}.
-All firms pay the same wage, but output per worker in $h$ grows more
-slowly than the wage. Why does the wage still buy more of this good?
-Activity $h$ receives half the capital stock. As its employment share
-approaches one, capital per worker in $h$ grows at rate $g$. This
-capital deepening allows output per worker in $h$ to grow faster than
-$\gamma$. Since $p_hY_h=Y/2$ and $wN=(1-\alpha)Y/2$,
-\[
- \frac{w}{p_h}=(1-\alpha)\frac{Y_h}{N}.
-\]
-The wage in units of good $h$ thus grows faster than $\gamma$ even
-as the good becomes more expensive relative to the final good.

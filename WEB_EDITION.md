@@ -19,27 +19,27 @@ diagrams are extracted from the compiled paper; simulation figures in the main
 text and appendices use the existing figure PDFs. No simulation is rerun by the web build.
 Section 4.1 discusses model weights and research incentives. Section 4.3
 presents the welfare comparison under complementarity (Proposition 5).
-Appendix A.4 gives the threshold and proof. Section 5.2 illustrates how
-long-run growth varies with the elasticity of substitution.
-Appendix B.4 contains both sensitivity figures and retains the links to the
-former Section 5.4 and the earlier simulation discussion.
-Section 6.1 removes the upper bound on AI efficiency (Proposition 6).
-Appendix C.1 gives the derivations and supplementary section S4 gives the
-proofs. Section 6.2 studies growth with multiple intermediate goods
-(Proposition 7 and Corollary 3).
-Section 6.3 examines wage inequality when workers cannot switch activities
-(Proposition 8). Appendix A.5 presents the proofs in that order. Appendices
-C.2 and C.3 give the technical details for sector-specific labor and multiple
-intermediate goods, respectively, including the uncapped Cobb–Douglas example.
+Appendix A contains the task aggregation argument and the proofs for the main
+model, including the welfare threshold in A.4.
 
-`online_appendix.tex` and its active inputs supply supplementary material in the
-HTML reader: S1/S2 contain the additional simulations, S3 the bounded-efficiency
-results outside the main existence construction, S4 the proofs without an
-efficiency bound, S5 the numerical implementation details and accuracy table,
-and S6 the full set of RSI activation figures for both research productivities.
-These follow the main paper and its references, retain their S-section numbering,
-and link back to the main paper's results. A PDF download remains
-available, but links from the paper lead directly to the relevant HTML section.
+The reader places the online appendix after the main paper and its references.
+The supplement has six sections, with links back to the paper.
+
+- S1 and S2 report the additional experiments. S3 gives the additional results
+  for bounded AI efficiency.
+- [S4](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-uncapped-proofs)
+  groups the derivations and proofs in the order of Section 6. S4.1 covers
+  unbounded AI efficiency (Proposition 6), S4.2 covers intermediate goods
+  (Proposition 7, Corollary 3 and the Cobb–Douglas example in Proposition S1),
+  and S4.3 covers labor mobility (Proposition 8).
+- [S5](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-numerical-details)
+  covers the numerical solution, accuracy checks, welfare calculation and sensitivity
+  of long-run growth. S5.4 contains Figures S12 and S13 and retains the earlier
+  anchors for the sensitivity analysis.
+- S6 presents the RSI activation experiments for both research productivities.
+
+The main paper links to the relevant HTML sections and proofs. Its title page
+also links to the downloadable supplementary PDF.
 Both source graphs and their compiled inputs are recorded in the reader metadata.
 The converter resolves both ordinary and legacy `paper-` references to main-paper
 anchors, checks the separate supplementary theorem/equation counters against its

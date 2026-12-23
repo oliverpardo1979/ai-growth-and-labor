@@ -24,7 +24,7 @@ $\log(K/(AL))-[\mathcal R^{\mathrm{mc}}(B_0)-\rho-\gamma]t$.
 Removing the limiting trend avoids extremely large levels without
 imposing balanced growth on the transition. I use the
 \texttt{scipy.integrate.solve\_bvp} routine described in
-Appendix~\ref{paper-app:rewrite-algorithm} of the main paper.
+Section~\ref{app:rewrite-algorithm}.
 Extending its horizon from 1,200 to 1,800 years changes these coordinates
 by less than $10^{-9}$ over the displayed 500 years; independent
 finite-difference residuals are below $10^{-9}$.
@@ -32,8 +32,7 @@ The static supply condition, positive allocation, limiting growth
 rates, and household transversality diagnostics also pass the checks.
 
 I solve the two monopoly paths using the continuation method and
-equilibrium checks in Appendix~\ref{paper-app:rewrite-algorithm} of the
-main paper. Their final solution horizon is about 4,592 years, although
+equilibrium checks in Sections~\ref{app:rewrite-algorithm} and~\ref{app:rewrite-accuracy-checks}. Their final solution horizon is about 4,592 years, although
 the figures display only the first 500 years. Both pass the equation,
 horizon-extension, transversality, and developer-optimality checks,
 including denser checks over the first decade. The

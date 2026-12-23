@@ -59,11 +59,11 @@ of the current script against the new digest. All other scripts, data and
 figures covered by these tests retain their original checks. The checks work
 with a downloaded copy of the repository and require no Git history.
 
-### Running all 156 tests from a fresh download
+### Running the full test suite from a fresh download
 
 The full suite also checks the equations, analytical Jacobians, limiting
 regimes, selected boundary-value solutions and the digital edition.
-A fresh download omits `docs/generated/`. Build the reader for its 20
+A fresh download omits `docs/generated/`. Build the reader for its
 integration tests and export the stored simulation paths for the data
 check. The quick `--check` command above works without these build steps.
 
@@ -82,7 +82,7 @@ python -m unittest discover -s tests -v
 
 The [digital edition guide](WEB_EDITION.md#local-build-and-checks) gives
 the equivalent LaTeX build with `latexmk`. A complete run reports
-`Ran 156 tests` and `OK` with no skips.
+`OK` with no skips.
 
 ### Reproducing the sensitivity figures and first-decade table
 
@@ -95,7 +95,7 @@ python scripts/report_rewrite_growth_sensitivity.py
 python -m unittest discover -s tests -p "test_growth_sensitivity.py"
 ```
 
-The first-decade table in online Appendix S6 uses the log change between the stored observations
+The first-decade table in [online Appendix S6](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-rsi-paths) uses the log change between the stored observations
 at years 0 and 10, divided by ten. For each series measured per unit of
 effective labor, the script adds the growth rate of labor efficiency to recover
 growth in output per worker and in the real wage. For each of the eight paths,
@@ -106,7 +106,8 @@ between the shares at years 10 and 0.
 
 ### CES normalization
 
-Panel B of Figure 8 in Appendix B.4 compares two ways of varying the
+Panel B of [Figure S13](https://oliverpardo1979.github.io/ai-growth-and-labor/#fig:rewrite-ces-sensitivity) in [Section S5.4 of the online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-ces-sensitivity)
+compares two ways of varying the
 elasticity of substitution between labor and AI. Both use the upper bound
 on AI efficiency in Table 2, $\overline B=1360.992139\ldots$. Panel A varies
 the AI weight in the original specification at $\sigma=1.50$.
@@ -176,7 +177,7 @@ $$
 For the regimes in Proposition 1, annual growth in output per worker is
 $\gamma$ if $\mathcal R(\overline B)<\rho+\gamma$ and
 $\mathcal R(\overline B)-\rho$ if $\mathcal R(\overline B)>\rho+\gamma$.
-Figure 8 joins the branches by continuity at equality.
+Figure S13 joins the branches by continuity at equality.
 
 | Elasticity | Original CES | Normalized CES |
 |---:|---:|---:|
@@ -201,7 +202,7 @@ python scripts/report_grant_transition.py --check
 ```
 
 The first command writes Table 3 and Figure 5 in Section 5.2, Table S2 in the
-online appendix, and the archived impact and welfare tables.
+[online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-competitive-transition), and the archived impact and welfare tables.
 The second command checks the stored paths and the generated tables.
 Figure 5 uses four of the eight economies. The short dashes, dash-dot
 line, long dashes, and solid line denote (sigma, chi) pairs (0.90, 1.5),
@@ -249,7 +250,7 @@ The script also checks the initial AI efficiency threshold and the welfare
 bound under complementarity at sigma=0.90 (Appendix A.4).
 
 Run `python scripts/report_section5_comparisons.py` for the two original
-RSI figures in online Appendix S6 and the archived consumption comparison
+RSI figures in [online Appendix S6](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-rsi-paths) and the archived consumption comparison
 from Section 5.3. The S6 paths start at a monopoly balanced growth path. Their
 initial stocks come from `pre_rsi_reference.json`, so output and the
 price of AI services are continuous at the introduction of RSI.
@@ -294,7 +295,8 @@ previous local outputs.
 The solver does not mechanically continue from zero AI weight or zero research
 productivity. It starts near each analytical long-run regime and moves the
 initial stocks to the prescribed pre-RSI BGP. The jump variables are solved,
-not fixed at their pre-event levels. See the paper's numerical appendix.
+not fixed at their pre-event levels. See
+[Section S5.1 of the online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-algorithm).
 
 ## 4. Data, audits, and figures
 
@@ -320,9 +322,9 @@ Numerical admission is not an interval-arithmetic proof of existence.
 
 ### Numerical implementation and tolerances
 
-The following details complement the compact numerical appendix in the
-paper. They document the existing calculations; no simulation settings
-were changed when the appendix was shortened.
+These implementation details complement the numerical solution and checks in
+[Sections S5.1 and S5.2 of the online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-algorithm).
+[Section S5.3](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-welfare-numerics) explains how the CEV is computed.
 
 For each RSI-activation configuration, the solver starts near the analytical
 limiting point and moves the initial stocks to the prescribed values in 32
@@ -433,7 +435,7 @@ Figure 6 includes the eight baseline consumption-equivalent variations (CEVs)
 from `welfare_results.json`. The input for the former Table 4 is commented out
 in Section 5.3. Its source, `sections_rewrite/grant_consumption_welfare.tex`,
 is regenerated for comparison with the eight matching cells in Figure 6.
-The two growth-reversal cases appear in online Appendix S2.
+The two growth-reversal cases appear in [online Appendix S2](https://oliverpardo1979.github.io/ai-growth-and-labor/#subsec:rewrite-monopoly-growth-reversal).
 
 The heatmap extends Experiment A to the approved grid
 sigma={0.9,1.0,1.1,1.2,1.3,1.4,1.5} and chi={1.5,3.0,4.5,6.0,7.5}.

@@ -385,7 +385,7 @@ def prepare_theorems(source: str, labels: dict[str, dict[str, str]],
 
 
 def prepare_citations(source: str, citations: dict[str, dict[str, str]]) -> tuple[str, set[str]]:
-    pattern = re.compile(r"\\(citep|citet|cite)(?![A-Za-z])")
+    pattern = re.compile(r"\\(citeauthor|citeyearpar|citep|citet|cite)(?![A-Za-z])")
     result, pos, used = [], 0, set()
     for match in pattern.finditer(source):
         end, options = match.end(), []
@@ -402,7 +402,12 @@ def prepare_citations(source: str, citations: dict[str, dict[str, str]]) -> tupl
                 raise ConversionError(f"Citation absent from compiled AUX: {key}")
             used.add(key)
             item = citations[key]
-            value = item["author"] + (" (" + item["year"] + ")" if match.group(1) == "citet" else ", " + item["year"])
+            if match.group(1) == "citeauthor":
+                value = item["author"]
+            elif match.group(1) == "citeyearpar":
+                value = item["year"]
+            else:
+                value = item["author"] + (" (" + item["year"] + ")" if match.group(1) == "citet" else ", " + item["year"])
             rendered.append(r"\hyperlink{ref-" + key + "}{" + value + "}")
         text = "; ".join(rendered)
         if prefix:
@@ -412,7 +417,7 @@ def prepare_citations(source: str, citations: dict[str, dict[str, str]]) -> tupl
                 text = text[:-2] + ", " + suffix + ")}"  # append inside linked year parentheses
             else:
                 text += ", " + suffix
-        if match.group(1) != "citet":
+        if match.group(1) not in ("citet", "citeauthor"):
             text = "(" + text + ")"
         result.extend([source[pos:match.start()], text])
         pos = end
