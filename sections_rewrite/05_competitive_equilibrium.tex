@@ -103,82 +103,83 @@ Capital and AI services thus grow together faster than effective labor even thou
 \label{subsec:rewrite-monopoly-threshold}
 
 I first hold AI efficiency fixed to isolate the effect of monopoly pricing on the return to capital.
-I then examine whether the efficiency gains from monopoly-financed research are sufficiently large for output per worker and wages to grow faster under monopoly than under competition.
+I then examine how much AI efficiency must rise under monopoly for output per worker and wages to grow faster than under competition.
 
 \Needspace{12\baselineskip}
-\begin{proposition}[Monopoly pricing and the AI-efficiency threshold]
+\begin{proposition}[AI adoption and growth under competition and monopoly]
 \label{prop:rewrite-monopoly-threshold}
-Suppose $\sigma>1$.
-For any given level of AI efficiency $B$, the limiting net return on capital is lower under monopoly pricing than under marginal-cost pricing, $\mathcal R(B)<\mathcal R^{\mathrm{mc}}(B)$.
-Monopoly pricing therefore raises the AI-efficiency threshold for AI-dominated growth.
+Suppose $\sigma_\infty>1$.
+For any given level of AI efficiency $B>0$, the limiting net return on capital as $x\to\infty$ is lower under monopoly pricing than under marginal-cost pricing, $\mathcal R(B)<\mathcal R^{\mathrm{mc}}(B)$.
+The two market structures share the same adoption threshold but differ in the efficiency required to sustain AI-dominated growth.
 \begin{equation}
- \mathcal B^{\mathrm{mc}}(\sigma)
- =(1-\alpha)\mathcal B(\sigma)<\mathcal B(\sigma).
+ \boxed{
+ \mathcal B^{\mathrm{ad}}
+ <\mathcal B^{\mathrm{mc}}(\sigma_\infty)
+ =(1-\alpha)\mathcal B(\sigma_\infty)
+ <\mathcal B(\sigma_\infty).
+ }
  \label{eq:rewrite-marginal-cost-threshold}
 \end{equation}
+An increase in $\xi$ raises the adoption threshold and leaves both growth thresholds unchanged.
 \end{proposition}
 \begin{proof}
-See Appendix~\ref{app:rewrite-proofs},
-\hyperref[proof:rewrite-monopoly-threshold]{Proof of
-Proposition~\ref*{prop:rewrite-monopoly-threshold}}.
+See Appendix~\ref{app:rewrite-competitive-proofs}, \hyperref[proof:rewrite-monopoly-threshold]{Proof of Proposition~\ref*{prop:rewrite-monopoly-threshold}}.
 \end{proof}
 
-The monopoly markup makes AI services more expensive, so final-good firms use fewer of them.
-For given levels of AI efficiency, capital, and effective labor, this lowers the output--capital ratio and hence the net return on capital.
-With $\alpha=0.33$, for example, the competitive threshold is $67\%$ of the monopoly threshold.
+To sell more AI services, the monopolist must lower the price on all units sold.
+For given levels of AI efficiency, capital, and effective labor, the resulting markup reduces AI use, output per unit of capital, and hence the return to capital.
+As $x\to\infty$, $e_X\to\alpha$, so the markup converges to $1/(1-\alpha)$.
+With $\alpha=0.33$, for example, the competitive growth threshold is $67\%$ of the monopoly threshold.
 
-\Needspace{5\baselineskip}
-Figure~\ref{fig:rewrite-competitive-thresholds} compares the two efficiency thresholds.
-For a given elasticity of substitution $\tilde{\sigma}>1$, suppose that both $B_0$ and $\overline B$ lie in the shaded region.
-Under competition, initial AI efficiency is high enough to sustain AI-dominated growth.
-Under monopoly, even the upper bound on AI efficiency falls short of the threshold required to escape the labor bottleneck.
+A higher $\xi$ makes workers more productive at tasks that firms could assign to AI.
+This reduces the marginal product of the first unit of AI services.
+As $x\to\infty$, however, $\xi AL$ becomes negligible relative to $X$ in equation~\eqref{eq:rewrite-ces}, so $\xi$ drops out of both growth thresholds.
+
+Figure~\ref{fig:rewrite-competitive-thresholds} illustrates the comparison for a given limiting elasticity $\sigma_\infty=\tilde{\sigma}>1$.
+The initial level of AI efficiency $B_0$ exceeds the competitive growth threshold, yet even the upper bound $\overline B$ falls short of the monopoly growth threshold.
 
 \input{sections_rewrite/competitive_threshold_figure}
 
 \Needspace{12\baselineskip}
 \begin{corollary}[Monopoly and the labor bottleneck]
 \label{cor:rewrite-monopoly-bottleneck}
-Suppose $\sigma>1$ and
+Suppose $\sigma_\infty>1$ and
 \begin{equation}
- \mathcal B^{\mathrm{mc}}(\sigma)<\overline B<\mathcal B(\sigma).
+ \mathcal B^{\mathrm{mc}}(\sigma_\infty)<\overline B<\mathcal B(\sigma_\infty).
  \label{eq:rewrite-competition-escapes-bottleneck}
 \end{equation}
-There is a nonempty open set of initial conditions $(A_0,N_0,K_0,B_0)$ with
-$\mathcal B^{\mathrm{mc}}(\sigma)<B_0<\overline B$ from which the
-competitive equilibrium converges to AI-dominated growth, while a
-monopoly equilibrium converges to the labor-bottleneck regime.
-AI efficiency remains at $B_0$ under competition but approaches the
-higher level $\overline B$ under monopoly.
+There is a nonempty open set of initial conditions $(A_0,N_0,K_0,B_0)$ with $\mathcal B^{\mathrm{mc}}(\sigma_\infty)<B_0<\overline B$ from which the competitive equilibrium converges to the AI-dominated regime, while a monopoly equilibrium converges to the labor-bottleneck regime.
+AI efficiency remains at $B_0$ under competition and converges to $\overline B$ under monopoly.
 \end{corollary}
 \begin{proof}
-See Appendix~\ref{app:rewrite-proofs},
-\hyperref[proof:rewrite-monopoly-bottleneck]{Proof of
-Corollary~\ref*{cor:rewrite-monopoly-bottleneck}}.
+See Appendix~\ref{app:rewrite-competitive-proofs}, \hyperref[proof:rewrite-monopoly-bottleneck]{Proof of Corollary~\ref*{cor:rewrite-monopoly-bottleneck}}.
 \end{proof}
 
-In this case, the efficiency gains from monopoly-financed research are insufficient to offset the reduction in AI use caused by monopoly pricing.
-Both output per worker and wages grow permanently faster under competition.
-Moreover, AI services per unit of effective labor converge to a positive constant under monopoly but grow without bound under competition.
+In both economies, firms use AI in the long run.
+Under monopoly, AI services per unit of effective labor converge to a finite, strictly positive level.
+Under competition, they grow without bound.
 Thus, the economy with less efficient AI eventually uses more AI services.
+Both output per worker and wages grow permanently faster under competition.
+
+Suppose instead that both economies start with $B_0<\mathcal B^{\mathrm{mc}}(\sigma_\infty)$.
+Labor then remains a bottleneck under competition.
+If a monopoly equilibrium as in Proposition~\ref{prop:rewrite-capped-substitutes-existence} exists from this initial state, monopoly-financed research raises AI efficiency above both growth thresholds.
+In that case, output per worker and wages grow permanently faster under monopoly.
 
 \Needspace{12\baselineskip}
 \begin{corollary}[Growth under competition and monopoly]
 \label{cor:rewrite-competitive-monopoly-growth}
 Consider a competitive equilibrium and a monopoly equilibrium with the same parameters and initial conditions.
-Suppose that $\sigma>1$ and that both equilibria converge to the AI-dominated regime.
-Monopoly delivers a higher long-run return to capital and faster long-run
-growth in output per worker and wages if and only if
+Suppose both exhibit AI-dominated growth.
+The limiting net return on capital and the long-run growth rates of output per worker and wages are higher under monopoly if and only if
 \begin{equation}
  B_0<(1-\alpha)\overline B.
  \label{eq:rewrite-competitive-monopoly-growth-comparison}
 \end{equation}
-Competition delivers higher limiting returns and growth rates when the
-inequality is reversed. %At equality, these limiting outcomes coincide.
+All three are higher under competition when the inequality is reversed. %At equality, these limiting outcomes coincide.
 \end{corollary}
 \begin{proof}
-See Appendix~\ref{app:rewrite-proofs},
-\hyperref[proof:rewrite-competitive-monopoly-growth]{Proof of
-Corollary~\ref*{cor:rewrite-competitive-monopoly-growth}}.
+See Appendix~\ref{app:rewrite-competitive-proofs}, \hyperref[proof:rewrite-competitive-monopoly-growth]{Proof of Corollary~\ref*{cor:rewrite-competitive-monopoly-growth}}.
 \end{proof}
 
 In the AI-dominated regime, the monopolist's marginal cost converges to $1/\overline B$ and its markup to $1/(1-\alpha)$.
@@ -188,18 +189,9 @@ Condition~\eqref{eq:rewrite-competitive-monopoly-growth-comparison} can therefor
  <
  \underbrace{\frac{1}{B_0}}_{\text{Price under competition}}.
 \]
-Thus, when both economies converge to the AI-dominated regime, output per worker and wages grow faster in the economy in which firms pay less for AI services in the long run.
+Thus, when both economies exhibit AI-dominated growth, output per worker and wages grow faster in the economy in which firms pay less for AI services in the long run.
 
 %The efficiency gains generated by monopoly-led research must be large enough to offset the reduction in AI use caused by its markup. With $\alpha=0.33$, monopoly requires an eventual efficiency gain of more than $49.3\%$ relative to $B_0$ to deliver faster long-run growth than competition, provided both equilibria are AI-dominated. This follows from rewriting equation~\eqref{eq:rewrite-competitive-monopoly-growth-comparison} as $\overline B/B_0>1/(1-\alpha)$.
-
-There is therefore no universal growth ranking between competition and
-monopoly. Conditional on the existence of the compared equilibria,
-monopoly-led research can allow an escape from the labor bottleneck when
-$B_0<\mathcal B^{\mathrm{mc}}(\sigma)$ but
-$\overline B>\mathcal B(\sigma)$.
-Corollary~\ref{cor:rewrite-monopoly-bottleneck} establishes the opposite
-ranking. Section~\href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#subsec:rewrite-monopoly-growth-reversal}{S2}
-of the online appendix illustrates this case numerically.
 
 % BEGIN PRESERVED OUTPUT AND WAGE COMPARISON AND ORIGINAL INTRODUCTION TO WELFARE (2026-12-15)
 % \subsection{Market structure under complementarity}

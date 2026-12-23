@@ -2,17 +2,17 @@
 \centering
 \definecolor{thresholdCompetition}{RGB}{0,92,158}
 \definecolor{thresholdMonopoly}{RGB}{180,85,0}
-\resizebox{0.94\textwidth}{!}{%
+\resizebox{0.92\textwidth}{!}{%
 \begin{tikzpicture}[
- x=1.00cm,y=0.85cm,
+ x=1.00cm,y=0.76cm,
  every node/.style={font=\small},
  region/.style={align=center,inner sep=3pt}
 ]
- \draw[->] (0,0) -- (11.45,0) node[right] {$\sigma$};
+ \draw[->] (0,0) -- (11.45,0) node[right] {$\sigma_\infty$};
  \draw[->] (0,0) -- (0,7.75);
  \node[rotate=90] at (-1.09,3.87) {Long-run AI efficiency};
  \node[below=1pt] at (0,0) {$1$};
- \node[below=1pt] at (7.30,0) {Elasticity of substitution};
+ \node[below=1pt] at (7.45,0) {Limiting elasticity of substitution};
  % Schematic coordinates only. The vertical ratio uses alpha=0.33,
  % the illustration in the preceding paragraph; no simulation is used.
  % Both branches diverge as sigma approaches one from above.
@@ -38,15 +38,14 @@
   plot[domain=1.47:10.80,samples=150] (\x,{3.7*exp(1/\x)});
  \draw[thick,thresholdCompetition,<-]
   plot[domain=0.927:10.80,samples=150] (\x,{0.67*3.7*exp(1/\x)});
- \node[anchor=south east,inner sep=0pt,text=thresholdMonopoly] at (10.8,4.85) {Monopoly threshold $\mathcal B(\sigma)$};
- \node[anchor=north east,inner sep=0pt,text=thresholdCompetition] at (10.8,2.37) {Competitive threshold $\mathcal B^{\mathrm{mc}}(\sigma)$};
+ \node[anchor=south east,inner sep=0pt,text=thresholdMonopoly] at (10.8,4.95) {Monopoly $\mathcal B(\sigma_\infty)$};
+ \node[anchor=north east,inner sep=0pt,text=thresholdCompetition] at (10.8,2.24) {Competition $\mathcal B^{\mathrm{mc}}(\sigma_\infty)$};
  \filldraw[draw=white,fill=thresholdMonopoly,line width=0.6pt] (bound) circle[radius=2.7pt];
  \filldraw[draw=white,fill=thresholdCompetition,line width=0.6pt] (initial) circle[radius=2.7pt];
 \end{tikzpicture}%
 }
-\caption{AI-efficiency thresholds under competition and monopoly.
-Both economies have the same elasticity of substitution $\tilde{\sigma}>1$ and initial AI efficiency $B_0$.
-Under competition, efficiency remains at $B_0$ (blue dot), above the competitive threshold (solid curve).
-Under monopoly, it converges to $\overline B$ (orange dot), below the monopoly threshold (dashed curve).}
+\caption{Growth thresholds under competition and monopoly.
+The shaded region lies between the competitive (solid) and monopoly (dashed) thresholds.
+At $\sigma_\infty=\tilde{\sigma}$, the dots indicate long-run AI efficiency under competition ($B_0$) and monopoly ($\overline B$).}
 \label{fig:rewrite-competitive-thresholds}
 \end{figure}
