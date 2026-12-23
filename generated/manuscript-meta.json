@@ -216,156 +216,6 @@
       "number": "A.4"
     },
     {
-      "id": "app:rewrite-labor-heterogeneity",
-      "title": "Intermediate goods and labor mobility",
-      "level": 2,
-      "number": "A.5"
-    },
-    {
-      "id": "substitution-across-goods-and-long-run-growth.",
-      "title": "Substitution across goods and long-run growth.",
-      "level": 4,
-      "number": ""
-    },
-    {
-      "id": "output-growth-and-expenditure-shares.",
-      "title": "Output growth and expenditure shares.",
-      "level": 4,
-      "number": ""
-    },
-    {
-      "id": "app:rewrite-joint-demand",
-      "title": "Joint demand and global monopoly supply with sector-specific labor.",
-      "level": 4,
-      "number": ""
-    },
-    {
-      "id": "proof:rewrite-mobile-labor-threshold",
-      "title": "A finite supply threshold for mobile labor.",
-      "level": 4,
-      "number": ""
-    },
-    {
-      "id": "growth-and-wages-under-cobbdouglas-aggregation.",
-      "title": "Growth and wages under Cobb–Douglas aggregation.",
-      "level": 4,
-      "number": ""
-    },
-    {
-      "id": "app:rewrite-algorithm",
-      "title": "Numerical algorithm and equilibrium audit",
-      "level": 1,
-      "number": "B"
-    },
-    {
-      "id": "numerical-solution",
-      "title": "Numerical solution",
-      "level": 2,
-      "number": "B.1"
-    },
-    {
-      "id": "accuracy-and-equilibrium-checks",
-      "title": "Accuracy and equilibrium checks",
-      "level": 2,
-      "number": "B.2"
-    },
-    {
-      "id": "app:rewrite-welfare-numerics",
-      "title": "Welfare calculation",
-      "level": 2,
-      "number": "B.3"
-    },
-    {
-      "id": "welfare-bound-under-complementarity.",
-      "title": "Welfare bound under complementarity.",
-      "level": 4,
-      "number": ""
-    },
-    {
-      "id": "replication-files.",
-      "title": "Replication files.",
-      "level": 4,
-      "number": ""
-    },
-    {
-      "id": "app:rewrite-ces-sensitivity",
-      "title": "Sensitivity of long-run growth rates",
-      "level": 2,
-      "number": "B.4"
-    },
-    {
-      "id": "sensitivity-to-the-ces-specification.",
-      "title": "Sensitivity to the CES specification.",
-      "level": 4,
-      "number": ""
-    },
-    {
-      "id": "app:rewrite-extensions",
-      "title": "Technical details of the extensions",
-      "level": 1,
-      "number": "C"
-    },
-    {
-      "id": "app:rewrite-uncapped-details",
-      "title": "Derivations for unbounded AI efficiency",
-      "level": 2,
-      "number": "C.1"
-    },
-    {
-      "id": "subsec:rewrite-uncapped-complements",
-      "title": "Complementarity",
-      "level": 3,
-      "number": "C.1.1"
-    },
-    {
-      "id": "subsec:rewrite-uncapped-unit-bgp",
-      "title": "Unit elasticity",
-      "level": 3,
-      "number": "C.1.2"
-    },
-    {
-      "id": "subsec:rewrite-uncapped",
-      "title": "Substitution",
-      "level": 3,
-      "number": "C.1.3"
-    },
-    {
-      "id": "sec:rewrite-labor-heterogeneity",
-      "title": "Factor allocation and wages in two activities",
-      "level": 2,
-      "number": "C.2"
-    },
-    {
-      "id": "subsec:rewrite-sector-specific-labor",
-      "title": "Sector-specific labor",
-      "level": 3,
-      "number": "C.2.1"
-    },
-    {
-      "id": "subsec:rewrite-mobile-labor",
-      "title": "Mobile labor",
-      "level": 3,
-      "number": "C.2.2"
-    },
-    {
-      "id": "app:rewrite-intermediate-goods",
-      "title": "Production with intermediate goods",
-      "level": 2,
-      "number": "C.3"
-    },
-    {
-      "id": "subsec:rewrite-complementary-goods",
-      "title": "Substitution across and within activities",
-      "level": 3,
-      "number": "C.3.1"
-    },
-    {
-      "id": "subsec:rewrite-essential-growth",
-      "title": "Cobb–Douglas aggregation",
-      "level": 3,
-      "number": "C.3.2"
-    },
-    {
       "id": "declaration-of-ai-use",
       "title": "Declaration of AI use",
       "level": 1,
@@ -439,27 +289,141 @@
     },
     {
       "id": "app:rewrite-uncapped-proofs",
-      "title": "Equilibria without an efficiency bound",
+      "title": "Proofs and derivations for the extensions",
       "level": 1,
       "number": "S4"
     },
     {
+      "id": "app:rewrite-uncapped-details",
+      "title": "Unbounded AI efficiency",
+      "level": 2,
+      "number": "S4.1"
+    },
+    {
+      "id": "subsec:rewrite-uncapped-complements",
+      "title": "Complementarity",
+      "level": 3,
+      "number": "S4.1.1"
+    },
+    {
+      "id": "subsec:rewrite-uncapped-unit-bgp",
+      "title": "Unit elasticity",
+      "level": 3,
+      "number": "S4.1.2"
+    },
+    {
+      "id": "subsec:rewrite-uncapped",
+      "title": "Substitution",
+      "level": 3,
+      "number": "S4.1.3"
+    },
+    {
+      "id": "app:rewrite-intermediate-goods",
+      "title": "Multiple intermediate goods",
+      "level": 2,
+      "number": "S4.2"
+    },
+    {
+      "id": "subsec:rewrite-complementary-goods",
+      "title": "Substitution across and within activities",
+      "level": 3,
+      "number": "S4.2.1"
+    },
+    {
+      "id": "subsec:rewrite-essential-growth",
+      "title": "Cobb–Douglas aggregation",
+      "level": 3,
+      "number": "S4.2.2"
+    },
+    {
+      "id": "sec:rewrite-labor-heterogeneity",
+      "title": "Labor mobility frictions",
+      "level": 2,
+      "number": "S4.3"
+    },
+    {
+      "id": "subsec:rewrite-sector-specific-labor",
+      "title": "Sector-specific labor",
+      "level": 3,
+      "number": "S4.3.1"
+    },
+    {
+      "id": "app:rewrite-joint-demand",
+      "title": "Joint demand and global monopoly supply with sector-specific labor.",
+      "level": 4,
+      "number": ""
+    },
+    {
+      "id": "subsec:rewrite-mobile-labor",
+      "title": "Mobile labor",
+      "level": 3,
+      "number": "S4.3.2"
+    },
+    {
+      "id": "proof:rewrite-mobile-labor-threshold",
+      "title": "A finite supply threshold for mobile labor.",
+      "level": 4,
+      "number": ""
+    },
+    {
       "id": "app:rewrite-numerical-details",
-      "title": "Numerical implementation and accuracy checks",
+      "title": "Numerical methods, welfare and sensitivity analysis",
       "level": 1,
       "number": "S5"
     },
     {
-      "id": "computational-coordinates-and-initial-guesses",
-      "title": "Computational coordinates and initial guesses",
+      "id": "app:rewrite-algorithm",
+      "title": "Numerical solution",
       "level": 2,
       "number": "S5.1"
     },
     {
-      "id": "residuals-and-horizon-checks",
-      "title": "Residuals and horizon checks",
+      "id": "computational-coordinates-and-initial-guesses.",
+      "title": "Computational coordinates and initial guesses.",
+      "level": 4,
+      "number": ""
+    },
+    {
+      "id": "app:rewrite-accuracy-checks",
+      "title": "Accuracy and equilibrium checks",
       "level": 2,
       "number": "S5.2"
+    },
+    {
+      "id": "app:rewrite-numerical-support-checks",
+      "title": "Optimality of research.",
+      "level": 4,
+      "number": ""
+    },
+    {
+      "id": "app:rewrite-welfare-numerics",
+      "title": "Welfare calculation",
+      "level": 2,
+      "number": "S5.3"
+    },
+    {
+      "id": "welfare-bound-under-complementarity.",
+      "title": "Welfare bound under complementarity.",
+      "level": 4,
+      "number": ""
+    },
+    {
+      "id": "replication-files.",
+      "title": "Replication files.",
+      "level": 4,
+      "number": ""
+    },
+    {
+      "id": "app:rewrite-ces-sensitivity",
+      "title": "Sensitivity of long-run growth rates",
+      "level": 2,
+      "number": "S5.4"
+    },
+    {
+      "id": "sensitivity-to-the-ces-specification.",
+      "title": "Sensitivity to the CES specification.",
+      "level": 4,
+      "number": ""
     },
     {
       "id": "app:rewrite-rsi-paths",
@@ -480,10 +444,10 @@
       "number": "S6.2"
     }
   ],
-  "source_sha256": "b837836e3314b650213a24688928a1631e465ee072a982983890329c710088d5",
+  "source_sha256": "ab15d5052130b679a362d3e7c84fac0d220ca63caf2f001b13239bbc24c2a002",
   "supplement": {
     "source": "online_appendix.tex",
-    "source_sha256": "75e8797261d8934db04cac73aa14c7f4d8f25d26ca456a71b2f1c7d379c7b69e",
+    "source_sha256": "00e004e007a1d7381f87a5f8e7e28679d8d4860b041d30c97059ebb76aa701cd",
     "source_files": [
       "online_appendix.tex",
       "sections_rewrite/appendix_competitive_transition.tex",
@@ -492,16 +456,22 @@
       "sections_rewrite/growth_reversal_numerics.tex",
       "sections_rewrite/supplement_bounded_results.tex",
       "sections_rewrite/supplement_uncapped_proofs.tex",
+      "sections_rewrite/05_uncapped_equilibria.tex",
       "sections_rewrite/appendix_uncapped_complements_proofs.tex",
       "sections_rewrite/appendix_uncapped_unit_proofs.tex",
+      "sections_rewrite/appendix_labor_heterogeneity.tex",
+      "sections_rewrite/appendix_extension_details.tex",
       "sections_rewrite/supplement_numerical_details.tex",
       "sections_rewrite/rsi_illustrative_accuracy.tex",
+      "sections_rewrite/appendix_rsi_illustrative.tex",
+      "sections_rewrite/appendix_ces_sensitivity.tex",
       "sections_rewrite/supplement_rsi_paths.tex",
       "sections_rewrite/first_decade_growth.tex"
     ],
     "build_inputs": {
-      "aux": "f4fb5b5a10131352753367da61175c2e58b2acdb4002ff8425ece060b5fdfd8a",
-      "pdf": "5a06f1c2e11f58b7129259849b01dbd0bbb4c38af68b24a19754d89a9b916352"
+      "aux": "e9903217e7c3aa92f00f1b674c7b48c9d8685199ba2030359b7f54897e7c5112",
+      "bbl": "eb8d07605b65096dceb65362da779ebbe08df514a1cfa3b7e8b1449571647aa7",
+      "pdf": "934522a19ed94c122d2042ed181d735e8377c5e6638b68b9b902fe4cbf1a8461"
     }
   },
   "source_files": [
@@ -519,12 +489,7 @@
     "sections_rewrite/appendix.tex",
     "sections_rewrite/appendix_task_aggregation.tex",
     "sections_rewrite/appendix_finite_frontier.tex",
-    "sections_rewrite/appendix_competitive_equilibrium.tex",
-    "sections_rewrite/appendix_labor_heterogeneity.tex",
-    "sections_rewrite/appendix_rsi_illustrative.tex",
-    "sections_rewrite/appendix_ces_sensitivity.tex",
-    "sections_rewrite/05_uncapped_equilibria.tex",
-    "sections_rewrite/appendix_extension_details.tex"
+    "sections_rewrite/appendix_competitive_equilibrium.tex"
   ],
   "source": "main_rewrite.tex",
   "figures": [
@@ -593,20 +558,6 @@
       "asset": "generated/assets/fig-rewrite-welfare-grid.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/welfare_grid/welfare_heatmap.pdf"
-    },
-    {
-      "id": "fig:rewrite-growth-sensitivity",
-      "number": "7",
-      "asset": "generated/assets/fig-rewrite-growth-sensitivity.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/growth_sensitivity.pdf"
-    },
-    {
-      "id": "fig:rewrite-ces-sensitivity",
-      "number": "8",
-      "asset": "generated/assets/fig-rewrite-ces-sensitivity.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/ces_sensitivity.pdf"
     },
     {
       "id": "fig:rewrite-competitive-sigma15-revenue",
@@ -686,57 +637,71 @@
       "source": "figures_rewrite/monopoly_growth_reversal_burnin/monopoly_growth_reversal_technology.pdf"
     },
     {
-      "id": "fig:rewrite-rsi-growth-complements",
+      "id": "fig:rewrite-growth-sensitivity",
       "number": "S12",
+      "asset": "generated/assets/fig-rewrite-growth-sensitivity.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/growth_sensitivity.pdf"
+    },
+    {
+      "id": "fig:rewrite-ces-sensitivity",
+      "number": "S13",
+      "asset": "generated/assets/fig-rewrite-ces-sensitivity.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/ces_sensitivity.pdf"
+    },
+    {
+      "id": "fig:rewrite-rsi-growth-complements",
+      "number": "S14",
       "asset": "generated/assets/fig-rewrite-rsi-growth-complements.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/rsi_growth_complements.pdf"
     },
     {
       "id": "fig:rewrite-rsi-growth-comparison",
-      "number": "S13",
+      "number": "S15",
       "asset": "generated/assets/fig-rewrite-rsi-growth-comparison.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/rsi_growth_comparison.pdf"
     },
     {
       "id": "fig:rewrite-rsi-half-accumulation",
-      "number": "S14",
+      "number": "S16",
       "asset": "generated/assets/fig-rewrite-rsi-half-accumulation.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/equilibrium_rsi_chi_7_5_accumulation_growth_windows.pdf"
     },
     {
       "id": "fig:rewrite-rsi-half-prices",
-      "number": "S15",
+      "number": "S17",
       "asset": "generated/assets/fig-rewrite-rsi-half-prices.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/equilibrium_rsi_chi_7_5_growth_returns_windows.pdf"
     },
     {
       "id": "fig:rewrite-rsi-half-distribution",
-      "number": "S16",
+      "number": "S18",
       "asset": "generated/assets/fig-rewrite-rsi-half-distribution.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/equilibrium_rsi_chi_7_5_ai_distribution_windows.pdf"
     },
     {
       "id": "fig:rewrite-rsi-research-accumulation",
-      "number": "S17",
+      "number": "S19",
       "asset": "generated/assets/fig-rewrite-rsi-research-accumulation.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/equilibrium_rsi_chi_1_5_accumulation_growth_windows.pdf"
     },
     {
       "id": "fig:rewrite-rsi-research-prices",
-      "number": "S18",
+      "number": "S20",
       "asset": "generated/assets/fig-rewrite-rsi-research-prices.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/equilibrium_rsi_chi_1_5_growth_returns_windows.pdf"
     },
     {
       "id": "fig:rewrite-rsi-research-distribution",
-      "number": "S19",
+      "number": "S21",
       "asset": "generated/assets/fig-rewrite-rsi-research-distribution.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/equilibrium_rsi_chi_1_5_ai_distribution_windows.pdf"
@@ -750,13 +715,13 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 300,
+    "labels": 301,
     "numbered_equation_rows": 157,
-    "display_math": 295,
+    "display_math": 291,
     "figures": 27,
     "tables": 8,
-    "bibliography_entries": 37,
-    "citation_keys": 37
+    "bibliography_entries": 38,
+    "citation_keys": 38
   },
   "validation": {
     "all_active_labels_present": true,
@@ -764,13 +729,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 30113,
+    "visible_text_tokens_verified": 29484,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "eac56a261faf7d6d7a669c9667c92facf0b61c109031698fa7abea273d83c360",
-    "bbl": "8ec2955ade876772e620ddba08f9708453d46d5da953f0ef736d597a9807099e",
-    "pdf": "3879b06a446de44c04102272b5f89a44b7c3a2010fd94fbebad8b04964d82450"
+    "aux": "a6f592d6c9482dd1e38ded67f9916a1d3751be5d31fb8685d6ebd32b0e37192f",
+    "bbl": "55c0727147cac029fbaee92bff0b29ec67f9c46bd3b673ce5d81ebeb78fec0e1",
+    "pdf": "f6a59b142f817deae25f377254df28aadfef7ce31b3abbcb2bb6a3eb9d1d4000"
   }
 }
