@@ -30,7 +30,7 @@ The supplement has six sections, with links back to the paper.
 - [S4](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-uncapped-proofs)
   groups the derivations and proofs in the order of Section 6. S4.1 covers
   unbounded AI efficiency (Proposition 6), S4.2 covers intermediate goods
-  (Proposition 7, Corollary 3 and the Cobb–Douglas example in Proposition S1),
+  (Proposition 7, Corollary 4 and the Cobb–Douglas example in Proposition S1),
   and S4.3 covers labor mobility (Proposition 8).
 - [S5](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-numerical-details)
   covers the numerical solution, accuracy checks, welfare calculation and sensitivity

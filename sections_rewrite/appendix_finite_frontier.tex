@@ -379,6 +379,44 @@ Hence $s\to1$, $g_{Y/N}\to\mathcal R(\overline B)-\rho$, and
 
 % The initial-conditions remark and its proof are in supplement_bounded_results.tex.
 
+\Needspace{10\baselineskip}
+\phantomsection
+\label{proof:rewrite-adoption-wages}
+\begin{proof}[Proof of Corollary~\ref{cor:rewrite-adoption-wages}]
+In both equilibria, $r\to\rho+\gamma$.
+Equations~\eqref{eq:rewrite-output} and~\eqref{eq:rewrite-capital-return} therefore imply
+\[
+ \frac{K}{Z}\to
+ \left(\frac{\alpha}{\rho+\gamma+\delta}\right)^{1/(1-\alpha)}.
+\]
+Let $z(x)=Z(1,x)$, where $x=X/(AL)$.
+Since $Z=ALz(x)$ and $s_X=xz'(x)/z(x)$, equations~\eqref{eq:rewrite-output} and~\eqref{eq:rewrite-wage} give
+\[
+ \frac{Y}{AL}=\left(\frac KZ\right)^\alpha z(x),
+ \qquad
+ \frac{w}{A}=(1-\alpha)\left(\frac KZ\right)^\alpha
+ \left[z(x)-xz'(x)\right].
+\]
+In case~(i), $x=0$ at every date.
+In case~(ii), $x$ converges to a finite $x_*>0$.
+Equation~\eqref{eq:rewrite-ces} gives $z'(x)>0$ and $z''(x)<0$.
+Hence
+\[
+ \frac{\mathrm d}{\mathrm dx}\left[z(x)-xz'(x)\right]=-xz''(x)>0
+ \quad\text{for }x>0.
+\]
+Since $K/Z$ has the same limit in both economies and $L=N$, the long-run ratios of wages and output per worker in case~(ii) relative to case~(i) satisfy
+\[
+ 1<
+ \underbrace{\frac{z(x_*)-x_*z'(x_*)}{z(0)}}_{\text{Relative wage}}
+ <
+ \underbrace{\frac{z(x_*)}{z(0)}}_{\text{Relative output per worker}}.
+\]
+The second inequality follows from $x_*z'(x_*)>0$.
+Thus the real wage is higher in case~(ii), but output per worker is higher by a larger proportion.
+Since $wL/Y=w/(Y/N)$, labor's income share is lower in case~(ii).
+\end{proof}
+
 \Needspace{12\baselineskip}
 \phantomsection
 \label{proof:rewrite-wage-growth-maximizer}

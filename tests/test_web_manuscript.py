@@ -464,6 +464,23 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('id="proof:rewrite-limiting-return"', bounded_proofs)
         self.assertIn('href="#lem:rewrite-limiting-return">2</a>', bounded_proofs)
 
+    def test_adoption_corollary_and_proof_are_linked(self):
+        start = self.content.index('id="subsec:rewrite-equilibrium-existence"')
+        end = self.content.index('id="subsec:rewrite-substitution-wage-growth"', start)
+        section = self.content[start:end]
+        self.assertIn('id="cor:rewrite-adoption-wages"', section)
+        self.assertIn('href="#proof:rewrite-adoption-wages"', section)
+        figure = section.split('id="fig:rewrite-frontier-regimes"', 1)[1].split('</figure>', 1)[0]
+        self.assertIn('href="#eq:rewrite-adoption-threshold">(34)</a>', figure)
+        self.assertIn('href="#eq:rewrite-critical-frontier">(33)</a>', figure)
+        first = self.content.index('id="proof:rewrite-equilibrium-regimes"')
+        second = self.content.index('id="proof:rewrite-wage-growth-maximizer"', first)
+        proof = self.content[first:second]
+        self.assertIn('id="proof:rewrite-adoption-wages"', proof)
+        self.assertIn('href="#cor:rewrite-adoption-wages">1</a>', proof)
+        self.assertIn('href="#cor:rewrite-monopoly-bottleneck">2</a>', self.content)
+        self.assertIn('href="#cor:rewrite-competitive-monopoly-growth">3</a>', self.content)
+
     def test_competitive_section_exercises_and_appendix_are_present(self):
         headings = {item["id"]: item for item in self.meta["sections"]}
         for key, number in {
@@ -496,7 +513,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
                     "fig:rewrite-competitive-high-levels",
                     "fig:rewrite-competitive-low-distribution"):
             self.assertIn(key, figure_ids)
-        self.assertEqual(self.content.count('class="theorem corollary"'), 3)
+        self.assertEqual(self.content.count('class="theorem corollary"'), 4)
 
     def test_transition_and_welfare_figures_are_in_the_right_experiments(self):
         start = self.content.index('id="subsec:rewrite-rsi-dynamics"')
@@ -772,7 +789,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('href="#subsec:rewrite-labor-bottleneck">6.2</a>', self.content)
         self.assertIn('href="#subsec:rewrite-labor-reallocation">6.3</a>', self.content)
         self.assertIn('href="#prop:rewrite-heterogeneous-wages">8</a>', wages)
-        self.assertIn('href="#cor:rewrite-goods-output">3</a>', self.content)
+        self.assertIn('href="#cor:rewrite-goods-output">4</a>', self.content)
         for detail in ("1.86", "1.23", "3.13", "open- and closed-weight models", "58.42"):
             self.assertNotIn(detail, discussion)
         for key in ("prop:rewrite-heterogeneous-wages", "eq:rewrite-heterogeneous-wage-growth"):

@@ -161,103 +161,91 @@ For each parameter configuration below, there is a nonempty open set of initial 
 \end{proposition}
 
 \begin{proof}
-See Appendix~\ref{app:rewrite-bounded-proofs},
-\hyperref[proof:rewrite-equilibrium-regimes]{Proof of
-Proposition~\ref*{prop:rewrite-equilibrium-regimes}}.
+See Appendix~\ref{app:rewrite-bounded-proofs}, \hyperref[proof:rewrite-equilibrium-regimes]{Proof of Proposition~\ref*{prop:rewrite-equilibrium-regimes}}.
 \end{proof}
 
-%RSI operates in all four cases of the proposition. Its presence alone therefore does not eliminate labor as a production bottleneck.
-
-In the AI-dominated regime, the output--capital ratio converges to a positive constant even as capital per unit of effective labor grows without bound.
-This asymptotically linear relationship between output and capital is central to the endogenous-growth models of \citet{jonesmanuelli1990} and \citet{rebelo1991}.
-The share of output spent on inference compute converges to a positive constant.
-As output grows in proportion to the capital stock, the developer therefore purchases more compute, allowing the supply of AI services to keep pace with capital accumulation even as AI efficiency approaches its upper bound.
-A similar role for the expansion of compute in sustaining growth appears in \citet{restrepo2025agi}.
-%\citet{erdiletal2025gate} also discuss how expanding digital-worker services alongside physical capital can generate $AK$-type dynamics. Here, the corresponding growth regime arises under fixed aggregate production weights and private research and pricing decisions.
-RSI can therefore help the economy reach the AI-dominated regime, but further improvements in AI efficiency are not necessary to sustain it.
-%\citet{casellimanning2019} also discuss the possibility that technological progress raises growth and the interest rate together, but their comparison of steady states does not determine the resulting wage dynamics.
-
-%The initial stocks need not lie on a balanced-growth path.
-%This result is local in initial states, not in time. Closeness concerns capital, the remaining AI-efficiency gap, and the scale of effective labor jointly; $B_0$ close to $\overline B$ alone is not sufficient.
-%The precise sets and l
-%Local uniqueness results are given in the proof. %Existence from arbitrary initial states and global uniqueness are not established. 
-
-\begin{remark}[Wages and AI revenue in the AI-dominated regime]
-\label{rem:rewrite-ai-revenue-share}
-In the AI-dominated equilibria of
-Proposition~\ref{prop:rewrite-capped-substitutes-existence}, output per
-worker grows asymptotically faster than wages, even though both grow
-faster than labor-augmenting technological progress:
-\[
- \lim_{t\to\infty}g_{Y/N}>\lim_{t\to\infty}g_w>\gamma.
-\]
-Labor's income share therefore converges to zero.
-Since the gross capital income share remains constant at $\alpha$, the AI developer's revenue as a share of output converges to $1-\alpha$.
-%\[
-% \frac{p_XX}{Y}%=1-\alpha-\frac{wL}{Y}
-% \longrightarrow1-\alpha.
-%\]
-%Equations~\eqref{eq:rewrite-capital-return}and~\eqref{eq:rewrite-final-zero-profit} imply a constant gross capital income share, $(r+\delta)K/Y=\alpha$. AI revenue is not the developer'sprofit: it also finances inference and research compute.
-\end{remark}
-
-Figure~\ref{fig:rewrite-frontier-regimes} illustrates how the role of the upper bound on AI efficiency depends on the elasticity of substitution.
-When labor and AI are complements, labor remains a bottleneck even for arbitrarily high values of $\overline B$.
-When they are substitutes, AI-dominated growth becomes possible above $\mathcal B(\sigma)$.
-The more easily firms can substitute AI for labor, the lower this threshold.
+Figure~\ref{fig:rewrite-frontier-regimes} illustrates why AI adoption need not lead to permanently faster growth.
+In case~(i), even if AI efficiency reached $\overline B$, the cost of supplying the first unit of AI services would be at least as high as firms' willingness to pay for it.
+With no prospect of profitable sales, the developer undertakes no research.
+In case~(ii), the developer sells AI services and invests in research.
+Although AI efficiency approaches its upper bound, AI services per unit of effective labor converge to a finite level.
+Output per worker and wages therefore grow at the same long-run rate $\gamma$ as in case~(i).
 
 \begin{figure}[H]
 \centering
-\resizebox{0.94\textwidth}{!}{%
-\begin{tikzpicture}[
- x=1.00cm,y=0.85cm,
- every node/.style={font=\small},
- regime/.style={align=center,inner sep=3pt,fill=white}
-]
- \draw[->] (0,0) -- (11.15,0) node[right] {$\sigma$};
- \draw[->] (0,0) -- (0,6.25) node[above] {$\overline B$};
- \draw[semithick] (4.40,0) -- (4.40,6.00);
- \node[below] at (4.40,0) {$1$};
- \node[below] at (2.15,-0.12) {$0<\sigma<1$};
- \node[below] at (8.00,-0.12) {$\sigma>1$};
+\resizebox{0.89\textwidth}{!}{%
+\begin{tikzpicture}[x=5.08cm,y=1.05cm, font=\normalsize,
+ area/.style={align=center,inner sep=0pt}, line cap=round, line join=round]
+ % Coordinates are (sigma_infty - 0.5, 1 + log10(B)) for equations (34) and (33).
+ \def\adcurve{(0.00000,0.47604) (0.05000,0.52824) (0.10000,0.58903) (0.15000,0.65250) (0.20000,0.71511)
+  (0.25000,0.77499) (0.30000,0.83128) (0.35000,0.88369) (0.40000,0.93223) (0.45000,0.97710)
+  (0.50000,1.01854) (0.55000,1.05683) (0.60000,1.09226) (0.65000,1.12508) (0.70000,1.15554)
+  (0.75000,1.18386) (0.80000,1.21024) (0.85000,1.23487) (0.90000,1.25789) (0.95000,1.27946)
+  (1.00000,1.29971) (1.05000,1.31874) (1.10000,1.33666) (1.15000,1.35356) (1.20000,1.36952)
+  (1.25000,1.38462) (1.30000,1.39892) (1.35000,1.41249) (1.40000,1.42538) (1.45000,1.43763)
+  (1.50000,1.44930) (1.55000,1.46042) (1.60000,1.47103) (1.65000,1.48116) (1.70000,1.49085)
+  (1.75000,1.50012) (1.80000,1.50900) (1.85000,1.51752) (1.90000,1.52569) (1.95000,1.53353)
+  (2.00000,1.54107) (2.05000,1.54833) (2.10000,1.55531) (2.15000,1.56203) (2.20000,1.56851)
+  (2.25000,1.57476) (2.30000,1.58079) (2.35000,1.58661) (2.40000,1.59224) (2.45000,1.59768)
+  (2.50000,1.60295)}
+ \def\grcurve{(0.84393,5.00000) (0.85000,4.94961) (0.86000,4.87024) (0.87000,4.79517) (0.88000,4.72404)
+  (0.89000,4.65657) (0.90000,4.59246) (0.91000,4.53149) (0.92000,4.47342) (0.93000,4.41804)
+  (0.94000,4.36519) (0.95000,4.31469) (0.96000,4.26638) (0.97000,4.22012) (0.98000,4.17580)
+  (0.99000,4.13328) (1.00000,4.09246) (1.01000,4.05325) (1.02000,4.01554) (1.03000,3.97926)
+  (1.04000,3.94431) (1.05000,3.91064) (1.06000,3.87818) (1.07000,3.84685) (1.08000,3.81660)
+  (1.09000,3.78738) (1.10000,3.75913) (1.11000,3.73181) (1.12000,3.70537) (1.13000,3.67976)
+  (1.14000,3.65496) (1.15000,3.63092) (1.16000,3.60761) (1.17000,3.58500) (1.18000,3.56305)
+  (1.19000,3.54174) (1.20000,3.52103) (1.21000,3.50091) (1.22000,3.48135) (1.23000,3.46233)
+  (1.24000,3.44381) (1.25000,3.42580) (1.26000,3.40825) (1.27000,3.39116) (1.28000,3.37451)
+  (1.29000,3.35829) (1.30000,3.34246) (1.32000,3.31198) (1.34000,3.28294) (1.36000,3.25525)
+  (1.38000,3.22883) (1.40000,3.20357) (1.42000,3.17942) (1.44000,3.15629) (1.46000,3.13413)
+  (1.48000,3.11287) (1.50000,3.09246) (1.52000,3.07286) (1.54000,3.05400) (1.56000,3.03586)
+  (1.58000,3.01839) (1.60000,3.00155) (1.62000,2.98532) (1.64000,2.96966) (1.66000,2.95453)
+  (1.68000,2.93992) (1.70000,2.92580) (1.72000,2.91214) (1.74000,2.89891) (1.76000,2.88611)
+  (1.78000,2.87371) (1.80000,2.86169) (1.82000,2.85004) (1.84000,2.83873) (1.86000,2.82776)
+  (1.88000,2.81710) (1.90000,2.80675) (1.92000,2.79669) (1.94000,2.78691) (1.96000,2.77739)
+  (1.98000,2.76814) (2.00000,2.75913) (2.02000,2.75036) (2.04000,2.74181) (2.06000,2.73349)
+  (2.08000,2.72537) (2.10000,2.71746) (2.12000,2.70975) (2.14000,2.70222) (2.16000,2.69487)
+  (2.18000,2.68770) (2.20000,2.68070) (2.22000,2.67386) (2.24000,2.66718) (2.26000,2.66064)
+  (2.28000,2.65426) (2.30000,2.64802) (2.32000,2.64191) (2.34000,2.63594) (2.36000,2.63010)
+  (2.38000,2.62438) (2.40000,2.61878) (2.42000,2.61330) (2.44000,2.60793) (2.46000,2.60267)
+  (2.48000,2.59751) (2.50000,2.59246)}
+ \fill[black!6] (0,5) -- (0,0) -- (2.5,0) -- (2.5,5) -- cycle;
+ \fill[white] (0,0) -- plot coordinates {\adcurve} -- (2.5,0) -- cycle;
+ \fill[black!15] (0.84393,5) -- plot coordinates {\grcurve} -- (2.5,5) -- cycle;
+ \foreach \q/\g in {1/1,2/10,3/100,4/{1{,}000},5/{10{,}000}}{
 
- % The complementary branch approaches zero as sigma approaches one
- % from below. It is not a continuation of the gross-substitutes branch.
- \draw[semithick,dashed]
-  plot[smooth] coordinates
-  {(0.05,2.20) (0.65,1.94) (1.30,1.61) (1.95,1.20)
-   (2.55,0.76) (3.10,0.35) (3.55,0.09) (3.90,0.012)
-   (4.25,0.001)};
- \node[regime] at (2.15,4.35)
-  {Labor-bottleneck regime\\
-   $g_{Y/N}\to\gamma$\\
-   $\displaystyle\lim_{t\to\infty}wL/Y>0$};
- \node[regime] at (1.15,2.35) {$\mathcal B(\sigma)$};
-
- \draw[semithick,dashed,->]
-  plot[smooth] coordinates
-  {(10.80,2.35) (9.60,2.55) (8.30,2.95) (7.25,3.55)
-   (6.20,4.35) (5.40,5.35) (4.95,6.45)};
-
- \node[regime] at (8.15,4.85)
-  {AI-dominated regime\\
-   $g_{Y/N}\to \mathcal R(\overline B)-\rho>\gamma$\\
-   $wL/Y\to0$};
- \node[regime] at (8.15,1.25)
-  {Labor-bottleneck regime\\
-   $g_{Y/N}\to\gamma$\\
-   $\displaystyle\lim_{t\to\infty}wL/Y>0$};
- \node[regime] at (9.75,3.02) {$\mathcal B(\sigma)$};
+ \draw[black!72] (-0.016,\q) -- (0,\q) node[left=3pt] {\footnotesize $\g$};}
+ \node[left=3pt] at (0,0) {\footnotesize $0.1$};
+ \draw[black!34,thin] (2.5,0)--(2.5,5)--(0,5);
+ \draw[black!78,semithick] (0,5)--(0,0)--(2.5,0);
+ \foreach \a/\b in {0/0.5,0.5/1,1/1.5,1.5/2,2/2.5,2.5/3}{
+ \draw[black!80] (\a,0) -- (\a,-.065) node[below=1.4pt] {\footnotesize $\b$};}
+ \draw[very thick] plot coordinates {\adcurve};
+ \draw[line width=1.0pt,dash pattern=on 4.3pt off 2.25pt] plot coordinates {\grcurve};
+ \node[area] at (1.42,.57) {(i) No AI adoption};
+ \node[area] at (.53,2.67) {(ii) AI adoption with\\[2pt]a labor bottleneck};
+ \node[area] at (1.92,4.21) {(iii) AI-dominated growth};
+ \node at (2.17,1.87) {$\mathcal B^{\mathrm{ad}}$};
+ \node at (1.1,4.56) {$\mathcal B(\sigma_\infty)$};
+ \node[anchor=south] at (0,5.01) {$\overline B$};
+ \node[anchor=west] at (2.53,0) {$\sigma_\infty$};
 \end{tikzpicture}%
 }
-\caption{Growth regimes with an upper bound on AI efficiency. %For $0<\sigma<1$, $\overline B>\mathcal B(\sigma)$ is the condition for the positive-labor-share construction in Proposition~\ref{prop:rewrite-capped-complements-existence}. For $\sigma>1$, the curve separates the labor-bottleneck and AI-dominated equilibria in Proposition~\ref{prop:rewrite-capped-substitutes-labor-existence} and~\ref{prop:rewrite-capped-substitutes-existence}.
-}
+\small\setstretch{1.0}
+\caption{AI adoption and long-run growth.
+The solid curve is the adoption threshold in equation~\eqref{eq:rewrite-adoption-threshold}.
+The dashed curve is the growth threshold in equation~\eqref{eq:rewrite-critical-frontier}, which is finite only for $\sigma_\infty>1$.
+The vertical axis is logarithmic.
+I set $\alpha=0.33$, $\rho=0.04$, $\gamma=0.01$, $\delta=0.05$, $\omega_L=0.90$, $\omega_X=0.10$, and $\xi=0.10$.}
 \label{fig:rewrite-frontier-regimes}
 \end{figure}
 
-
-Table~\ref{tab:rewrite-finite-existence} summarizes the three cases of Proposition~\ref{prop:rewrite-equilibrium-regimes}. Across these equilibrium regimes, long-run wage growth exceeds $\gamma$ if and only if labor's income share converges to zero.
-\citet{raymookherjee2022} also show that wages can rise without bound as labor's share vanishes. %Proposition~\ref{prop:rewrite-output-wage-wedge} in Appendix~\ref{app:rewrite-proofs} derives the exact relationship between the wage-growth premium and the decline in labor's income share.
-
+In case~(iii), AI efficiency also approaches its upper bound.
+Here, however, the limiting return on capital exceeds $\rho+\gamma$, so capital accumulates faster than effective labor.
+As in \citet{jonesmanuelli1990} and \citet{rebelo1991}, output becomes asymptotically proportional to capital.
+Since the share of output spent on inference compute converges to a positive constant, the developer can expand the supply of AI services in proportion to capital even as the gains from RSI become negligible.
+\citet{restrepo2025agi} also emphasizes the role of expanding compute in sustaining growth.
 
 \begin{table}[H]
 \centering
@@ -269,18 +257,164 @@ Table~\ref{tab:rewrite-finite-existence} summarizes the three cases of Propositi
 Case & AI efficiency bound & $\lim g_{Y/N}$ & $\lim g_w$ & $\lim wL/Y$ & $\lim r$ \\
 \midrule
 (i) & $\overline B\leq\mathcal B^{\mathrm{ad}}$ & $\gamma$ & $\gamma$ & $1-\alpha$ & $\rho+\gamma$ \\
-(ii) & $\mathcal B^{\mathrm{ad}}<\overline B<\mathcal B(\sigma_\infty)$ & $\gamma$ & $\gamma$ & $(0,1-\alpha)$ & $\rho+\gamma$ \\
+(ii) & $\mathcal B^{\mathrm{ad}}<\overline B<\mathcal B(\sigma_\infty)$ & $\gamma$ & $\gamma$ & $\in(0,1-\alpha)$ & $\rho+\gamma$ \\
 (iii) & $\overline B>\mathcal B(\sigma_\infty)$ & $\mathcal R(\overline B)-\rho$ & $\gamma+\frac{\mathcal R(\overline B)-\rho-\gamma}{\sigma_\infty}$ & $0$ & $\mathcal R(\overline B)$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+\Needspace{15\baselineskip}
+Table~\ref{tab:rewrite-finite-existence} summarizes the three cases.
+Without AI, workers receive the entire share of output left after payments to capital, $1-\alpha$.
+In case~(ii), part of that share goes to the developer as revenue from AI sales.
+A comparison of real wages across the two economies must also account for the difference in output per worker.
+To isolate the effects of AI adoption, I compare cases~(i) and~(ii) of Proposition~\ref{prop:rewrite-equilibrium-regimes}, holding fixed the path of labor-augmenting technology and all parameters other than the upper bound on AI efficiency.
 
+\begin{corollary}[AI adoption, wages, and labor's income share]
+\label{cor:rewrite-adoption-wages}
+Even when labor remains a bottleneck to growth, AI adoption raises the long-run level of real wages and reduces labor's income share without affecting long-run wage growth.
+\end{corollary}
+\begin{proof}
+See Appendix~\ref{app:rewrite-bounded-proofs}, \hyperref[proof:rewrite-adoption-wages]{Proof of Corollary~\ref*{cor:rewrite-adoption-wages}}.
+\end{proof}
 
+Capital adjusts in this comparison.
+Firms using AI produce more of the composite input $Z$ per worker.
+Since the long-run ratio of capital to $Z$ is the same in both economies, these firms also employ more capital per worker.
+The increase in output per worker more than covers the cost of renting the additional capital and purchasing AI services. Workers receive the difference in the form of higher wages.
+
+\Needspace{6\baselineskip}
+\begin{remark}[Wages and AI revenue in the AI-dominated regime]
+\label{rem:rewrite-ai-revenue-share}
+Case~(iii) is the only one in which wages grow permanently faster than labor-augmenting technology.
+Yet output per worker grows even faster, so labor's income share converges to zero.
+Since the gross capital income share remains constant at $\alpha$, the developer's revenue as a share of output converges to $1-\alpha$.
+\citet{raymookherjee2022} also show that wages can rise without bound as labor's income share vanishes.
+\end{remark}
+
+% BEGIN PRESERVED SECTION 3.2 AFTER PROPOSITION 1 BEFORE THE ADOPTION COROLLARY
+% \begin{proof}
+% See Appendix~\ref{app:rewrite-bounded-proofs},
+% \hyperref[proof:rewrite-equilibrium-regimes]{Proof of
+% Proposition~\ref*{prop:rewrite-equilibrium-regimes}}.
+% \end{proof}
+%
+%RSI operates in all four cases of the proposition. Its presence alone therefore does not eliminate labor as a production bottleneck.
+%
+% In the AI-dominated regime, the output--capital ratio converges to a positive constant even as capital per unit of effective labor grows without bound.
+% This asymptotically linear relationship between output and capital is central to the endogenous-growth models of \citet{jonesmanuelli1990} and \citet{rebelo1991}.
+% The share of output spent on inference compute converges to a positive constant.
+% As output grows in proportion to the capital stock, the developer therefore purchases more compute, allowing the supply of AI services to keep pace with capital accumulation even as AI efficiency approaches its upper bound.
+% A similar role for the expansion of compute in sustaining growth appears in \citet{restrepo2025agi}.
+%\citet{erdiletal2025gate} also discuss how expanding digital-worker services alongside physical capital can generate $AK$-type dynamics. Here, the corresponding growth regime arises under fixed aggregate production weights and private research and pricing decisions.
+% RSI can therefore help the economy reach the AI-dominated regime, but further improvements in AI efficiency are not necessary to sustain it.
+%\citet{casellimanning2019} also discuss the possibility that technological progress raises growth and the interest rate together, but their comparison of steady states does not determine the resulting wage dynamics.
+%
+%The initial stocks need not lie on a balanced-growth path.
+%This result is local in initial states, not in time. Closeness concerns capital, the remaining AI-efficiency gap, and the scale of effective labor jointly; $B_0$ close to $\overline B$ alone is not sufficient.
+%The precise sets and l
+%Local uniqueness results are given in the proof. %Existence from arbitrary initial states and global uniqueness are not established.
+%
+% \begin{remark}[Wages and AI revenue in the AI-dominated regime]
+% \label{rem:rewrite-ai-revenue-share}
+% In the AI-dominated equilibria of
+% Proposition~\ref{prop:rewrite-capped-substitutes-existence}, output per
+% worker grows asymptotically faster than wages, even though both grow
+% faster than labor-augmenting technological progress:
+% \[
+%  \lim_{t\to\infty}g_{Y/N}>\lim_{t\to\infty}g_w>\gamma.
+% \]
+% Labor's income share therefore converges to zero.
+% Since the gross capital income share remains constant at $\alpha$, the AI developer's revenue as a share of output converges to $1-\alpha$.
+%\[
+% \frac{p_XX}{Y}%=1-\alpha-\frac{wL}{Y}
+% \longrightarrow1-\alpha.
+%\]
+%Equations~\eqref{eq:rewrite-capital-return}and~\eqref{eq:rewrite-final-zero-profit} imply a constant gross capital income share, $(r+\delta)K/Y=\alpha$. AI revenue is not the developer'sprofit: it also finances inference and research compute.
+% \end{remark}
+%
+% Figure~\ref{fig:rewrite-frontier-regimes} illustrates how the role of the upper bound on AI efficiency depends on the elasticity of substitution.
+% When labor and AI are complements, labor remains a bottleneck even for arbitrarily high values of $\overline B$.
+% When they are substitutes, AI-dominated growth becomes possible above $\mathcal B(\sigma)$.
+% The more easily firms can substitute AI for labor, the lower this threshold.
+%
+% \begin{figure}[H]
+% \centering
+% \resizebox{0.94\textwidth}{!}{%
+% \begin{tikzpicture}[
+%  x=1.00cm,y=0.85cm,
+%  every node/.style={font=\small},
+%  regime/.style={align=center,inner sep=3pt,fill=white}
+% ]
+%  \draw[->] (0,0) -- (11.15,0) node[right] {$\sigma$};
+%  \draw[->] (0,0) -- (0,6.25) node[above] {$\overline B$};
+%  \draw[semithick] (4.40,0) -- (4.40,6.00);
+%  \node[below] at (4.40,0) {$1$};
+%  \node[below] at (2.15,-0.12) {$0<\sigma<1$};
+%  \node[below] at (8.00,-0.12) {$\sigma>1$};
+%
+%  % The complementary branch approaches zero as sigma approaches one
+%  % from below. It is not a continuation of the gross-substitutes branch.
+%  \draw[semithick,dashed]
+%   plot[smooth] coordinates
+%   {(0.05,2.20) (0.65,1.94) (1.30,1.61) (1.95,1.20)
+%    (2.55,0.76) (3.10,0.35) (3.55,0.09) (3.90,0.012)
+%    (4.25,0.001)};
+%  \node[regime] at (2.15,4.35)
+%   {Labor-bottleneck regime\\
+%    $g_{Y/N}\to\gamma$\\
+%    $\displaystyle\lim_{t\to\infty}wL/Y>0$};
+%  \node[regime] at (1.15,2.35) {$\mathcal B(\sigma)$};
+%
+%  \draw[semithick,dashed,->]
+%   plot[smooth] coordinates
+%   {(10.80,2.35) (9.60,2.55) (8.30,2.95) (7.25,3.55)
+%    (6.20,4.35) (5.40,5.35) (4.95,6.45)};
+%
+%  \node[regime] at (8.15,4.85)
+%   {AI-dominated regime\\
+%    $g_{Y/N}\to \mathcal R(\overline B)-\rho>\gamma$\\
+%    $wL/Y\to0$};
+%  \node[regime] at (8.15,1.25)
+%   {Labor-bottleneck regime\\
+%    $g_{Y/N}\to\gamma$\\
+%    $\displaystyle\lim_{t\to\infty}wL/Y>0$};
+%  \node[regime] at (9.75,3.02) {$\mathcal B(\sigma)$};
+% \end{tikzpicture}%
+% }
+% \caption{Growth regimes with an upper bound on AI efficiency. %For $0<\sigma<1$, $\overline B>\mathcal B(\sigma)$ is the condition for the positive-labor-share construction in Proposition~\ref{prop:rewrite-capped-complements-existence}. For $\sigma>1$, the curve separates the labor-bottleneck and AI-dominated equilibria in Proposition~\ref{prop:rewrite-capped-substitutes-labor-existence} and~\ref{prop:rewrite-capped-substitutes-existence}.
+% }
+% \label{fig:rewrite-frontier-regimes}
+% \end{figure}
+%
+%
+% Table~\ref{tab:rewrite-finite-existence} summarizes the three cases of Proposition~\ref{prop:rewrite-equilibrium-regimes}. Across these equilibrium regimes, long-run wage growth exceeds $\gamma$ if and only if labor's income share converges to zero.
+% \citet{raymookherjee2022} also show that wages can rise without bound as labor's share vanishes. %Proposition~\ref{prop:rewrite-output-wage-wedge} in Appendix~\ref{app:rewrite-proofs} derives the exact relationship between the wage-growth premium and the decline in labor's income share.
+%
+%
+% \begin{table}[H]
+% \centering
+% \caption{Long-run equilibrium characterization}
+% \label{tab:rewrite-finite-existence}
+% \small
+% \begin{tabular}{@{}c|c|c|c|c|c@{}}
+% \toprule
+% Case & AI efficiency bound & $\lim g_{Y/N}$ & $\lim g_w$ & $\lim wL/Y$ & $\lim r$ \\
+% \midrule
+% (i) & $\overline B\leq\mathcal B^{\mathrm{ad}}$ & $\gamma$ & $\gamma$ & $1-\alpha$ & $\rho+\gamma$ \\
+% (ii) & $\mathcal B^{\mathrm{ad}}<\overline B<\mathcal B(\sigma_\infty)$ & $\gamma$ & $\gamma$ & $(0,1-\alpha)$ & $\rho+\gamma$ \\
+% (iii) & $\overline B>\mathcal B(\sigma_\infty)$ & $\mathcal R(\overline B)-\rho$ & $\gamma+\frac{\mathcal R(\overline B)-\rho-\gamma}{\sigma_\infty}$ & $0$ & $\mathcal R(\overline B)$ \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+%
+%
+%
 %I use this comparison as an economic regime threshold only for $\sigma>1$. For $\sigma<1$, $s_X\to1$ corresponds instead to AI services becoming scarce relative to effective labor. The condition $\overline B>\mathcal B(\sigma)$, or $\mathcal R(\overline B)>\rho+\gamma$, is then only a sufficient condition for the positive-labor-share construction in Proposition~\ref{prop:rewrite-capped-complements-existence}; it does not imply AI-dominated growth.
-
-
+%
+%
 %Section~\ref{sec:rewrite-uncapped} studies the economy without an upper bound on AI efficiency. Those results require a separate equilibrium analysis.
+% END PRESERVED SECTION 3.2 AFTER PROPOSITION 1
 
 % BEGIN PRESERVED SECTION 3.3 BEFORE MOVING THE REMARK TO SECTION 2.3
 % \subsection{Substitution and wage growth}
