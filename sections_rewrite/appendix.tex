@@ -731,97 +731,111 @@ At equality, the two economies have the same limiting return and the same long-r
 % \end{proof}
 % END PRESERVED PROPOSITION 5 PROOF INCLUDING THE SHAPE OF THE THRESHOLD
 
-\Needspace{13\baselineskip}
+\Needspace{6\baselineskip}
 \begin{proof}[Proof of Proposition~\ref{prop:rewrite-complements-welfare}]
 \phantomsection
 \label{proof:rewrite-complements-welfare}
-Suppose $0<\sigma<1$ and the economy is initially on a competitive
-balanced growth path with $B_0\geq\mathcal B^W(\sigma)$.
-Fix any $\overline B\in(B_0,\infty]$ and $\chi>0$.
-Let $H=AN$. Superscripts $C$ and $M$ denote competition and monopoly.
-On the competitive balanced growth path, $r^C=\rho+\gamma$.
-Let $D=r^C+\delta$ be the competitive rental rate of capital. For any
-$Z>0$,
-\[
- \max_{K\geq0}\{K^\alpha Z^{1-\alpha}-DK\}=vZ,\qquad
- v\equiv(1-\alpha)\left(\frac{\alpha}{D}\right)^{\alpha/(1-\alpha)}.
-\]
-The maximizer is $K=(\alpha/D)^{1/(1-\alpha)}Z$. By
-\eqref{eq:rewrite-capital-return}, competitive firms choose this stock
-at $Z=Z^C$. Hence $Y^C-DK^C=vZ^C=(1-\alpha)Y^C$.
+Suppose $\sigma_\infty<1$.
+Use superscripts $C$ and $M$ for continued competition and any equilibrium following the monopoly grant.
+Both economies start from the same capital stock $K_0$ and have the same path of effective labor $H_t=A_tN_t$.
+Write $x=X/H$, $z(x)=Z(1,x)$, and $s(x)=xz'(x)/z(x)$, so $Z=Hz(x)$ and $s(x)=s_X$.
 
-By \eqref{eq:rewrite-sx}, $Z/H=z(s_X)$, where
+\par\medskip\noindent\emph{Step 1. Competitive wages.}
+On the competitive balanced growth path, $r^C=\rho+\gamma$.
+Let $D=r^C+\delta$ denote the competitive rental rate of capital.
+For any $Z>0$,
 \[
- z(s)\equiv\left(\frac{1-s}{\omega_L}\right)^{\sigma/(1-\sigma)}.
+ \max_{K\geq0}\{K^\alpha Z^{1-\alpha}-DK\}=vZ,
+ \qquad v\equiv(1-\alpha)\left(\frac{\alpha}{D}\right)^{\alpha/(1-\alpha)}.
 \]
-Setting $p_X=1/B_0$ in \eqref{eq:rewrite-ai-price} gives
-$X^C/Z^C=(vB_0\omega_X)^\sigma$. Thus
+By equation~\eqref{eq:rewrite-capital-return}, $K_t^C$ attains this maximum at $Z=Z_t^C$.
+Hence $vZ_t^C=Y_t^C-DK_t^C=(1-\alpha)Y_t^C$.
+For $B_0>\mathcal B^{\mathrm{ad}}$, firms use AI at price $1/B_0$.
+Equations~\eqref{eq:rewrite-wage} and~\eqref{eq:rewrite-ai-price} then give
 \[
- s_c\equiv s_X^C=\omega_X^\sigma(vB_0)^{\sigma-1},\qquad
- z_c\equiv z(s_c),\qquad U_t^C=X_t^C/B_0=v s_c z_c H_t.
+ vz'(x^C)=\frac{1}{B_0},
+ \qquad
+ \frac{w_t^C}{A_t}=v\big[z(x^C)-x^Cz'(x^C)\big].
 \]
-By the zero-profit condition~\eqref{eq:rewrite-final-zero-profit} in final production,
+Differentiating equation~\eqref{eq:rewrite-ces} and using equations~\eqref{eq:rewrite-task-elasticity} and~\eqref{eq:rewrite-sx} gives, for $x>0$,
 \[
- w_t^C N_t=Y_t^C-DK_t^C-U_t^C=v(1-s_c)z_c H_t.
+ \frac{\mathrm d\ln z'(x)}{\mathrm d\ln x}=-\frac{1-s(x)}{\sigma(x)},
+ \qquad
+ \frac{\mathrm d\ln s(x)}{\mathrm d\ln x}
+ =[1-s(x)]\left[1-\frac{1}{\sigma(x)}\right].
 \]
+Since $0<s(x)<1$, $z''(x)<0$.
+Moreover, $z'(x)=\omega_X[z(x)/(x+\xi)]^{1/\sigma_\infty}$ tends to zero because $z(x)$ is bounded.
+By equation~\eqref{eq:rewrite-adoption-threshold}, $\mathcal B^{\mathrm{ad}}=1/[vz'(0)]$.
+Thus $x^C$ rises continuously from zero to infinity as $B_0$ rises from $\mathcal B^{\mathrm{ad}}$ to infinity.
+
+\par\medskip\noindent\emph{Step 2. An upper bound on monopoly sales.}
+For given capital and effective labor, marginal revenue is $P(X)(1-e_X)$.
+Equation~\eqref{eq:rewrite-inverse-demand-elasticity} gives
+\[
+ e_X=\frac{1-s(x)}{\sigma(x)}+\alpha s(x)
+ =\alpha+[1-s(x)]\left[\frac{1}{\sigma(x)}-\alpha\right].
+\]
+When $\sigma(x)\geq1$, the first expression implies $e_X<1$.
+By equation~\eqref{eq:rewrite-task-elasticity}, $\sigma(x)$ falls strictly from infinity to $\sigma_\infty<1$.
+Once $\sigma(x)<1$, $s(x)$ falls strictly by Step~1, so both factors in the product on the right are positive and strictly increasing.
+Since $s(x)\to0$ by equation~\eqref{eq:rewrite-sx}, $e_X\to1/\sigma_\infty>1$.
+Hence there is a unique finite $x^R>0$ at which marginal revenue vanishes.
+This ratio maximizes revenue for any given capital and effective labor.
+
+At every finite date, $B_t$ is finite even if $\overline B=\infty$.
+Whenever sales are positive, equation~\eqref{eq:rewrite-monopoly-foc} therefore requires marginal revenue to equal $1/B_t>0$.
+It follows that $x_t^M<x^R$, an inequality that also holds when sales are zero.
+Applying the bound in Step~1 to the monopoly capital stock at the competitive rental rate gives
+\[
+ Y_t^M-DK_t^M\leq vH_tz(x_t^M)<vH_tz(x^R).
+\]
+
+\par\medskip\noindent\emph{Step 3. The efficiency threshold.}
+I now find the level of initial AI efficiency at which competitive labor income equals the upper bound in Step~2.
+By Step~1, the corresponding ratio $x^W$ solves
+\[
+ z(x^W)-x^Wz'(x^W)=z(x^R).
+\]
+The function $z(x)-xz'(x)$ is strictly increasing for $x>0$ because its derivative is $-xz''(x)>0$.
+At $x=x^R$, its value is strictly below $z(x^R)$.
+Since $s(x)\to0$ and $z(x)$ is strictly increasing, equation~\eqref{eq:rewrite-ces} implies
+\[
+ \lim_{x\to\infty}z(x)[1-s(x)]
+ =\omega_L^{\sigma_\infty/(\sigma_\infty-1)}>z(x^R).
+\]
+Thus there is a unique finite solution $x^W>x^R$.
+Define
+\[
+ \mathcal B^W\equiv\frac{1}{vz'(x^W)}
+ =\mathcal B^{\mathrm{ad}}\frac{z'(0)}{z'(x^W)}
+ >\mathcal B^{\mathrm{ad}}.
+\]
+The threshold depends only on $z(\cdot)$, $\alpha$, $\rho$, $\gamma$, and $\delta$.
+Whenever $B_0\geq\mathcal B^W$, we have $x^C\geq x^W$ and hence $w_t^CN_t\geq vH_tz(x^R)$.
 
 \Needspace{7\baselineskip}
-Fix any monopoly equilibrium. Equilibrium requires $B_t$ to be finite at every finite date,
-even when $\overline B=\infty$. Marginal revenue therefore equals
-$1/B_t>0$. Equations~\eqref{eq:rewrite-monopoly-foc}
-and~\eqref{eq:rewrite-inverse-demand-elasticity} imply
+\par\medskip\noindent\emph{Step 4. Household welfare.}
+Since inference and research compute are nonnegative, the resource constraint~\eqref{eq:rewrite-resource} and Steps~2 and~3 imply that, for $B_0\geq\mathcal B^W$,
 \[
- 1-\frac{1-s_X^M}{\sigma}-\alpha s_X^M>0
- \quad\Longleftrightarrow\quad
- s_X^M>s_{\min}\equiv\frac{1-\sigma}{1-\alpha\sigma}.
+ \begin{aligned}
+ C_t^M+\dot K_t^M-r^CK_t^M
+ &=Y_t^M-DK_t^M-U_t^M-M_t^M\\
+ &<vH_tz(x^R)\leq w_t^CN_t.
+ \end{aligned}
 \]
-Since $s_X$ falls from one to zero as $X/H$ rises from zero to infinity,
-marginal revenue changes sign from positive to negative at $s_{\min}$.
-The corresponding quantity maximizes revenue for given capital and
-effective labor. Since $z$ is decreasing, $Z_t^M<z_*H_t$, where
-$z_*\equiv z(s_{\min})$. For any monopoly capital path,
+Consider a household facing competitive prices that chooses the monopoly capital path $K_t^M$.
+This path starts at $K_0$ and satisfies the nonnegativity constraint.
+Since competitive profits are zero, the budget constraint~\eqref{eq:rewrite-household-budget} allows the household to consume
 \[
- Y_t^M-DK_t^M-U_t^M-M_t^M
- <\max_{K\geq0}\{K^\alpha(z_*H_t)^{1-\alpha}-DK\}
- =v z_* H_t.
+ \widetilde C_t=r^CK_t^M+w_t^CN_t-\dot K_t^M>C_t^M
 \]
-The inequality is strict because sales fall short of the
-revenue-maximizing quantity, $U_t^M>0$ and $M_t^M\geq0$.
-
-The loss of output net of capital rentals in the zero-cost comparison
-covers the entire competitive cost of inference precisely when
-\[
- v(z_c-z_*)H_t\geq U_t^C
- \quad\Longleftrightarrow\quad z_*\leq(1-s_c)z_c.
-\]
-Substituting $z(s)$ and raising both sides to the power $1-\sigma$ gives
-\[
- \frac{\omega_X^\sigma}{(vB_0)^{1-\sigma}}=s_c
- \leq 1-(1-s_{\min})^\sigma
- =1-\left(\frac{(1-\alpha)\sigma}{1-\alpha\sigma}\right)^\sigma.
-\]
-Since $\omega_X^{\sigma/(1-\sigma)}/v=(1-\alpha)\mathcal B(\sigma)$
-by~\eqref{eq:rewrite-critical-frontier}, this is equivalent to
-$B_0\geq\mathcal B^W(\sigma)$.
-
-Under this condition the resource constraint~\eqref{eq:rewrite-resource}
-and the two net output comparisons imply
-\[
- C_t^M+\dot K_t^M-r^C K_t^M
- =Y_t^M-DK_t^M-U_t^M-M_t^M
- <v z_* H_t\leq w_t^C N_t.
-\]
-Starting from $K_0$, the household can therefore choose $K_t^M$ at
-competitive prices and consume
-\[
- \widetilde C_t=r^C K_t^M+w_t^C N_t-\dot K_t^M>C_t^M
-\]
-at every date. This plan satisfies the household budget
-constraint~\eqref{eq:rewrite-household-budget} because competitive profits
-are zero. It also respects $K_t^M\geq0$. The household's optimal competitive plan
-yields at least as much utility as this feasible plan and hence strictly
-more than the monopoly equilibrium. This strict comparison holds even
-when $B_0=\mathcal B^W(\sigma)$.
+at every date.
+This feasible plan yields strictly higher lifetime utility than the monopoly allocation.
+The household's optimal competitive plan yields at least as much utility as this feasible plan.
+Lifetime utility at the competitive optimum is finite because consumption per worker grows at rate $\gamma$ and $\rho>n$.
+The preference remains strict at $B_0=\mathcal B^W$ because $x_t^M<x^R$ at every finite date.
+The argument applies to any $\chi>0$ and any $\overline B\in(B_0,\infty]$.
 \end{proof}
 
 % BEGIN PRESERVED PROOF OF PROPOSITION 6 WITH A STRICT BOUND ON RELATIVE AI EFFICIENCY (2026-12-16)
