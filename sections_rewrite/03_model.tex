@@ -450,17 +450,26 @@ In the law firm example, lawyers can draft contracts themselves if the price of 
 An important implication of equation~\eqref{eq:rewrite-ces} is that the aggregate elasticity of substitution between effective labor and AI services depends on the quantity of AI services per unit of effective labor, $x\equiv X/(AL)$.
 For $x>0$, this elasticity is
 \begin{equation}
- \begin{aligned}
- \sigma(x)
- &\equiv-\frac{\mathrm d\log x}{\mathrm d\log[p_X/(w/A)]}\\
- &=\sigma_\infty\left(1+\frac{\xi}{x}\right)
+ \sigma(x)\equiv-\frac{\mathrm d\log x}{\mathrm d\log[p_X/(w/A)]}
+ =\sigma_\infty\left(1+\frac{\xi}{x}\right)
  \left[1+\frac{\omega_X}{\omega_L}
  \frac{\xi}{(x+\xi)^{1/\sigma_\infty}}\right].
- \end{aligned}
  \label{eq:rewrite-task-elasticity}
 \end{equation}
 
-The elasticity decreases monotonically from infinity to $\sigma_\infty$ as $x$ increases.
+\begin{figure}[H]
+ \centering
+ \small\setstretch{1.0}
+ \setlength{\abovecaptionskip}{3pt}
+ \includegraphics[width=0.81\textwidth,trim=0 6bp 0 7bp,clip]{figures_rewrite/task_allocation_elasticity.pdf}
+ \caption{Substitution between labor and AI at different levels of AI use.
+ The curves plot equation~\eqref{eq:rewrite-task-elasticity} for $\omega_L=0.90$, $\omega_X=0.10$, and $\xi=0.10$.
+ The horizontal axis is logarithmic.
+ The dot marks the threshold above which labor and AI are complements when $\sigma_\infty=0.90$.}
+ \label{fig:rewrite-task-elasticity}
+\end{figure}
+
+The elasticity decreases monotonically from infinity to $\sigma_\infty$ as $x$ increases (Figure~\ref{fig:rewrite-task-elasticity}).
 If $\sigma_\infty\geq1$, labor and AI are substitutes for every positive level of AI use.
 If $\sigma_\infty<1$, there exists a unique level of AI services per unit of effective labor below which labor and AI are substitutes and above which they are complements.
 
