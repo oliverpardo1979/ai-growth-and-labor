@@ -440,19 +440,25 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertEqual(self.content.count('id="eq:rewrite-cap-gap"'), 1)
         tasks, developer, bounded = positions[:3]
         self.assertIn('id="eq:rewrite-cap-gap"', self.content[developer:bounded])
+        allocation = self.content.split('id="subsec:rewrite-task-aggregation"', 1)[1].split(
+            'id="subsec:rewrite-final-production"', 1)[0]
         production = self.content.split('id="subsec:rewrite-final-production"', 1)[1].split(
             'id="subsec:rewrite-developer"', 1)[0]
-        self.assertIn('href="#app:rewrite-task-aggregation">A.1</a>', production)
-        for part in (production, self.content[tasks:developer]):
-            self.assertIn('href="#eq:rewrite-ces">(8)</a>', part)
-            self.assertIn('href="#ref-jonestonetti2026"', part)
-            self.assertIn('href="#ref-jonesetal2026rsi"', part)
-        self.assertIn('id="lem:rewrite-task-aggregation"', self.content[tasks:developer])
-        self.assertIn('href="#lem:rewrite-task-aggregation">2</a>', self.content[tasks:developer])
+        proof = self.content[tasks:developer]
+        self.assertIn('href="#app:rewrite-task-aggregation">A.1</a>', allocation)
+        self.assertIn('href="#ref-jonestonetti2026"', allocation)
+        self.assertIn('href="#ref-jonesetal2026rsi"', allocation)
+        self.assertIn('id="lem:rewrite-task-aggregation"', allocation)
+        self.assertIn('id="eq:rewrite-ces"', allocation)
+        self.assertIn('id="eq:rewrite-task-elasticity"', allocation)
+        for part in (allocation, production, proof):
+            self.assertIn('href="#eq:rewrite-ces">(7)</a>', part)
+        self.assertIn('href="#lem:rewrite-task-aggregation">1</a>', proof)
+        self.assertIn('href="#eq:rewrite-task-elasticity">(8)</a>', proof)
         self.assertIn('id="lem:rewrite-limiting-return"', self.content[:tasks])
         bounded_proofs = self.content[bounded:positions[3]]
         self.assertIn('id="proof:rewrite-limiting-return"', bounded_proofs)
-        self.assertIn('href="#lem:rewrite-limiting-return">1</a>', bounded_proofs)
+        self.assertIn('href="#lem:rewrite-limiting-return">2</a>', bounded_proofs)
 
     def test_competitive_section_exercises_and_appendix_are_present(self):
         headings = {item["id"]: item for item in self.meta["sections"]}
@@ -714,7 +720,10 @@ class GeneratedManuscriptTests(unittest.TestCase):
     def test_growth_and_wages_with_multiple_activities(self):
         headings = {item["id"]: item for item in self.meta["sections"]}
         for key, number, title in (
-            ("subsec:rewrite-equilibrium", "2.5", "Equilibrium"),
+            ("subsec:rewrite-task-aggregation", "2.3", "Task allocation and aggregation"),
+            ("subsec:rewrite-final-production", "2.4", "Final-good production"),
+            ("subsec:rewrite-developer", "2.5", "The AI developer"),
+            ("subsec:rewrite-equilibrium", "2.6", "Equilibrium"),
             ("sec:rewrite-regimes", "3", "Equilibrium characterization"),
             ("sec:rewrite-discussion", "6", "Extensions"),
             ("sec:rewrite-uncapped", "6.1", "Unbounded AI efficiency"),
