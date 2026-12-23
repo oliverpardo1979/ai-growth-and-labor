@@ -2,228 +2,196 @@
 \begin{proof}[Proof of Proposition~\ref{prop:rewrite-competitive-equilibrium}]
 \phantomsection
 \label{proof:rewrite-competitive-equilibrium}
-Free entry and the common unit cost $1/B$ imply $p_X=1/B$.
-Because improvements are immediately available to every supplier and
-research receives no separate payment, a supplier's net profit is $-M$.
-Its optimal research expenditure is zero. The RSI technology
-\eqref{eq:rewrite-capability-law} then gives $B=B_0$, establishing
-equation~\eqref{eq:rewrite-competitive-no-research}. The remaining
-argument constructs and verifies the allocation at this fixed efficiency.
+Free entry implies $p_X=1/B$ whenever $X>0$.
+I use the same price at $X=0$.
+Sales revenue covers inference costs exactly, and no supplier receives compensation for an improvement in AI efficiency. Each supplier therefore maximizes profits by spending nothing on research.
+Hence $M=0$ and $\Pi=0$.
+Equation~\eqref{eq:rewrite-capability-law} gives $B=B_0$, establishing~\eqref{eq:rewrite-competitive-no-research}.
 
-\emph{Net production and normalized dynamics.}
-Write $k=K/(AL)$, $c=C/(AL)$, $u=U/(AL)$, and $y=Y/(AL)$.
-At $p_X=1/B_0$, final-good firms' demand condition
-\eqref{eq:rewrite-ai-price} implies $\partial y/\partial u=1$.
-Their choice of AI services therefore maximizes output net of compute
-at a given $k$. For the proof, denote this net output per unit of
-effective labor by
+\emph{AI demand and net output.}
+Write $k=K/(AL)$, $c=C/(AL)$, $y=Y/(AL)$, and $z(x)=Z(1,x)$, where $x=X/(AL)$.
+At the competitive price, firms choose AI services to maximize output net of inference compute per unit of effective labor,
 \begin{equation}
- f(k)=\max_{u\geq0}\left\{
- k^\alpha\left[\omega_L+\omega_X(B_0u)^{(\sigma-1)/\sigma}\right]^{
- \sigma(1-\alpha)/(\sigma-1)}-u\right\}.
+ f(k)=\max_{x\geq0}\left\{k^\alpha z(x)^{1-\alpha}-\frac{x}{B_0}\right\}.
  \label{eq:rewrite-competitive-net-production}
 \end{equation}
-At each fixed $k>0$, the marginal product of compute, $\partial y/\partial u$,
-decreases strictly from infinity to zero as $u$ rises from zero to
-infinity. The derivative of net output with respect to $u$ is
-$\partial y/\partial u-1$,
-so there is a unique positive maximizer. Its first-order condition is
-$u=(1-\alpha)s_Xy$. Differentiating this condition with respect to $k$, using
-\eqref{eq:rewrite-inverse-demand-elasticity}, gives the compute elasticity
-below. The envelope theorem applied to
-\eqref{eq:rewrite-competitive-net-production} gives $f'(k)$;
-differentiating $f'(k)$ then gives the curvature of net production:
+By equation~\eqref{eq:rewrite-ces},
 \[
- \frac{\dd\log u}{\dd\log k}=\frac{\alpha}{e_X},\qquad
- f'(k)=\alpha\frac{y}{k},\qquad
- \frac{kf''(k)}{f'(k)}
- =-\frac{(1-\alpha)(1-s_X)}{\sigma e_X}<0.
-\]
-Thus $f$ is smooth, increasing, and strictly concave, with $f(0)=0$
-and $f'(0+)=\infty$. As $k\to\infty$, the optimal $u$ tends to
-infinity and $s_X\to1$. The pricing condition gives
-$X/Y\to B_0(1-\alpha)$, while
-\eqref{eq:rewrite-composite-ai-limit} gives
-$Z/X\to\omega_X^{\sigma/(\sigma-1)}$. It follows that
-\begin{equation}
- \lim_{k\to\infty}f'(k)=\lim_{k\to\infty}\frac{f(k)}k
- =\mathcal R^{\mathrm{mc}}(B_0)+\delta,
+ z'(x)=\omega_X\left(\frac{z(x)}{x+\xi}\right)^{1/\sigma_\infty},
  \qquad
- f(k)-kf'(k)=(1-\alpha)(1-s_X)y>0.
+ \frac{z'(x)}{z(x)}
+ =\frac{1}{x+\xi+(\omega_L/\omega_X)(x+\xi)^{1/\sigma_\infty}}.
+\]
+Thus $z'(0)$ is finite and positive, and $z''(x)<0$ because $z'(x)/z(x)<1/(x+\xi)$.
+For $k>0$, the objective in~\eqref{eq:rewrite-competitive-net-production} is strictly concave in $x$.
+Its derivative at zero is nonpositive exactly when
+\[
+ k\leq k_a\equiv z(0)\big[(1-\alpha)B_0z'(0)\big]^{-1/\alpha}.
+\]
+The unique maximizer $x(k)$ is therefore zero for $k\leq k_a$.
+For $k>k_a$, the first-order condition is
+\[
+ k=z(x)\big[(1-\alpha)B_0z'(x)\big]^{-1/\alpha}.
+\]
+The right-hand side has a strictly positive derivative and increases from $k_a$ to infinity.
+Hence $x(k)$ is locally Lipschitz, including at $k_a$, and increases without bound for $k>k_a$.
+
+The envelope theorem and the condition for positive demand give
+\[
+ f'(k)=\alpha\frac yk
+ =\begin{cases}
+ \alpha[z(0)/k]^{1-\alpha},&k\leq k_a,\\
+ \alpha[(1-\alpha)B_0z'(x(k))]^{(1-\alpha)/\alpha},&k>k_a.
+ \end{cases}
+\]
+The two expressions agree at $k_a$.
+Thus $f'$ is locally Lipschitz and strictly decreasing on $(0,\infty)$, with $f'(k)\to\infty$ as $k\downarrow0$.
+
+As $x\to\infty$, $z'(x)$ tends to zero if $\sigma_\infty\leq1$ and to $\omega_X^{\sigma_\infty/(\sigma_\infty-1)}$ otherwise.
+Since $f(0)=0$, $f(k)/k$ is the average of $f'$ over $(0,k)$.
+It follows that
+\begin{equation}
+ m\equiv\lim_{k\to\infty}f'(k)=\lim_{k\to\infty}\frac{f(k)}k
+ =\begin{cases}
+ 0,&\sigma_\infty\leq1,\\
+ \mathcal R^{\mathrm{mc}}(B_0)+\delta,&\sigma_\infty>1.
+ \end{cases}
  \label{eq:rewrite-competitive-net-limits}
 \end{equation}
-The limit of $f'(k)$ also yields equation~\eqref{eq:rewrite-marginal-cost-return}.
+Let $D=\rho+\gamma+\delta$.
+By equations~\eqref{eq:rewrite-adoption-threshold} and~\eqref{eq:rewrite-marginal-cost-return},
+\[
+ f'(k_a)\leq D\ \Longleftrightarrow\ B_0\leq\mathcal B^{\mathrm{ad}},
+ \qquad
+ m<D\ \Longleftrightarrow\ B_0<\mathcal B^{\mathrm{mc}}(\sigma_\infty).
+\]
+Since $z'(0)>\lim_{x\to\infty}z'(x)$, the adoption threshold lies strictly below the growth threshold.
 
-Set $d=\rho-n>0$ and $G(k)=f(k)-(\delta+n+\gamma)k$.
-The household's objective, up to a positive factor and an additive
-constant, is $\int_0^\infty e^{-dt}\log c_t\dd t$.
-The resource constraint~\eqref{eq:rewrite-resource} with $M=0$,
-the Euler equation~\eqref{eq:rewrite-euler}, and the transversality
-condition~\eqref{eq:rewrite-household-tvc} become
+\emph{Existence.}
+Let $d=\rho-n>0$ and $G(k)=f(k)-(\delta+n+\gamma)k$.
+The household's objective is proportional to $\int_0^\infty e^{-dt}\log c_t\dd t$ up to an additive constant.
+Since $r=f'(k)-\delta$, equations~\eqref{eq:rewrite-euler}, \eqref{eq:rewrite-household-tvc}, and~\eqref{eq:rewrite-resource} become
 \begin{equation}
  \dot k=G(k)-c,\qquad
- \frac{\dot c}{c}=G'(k)-d,\qquad
+ \frac{\dot c}{c}=f'(k)-D=G'(k)-d,\qquad
  \lim_{t\to\infty}e^{-dt}\frac{k_t}{c_t}=0.
  \label{eq:rewrite-competitive-normalized}
 \end{equation}
-Subtracting $\dot k/k$ from $\dot c/c$ in
-\eqref{eq:rewrite-competitive-normalized} and substituting the definition
-of $G$ gives an identity useful for constructing the trajectory:
+To satisfy transversality, I construct a path along which the consumption--capital ratio $b=c/k$ stays between two positive constants.
+Let $h(k)$ denote labor income per unit of capital.
+By equations~\eqref{eq:rewrite-wage} and~\eqref{eq:rewrite-competitive-net-production},
+\[
+ h(k)=\frac{f(k)-kf'(k)}{k}
+ =\frac{(1-\alpha)(1-s_X)y}{k}>0.
+\]
+Subtracting $\dot k/k$ from $\dot c/c$ gives
 \begin{equation}
- \frac{\dd}{\dd t}\log\frac ck
- =\frac ck-d-\frac{f(k)-kf'(k)}k.
+ \frac{\dot b}{b}=b-d-h(k).
  \label{eq:rewrite-competitive-consumption-ratio}
 \end{equation}
 
-\emph{Efficiency below the threshold.}
-If $\mathcal R^{\mathrm{mc}}(B_0)<\rho+\gamma$, there is a unique
-$\bar k>0$ satisfying $G'(\bar k)=d$. The stationary consumption
-level is $\bar c=G(\bar k)>d\bar k>0$, by
-\eqref{eq:rewrite-competitive-net-limits}. The Jacobian at this point is
+Since $kf'(k)=\alpha y\geq\alpha f(k)$, $h(k)\leq(1-\alpha)f(k)/k$.
+By strict concavity and $f(0)=0$, $f(k)/k$ decreases from infinity.
+Given $k_0>0$, choose $0<\underline k<k_0$ so small that $\alpha f(\underline k)/\underline k>D$.
+This allows me to choose $\bar b$ satisfying
 \[
- \begin{pmatrix}d&-1\\ \bar c f''(\bar k)&0\end{pmatrix},
+ d+(1-\alpha)\frac{f(\underline k)}{\underline k}
+ <\bar b<\frac{G(\underline k)}{\underline k}.
 \]
-whose negative determinant implies one negative and one positive eigenvalue.
-The stable curve consists of nearby initial conditions whose trajectories
-converge to $(\bar k,\bar c)$. It has positive slope,
-with $\dot k,\dot c>0$ on its left branch and
-$\dot k,\dot c<0$ on its right branch.
+Consider the region $k\geq\underline k$ and $d\leq b\leq\bar b$.
+At $k=\underline k$, $\dot k>0$.
+At $b=d$, $\dot b<0$, while at $b=\bar b$, $\dot b>0$.
+Moreover, $\dot k/k\leq G(\underline k)/\underline k$, so capital cannot diverge in finite time inside the region.
 
-Local convergence is not enough to establish existence from every
-initial capital stock. I therefore show that the two branches of this
-stable curve together cover every $k>0$. On the left branch,
-$dk<c<G(k)$; on the right, $c>\max\{dk,G(k)\}$.
-To verify these restrictions, at $c=dk$ equation
-\eqref{eq:rewrite-competitive-consumption-ratio} points toward
-$c/k<d$, from which the path cannot return to $\bar c/\bar k>d$.
-At $c=G(k)$, the time derivative of $\dot k=G(k)-c$ is
-$-\dot c$. Below $\bar k$, crossing this curve makes capital decrease
-while consumption increases, precluding convergence to $\bar k$.
-Above $\bar k$, it makes capital increase while consumption decreases,
-again precluding convergence. The stable branches cannot make either
-crossing.
+The local Lipschitz property of $f'$ ensures continuous dependence on initial conditions, including at $k_a$.
+Vary $b_0$ over $[d,\bar b]$.
+The initial ratios leading to a first exit through $b=d$ and those leading to a first exit through $b=\bar b$ form two disjoint sets, each containing the corresponding endpoint.
+The strict boundary inequalities make both sets relatively open.
+Since the interval is connected, some initial ratio yields a path that stays in the region forever.
+Along this path, $e^{-dt}k/c\leq e^{-dt}/d\to0$.
 
-Continuing the left branch backward therefore takes $k$ to zero:
-otherwise its bounded, monotone coordinates would approach a positive
-stationary point different from $(\bar k,\bar c)$, which does not exist.
-The right branch extends to arbitrarily large $k$. It cannot approach
-another finite stationary point or diverge in consumption at a finite
-positive $k$: along this branch
-$\dd c/\dd k=c(G'(k)-d)/(G(k)-c)$ remains bounded when $c$ becomes
-large on a compact interval of $k$.
-For each $k_0>0$, the stable curve consequently supplies a positive
-trajectory converging to $(\bar k,\bar c)$ and satisfying the
-transversality condition in \eqref{eq:rewrite-competitive-normalized}.
-
-\emph{Efficiency at or above the threshold.}
-If $\mathcal R^{\mathrm{mc}}(B_0)\geq\rho+\gamma$, strict concavity
-implies $G'(k)>d$ and $G(k)>dk$ at every finite $k>0$.
-For any $k_0>0$, consider initial consumption in
-$[dk_0,G(k_0)]$ and the region
+\emph{Decentralization.}
+Set $X=ALx(k)$, $U=X/B_0$, and use the factor prices in equations~\eqref{eq:rewrite-capital-return} and~\eqref{eq:rewrite-wage}.
+Concavity of production and the optimality conditions in~\eqref{eq:rewrite-competitive-net-production} ensure that firms maximize profits, including at $X=0$.
+Since $wN=Kh(k)$, the household budget coincides with the resource constraint.
+The path yields finite utility since $c$ is bounded away from zero and grows at most exponentially.
+For any alternative household plan $(\tilde k,\tilde c)$ at these prices and with the same initial capital, concavity of the logarithm and the household budget give
 \[
- k>0,\qquad dk<c<G(k).
+ \int_0^T e^{-dt}\log\frac{\tilde c_t}{c_t}\dd t
+ \leq\int_0^T\frac{e^{-dt}}{c_t}(\tilde c_t-c_t)\dd t
+ =\frac{e^{-dT}}{c_T}(k_T-\tilde k_T)
+ \leq\frac{e^{-dT}k_T}{c_T}\to0.
 \]
-I choose initial consumption so that the path stays between these
-boundaries. At the lower boundary,
-\eqref{eq:rewrite-competitive-consumption-ratio} points strictly out
-of the region: consumption falls relative to capital. At the upper
-boundary, $\dot k=0$ and $\dot c>0$, so consumption rises above $G(k)$.
-Inside, both $k$ and $c$
-increase. Concavity gives $G(k)\leq a+bk$ for suitable constants.
-Since $\dot k=G(k)-c\leq a+bk$, capital cannot diverge in finite time.
+The equality follows by integrating the difference between the two household budgets, using the Euler equation.
+Hence the household maximizes utility.
 
-The endpoint choices of initial consumption leave through opposite
-boundaries. A small change in initial consumption preserves a finite-time
-exit through either boundary, by continuous dependence of the solution
-on its initial value. Thus the choices that first exit through the lower
-boundary and those that first exit through the upper boundary form two
-nonempty, disjoint sets that are open within the interval. They cannot cover
-the whole interval
-$[dk_0,G(k_0)]$, because an interval is connected. At least one initial
-consumption choice therefore generates a path that never leaves the
-region.
-
-Along this trajectory $k\to\infty$. A finite limit would also bound
-$c$ and require a positive stationary point, but $G'(k)>d$ excludes one.
-Moreover, $d<c/k<G(k)/k$, and the upper bound satisfies
+\emph{Uniqueness.} Let $(k_i,c_i)$, $i=1,2$, satisfy~\eqref{eq:rewrite-competitive-normalized} from the same initial capital stock, and write $\lambda_i=e^{-dt}/c_i$.
+Since $\dot\lambda_i=-G'(k_i)\lambda_i$, concavity of $G$ gives
 \[
- \frac{G(k)}k\longrightarrow\mathcal R^{\mathrm{mc}}(B_0)-n-\gamma.
+ \frac{\mathrm d}{\mathrm dt}\big[\lambda_1(k_1-k_2)\big]
+ \geq\lambda_1(c_2-c_1).
 \]
-If $\mathcal R^{\mathrm{mc}}(B_0)=\rho+\gamma$, these bounds imply
-$c/k\to d$. If $\mathcal R^{\mathrm{mc}}(B_0)>\rho+\gamma$, the same limit follows
-from \eqref{eq:rewrite-competitive-consumption-ratio}:
-$(f-kf')/k\to0$, and any persistent excess of $c/k$ over $d$
-would make $c/k$ increase until it exceeded its upper bound $G(k)/k$.
-More precisely, for any $\varepsilon>0$ and sufficiently large
-$t$, reaching $c/k\geq d+\varepsilon$ implies
-$\dd\log(c/k)/\dd t\geq\varepsilon/2$ thereafter until that
-contradiction occurs. Thus
+Interchanging the indices and adding yields
+\[
+ \frac{\mathrm d}{\mathrm dt}\big[(\lambda_1-\lambda_2)(k_1-k_2)\big]
+ \geq e^{-dt}\frac{(c_1-c_2)^2}{c_1c_2}.
+\]
+The expression in brackets starts at zero and is bounded above by $\lambda_1k_1+\lambda_2k_2$, which tends to zero by transversality.
+Hence $c_1=c_2$ at every date.
+The resource constraint then gives $k_1=k_2$, and the static optimum determines the remaining aggregate quantities.
+
+\emph{Cases~(i) and~(ii).}
+If $m<D$, there is a unique $\bar k>0$ with $f'(\bar k)=D$.
+At $\bar k$, $G(\bar k)/\bar k=d+h(\bar k)>0$.
+Thus $(\bar k,G(\bar k))$ is a stationary solution of~\eqref{eq:rewrite-competitive-normalized}.
+By uniqueness, a path starting on either side of $\bar k$ cannot cross it.
+
+Below $\bar k$, consumption per unit of effective labor rises.
+At any point with $\dot k=0$, $\ddot k=-\dot c<0$.
+If $k$ ever began to fall, it would keep falling and $\dot c/c$ would stay bounded away from zero, contradicting $c/k\leq\bar b$.
+Above $\bar k$, $c$ falls and $\ddot k>0$ whenever $\dot k=0$.
+If $k$ began to rise, it would keep rising and $c$ would fall to zero, contradicting $c/k\geq d$.
+Hence $k$ moves monotonically toward $\bar k$.
+A limit different from $\bar k$ would again leave $\dot c/c$ bounded away from zero.
+Thus $k\to\bar k$.
+Since $c$ is monotone and bounded, it converges.
+The resource constraint then implies $\dot k\to0$ and $c\to G(\bar k)$.
+
+Since $f'$ is strictly decreasing, $\bar k\leq k_a$ if and only if $B_0\leq\mathcal B^{\mathrm{ad}}$.
+In case~(i), $x\to0$, so $wL/Y\to1-\alpha$.
+In particular, if $B_0<\mathcal B^{\mathrm{ad}}$ and $k_0>k_a$, $k$ crosses $k_a$ from above in finite time because $\bar k<k_a$.
+AI adoption is then temporary.
+In case~(ii), $x\to x(\bar k)>0$, so the limiting labor share lies strictly between zero and $1-\alpha$.
+In both cases $r\to\rho+\gamma$.
+The functions $y(k)$ and $w/A=(1-\alpha)(1-s_X)y(k)$ have positive limits and bounded one-sided derivatives near $\bar k$, even when $\bar k=k_a$.
+Since $\dot k\to0$, $g_{Y/N},g_w\to\gamma$.
+
+\emph{Case~(iii) and the growth threshold.}
+If $m\geq D$, then $f'(k)>D$ for every finite $k$.
+The preceding argument for rising consumption implies $\dot k>0$.
+A finite limit for $k$ would imply $c\to\infty$, contradicting $c/k\leq\bar b$.
+Hence $k\to\infty$ and $x\to\infty$.
+By~\eqref{eq:rewrite-competitive-net-limits}, $h(k)\to0$.
+For any $\varepsilon>0$, take $T$ such that $h(k_t)<\varepsilon/2$ for all $t\geq T$.
+If $b$ reached or exceeded $d+\varepsilon$ at any such date, equation~\eqref{eq:rewrite-competitive-consumption-ratio} would imply $\dot b/b\geq\varepsilon/2$ thereafter, contradicting $b\leq\bar b$.
+Since $b\geq d$, it follows that
 \begin{equation}
  \frac ck\to d,\qquad
- \frac{\dot k}{k}\to\mathcal R^{\mathrm{mc}}(B_0)-\rho-\gamma.
+ \frac{\dot k}{k}\to m-D=\mathcal R^{\mathrm{mc}}(B_0)-\rho-\gamma.
  \label{eq:rewrite-competitive-capital-growth}
 \end{equation}
-The transversality condition holds because $c/k>d$.
-At $\mathcal R^{\mathrm{mc}}(B_0)=\rho+\gamma$, capital per effective
-worker diverges but its growth rate tends to zero.
 
-\emph{Optimality, uniqueness, and decentralization.}
-The preceding constructions satisfy global optimality, not only the
-Euler equation. Let $\lambda_t=e^{-dt}/c_t$ be discounted marginal utility
-along a constructed path;
-then $\dot\lambda=-G'(k)\lambda$.
-For any alternative feasible path $(\widetilde k,\widetilde c)$
-with the same $k_0$, concavity of log utility and $G$, the resource
-constraint in \eqref{eq:rewrite-competitive-normalized}, and integration
-by parts give
+At positive sales the marginal product of AI services is constant at $1/B_0$.
+Its elasticity with respect to $k$ at fixed $x$ is $\alpha$, and its elasticity with respect to $x$ at fixed $k$ is $-e_X$.
+Using equations~\eqref{eq:rewrite-task-elasticity}, \eqref{eq:rewrite-output}, and~\eqref{eq:rewrite-inverse-demand-elasticity} gives
 \[
- \int_0^T e^{-dt}(\log\widetilde c-\log c)\dd t
- \leq-\lambda_T(\widetilde k_T-k_T)
- \leq\lambda_T k_T\longrightarrow0.
-\]
-The constructed path has finite utility: below the efficiency threshold,
-$c$ converges to a positive constant; at or above the threshold, $c$ is
-positive, increasing, and at most exponentially growing. Thus the inequality verifies
-optimality in the fixed-$B_0$ allocation problem. Strict concavity of
-log utility and concavity of the resource constraint imply uniqueness
-of consumption; the state equation then gives uniqueness of capital.
-This verification does not allow a planner to improve $B$: it concerns
-the allocation with the technology fixed by the private research choices.
-
-The maximizing $u$ in \eqref{eq:rewrite-competitive-net-production}
-determines $U=(AL)u$. This compute use, the factor prices in
-\eqref{eq:rewrite-capital-return} and \eqref{eq:rewrite-wage}, and
-$p_X=1/B_0$ decentralize this allocation.
-In particular, $wN=(AL)[f(k)-kf'(k)]$, so the household budget coincides
-with the resource constraint. The household's Euler and transversality
-conditions verify household optimality at these prices. Strict concavity also implies that
-any other competitive equilibrium would solve the same fixed-technology
-allocation problem and hence have the same aggregate allocation.
-
-\emph{Growth rates and income shares.}
-Below the threshold, convergence to $(\bar k,\bar c)$ gives
-$r\to\rho+\gamma$, $g_{Y/N},g_w\to\gamma$, and a positive limiting
-labor share, because optimal $u$ and $s_X$ have finite interior limits.
-At or above the threshold, $k,u\to\infty$ and $s_X\to1$.
-Differentiating the production and wage equations
-\eqref{eq:rewrite-ces}, \eqref{eq:rewrite-output}, and
-\eqref{eq:rewrite-wage}, using $X=B_0U$ and
-$\dd\log u/\dd\log k=\alpha/e_X$, gives
-\[
- \frac{\dd\log y}{\dd\log k}
- =1-\frac{(1-\alpha)(1-s_X)}{\sigma e_X}\longrightarrow1,
+ \frac{\dot x}{x}=\frac{\alpha}{e_X}\frac{\dot k}{k},\qquad
+ \frac{\dot y}{y}=\alpha\frac{\dot k}{k}+(1-\alpha)s_X\frac{\dot x}{x},
  \qquad
- \frac{\dd\log(w/A)}{\dd\log k}
- =\frac{\alpha}{\sigma e_X}\longrightarrow\frac1\sigma.
+ g_w-\gamma=\frac{1}{\sigma(x)}\frac{\dot x}{x}.
 \]
-Combining these elasticities with
-\eqref{eq:rewrite-competitive-capital-growth} proves the growth limits
-in part~(ii). Equation
-\eqref{eq:rewrite-competitive-net-limits} gives the interest-rate limit,
-and $wL/Y=(1-\alpha)(1-s_X)\to0$ gives the labor-share limit.
-
-At the boundary $B_0=\mathcal B^{\mathrm{mc}}(\sigma)$, the same
-calculations give $g_{Y/N},g_w\to\gamma$, $r\to\rho+\gamma$, and
-$wL/Y\to0$. The labor share therefore vanishes without a permanent
-growth premium.
+As $x\to\infty$, $s_X\to1$, $e_X\to\alpha$, and $\sigma(x)\to\sigma_\infty$.
+Since $Y/N=Ay$, equation~\eqref{eq:rewrite-competitive-capital-growth} gives the growth rates in~\eqref{eq:rewrite-competitive-ai-growth} when $m>D$.
+Also, $r\to m-\delta$ and $wL/Y\to0$.
+At $B_0=\mathcal B^{\mathrm{mc}}(\sigma_\infty)$, $m=D$, so $g_{Y/N},g_w\to\gamma$ even though labor's income share vanishes.
 \end{proof}
