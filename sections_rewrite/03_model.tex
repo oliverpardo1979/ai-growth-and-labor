@@ -929,7 +929,7 @@ When AI efficiency is bounded, Lemma~\ref{lem:rewrite-developer-verification} in
 \subsection{Equilibrium}
 \label{subsec:rewrite-equilibrium}
 
-In equilibrium, final-good firms rent the household's entire capital stock $K$, employ all $N$ workers, and purchase the $X$ units of AI services supplied by the developer.
+In equilibrium, final-good firms rent the household's entire capital stock $K$, employ all $N$ workers, and purchase the quantity $X$ of AI services supplied by the developer.
 Substituting the developer's net profit, $\Pi=p_XX-U-M$, into the household budget constraint~\eqref{eq:rewrite-household-budget} and using the zero-profit condition~\eqref{eq:rewrite-final-zero-profit} yields the aggregate resource constraint
 \begin{equation}
  C+\dot K+\delta K+U+M=Y.
@@ -938,14 +938,13 @@ Substituting the developer's net profit, $\Pi=p_XX-U-M$, into the household budg
 
 \begin{definition}[Equilibrium]
 \label{def:rewrite-equilibrium}
-For exogenous initial values $A_0,N_0,K_0,B_0>0$, an equilibrium is an
-infinite-horizon trajectory
+Given $A_0,N_0,K_0>0$ and $0<B_0<\overline B$, an equilibrium is an infinite-horizon path
 \[
- \left\{K_t,B_t,C_t,q_t,L_t,U_t,M_t,X_t,Z_t,Y_t,r_t,w_t,p_{X,t},
+ \left\{K_t,B_t,C_t,q_t,L_t,U_t,M_t,X_t,x_t,Z_t,Y_t,r_t,w_t,p_{X,t},
  s_{X,t},e_{X,t},\Pi_t\right\}_{t\geq0}
 \]
-such that the developer solves problem~\eqref{eq:rewrite-developer-reduced}
-and the following conditions hold:
+with $K,C>0$, $B_0\leq B<\overline B$, and $X,U,M,q\geq0$.
+Along this path, the developer solves problem~\eqref{eq:rewrite-developer-reduced} and the following conditions hold.
 
 %The exogenous paths and predetermined initial conditions are
 %\begin{subequations}
@@ -961,7 +960,7 @@ and the following conditions hold:
 \begin{subequations}
 \label{eq:rewrite-equilibrium-static}
 \begin{align}
- L&=N,
+ L&=N,\qquad x=\frac{X}{AL},
  \label{eq:rewrite-eq-labor}\\
  Z&=\left[\omega_L(AL)^{(\sigma_\infty-1)/\sigma_\infty}
  +\omega_X(X+\xi AL)^{(\sigma_\infty-1)/\sigma_\infty}\right]^{
@@ -977,18 +976,21 @@ and the following conditions hold:
  \label{eq:rewrite-eq-r}\\
  w&=(1-\alpha)(1-s_X)\frac{Y}{L},
  \label{eq:rewrite-eq-w}\\
- p_X&=(1-\alpha)s_X\frac{Y}{X},
+ p_X&\geq P(X),
  \label{eq:rewrite-eq-px}\\
- \frac{1}{B}&=p_X(1-e_X),
+ \frac{1}{B}&\geq P(X)(1-e_X),
  \label{eq:rewrite-eq-monopoly}\\
  X&=BU,
  \label{eq:rewrite-eq-service}\\
- 1&=q\chi\eta B(BM)^{\eta-1}\psi(B),
+ M&=\left[q\chi\eta B^\eta\psi(B)\right]^{1/(1-\eta)},
  \label{eq:rewrite-eq-research}\\
  \Pi&=p_XX-U-M.
  \label{eq:rewrite-eq-profit}
 \end{align}
 \end{subequations}
+Both inequalities hold with equality whenever $X>0$.
+At $X=0$, I set $e_X=0$ by continuity.
+
 \item The four dynamic equations are
 \begin{subequations}
 \label{eq:rewrite-equilibrium-dynamics}
@@ -999,8 +1001,8 @@ and the following conditions hold:
  \label{eq:rewrite-eq-bdot}\\
  \frac{\dot C}{C}&=n+r-\rho,
  \label{eq:rewrite-eq-cdot}\\
- \frac{\dot q}{q}&=r-\frac{X}{qB^2}-\eta\frac{\dot B}{B}
- -\dot B\frac{\psi'(B)}{\psi(B)}.
+ \dot q&=rq-\frac{X}{B^2}
+ -q\dot B\left[\frac{\eta}{B}+\frac{\psi'(B)}{\psi(B)}\right].
  \label{eq:rewrite-eq-qdot}
 \end{align}
 \end{subequations}
@@ -1021,6 +1023,10 @@ and the following conditions hold:
 %The household and developer solve their stated optimization problems, final-good firms maximize profit, and all markets clear. The initial values \(C_t\) and \(q_t\) are endogenous jump variables selected to satisfy the two transversality conditions.
 \end{definition}
 
+The developer sells no AI services if and only if $P(0)\leq 1/B$.
+In that case, any price $p_X\geq P(0)$ is consistent with zero sales.
+The developer may nevertheless invest in research today in anticipation of future sales.
+
 %The definition does not impose balanced growth. A balanced-growth path is one possible equilibrium trajectory, not the meaning of equilibrium. Nor are the dated equations alone enough: a numerical path is admitted as an equilibrium only if it also satisfies both transversality conditions and the global optimality requirements in Definition \ref{def:rewrite-equilibrium}. 
 Combining equations~\eqref{eq:rewrite-capital-return} and~\eqref{eq:rewrite-final-zero-profit} with the definition of the developer's net profit gives
 \begin{equation}
@@ -1030,5 +1036,5 @@ Combining equations~\eqref{eq:rewrite-capital-return} and~\eqref{eq:rewrite-fina
  \label{eq:rewrite-income-decomposition}
 \end{equation}
 Since the gross capital income share is constant at $\alpha$, any decline in labor's income share is matched by an equal increase in AI revenue as a share of output.
-The extent to which this increase translates into higher net profits depends on the developer's expenditure on inference and research compute.
+The change in the developer's net profit share also depends on the fractions of output spent on inference and research compute.
 %It is an accounting consequence of equilibrium, not an additional equilibrium condition.
