@@ -83,7 +83,42 @@ A similar restriction on the limiting marginal product of capital arises in the 
 \subsection{Equilibrium existence and long-run regimes}
 \label{subsec:rewrite-equilibrium-existence}
 
-I now show that when labor and AI are substitutes, the condition $\overline B>\mathcal B(\sigma)$ derived in Section~\ref{subsec:rewrite-return-threshold} is also sufficient for the existence of an AI-dominated equilibrium.
+Firms may find it profitable to use AI services even when AI is insufficiently efficient to sustain permanently faster growth in output per worker.
+I therefore distinguish between the efficiency threshold for AI adoption and the growth threshold derived in Section~\ref{subsec:rewrite-return-threshold}.
+
+Consider the balanced growth path of an economy in which AI services are unavailable.
+Suppose an AI developer can now supply AI services to final-good firms.
+The maximum price these firms would be willing to pay for the first unit of AI services depends on how much it contributes to the production of $Z$ and, in turn, how much an additional unit of $Z$ contributes to final output.
+By equation~\eqref{eq:rewrite-output},
+\[
+ P(0)=
+ \underbrace{\quad(1-\alpha)\frac{Y}{Z}\quad}_{\substack{\text{Marginal product}\\\text{of }Z}}
+ \;\times\;
+ \underbrace{\qquad Z_X(1,0)\vphantom{\frac{Y}{Z}}\qquad}_{\substack{\text{Marginal contribution}\\\text{of AI to }Z}}.
+\]
+Since $Z$ exhibits constant returns to scale, I normalize effective labor to one when evaluating $Z_X(1,0)$.
+
+Along this balanced growth path, consumption per person grows at rate $\gamma$, so the household's Euler equation implies that $r=\rho+\gamma$.
+Using the expression for the return on capital derived in Section~\ref{subsec:rewrite-return-threshold} gives
+\[
+ \frac{Y}{Z}
+ =\left(\frac{\alpha}{\rho+\gamma+\delta}\right)^{\frac{\alpha}{1-\alpha}}.
+\]
+
+By Lemma~\ref{lem:rewrite-monopoly-choice}, the developer finds it profitable to supply AI services if and only if its marginal cost, $1/B$, falls below $P(0)$.
+Substituting the preceding expression into $P(0)$ yields the adoption threshold
+\begin{equation}
+ \mathcal B^{\mathrm{ad}}\equiv\frac{1}{P(0)}
+ =\frac{[(\rho+\gamma+\delta)/\alpha]^{\frac{\alpha}{1-\alpha}}}
+ {(1-\alpha)Z_X(1,0)}.
+ \label{eq:rewrite-adoption-threshold}
+\end{equation}
+
+The adoption threshold increases with $\xi$.
+The more productive workers are at performing tasks that AI can also perform, the more efficient AI must be for firms to find it profitable to use it.
+
+When $\sigma_\infty>1$, the adoption threshold is strictly below the growth threshold, $\mathcal B^{\mathrm{ad}}<\mathcal B(\sigma_\infty)$.
+AI adoption and continued investment in recursive self-improvement are therefore consistent with labor remaining a bottleneck to growth.
 Let $g_{Y/N}$ and $g_w$ denote the growth rates of output per worker and wages, respectively.
 
 \Needspace{7\baselineskip}
