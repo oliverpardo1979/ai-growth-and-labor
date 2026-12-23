@@ -24,56 +24,56 @@ In these equilibria, capital and AI services continue to expand faster than effe
 \label{subsec:rewrite-return-threshold}
 
 Suppose output per worker grows permanently faster than labor-augmenting technology.
-Since consumption per person and output per worker grow at the same rate in the long run, the household's Euler equation~\eqref{eq:rewrite-euler} implies that the net return on capital must converge to a value above $\rho+\gamma$.
+The economy cannot sustain this growth through capital accumulation alone.
+With output growing at a positive limiting rate, the capital--output ratio must remain bounded because gross investment cannot exceed output.
+Equation~\eqref{eq:rewrite-output} then implies that $Z$ must keep pace with output.
+For $Z$ to grow faster than effective labor, equation~\eqref{eq:rewrite-ces} requires that AI services per unit of effective labor, $x$, grow without bound.
 
-To sustain such a return, the composite input $Z$ must keep pace with output.
-Indeed, equations~\eqref{eq:rewrite-output} and~\eqref{eq:rewrite-capital-return} imply that
+The relevant elasticity of substitution is therefore $\sigma_\infty$, the limit of $\sigma(x)$ as $x\to\infty$.
+To see why it must exceed one, use equations~\eqref{eq:rewrite-output} and~\eqref{eq:rewrite-capital-return} to write the gross return on capital, for $X>0$, as
 \[
- r+\delta=\alpha\left(\frac{Z}{Y}\right)^{(1-\alpha)/\alpha}.
+ r+\delta=\alpha\left(\frac{Z}{Y}\right)^{(1-\alpha)/\alpha}
+ =\alpha\left(\frac{Z}{X}\frac{X}{Y}\right)^{(1-\alpha)/\alpha}.
 \]
-Hence, if output grows permanently faster than effective labor, so must the composite input $Z$.
-
-When labor and AI are complements, this is impossible.
-Regardless of how many AI services firms employ, equation~\eqref{eq:rewrite-ces} implies that $Z/(AL)$ cannot exceed $\omega_L^{\sigma/(\sigma-1)}$.
-
-When labor and AI are substitutes, $Z/(AL)$ can grow without bound, but only if AI services become increasingly abundant relative to effective labor.
-As $X/(AL)\to\infty$, equations~\eqref{eq:rewrite-sx} and~\eqref{eq:rewrite-wage} imply that labor's income share converges to zero.
-The following lemma gives the limiting values of AI efficiency and the net return on capital.
+Since the developer earns nonnegative operating profits, $U\leq p_XX\leq Y$.
+With AI efficiency bounded above by $\overline B$, this implies $X/Y=BU/Y\leq\overline B$.
+If $\sigma_\infty\leq1$, equation~\eqref{eq:rewrite-ces} implies that $Z/X\to0$ as $x\to\infty$.
+The marginal product of capital would then converge to zero, contradicting the boundedness of the capital--output ratio.
+In particular, when $\sigma_\infty=1$, the elasticity of substitution exceeds one at every finite $x>0$ and yet labor remains a bottleneck to growth.
 
 \Needspace{10\baselineskip}
 \begin{lemma}[AI efficiency and the limiting return on capital]
 \label{lem:rewrite-limiting-return}
-Suppose $\sigma>1$ and $\overline B<\infty$.
-In any equilibrium in which $X/(AL)\to\infty$,
+Suppose $\overline B<\infty$.
+If the growth rate of output per worker converges to $g>\gamma$ in equilibrium, then $\sigma_\infty>1$ and
 \[
- B\to\overline B
- \qquad\mathrm{and}\qquad
- r\to\mathcal R(\overline B),
+ x\to\infty,\qquad B\to\overline B,\qquad
+ r\to\mathcal R(\overline B)=\rho+g,
 \]
 where
 \begin{equation}
  \mathcal R(B)\equiv
- \alpha\left[(1-\alpha)^2B\,\omega_X^{\sigma/(\sigma-1)}\right]^{(1-\alpha)/\alpha}-\delta.
+ \alpha\left[(1-\alpha)^2 B\,\omega_X^{\sigma_\infty/(\sigma_\infty-1)}
+ \right]^{(1-\alpha)/\alpha}-\delta.
  \label{eq:rewrite-ai-terminal-ratio}
 \end{equation}
 \end{lemma}
-
 \begin{proof}
-See Appendix~\ref{app:rewrite-bounded-proofs},
-\hyperref[proof:rewrite-limiting-return]{Proof of Lemma~\ref*{lem:rewrite-limiting-return}}.
+See Appendix~\ref{app:rewrite-bounded-proofs}, \hyperref[proof:rewrite-limiting-return]{Proof of Lemma~\ref*{lem:rewrite-limiting-return}}.
 \end{proof}
 
-By Lemma~\ref{lem:rewrite-limiting-return}, sustained growth in output per worker above $\gamma$ requires $\mathcal R(\overline B)>\rho+\gamma$.
-Since $\mathcal R(B)$ is strictly increasing in $B$, there is a unique level of AI efficiency $\mathcal B(\sigma)$ at which $\mathcal R(B)=\rho+\gamma$.
-Solving for $B$ gives
+When $\sigma_\infty>1$, equation~\eqref{eq:rewrite-ces} implies that $Z/X$ converges to the positive constant $\omega_X^{\sigma_\infty/(\sigma_\infty-1)}$.
+The ability of workers to perform tasks in place of AI, captured by $\xi$, drops out of the limiting return on capital because $\xi AL$ becomes negligible relative to $X$.
+
+By Lemma~\ref{lem:rewrite-limiting-return} and the household's Euler equation~\eqref{eq:rewrite-euler}, consumption per person and output per worker grow at the same limiting rate, $\mathcal R(\overline B)-\rho$.
+For this rate to exceed $\gamma$, AI efficiency must be able to rise above the threshold at which $\mathcal R(B)=\rho+\gamma$.
+Since $\mathcal R(B)$ is strictly increasing in $B$, this requires $\overline B>\mathcal B(\sigma_\infty)$, where
 \begin{equation}
- \mathcal B(\sigma)
+ \mathcal B(\sigma_\infty)
  \equiv\frac{[(\rho+\gamma+\delta)/\alpha]^{\alpha/(1-\alpha)}}
- {(1-\alpha)^2\omega_X^{\sigma/(\sigma-1)}}.
+ {(1-\alpha)^2\omega_X^{\sigma_\infty/(\sigma_\infty-1)}}.
  \label{eq:rewrite-critical-frontier}
 \end{equation}
-
-Thus, even when labor and AI are substitutes, sustained growth in output per worker above $\gamma$ requires $\overline B>\mathcal B(\sigma)$.
 A similar restriction on the limiting marginal product of capital arises in the CES growth model discussed by \citet{duffypapageorgiou2000}.
 %One factor $1-\alpha$ comes from the marginal product of AI services; the other comes from the developer's marginal-revenue condition.
 %Dividing the production function in equation~\eqref{eq:rewrite-output} by $Y$ gives $1=(K/Y)^\alpha(Z/Y)^{1-\alpha}$.
