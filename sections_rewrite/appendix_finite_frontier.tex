@@ -58,562 +58,323 @@ Hence $\mathcal R(\overline B)=\rho+g$.
 \label{app:rewrite-finite-existence}
 \label{proof:rewrite-equilibrium-regimes}
 \begin{proof}[Proof of Proposition~\ref{prop:rewrite-equilibrium-regimes}]
+I first show how the return on capital varies with capital per unit of effective labor when the developer chooses sales optimally.
+I then construct equilibrium paths near each of the three limiting allocations and verify that the developer cannot profit from any alternative research plan.
 
-I first derive candidate long-run allocations from the static optimum in
-Lemma~\ref{lem:rewrite-monopoly-choice}. I then normalize the dynamic
-equations and use the stable-manifold and inverse-function theorems to
-construct convergent trajectories from nearby initial stocks. Finally,
-I verify feasibility, market clearing, both transversality conditions, and
-global agent optimality. The result is local in initial stocks, but the
-constructed equilibria exist for all future time.
-
-\par\medskip\noindent\textit{Step 1. Feasible efficiency and candidate long-run values.}
-
-Equation~\eqref{eq:rewrite-cap-gap} ensures $B_t<\overline B$ at every
-finite date. I impose $B=\overline B$ only in the normalized boundary
-equations used to identify candidate limits.
-
-
-Write $\theta=(1-\alpha)/\alpha$. For $\sigma\ne1$, let
-$\varphi=(\sigma-1)/\sigma$ and define
-\[
- m(s)=1-\frac{1-s}{\sigma}-\alpha s,\qquad
- \mathcal H_\sigma(s)=
- \left[(1-\alpha)s\,m(s)
-       \left(\frac{\omega_X}{s}\right)^{1/\varphi}\right]^\theta.
-\]
-Here $m(s)=1-e_X$ is the marginal-revenue factor, not research compute.
-The static monopoly optimum has $m(s_X)>0$ by
-Lemma~\ref{lem:rewrite-monopoly-choice}. The definition of $s_X$ and the identities in
-\eqref{eq:rewrite-ai-output-limit}--\eqref{eq:rewrite-output-capital-limit}
-before taking limits give
-\begin{align}
- \frac{X}{AN}
- &=\left[\frac{\omega_Ls_X}{\omega_X(1-s_X)}\right]^{1/\varphi},
- &
- \frac{U}{Y}&=(1-\alpha)s_Xm(s_X), \label{eq:rewrite-frontier-static-shares}\\
- \frac{Y}{K}&=B^\theta\mathcal H_\sigma(s_X).
- \label{eq:rewrite-frontier-share-map}
-\end{align}
-If $0<\sigma<1$, positive marginal revenue requires
-\[
- s>s_{\min}\equiv\frac{1-\sigma}{1-\alpha\sigma}.
-\]
-On $(s_{\min},1)$, both $m(s)$ and $s^{-1/(\sigma-1)}$ increase strictly with $s$.
-Since
-\[
- \mathcal H_\sigma(s)^{1/\theta}
- =(1-\alpha)\omega_X^{1/\varphi}
- m(s)s^{-1/(\sigma-1)},
-\]
-the share map $\mathcal H_\sigma(s)$ increases from zero to
-$\mathcal H_\sigma(1)=[(1-\alpha)^2\omega_X^{1/\varphi}]^\theta$.
-Setting $r=\rho+\gamma$ in \eqref{eq:rewrite-capital-return} and using
-\eqref{eq:rewrite-frontier-share-map} gives the candidate terminal equation:
+\par\medskip\noindent\textit{Step 1. AI sales and the return on capital.}
+Let $H=AN$, $g_H=n+\gamma$, $k=K/H$, and $z(x)=Z(1,x)$, so that $Z=Hz(x)$ and $x=X/H$.
+Write $s=s_X$, $e=e_X$, and $\theta(x)=1/\sigma(x)$.
+Equations~\eqref{eq:rewrite-eq-sx} and~\eqref{eq:rewrite-eq-ex} give
 \begin{equation}
- \frac{\rho+\gamma+\delta}{\alpha}
- =\overline B^\theta\mathcal H_\sigma(\overline s_X)
+ s=\frac{xz'(x)}{z(x)}
+ =\frac{x}{x+\xi+(\omega_L/\omega_X)(x+\xi)^{1/\sigma_\infty}},
+ \qquad e=(1-s)\theta(x)+\alpha s.
+ \label{eq:rewrite-frontier-static-shares}
+\end{equation}
+Let $R(X)=P(X)X$ denote the developer's revenue.
+Since $P(X)=(1-\alpha)[k/z(x)]^\alpha z'(x)$, marginal revenue is
+\[
+ R'(X)=(1-\alpha)\left[\frac{k}{z(x)}\right]^\alpha T(x),
+ \qquad T(x)\equiv z'(x)(1-e).
+\]
+A higher $k$ raises marginal revenue at any given $x$ for which $R'>0$.
+To see whether the resulting increase in AI use offsets the direct effect of capital accumulation on the return to capital, let $\mathcal D=-XR''(X)/P(X)$.
+Differentiating the preceding expression for $R'$ and using~\eqref{eq:rewrite-monopoly-proof-curvature} gives
+\begin{equation}
+ \begin{aligned}
+ -\frac{xT'(x)}{z'(x)}
+ &= \mathcal D-\alpha s(1-e)\\
+ &=(1-s)\left[e(1-e)+(e-\theta(x))^2+x\theta'(x)\right].
+ \end{aligned}
+ \label{eq:rewrite-frontier-share-map}
+\end{equation}
+For $x>0$ with $T(x)>0$, we have $0<e<1$, $s<1$, and $\theta'(x)>0$.
+Hence $T$ decreases strictly wherever it is positive.
+By continuity, once $T$ reaches zero it cannot become positive again.
+
+At positive sales, Lemma~\ref{lem:rewrite-monopoly-choice} gives $R'(X)=1/B$.
+Holding $B$ fixed and differentiating yields $\alpha R'\,\mathrm d\ln k+XR''\,\mathrm d\ln x=0$.
+Also, the same sales condition implies $[z(x)/k]^\alpha=(1-\alpha)B T(x)$.
+Consequently,
+\begin{equation}
+ \frac{\partial\ln x}{\partial\ln k}=\frac{\alpha(1-e)}{\mathcal D}>0,
+ \qquad
+ r+\delta=\alpha\left[(1-\alpha)B T(x)\right]^{(1-\alpha)/\alpha}.
+ \label{eq:rewrite-return-sales}
+\end{equation}
+The increase in AI use therefore offsets only part of the decline in the return on capital.
+In particular, $r_k\equiv\partial r/\partial\ln k<0$.
+This inequality also holds in the interior of the region with zero sales, where $z(x)=z(0)$.
+
+\par\medskip\noindent\textit{Step 2. Equilibria without AI adoption.}
+Write $y=Y/K$, $j=X/K$, $u=U/K=j/B$, $c=C/K$, and $G=\dot K/K$.
+The resource constraint and the Euler equation imply
+\begin{equation}
+ G=y-u-c-\delta-\frac{M}{K},\qquad
+ \frac{\dot k}{k}=G-g_H,\qquad
+ \frac{\dot c}{c}=n+r-\rho-G.
+ \label{eq:rewrite-capital-ratios}
+\end{equation}
+At a stationary pair $(k_*,c_*)$ with both components strictly positive, $G_*=g_H$ and $r_*=\rho+\gamma$.
+It follows that $k_*=\kappa z(x_*)$, where
+\[
+ \kappa\equiv\left(\frac{\alpha}{\rho+\gamma+\delta}\right)^{1/(1-\alpha)}.
+\]
+\Needspace{7\baselineskip}
+For later use, consider the system for $(\ln k,\ln c)$ at fixed $B$ and $M/K=0$.
+Let $F_k=\partial(y-u)/\partial\ln k$, evaluated at the stationary pair.
+The system has Jacobian
+\begin{equation}
+ J_F=\begin{pmatrix}F_k&-c_*\\ r_k-F_k&c_*\end{pmatrix},
+ \qquad \det J_F=c_*r_k<0.
+ \label{eq:rewrite-finite-ratio-block}
+\end{equation}
+The unique stable direction has a nonzero $k$ component since $c_*>0$.
+
+In part~(i), set $X=U=M=q=0$ and $B=B_0$.
+Then $y=[z(0)/k]^{1-\alpha}$, $k_*=\kappa z(0)$, and $c_*=(1-\alpha)y_*+\rho-n>0$.
+By the local stable-manifold theorem \citep[p.~7]{feldman2021stable} and the inverse-function theorem, the convergent paths form a local graph of $c$ over $k$.
+Choose $k_0$ in an open interval immediately below $k_*$.
+The solution on this graph approaches $k_*$ from below, since uniqueness on the graph precludes crossing the stationary point.
+
+Let $P_t(0)$ denote willingness to pay for the first unit of AI services.
+For every $b\in[B_0,\overline B]$,
+\[
+ bP_t(0)=b(1-\alpha)\left[\frac{k_t}{z(0)}\right]^\alpha z'(0)
+ \leq\overline B(1-\alpha)\kappa^\alpha z'(0)
+ =\frac{\overline B}{\mathcal B^{\mathrm{ad}}}\leq1.
+\]
+By Lemma~\ref{lem:rewrite-monopoly-choice}, operating profit is zero at every date under every feasible research plan.
+Setting $M=0$ is therefore globally optimal, including when $\overline B=\mathcal B^{\mathrm{ad}}$.
+The price $p_X=1/B_0$ supports zero sales.
+The interval for $K_0/(A_0N_0)$ and the restriction $0<B_0<\overline B$ define a nonempty open set of initial conditions.
+
+\par\medskip\noindent\textit{Step 3. Limiting allocations with positive AI sales.}
+Set $B=\overline B$ only to identify the limits of the paths constructed in Step~4.
+
+\smallskip\noindent\emph{Part (ii).}
+If $k$ and $c$ have finite, strictly positive stationary values, then $k_*=\kappa z(x_*)$.
+The developer's marginal revenue condition reduces to
+\begin{equation}
+ (1-\alpha)\overline B\kappa^\alpha T(x_*)=1.
  \label{eq:rewrite-terminal-share-root}
 \end{equation}
-This equation has exactly one interior solution if and only if
-$\overline B>\mathcal B(\sigma)$.
+At $x=0$ the left-hand side equals $\overline B/\mathcal B^{\mathrm{ad}}>1$.
+To evaluate its limit, use $z'(x)=\omega_X[z(x)/(x+\xi)]^{1/\sigma_\infty}$.
+For $\sigma_\infty\leq1$, $z'(x)\to0$ and $e$ is bounded, so $T(x)\to0$.
+For $\sigma_\infty>1$, let $\varphi=1-1/\sigma_\infty$ and $\ell=\omega_X^{1/\varphi}$.
+Then $z'(x)\to\ell$, $s\to1$, and $e\to\alpha$.
+In either case the left-hand side tends to $\overline B/\mathcal B(\sigma_\infty)<1$, taking this ratio to be zero for an infinite threshold.
+By Step~1, equation~\eqref{eq:rewrite-terminal-share-root} has a unique positive solution $x_*$.
+It determines $k_*=\kappa z(x_*)$, $j_*=x_*/k_*$, and $0<s_*<1$.
 
-If $\sigma>1$, $\mathcal H_\sigma(s)$ decreases strictly with $s$ on $(0,1)$.
-To verify the sign, put $a=\sigma^{-1}-\alpha$, so $m(s)=\varphi+as$.
-The logarithmic derivative of $\mathcal H_\sigma(s)$ with respect to $s$
-has the sign of $a(\sigma-2)s-\varphi$.
-If $a(\sigma-2)\leq0$, then $a(\sigma-2)s-\varphi<0$. If $\sigma>2$ and $a>0$,
-$a(\sigma-2)<(\sigma-2)/\sigma<\varphi$; if $1<\sigma<2$ and $a<0$,
-$a(\sigma-2)<(1-\sigma^{-1})(2-\sigma)<\varphi$.
-The map therefore decreases from infinity to $\mathcal H_\sigma(1)$.
-Equation~\eqref{eq:rewrite-terminal-share-root} has exactly one interior
-solution if and only if $\overline B<\mathcal B(\sigma)$.
-By~\eqref{eq:rewrite-ai-terminal-ratio}, $\mathcal R(B)=\alpha B^\theta\mathcal H_\sigma(1)-\delta$.
-The interior-share condition is therefore
-$\mathcal R(\overline B)>\rho+\gamma$ for $\sigma<1$, but
-$\mathcal R(\overline B)<\rho+\gamma$ for $\sigma>1$.
-
-\Needspace{4\baselineskip}
-For either interior-share case, let $x,y,u,k,c$ denote $X,Y,U,K,C$ divided
-by $AN$, respectively. Construct their candidate limiting values sequentially:
-\begin{align}
- \overline x&=
- \left[\frac{\omega_L\overline s_X}
- {\omega_X(1-\overline s_X)}\right]^{1/\varphi},
- &\overline u&=\frac{\overline x}{\overline B},\nonumber\\
- \overline y&=
- \frac{\overline u}{(1-\alpha)\overline s_Xm(\overline s_X)},
- &\overline k&=\frac{\alpha\overline y}{\rho+\gamma+\delta},\nonumber\\
- \overline c&=\overline y-\overline u
-       -(\delta+n+\gamma)\overline k,
- &\overline r&=\rho+\gamma.
- \label{eq:rewrite-labor-terminal-values}
-\end{align}
-At $\sigma=1$, define $\beta=(1-\alpha)\omega_X$.
-Combining the compute-share identity in
-\eqref{eq:rewrite-frontier-static-shares} with the unit-elasticity limit of
-\eqref{eq:rewrite-ces} and~\eqref{eq:rewrite-output} gives
-\[
- y=\left[(\beta^2B)^\beta k^\alpha\right]^{1/(1-\beta)},
- \qquad u=\beta^2y,\qquad x=Bu.
-\]
-The equation $y/k=(\rho+\gamma+\delta)/\alpha$ has exactly one positive
-solution for every finite $\overline B>0$:
+\smallskip\noindent\emph{Part (iii).}
+Here $\sigma_\infty>1$.
+To study a path along which $k\to\infty$, use $h=k^{-\varphi}$.
+In terms of $h$ and AI services per unit of capital, output per unit of capital is
 \begin{equation}
- \overline k=
- \left[(\beta^2\overline B)^\beta
- \left(\frac{\rho+\gamma+\delta}{\alpha}\right)^{\beta-1}
- \right]^{1/(1-\alpha-\beta)}.
- \label{eq:rewrite-unit-terminal-capital}
+ y=f(h,j)\equiv
+ \left[\omega_L h+\omega_X\left(j+\xi h^{1/\varphi}\right)^\varphi\right]^{(1-\alpha)/\varphi}.
+ \label{eq:rewrite-compact-output}
 \end{equation}
-Set
-$\overline y=[(\rho+\gamma+\delta)/\alpha]\overline k$,
-$\overline u=\beta^2\overline y$,
-and $\overline x=\overline B\,\overline u$, with $\overline c,\overline r$
-as in \eqref{eq:rewrite-labor-terminal-values}.
-
-Consumption positivity does not require an additional restriction.
-Positive marginal revenue implies $0<m(\overline s_X)<1$.
-Since $0<\overline s_X<1$, in all three cases
+Since $P=f_j$, marginal revenue is $f_j+jf_{jj}$.
+At $h=0$ it equals $(1-\alpha)^2\ell^{1-\alpha}j^{-\alpha}$.
+It decreases strictly from infinity to zero, so equating it to $1/\overline B$ gives a unique $j_*>0$.
+Consequently,
 \[
- \frac{\overline u}{\overline y}
- =(1-\alpha)\overline s_Xm(\overline s_X)<1-\alpha,\qquad
- \frac{(\delta+n+\gamma)\overline k}{\overline y}
- =\frac{\alpha(\delta+n+\gamma)}{\rho+\gamma+\delta}<\alpha.
+ j_*=(1-\alpha)^2\overline B y_*,
+ \qquad r_*=\alpha y_*-\delta=\mathcal R(\overline B)>\rho+\gamma.
 \]
-It follows that $\overline c/\overline y>0$.
+The derivative of marginal revenue with respect to $j$ is strictly negative at this solution.
+The implicit-function theorem therefore gives a continuously differentiable supply $j(h,B)$ near $(0,\overline B)$.
+To apply the theorem across $h=0$, extend $h^{1/\varphi}$ as $\max\{h,0\}^{1/\varphi}$.
+This gives a $C^1$ extension of marginal revenue since $1/\varphi>1$ and $j_*>0$.
+For $h>0$, the resulting supply is the unique optimum by Lemma~\ref{lem:rewrite-monopoly-choice}.
+Also, $x=jh^{-1/\varphi}\to\infty$ and $s_*=1$.
 
-\par\medskip\noindent\textit{Step 2. The three positive-labor-share cases.}
-
-For the labor-bottleneck equilibria with AI adoption in
-Proposition~\ref{prop:rewrite-capped-active-labor}, I use the same
-normalization in all three elasticity cases. Divide capital, consumption, and the AI-efficiency shadow
-price by effective labor, and multiply the remaining efficiency gap by
-effective labor:
+\par\medskip\noindent\textit{Step 4. Equilibrium paths with adoption.}
+In both cases, sales per unit of capital have a strictly positive limit.
+I therefore measure the shadow value of AI efficiency per unit of capital.
+With this normalization, the research decision depends on the product of the efficiency gap and the capital stock.
+Let
+\[
+ \varepsilon=\frac1K,\qquad
+ \Delta=(\overline B-B)K,\qquad \widehat q=\frac qK,\qquad
+ a=\frac{\chi(BM)^\eta}{\overline B}.
+\]
+Then $B=\overline B-\varepsilon\Delta$ and $\dot B=a(\overline B-B)$.
+Since $\psi(B)=1-B/\overline B$, equations~\eqref{eq:rewrite-eq-research} and~\eqref{eq:rewrite-equilibrium-dynamics} give
 \begin{equation}
- k=\frac K{AN},\quad c=\frac C{AN},\quad
- d=(\overline B-B)AN,\quad \widetilde q=\frac q{AN},
- \quad \tau=(AN)^{-1}.
- \label{eq:rewrite-labor-proof-coordinates}
+ \begin{aligned}
+ M&=\left(\frac{\eta\chi B^\eta \widehat q\Delta}{\overline B}\right)^{1/(1-\eta)},
+ &G&=y-u-c-\delta-\varepsilon M,\\
+ \dot\varepsilon&=-G\varepsilon,
+ &\frac{\dot c}{c}&=n+r-\rho-G,\\
+ \frac{\dot\Delta}{\Delta}&=G-a,
+ &\frac{\dot{\widehat q}}{\widehat q}&=r-\frac{j}{\widehat qB^2}-\frac{\eta a\varepsilon\Delta}{B}+a-G.
+ \end{aligned}
+ \label{eq:rewrite-labor-proof-dynamics}
 \end{equation}
-Dividing by $AN$ removes effective-labor growth. Multiplying the shrinking
-gap by $AN$ allows the scaled gap $d$ to converge to a positive value:
-$\dot d/d=n+\gamma-\dot B/(\overline B-B)$.
-The variable $d$ measures the scaled gap, not its rate of closure.
-The constants $\overline k,\overline d$ are the limiting values of $k,d$;
-they are determined by the model, not additional parameters.
-Including $\tau$ as a state removes explicit calendar time from the
-normalized equations. Since $\dot\tau=-(n+\gamma)\tau$, its limit is zero.
-These coordinates leave the model unchanged: $K=k/\tau$ and
-$B=\overline B-d\tau$ at every finite date.
+In part~(ii), close the system with $\dot k/k=G-g_H$ and $j=x(k,B)/k$ from Lemma~\ref{lem:rewrite-monopoly-choice}.
+In part~(iii), use $\dot h=\varphi h(g_H-G)$ and $j(h,B)$ from Step~3.
 
-Given $k,B$, solve the unique static monopoly
-problem for $y,x,u$, and set $r=\alpha y/k-\delta$.
-Define $a=\dot B/(\overline B-B)$, the proportional rate of closure of the
-AI-efficiency gap. The research condition gives
+At $\varepsilon=0$, take the allocation from Step~3 and set $G_*=n+r_*-\rho$.
+Thus $G_*=g_H$ in part~(ii) and $G_*>g_H$ in part~(iii).
+The resource constraint gives
 \[
- B=\overline B-d\tau,\qquad
- M=\left[\widetilde qd\,\chi\eta\frac{B^\eta}{\overline B}
-       \right]^{1/(1-\eta)},\qquad
- a=\chi\frac{B^\eta M^\eta}{\overline B}.
+ c_*=y_*-\frac{j_*}{\overline B}-\delta-G_*
+     =(1-\alpha)y_*-\frac{j_*}{\overline B}+\rho-n>0,
 \]
-Substituting \eqref{eq:rewrite-eq-research} and
-\eqref{eq:rewrite-equilibrium-dynamics} gives the exact dynamic equations
-\begin{subequations}
-\label{eq:rewrite-labor-proof-dynamics}
-\begin{align}
- \frac{\dot k}{k}&=\frac{y-c-u-M\tau}{k}-\delta-n-\gamma,\\
- \frac{\dot c}{c}&=r-\rho-\gamma,\\
- \frac{\dot d}{d}&=n+\gamma-a,\\
- \frac{\dot{\widetilde q}}{\widetilde q}
- &=r-\frac{x}{\widetilde qB^2}
-   -\eta\frac{ad\tau}{B}+a-n-\gamma,\\
- \dot\tau&=-(n+\gamma)\tau.
-\end{align}
-\end{subequations}
-At $\tau=0$, the stationarity conditions for $d$ and $\widetilde q$ in
-\eqref{eq:rewrite-labor-proof-dynamics}, together with the research
-relations above, give
+since $u/y=(1-\alpha)s(1-e)<1-\alpha$ at both limits.
+Stationarity of $\Delta$ requires $a_*=G_*$.
+The equations for $a$, $\widehat q$, and $M$ then give
 \begin{equation}
- \overline M=
- \left[\frac{(n+\gamma)\overline B^{1-\eta}}{\chi}\right]^{1/\eta},
- \qquad
- \overline{\widetilde q}=\frac{\overline x}{\overline r\,\overline B^2},
- \qquad
- \overline d=\frac{\overline M}{\eta(n+\gamma)\overline{\widetilde q}}.
+ M_*=\left(\frac{G_*\overline B^{1-\eta}}{\chi}\right)^{1/\eta},
+ \qquad \widehat q_*=\frac{j_*}{r_*\overline B^2},
+ \qquad \Delta_*=\frac{M_*}{\eta G_* \widehat q_*}.
  \label{eq:rewrite-labor-terminal-research}
 \end{equation}
-All are positive. Direct substitution shows that
-$(\overline k,\overline c,\overline d,\overline{\widetilde q},0)$
-is a fixed point of \eqref{eq:rewrite-labor-proof-dynamics}.
-This boundary point is a device for constructing paths with $\tau>0$ and
-$B<\overline B$, not an admissible date-zero state itself.
+All three values are strictly positive.
 
-I next verify saddle-path stability to determine whether initial consumption
-and the shadow price can be selected so that nearby initial stocks lead
-to convergence.
+The normalized system extends to a $C^1$ system across $\varepsilon=0$ near either fixed point.
+Order the variables as $\varepsilon$, then $(\ln k,\ln c)$ or $(h,\ln c)$, then $(\ln\Delta,\ln \widehat q)$.
+The Jacobian is block lower triangular. At $\varepsilon=0$, neither $B$ nor $\varepsilon M$ varies to first order with $\Delta$ or $\widehat q$.
+The first eigenvalue is $-G_*<0$.
+The middle block in part~(ii) is $J_F$ in~\eqref{eq:rewrite-finite-ratio-block}.
+In part~(iii) it is lower triangular with diagonal entries $\varphi(g_H-G_*)<0$ and $c_*>0$.
 
-Write $\mu=\eta/(1-\eta)$,
-$r_k=\partial r/\partial\log k$, and
-$a_k=\partial[(y-u)/k]/\partial\log k+\overline c/\overline k$,
-evaluated at the fixed point. Differentiating
-\eqref{eq:rewrite-labor-proof-dynamics} in
-$(\log k,\log c,\log d,\log\widetilde q,\tau)$ coordinates gives two
-diagonal Jacobian blocks: one for capital and consumption, and one for the
-scaled efficiency gap and normalized shadow price,
-\begin{equation}
+At fixed $B$, the elasticity of $a$ with respect to each of $\Delta$ and $\widehat q$ is $1/v$, where $v=(1-\eta)/\eta$ as in Lemma~\ref{lem:rewrite-developer-verification}.
+The last block is therefore
+\[
  J_R=\begin{pmatrix}
- a_k&-\overline c/\overline k\\ r_k&0
+ -G_*/v&-G_*/v\\
+ G_*/v&r_*+G_*/v
  \end{pmatrix},
- \qquad
- J_B=\begin{pmatrix}
- -(n+\gamma)\mu&-(n+\gamma)\mu\\
- (n+\gamma)\mu&\overline r+(n+\gamma)\mu
- \end{pmatrix},
- \label{eq:rewrite-labor-proof-blocks}
-\end{equation}
-and the additional eigenvalue $-(n+\gamma)$. In the linearized system,
-deviations in $\tau$ can affect both blocks, and deviations in $(k,c)$
-can affect $(d,\widetilde q)$, but not conversely.
-
-To check $r_k<0$, let $D(s_X)$ be the positive curvature expression in
-\eqref{eq:rewrite-monopoly-proof-curvature}. Implicit differentiation of the
-monopoly condition gives
-\[
- \frac{\partial\log X}{\partial\log K}
- =\frac{\alpha(1-e_X)}{D(s_X)},\qquad
- r_k=(r+\delta)(1-\alpha)
- \left[\frac{\alpha s_X(1-e_X)}{D(s_X)}-1\right].
+ \qquad \det J_R=-G_*r_*/v<0.
 \]
-Moreover,
-\[
- D(s_X)-\alpha s_X(1-e_X)
- =(1-s_X)\left\{\frac{1-e_X}{\sigma}+
-       \left(\alpha-\frac1\sigma\right)
-       \left(1-\frac1\sigma\right)s_X\right\}>0.
-\]
-The expression in braces is positive when $1/\sigma\geq1$ or $1/\sigma\leq\alpha$.
-For $\alpha<1/\sigma<1$, the expression is linear in $s_X$, with positive
-values $(1/\sigma)(1-1/\sigma)$ at $s_X=0$ and
-$1/\sigma^2+\alpha(1-2/\sigma)$ at $s_X=1$.
-The value at $s_X=1$ is positive if $1/\sigma\leq1/2$; otherwise $\alpha<1/\sigma$
-implies it exceeds $(1/\sigma)(1-1/\sigma)>0$.
-Thus $r_k<0$ in every interior-share case.
+Each fixed point has three stable and two unstable directions.
+At $\overline B=\mathcal B(\sigma_\infty)<\infty$, the eigenvalue associated with $h$ would be zero, so the argument below does not cover that case.
 
-Both blocks have negative determinants:
-\[
- \det J_R=(\overline c/\overline k)r_k<0,\qquad
- \det J_B=-(n+\gamma)\mu\overline r<0.
-\]
-There are therefore three stable and two unstable eigenvalues. The stable
-direction in $J_R$ has a nonzero $k$ component, and the stable direction in
-$J_B$ has a nonzero $d$ component. Counting stable directions is not enough:
-their projection must also allow the three predetermined coordinates to
-vary independently. To verify this, consider a vector in the stable subspace
-whose
-state components $(k,d,\tau)$ are all zero. Its linearized $\tau$ path is
-zero. With the $\tau$ component equal to zero, the capital--consumption
-block must follow its stable direction;
-its zero initial $k$ component forces its $c$ component to be zero as well.
-With the capital and consumption components also zero, the same argument
-in the research block makes the $\widetilde q$ component zero.
-The projection of the three-dimensional stable subspace
-onto the three predetermined coordinates is therefore injective and hence
-invertible. This argument also covers repeated stable eigenvalues.
+To see that the stable manifold determines $c$ and $\widehat q$ from the initial stocks, consider a solution of the linearized system that tends to zero.
+Suppose its initial deviations vanish in $\varepsilon$, $k$ (or $h$), and $\Delta$.
+The deviation in $\varepsilon$ remains zero.
+The middle block then evolves independently.
+In part~(ii), its stable direction has a nonzero $k$ component.
+In part~(iii), a zero deviation in $h$ leaves consumption with the positive eigenvalue $c_*$.
+Thus the middle block must vanish in both cases.
+The last block now evolves independently, and its stable direction has a nonzero $\Delta$ component because $G_*/v>0$.
+Hence the deviation in $\widehat q$ must also vanish.
 
-Lemma~\ref{lem:rewrite-monopoly-choice} makes the static solution smooth.
-The right-hand sides of the normalized dynamic equations extend smoothly
-through $\tau=0$, since
-$B=\overline B-d\tau$ remains positive nearby. The stable-manifold theorem
-therefore gives a local manifold whose trajectories converge to the fixed
-point. The invertible projection just established lets the inverse-function
-theorem express this manifold as a local graph selecting $(c,\widetilde q)$
-from $(k,d,\tau)$; see \citet{dyatlov2018}.
+The projection of the three-dimensional stable subspace onto the three state coordinates is therefore invertible.
+The stable-manifold and inverse-function theorems give a local graph selecting $c_0$ and $\widehat q_0$ for every nearby initial state.
+The selected paths remain in an arbitrarily small neighborhood of the fixed point and converge to it if the initial neighborhood is sufficiently small.
 
-Choose a sufficiently small neighborhood of the full fixed point and then
-a smaller initial-state neighborhood $\mathcal U_L$ of
-$(\overline k,\overline d,0)$. These neighborhoods may depend on the
-parameters and the case under consideration. In original initial stocks,
-the restriction is
+In part~(ii), the change of coordinates $(k,\Delta,\varepsilon)\mapsto(k,\Delta/k,k\varepsilon)$ is locally invertible.
+Thus the admissible initial states include
 \begin{equation}
  (k_0,d_0,\tau_0)=
- \left(\frac{K_0}{A_0N_0},\,
-       (\overline B-B_0)A_0N_0,\,
-       \frac{1}{A_0N_0}\right)\in\mathcal U_L.
+ \left(\frac{K_0}{H_0},\,(\overline B-B_0)H_0,\,\frac{1}{H_0}\right)
+ \in\mathcal U_L,
  \label{eq:rewrite-labor-local-initial}
 \end{equation}
-Closeness is required in all three coordinates; $B_0$ close to
-$\overline B$ alone is not sufficient. For every physical initial state
-satisfying \eqref{eq:rewrite-labor-local-initial}, the graph selects a
-solution that stays in the full neighborhood for all future time and
-converges to the fixed point. It is unique among solutions with those
-properties.
-
-The full neighborhood can be chosen so that $k,d,c,\widetilde q$ and
-$B=\overline B-d\tau$ remain positive. For a physical initial state,
-$\tau_t>0$ at every finite date, so $B_t<\overline B$; the research
-condition also gives $M_t>0$. Reconstruction recovers the original initial
-stocks and equilibrium equations. The right-hand sides of the normalized
-dynamic equations tend to zero, so the smooth ratios $K/(AN)$, $C/(AN)$, $Y/(AN)$, and $w/A$
-have time derivatives tending to zero. These ratios also converge to
-positive constants, implying $g_K,g_C,g_Y\to n+\gamma$ and
-$g_w\to\gamma$. Together with the candidate limits of $r$ and $s_X$,
-this establishes
-equation~\eqref{eq:rewrite-active-labor-limits}.
-Optimality and transversality are verified below.
-
-\par\medskip\noindent\textit{Step 3. The AI-dominated case.}
-
-Let $\sigma>1$ and $\overline B>\mathcal B(\sigma)$.
-Here $\varphi=(\sigma-1)/\sigma\in(0,1)$.
-I seek an equilibrium in which capital grows faster than effective labor.
-Since $K/(AN)$ then diverges, I use capital rather than effective labor
-to normalize consumption, the efficiency gap, and the shadow price.
-The two sets of coordinates are:
-\[
-\begin{array}{c|cc}
- &\text{Labor bottleneck (Step 2)}&\text{AI-dominated (Step 3)}\\
- \text{Relative stocks}&k=K/(AN)&h=(AN/K)^\varphi\\
- \text{Consumption}&c=C/(AN)&c=C/K\\
- \text{Efficiency gap}&d=(\overline B-B)AN&d=(\overline B-B)K\\
- \text{Shadow price}&\widetilde q=q/(AN)&v=q/K
-\end{array}
-\]
-In both cases $\tau=(AN)^{-1}$.
-The exponent $\varphi$ makes $h$ enter the CES sum linearly, so the
-zero-labor-share limit can be studied at $h=0$.
-Within this construction, $y,x,u$ denote $Y/K,X/K,U/K$, respectively.
-The constant $\overline d$ now denotes the limit of $(\overline B-B)K$,
-not of $(\overline B-B)AN$; no original state or control is redefined.
-Rewriting the relations used in Step 2 in these coordinates gives
-\[
- B=\overline B-d\tau h^{1/\varphi},\quad
- M=\left[vd\,\chi\eta B^\eta/\overline B\right]^{1/(1-\eta)},\quad
- a=\chi B^\eta M^\eta/\overline B,\quad r=\alpha y-\delta.
-\]
-Using \eqref{eq:rewrite-equilibrium-dynamics}, capital's growth rate is
-$g_K=y-c-u-M\tau h^{1/\varphi}-\delta$.
-Differentiating the normalized variables then gives
-\begin{subequations}
-\label{eq:rewrite-ai-proof-dynamics}
-\begin{align}
- \dot h&=\varphi h(n+\gamma-g_K),\\
- \dot d/d&=g_K-a,\\
- \dot c/c&=n+r-\rho-g_K,\\
- \dot v/v&=r-x/(vB^2)-\eta ad\tau h^{1/\varphi}/B+a-g_K,\\
- \dot\tau&=-(n+\gamma)\tau.
-\end{align}
-\end{subequations}
-The CES term divided by capital is
-$[\omega_Lh+\omega_Xx^\varphi]^{1/\varphi}$.
-At $h=0$ the monopoly equation has the strictly positive curvature
-$D(1)=\alpha(1-\alpha)$. The static monopoly solution is therefore smooth
-in $(h,B)$ near $(0,\overline B)$. To apply the stable-manifold theorem at
-$h=0$, I extend the right-hand sides of the normalized dynamic equations
-to an open neighborhood of this boundary.
-For the remaining terms, replacing
-$h^{1/\varphi}$ by $\max\{h,0\}^{1/\varphi}$ outside the physical domain
-gives a $C^1$ extension because $1/\varphi>1$. This meets the regularity
-requirement of the $C^1$ stable-manifold theorem; see
-\citet[p.~7]{feldman2021stable}. The extension is only a
-mathematical device and does not change any equation on $h\geq0$.
-
-The limiting interest and aggregate growth rates are
+where $\mathcal U_L$ is a neighborhood of $(k_*,\overline d,0)$, with $\overline d=\Delta_*/k_*$, restricted to $\tau_0>0$.
+In part~(iii), the corresponding restriction is
 \begin{equation}
- \overline r=\mathcal R(\overline B),\qquad
- \overline g=n+\overline r-\rho>n+\gamma.
- \label{eq:rewrite-substitutes-terminal-growth}
-\end{equation}
-At $h=\tau=0$, combining the static limits from Step 1 with the
-stationarity conditions in \eqref{eq:rewrite-ai-proof-dynamics} gives
-\begin{align}
- \overline y&=\frac{\mathcal R(\overline B)+\delta}{\alpha},&
- \overline u&=(1-\alpha)^2\overline y,&
- \overline x&=\overline B\,\overline u,\nonumber\\
- \overline r&=\mathcal R(\overline B),&
- \overline g&=n+\overline r-\rho,&
- \overline c&=\alpha(1-\alpha)\overline y+\rho-n>0,\nonumber\\
- \overline v&=\overline x/(\overline r\,\overline B^2),&
- \overline M&=
- \left[\overline g\,\overline B^{1-\eta}/\chi\right]^{1/\eta},&
- \overline d&=\overline M/(\eta\overline g\,\overline v).
- \label{eq:rewrite-ai-terminal-values}
-\end{align}
-The threshold implies $\overline g>n+\gamma>0$ and
-$\overline r>\rho+\gamma>0$, so all constants are positive.
-Substitution verifies the fixed point
-$(0,\overline d,\overline c,\overline v,0)$.
-
-The $h$ and $\tau$ eigenvalues are
-$\varphi(n+\gamma-\overline g)<0$ and $-(n+\gamma)<0$.
-The first equals $\varphi[\rho+\gamma-\mathcal R(\overline B)]$.
-It becomes zero at $\mathcal R(\overline B)=\rho+\gamma$, which is why
-this stable-manifold argument does not cover the threshold.
-The consumption-ratio eigenvalue is $\overline c>0$.
-The remaining block in $(\log d,\log v)$ is
-\[
- \begin{pmatrix}
- -\overline g\mu&-\overline g\mu\\
- \overline g\mu&\overline r+\overline g\mu
- \end{pmatrix},
- \qquad \det=-\overline g\mu\overline r<0.
-\]
-The linearized system is triangular in the order
-$(h,\tau),c,(d,v)$. A stable vector with zero state components $(h,d,\tau)$
-has zero $h,\tau$ paths. With those components zero, the linearized
-consumption equation has a positive coefficient $\overline c$; its
-consumption component must therefore also be zero for convergence.
-The research block then has zero
-$d$ component and hence zero $v$ component, as in the previous construction.
-Thus the three-dimensional stable subspace projects invertibly onto
-$(h,d,\tau)$. The same graph argument gives a neighborhood
-$\mathcal U_A$ of $(0,\overline d,0)$ such that the initial-state condition is
-\begin{equation}
- \left[\left(\frac{A_0N_0}{K_0}\right)^\varphi,\;
-       (\overline B-B_0)K_0,\; \frac{1}{A_0N_0}\right]\in\mathcal U_A.
+ (h_0,\Delta_0,\varepsilon_0)=
+ \left(\left(\frac{H_0}{K_0}\right)^\varphi,\,(\overline B-B_0)K_0,\,\frac1{K_0}\right)
+ \in\mathcal U_A,
  \label{eq:rewrite-ai-local-initial}
 \end{equation}
-The graph determines a convergent trajectory for every admissible initial state
-in this neighborhood, with a unique nearby convergent choice
-of $C_0,q_0$ and positive quantities at every finite date.
+where $\mathcal U_A$ is a neighborhood of $(0,\Delta_*,0)$ restricted to $h_0,\varepsilon_0>0$.
+To see that both sets are nonempty, choose nearby state coordinates with $\varepsilon_0>0$ and $k_0>0$ or $h_0>0$, as appropriate.
+Set $K_0=1/\varepsilon_0$ and $B_0=\overline B-\Delta_0\varepsilon_0$.
+Take any positive $A_0,N_0$ with product $H_0=K_0/k_0$ in part~(ii) or $H_0=K_0h_0^{1/\varphi}$ in part~(iii).
+The restrictions are open in the four initial conditions by continuity.
 
-The right-hand sides of the normalized dynamic equations tend to zero,
-so the time derivatives of the
-smooth positive ratios $Y/K$, $X/K$, and $C/K$ tend to zero.
-Consequently $g_Y,g_X,g_C,g_K\to\overline g$ and $s_X\to1$.
-Log differentiation of the CES share in
-equation~\eqref{eq:rewrite-eq-sx} and the wage equation
-\eqref{eq:rewrite-eq-w} gives the exact identity
-\[
- g_w=g_Y-n+\frac{\sigma-1}{\sigma}s_X(n+\gamma-g_X).
-\]
-Taking limits yields
-\[
- g_w\to\overline g-n+\frac{\sigma-1}{\sigma}(n+\gamma-\overline g)
- =\gamma+\frac{\overline r-\rho-\gamma}{\sigma}.
-\]
-This proves the growth and distribution limits in
-Proposition~\ref{prop:rewrite-capped-substitutes-existence}.
+Positive $\varepsilon$, $\Delta$, and $k$ or $h$ remain positive at every finite date by their laws of motion.
+With $K=1/\varepsilon$, the implied $H$ grows at $g_H$ and hence equals $AN$ throughout.
+Setting $C=cK$, $q=\widehat qK$, and $X=jK$ recovers~\eqref{eq:rewrite-equilibrium-dynamics}.
+In particular, $B_t$ increases to $\overline B$ and stays strictly below it at every finite date.
 
-\par\medskip\noindent\textit{Step 4. Optimality and transversality.}
-
-In either construction let $\overline g$ denote the limiting aggregate
-growth rate: $n+\gamma$ in the positive labor-share case and
-$n+\overline r-\rho$ in the AI-dominated case. The constructions imply
-\[
- a\to\overline g,\qquad
- M\to\left[\frac{\overline g\,\overline B^{1-\eta}}{\chi}\right]^{1/\eta}>0,
- \qquad g_q\to\overline g,\qquad g_B\to0,\qquad M/Y\to0.
-\]
-Both transversality expressions in Definition~\ref{def:rewrite-equilibrium}
-have limiting logarithmic growth
+\par\medskip\noindent\textit{Step 5. Optimality and market clearing.}
+Let $D_t=\exp(-\int_0^t r_s\dd s)$.
+In all three cases $G-r\to n-\rho<0$, $c\to c_*>0$, and $\widehat q$ is bounded.
+Hence $D_t K_t$ decays exponentially and the two transversality conditions follow from
 \begin{equation}
- -\rho+n+g_K-g_C\to n-\rho<0,\qquad
- -r+g_q+g_B\to\overline g-\overline r=n-\rho<0.
+ e^{-\rho t}\frac{N_tK_t}{C_t}=\frac{N_0e^{(n-\rho)t}}{c_t}\to0,
+ \qquad
+ D_t q_tB_t=(D_tK_t)\widehat q_tB_t\to0.
  \label{eq:rewrite-finite-existence-tvcs}
 \end{equation}
-Both transversality expressions therefore converge to zero, rather than
-merely remaining bounded.
+Since $p_X X\leq Y$ and $y$, $u$, and $M/K$ are bounded, the present value of net profits is finite.
 
-Household utility is finite because $\log(C/N)$ grows at most linearly and
-$\rho>n$, as imposed in the household problem. Log utility is concave, and the
-household budget is linear at given prices and distributed profits. More explicitly,
-let $\lambda_t=e^{-\rho t}N_t/C_t$, so $\dot\lambda_t=-r_t\lambda_t$ by
-\eqref{eq:rewrite-euler}. Concavity of log utility, the household budget,
-and integration by parts give, for any admissible alternative
-$(\widetilde C,\widetilde K)$ with the same initial capital,
+Step~2 establishes the developer's optimality in part~(i).
+For parts~(ii) and~(iii), fix the constructed paths of $K,H,r$.
+I verify Lemma~\ref{lem:rewrite-developer-verification} for every efficiency level $b\in[B_0,\overline B)$ that an alternative research plan could attain.
+Let $X_t^*(b)$ denote optimal sales at that efficiency level.
+
+At each limiting allocation the AI share is positive.
+In part~(ii) this share is continuous in $(k,b)$ near $(k_*,\overline B)$.
+In part~(iii) it extends continuously to $(h,b)=(0,\overline B)$ with value one, since $s=jf_j/[(1-\alpha)f]$.
+Thus there exist $m>0$ and $\zeta>0$ such that, for any path staying sufficiently close to its limit and any $b\in[\overline B-\zeta,\overline B]$, optimal sales are positive and the corresponding share is at least $m$.
+Choose $B_0>\overline B-\zeta$.
+Differentiating $R'(X_t^*(b))=1/b$ and applying~\eqref{eq:rewrite-frontier-share-map} at these sales gives
+\begin{equation}
+ \frac{\partial\ln X_t^*(b)}{\partial\ln b}
+ =\frac{1-e}{\mathcal D}\leq\frac{1}{\alpha s}\leq\frac{1}{\alpha m}.
+ \label{eq:rewrite-alternative-sales}
+\end{equation}
+
+Since $\mathrm d\ln\psi(b)/\mathrm d\ln b=-b/(\overline B-b)$, the first term in~\eqref{eq:rewrite-research-optimality-condition} satisfies
+\begin{equation}
+ \frac{\partial}{\partial\ln b}
+ \ln\left[\psi(b)\frac{X_t^*(b)}{b^{1+v}}\right]
+ \leq\frac{1}{\alpha m}-\frac1\eta-\frac{B_0}{\overline B-B_0}.
+ \label{eq:rewrite-alternative-research}
+\end{equation}
+With $m$ fixed, the right-hand side is negative for $B_0$ sufficiently close to $\overline B$.
+Both~\eqref{eq:rewrite-labor-local-initial} and~\eqref{eq:rewrite-ai-local-initial} allow this further restriction while preserving a nonempty open set.
+The second term, $\psi(b)v^2M_t/B_t^v$, is decreasing in $b$.
+Therefore $\Phi_t$ is nonincreasing throughout $[B_0,\overline B)$ at every date.
+By~\eqref{eq:rewrite-labor-proof-dynamics}, $q=K\widehat q$ is positive, continuously differentiable, and satisfies~\eqref{eq:rewrite-research-foc} and~\eqref{eq:rewrite-costate}.
+Lemma~\ref{lem:rewrite-developer-verification} therefore establishes global optimality of the research plan.
+
+Set $L=N$ and use~\eqref{eq:rewrite-equilibrium-static} to recover the remaining quantities and prices.
+Concavity and constant returns to scale in final-good production ensure profit maximization and zero profits, including at $X=0$ where $p_X\geq P(0)$.
+The resource constraint clears the goods market and gives the household budget constraint after net profits are distributed.
+
+Finally, let $\lambda_t=e^{-\rho t}N_t/C_t$.
+The Euler equation gives $\dot\lambda=-r\lambda$.
+For any feasible household plan $(\widetilde C,\widetilde K)$ with the same initial capital, concavity of the logarithm and the two budget constraints imply
 \[
- \int_0^T e^{-\rho t}N_t
- \log\frac{\widetilde C_t}{C_t}\,\dd t
- \leq\int_0^T\lambda_t(\widetilde C_t-C_t)\,\dd t
- =-\lambda_T(\widetilde K_T-K_T)\leq\lambda_TK_T\to0.
+ \int_0^T e^{-\rho t}N_t\ln\frac{\widetilde C_t}{C_t}\dd t
+ \leq \int_0^T\lambda_t(\widetilde C_t-C_t)\dd t
+ =\lambda_T(K_T-\widetilde K_T)\leq\lambda_TK_T\to0.
 \]
-Here $\widetilde K_T\geq0$ and the last limit is the household TVC.
+The constructed plan has finite utility since $\rho>n$ and $\ln(C_t/N_t)$ grows at most linearly.
+It is therefore optimal.
 
-Before applying Lemma~\ref{lem:rewrite-developer-verification}, I verify
-that the developer's discounted payoff is well defined.
-Hold the candidate paths of $K,A,N,r$ fixed, and let $S_t=A_tN_t$
-in the positive-share construction and $S_t=K_t$ in the AI-dominated
-construction. Operating profit increases with efficiency by
-\eqref{eq:rewrite-profit-envelope}, so $\pi_t(b)\leq\pi_t(\overline B)$
-for every feasible $b$. Homogeneity implies that
-$\pi_t(\overline B)/S_t$ depends only on $K_t/S_t$ and $A_tN_t/S_t$.
-These ratios converge to $(\overline k,1)$ in the first construction
-and to $(1,0)$ in the second. The corresponding limiting static
-allocations give a finite limit for $\pi_t(\overline B)/S_t$.
-Continuity at finite dates therefore gives a constant $C_\pi$ such that
+\par\medskip\noindent\textit{Step 6. Growth rates and factor shares.}
+The normalized variables converge to fixed points of continuously differentiable systems, so their time derivatives tend to zero.
+Since $y$ has a strictly positive limit, $g_{Y/N}=G-n+\dot y/y\to r_*-\rho$.
+In parts~(i) and~(ii), $w/A=(1-\alpha)(1-s)yk$ converges to a positive constant and its derivative tends to zero.
+Thus $g_{Y/N},g_w\to\gamma$, with $s=0$ in part~(i) and $s\to s_*\in(0,1)$ in part~(ii).
+
+In part~(iii), $j\to j_*>0$, so $\dot x/x=\dot j/j+G-g_H\to G_*-g_H>0$.
+Also $p_X=f_j(h,j)$ converges to a positive limit and $\dot p_X\to0$.
+By~\eqref{eq:rewrite-frontier-static-shares} and the factor pricing conditions,
+\begin{equation}
+ \frac{w}{A}=p_X x\frac{1-s}{s}
+ =p_X\left[\xi+\frac{\omega_L}{\omega_X}(x+\xi)^{1/\sigma_\infty}\right].
+ \label{eq:rewrite-growth-wage-ratio}
+\end{equation}
+As $x\to\infty$, the elasticity of the bracketed term with respect to $x$ tends to $1/\sigma_\infty$.
+Hence $s\to1$, $g_{Y/N}\to\mathcal R(\overline B)-\rho$, and
 \[
- 0\leq\pi_t(b)\leq\pi_t(\overline B)\leq C_\pi S_t
- \qquad
- \text{for every }t\geq0
- \text{ and }b\in[B_0,\overline B].
+ g_w\to\gamma+\frac{G_*-g_H}{\sigma_\infty}
+ =\gamma+\frac{\mathcal R(\overline B)-\rho-\gamma}{\sigma_\infty}>\gamma.
+ \qedhere
 \]
-
-Let $D_t=\exp(-\int_0^t r_s\,\dd s)$. Since
-$\mathrm d\log(D_tS_t)/\mathrm dt
-\to\overline g-\overline r=n-\rho<0$,
-we have $\int_0^\infty D_tS_t\,\dd t<\infty$.
-The bound above therefore makes discounted operating profit uniformly
-bounded across all feasible alternative research policies.
-The candidate's discounted research expenditure is also finite, because
-its research compute is bounded and $r_t\to\overline r>0$.
-Its present value of net profit is consequently finite.
-An alternative with infinite discounted research expenditure has payoff
-$-\infty$ and cannot improve on it.
-
-It remains to verify
-condition~\eqref{eq:rewrite-research-optimality-condition} in
-Lemma~\ref{lem:rewrite-developer-verification}.
-Shrink the open neighborhood $\mathcal U_L$ or $\mathcal U_A$ so that
-\[
- \eta\left(1-\frac{B_0}{\overline B}\right)
- <\min\left\{\alpha,\frac1\sigma\right\}.
-\]
-This is possible because $B_0=\overline B-d_0\tau_0$ in the first
-construction and $B_0=\overline B-d_0\tau_0h_0^{1/\varphi}$ in the second.
-For every fixed $0<\eta<1$, the left-hand side can therefore be made
-arbitrarily small while the right-hand side is positive.
-The strict inequality preserves an open initial-state neighborhood.
-Together with the finite payoff and the verified TVC,
-Lemma~\ref{lem:rewrite-developer-verification} establishes global
-developer optimality.
-
-Final-good optimality follows from concavity and constant returns.
-The pointwise monopoly optimum is global by
-Lemma~\ref{lem:rewrite-monopoly-choice}.
-All quantities remain finite at every finite date, and market clearing and
-the original initial conditions hold by reconstruction.
-
-For $\sigma>1$, at $\overline B=\mathcal B(\sigma)$ the positive-labor-share limiting
-point reaches the boundary and a stable eigenvalue in the boundary
-normalization becomes zero; this proof does not apply. For
-$\sigma<1$ and $\overline B\leq\mathcal B(\sigma)$, it does not rule out
-equilibria with different long-run ratios.
-
-\par\medskip\noindent\textit{Step 5. Initial-state sets and the four conclusions.}
-
-The initial-state maps are continuous. For each chosen neighborhood,
-the stocks satisfying $A_0,N_0,K_0>0$ and $0<B_0<\overline B$ whose
-normalized coordinates lie in that neighborhood therefore form an open set.
-Each set is nonempty. In the positive-labor-share cases, choose
-$k_0,d_0$ close to $\overline k,\overline d$ and $\tau_0>0$
-sufficiently small. Then $A_0N_0=1/\tau_0$,
-$K_0=k_0/\tau_0$, and $B_0=\overline B-d_0\tau_0$ are admissible.
-In the AI-dominated case, choose $d_0$ near $\overline d$ and
-$h_0,\tau_0>0$ sufficiently small. The inverse relations are
-$A_0N_0=1/\tau_0$, $K_0=1/(\tau_0h_0^{1/\varphi})$, and
-$B_0=\overline B-d_0\tau_0h_0^{1/\varphi}$.
-Any positive factorization of $A_0N_0$ supplies $A_0,N_0$.
-These choices also satisfy the strict efficiency restriction in Step 4.
-
-For each initial state in the resulting set, the local graph selects
-$C_0,q_0>0$. These jump values are unique among the trajectories
-that remain near the indicated normalized limit and converge to it.
-The argument does not assert global uniqueness.
-
-Steps 1--2 establish the first three cases, and Step 3 establishes the
-AI-dominated case. Together with the optimality and transversality checks
-in Step 4, these constructions satisfy Definition~\ref{def:rewrite-equilibrium}.
 \end{proof}
 
 % The initial-conditions remark and its proof are in supplement_bounded_results.tex.
