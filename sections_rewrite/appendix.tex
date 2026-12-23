@@ -248,85 +248,82 @@ No feasible alternative yields a higher present value of net profits.
 \begin{proof}[Proof of Proposition~\ref{prop:rewrite-monopoly-threshold}]
 \phantomsection
 \label{proof:rewrite-monopoly-threshold}
-Fix $\sigma>1$. The limiting returns in
-equations~\eqref{eq:rewrite-ai-terminal-ratio} and
-\eqref{eq:rewrite-marginal-cost-return}, derived above, satisfy
+Fix $\sigma_\infty>1$.
+Under competition, firms purchase AI services if and only if $P(0)>1/B$.
+At zero sales, the monopolist's marginal revenue is $P(0)$, so Lemma~\ref{lem:rewrite-monopoly-choice} gives the same condition under monopoly.
+Evaluated on the balanced growth path without AI, this condition is $B>\mathcal B^{\mathrm{ad}}$ by equation~\eqref{eq:rewrite-adoption-threshold}.
+
+Equations~\eqref{eq:rewrite-ai-terminal-ratio} and~\eqref{eq:rewrite-marginal-cost-return} imply
 \[
- \mathcal R^{\mathrm{mc}}(B)=\mathcal R\bigl(B/(1-\alpha)\bigr).
+ \mathcal R(B)=\mathcal R^{\mathrm{mc}}\big((1-\alpha)B\big)
+ <\mathcal R^{\mathrm{mc}}(B),
 \]
-Both returns increase strictly with $B$. Since each threshold is the
-efficiency at which the corresponding return equals $\rho+\gamma$,
+where the inequality follows from $0<\alpha<1$ and strict monotonicity of $\mathcal R^{\mathrm{mc}}$.
+At $B=\mathcal B(\sigma_\infty)$, the left-hand side equals $\rho+\gamma$.
+Hence $\mathcal B^{\mathrm{mc}}(\sigma_\infty)=(1-\alpha)\mathcal B(\sigma_\infty)<\mathcal B(\sigma_\infty)$.
+
+To compare the adoption and competitive growth thresholds, use equations~\eqref{eq:rewrite-ces}, \eqref{eq:rewrite-critical-frontier}, and~\eqref{eq:rewrite-adoption-threshold} to obtain
 \[
- \mathcal R^{\mathrm{mc}}\bigl((1-\alpha)\mathcal B(\sigma)\bigr)
- =\mathcal R\bigl(\mathcal B(\sigma)\bigr)=\rho+\gamma.
+ \frac{\mathcal B^{\mathrm{ad}}}{\mathcal B^{\mathrm{mc}}(\sigma_\infty)}
+ =\frac{\omega_X^{\sigma_\infty/(\sigma_\infty-1)}}{Z_X(1,0)}
+ =\left[1+\frac{\omega_L}{\omega_X}
+ \xi^{-(\sigma_\infty-1)/\sigma_\infty}\right]^{-1/(\sigma_\infty-1)}<1.
 \]
-Uniqueness of the competitive efficiency threshold gives
-$\mathcal B^{\mathrm{mc}}(\sigma)=(1-\alpha)\mathcal B(\sigma)
-<\mathcal B(\sigma)$, establishing
-equation~\eqref{eq:rewrite-marginal-cost-threshold}.
+This establishes~\eqref{eq:rewrite-marginal-cost-threshold}.
+The ratio increases strictly with $\xi$.
+Since neither growth threshold depends on $\xi$, the adoption threshold increases strictly with $\xi$.
 \end{proof}
 
 \Needspace{6\baselineskip}
 \begin{proof}[Proof of Corollary~\ref{cor:rewrite-monopoly-bottleneck}]
 \phantomsection
 \label{proof:rewrite-monopoly-bottleneck}
-Proposition~\ref{prop:rewrite-monopoly-threshold} ensures that the
-interval in equation~\eqref{eq:rewrite-competition-escapes-bottleneck}
-is nonempty. Fix $\overline B$ in this interval. The labor-bottleneck
-construction of Proposition~\ref{prop:rewrite-capped-active-labor}
-uses initial values satisfying
-equation~\eqref{eq:rewrite-labor-local-initial}, with
-$B_0=\overline B-d_0\tau_0$, $d_0$ near $\overline d>0$, and
-$\tau_0=1/(A_0N_0)>0$ arbitrarily small.
-Since $\overline B>\mathcal B^{\mathrm{mc}}(\sigma)$, I can restrict this
-construction to $B_0>\mathcal B^{\mathrm{mc}}(\sigma)$ while preserving
-a nonempty open set of initial states.
+By~\eqref{eq:rewrite-marginal-cost-threshold} and~\eqref{eq:rewrite-competition-escapes-bottleneck},
+\[
+ \mathcal B^{\mathrm{ad}}<\mathcal B^{\mathrm{mc}}(\sigma_\infty)
+ <\overline B<\mathcal B(\sigma_\infty).
+\]
+Thus Proposition~\ref{prop:rewrite-capped-active-labor} applies.
+It remains to show that its construction allows $B_0>\mathcal B^{\mathrm{mc}}(\sigma_\infty)$ on a nonempty open set of initial conditions.
 
-From each state in this set, the constructed monopoly equilibrium has
-$B\to\overline B$ and $g_{Y/N},g_w\to\gamma$.
-Proposition~\ref{prop:rewrite-competitive-equilibrium} supplies a
-competitive equilibrium from the same state. Since
-$B_0>\mathcal B^{\mathrm{mc}}(\sigma)$, this equilibrium is AI-dominated,
-with $B=B_0$ and both limiting growth rates strictly above $\gamma$.
-This proves the comparison without requiring monopoly equilibrium
-existence from arbitrary initial states or global uniqueness under monopoly.
+Let $H_0=A_0N_0$.
+Using the notation of~\eqref{eq:rewrite-labor-local-initial}, choose
+\[
+ K_0=k_*H_0,\qquad B_0=\overline B-\frac{\overline d}{H_0}.
+\]
+Then $(k_0,d_0,\tau_0)=(k_*,\overline d,1/H_0)$ approaches $(k_*,\overline d,0)$ as $H_0$ increases.
+Since $\overline d>0$, choosing $H_0$ sufficiently large satisfies both~\eqref{eq:rewrite-labor-local-initial} and the optimality restrictions in Step~5 of the proof of Proposition~\ref{prop:rewrite-equilibrium-regimes}, while ensuring
+\[
+ 0<\frac{\overline d}{H_0}<\overline B-\mathcal B^{\mathrm{mc}}(\sigma_\infty).
+\]
+Hence $\mathcal B^{\mathrm{mc}}(\sigma_\infty)<B_0<\overline B$.
+The admissible set in the proof of Proposition~\ref{prop:rewrite-capped-active-labor} is open, and these strict inequalities persist in a neighborhood of the chosen $(A_0,N_0,K_0,B_0)$.
 
-The accompanying comparison of AI services follows from the CES share
-identity in equation~\eqref{eq:rewrite-frontier-static-shares} and $L=N$.
-Under monopoly, $s_X$ converges to an interior value, so $X/(AL)$
-converges to a positive constant. Under competition, $s_X\to1$;
-since $\sigma>1$, the same identity gives $X/(AL)\to\infty$.
-The common paths of $A$ and $L$ therefore imply that AI services
-eventually exceed their monopoly level under competition, without
-establishing their ordering at every date.
+From each initial state in this neighborhood, Proposition~\ref{prop:rewrite-capped-active-labor} gives a monopoly equilibrium in which $B\to\overline B$, $x$ converges to a finite positive limit, and $g_{Y/N},g_w\to\gamma$.
+Under competition, Proposition~\ref{prop:rewrite-competitive-equilibrium}(iii) gives $B=B_0$, $x\to\infty$, and limiting growth rates of output per worker and wages strictly above $\gamma$.
+Since both economies share the same path of effective labor, the ratio of AI services under competition to AI services under monopoly tends to infinity.
 \end{proof}
 
 \Needspace{6\baselineskip}
 \begin{proof}[Proof of Corollary~\ref{cor:rewrite-competitive-monopoly-growth}]
 \phantomsection
 \label{proof:rewrite-competitive-monopoly-growth}
-Equations~\eqref{eq:rewrite-ai-terminal-ratio} and
-\eqref{eq:rewrite-marginal-cost-return} imply
+Let superscripts $M$ and $C$ denote monopoly and competition.
+Since both equilibria exhibit AI-dominated growth, equations~\eqref{eq:rewrite-substitutes-ai-limits}, \eqref{eq:rewrite-substitutes-wage-growth}, and~\eqref{eq:rewrite-competitive-ai-growth} imply
 \[
- \mathcal R(\overline B)
- =\mathcal R^{\mathrm{mc}}\bigl((1-\alpha)\overline B\bigr).
+ \lim_{t\to\infty}(g_{Y/N}^M-g_{Y/N}^C)
+ =\sigma_\infty\lim_{t\to\infty}(g_w^M-g_w^C)
+ =\lim_{t\to\infty}(r^M-r^C).
 \]
-Since $\mathcal R^{\mathrm{mc}}$ is strictly increasing in AI efficiency,
-it follows that
+By equations~\eqref{eq:rewrite-ai-terminal-ratio} and~\eqref{eq:rewrite-marginal-cost-return}, the difference in limiting returns is
 \[
- \mathcal R(\overline B)\gtrless\mathcal R^{\mathrm{mc}}(B_0)
- \quad\Longleftrightarrow\quad
- (1-\alpha)\overline B\gtrless B_0,
+ \mathcal R(\overline B)-\mathcal R^{\mathrm{mc}}(B_0)
+ =\mathcal R^{\mathrm{mc}}\big((1-\alpha)\overline B\big)
+ -\mathcal R^{\mathrm{mc}}(B_0).
 \]
-with equality on one side if and only if equality holds on the other.
-Under the two AI-dominated equilibria, these returns are the limiting
-interest rates. Equations~\eqref{eq:rewrite-substitutes-ai-limits},
-\eqref{eq:rewrite-substitutes-wage-growth}, and
-\eqref{eq:rewrite-competitive-ai-growth} express limiting
-output-per-worker and wage growth as strictly increasing functions of
-the limiting interest rate, with slopes one and $1/\sigma$, respectively.
-Since the parameters are common to both economies, the same ordering
-applies to both growth rates, including the equality case.
+Since $\mathcal R^{\mathrm{mc}}$ is strictly increasing and $\sigma_\infty>1$, all three differences have the sign of $(1-\alpha)\overline B-B_0$.
+This proves~\eqref{eq:rewrite-competitive-monopoly-growth-comparison} and the reverse ranking.
+At equality, the two economies have the same limiting return and the same long-run growth rates of output per worker and wages.
 \end{proof}
 
 % BEGIN PRESERVED PROOF OF THE OUTPUT AND WAGE COMPARISON (2026-12-15)
