@@ -633,43 +633,51 @@ Since the gross capital income share remains constant at $\alpha$, the developer
 \subsection{Substitution and wage growth}
 \label{subsec:rewrite-substitution-wage-growth}
 
-In the AI-dominated regime, greater substitutability between labor and AI raises long-run growth in output per worker.
-Whether it also raises long-run wage growth depends on how easily firms can already substitute AI for labor.
-To see why, I combine equations~\eqref{eq:rewrite-output}, \eqref{eq:rewrite-ces}, and~\eqref{eq:rewrite-wage} to express the wage per unit of effective labor as
+In the AI-dominated regime, the elasticity of substitution between labor and AI falls toward $\sigma_\infty$ as firms use more AI services per unit of effective labor.
+Across economies in this regime, a higher $\sigma_\infty$ raises long-run growth in output per worker.
+Whether it also raises long-run wage growth depends on how large $\sigma_\infty$ already is.
+To see why, I use equations~\eqref{eq:rewrite-ces}, \eqref{eq:rewrite-output}, and~\eqref{eq:rewrite-wage} to express the wage per unit of effective labor as
 \begin{equation}
- \frac{w}{A}=(1-\alpha)\omega_L
+ \frac{w}{A}=(1-\alpha)
  \left(\frac KZ\right)^\alpha
- \left(\frac Z{AL}\right)^{1/\sigma}.
+ \left(\frac Z{AL}\right)^{1/\sigma_\infty}
+ \left[\omega_L+\frac{\xi\omega_X}{(x+\xi)^{1/\sigma_\infty}}\right].
  \label{eq:rewrite-wage-scale}
 \end{equation}
-As in the task-based models of \citet{acemoglurestrepo2018} and \citet{korineksuh2024}, the long-run response of wages to automation depends on the pace of capital accumulation.
-In both regimes, $K/Z$ converges to a positive constant and the composite input $Z$ grows at the same rate as capital in the long run.
-In the labor-bottleneck regime, capital per unit of effective labor converges to a constant, and so does $w/A$.
-In the AI-dominated regime, capital accumulates faster than effective labor.
-Since $Z$ keeps pace with capital, $Z/(AL)$ grows over time.
-Equation~\eqref{eq:rewrite-wage-scale} then implies that wages grow faster than labor-augmenting technology.
 
-Equations~\eqref{eq:rewrite-substitutes-ai-limits} and~\eqref{eq:rewrite-substitutes-wage-growth} show how much of the additional growth in output per worker translates into faster wage growth.
+The second term in brackets captures the contribution of workers to tasks that firms could also assign to AI.
+As in the task-based models of \citet{acemoglurestrepo2018} and \citet{korineksuh2024}, the long-run response of wages to automation depends on the pace of capital accumulation.
+In all three cases of Proposition~\ref{prop:rewrite-equilibrium-regimes}, the ratio of capital to the composite input $Z$ converges to a positive constant.
+In cases~(i) and~(ii), capital per unit of effective labor converges to a positive constant, and $x$ converges to a finite limit.
+Hence $Z/(AL)$ and the expression in brackets in equation~\eqref{eq:rewrite-wage-scale} converge to positive constants, and wages eventually grow at rate $\gamma$.
+
+In the AI-dominated regime, capital accumulates faster than effective labor.
+The ratio $Z/(AL)$ therefore rises without bound.
+As $x\to\infty$, the expression in brackets in equation~\eqref{eq:rewrite-wage-scale} converges to $\omega_L$.
+The long-run growth rate of $w/A$ is therefore $1/\sigma_\infty$ times that of $Z/(AL)$.
+Since $L=N$ and $Z$ keeps pace with output, the long-run growth rate of $Z/(AL)$ equals that of output per worker minus $\gamma$.
+Substituting equation~\eqref{eq:rewrite-substitutes-ai-limits} into equation~\eqref{eq:rewrite-substitutes-wage-growth} gives
 \begin{equation}
  \lim_{t\to\infty}g_w
- =\gamma+ \frac{1}{\sigma}
+ =\gamma+\frac{1}{\sigma_\infty}
  \left(\lim_{t\to\infty}g_{Y/N}-\gamma\right).
  \label{eq:rewrite-wage-growth-premium}
 \end{equation}
-For example, if $\sigma=1.5$ and growth in output per worker exceeds $\gamma$ by three percentage points, wage growth exceeds $\gamma$ by two.
+For example, if $\sigma_\infty=1.5$ and long-run growth in output per worker exceeds $\gamma$ by three percentage points, wage growth exceeds $\gamma$ by two.
 
-Greater substitutability between labor and AI has two opposing effects on long-run wage growth.
-In the AI-dominated regime, it raises the return on capital and thereby accelerates growth in output per worker.
-However, it also reduces the fraction $1/\sigma$ of the additional growth that translates into faster wage growth.
-This trade-off suggests that long-run wage growth may peak at an intermediate elasticity of substitution.
+Greater substitutability has two opposing effects on long-run wage growth.
+By equations~\eqref{eq:rewrite-ai-terminal-ratio} and~\eqref{eq:rewrite-substitutes-ai-limits}, a higher $\sigma_\infty$ raises the limiting return on capital, widening the gap between long-run growth in output per worker and $\gamma$.
+At the same time, it reduces the fraction $1/\sigma_\infty$ of this gap that translates into faster wage growth.
+When $\sigma_\infty$ is just high enough to sustain the AI-dominated regime, the gap is small.
+As $\sigma_\infty$ increases without bound, the gap approaches a finite limit while $1/\sigma_\infty$ approaches zero.
+This trade-off suggests that long-run wage growth peaks at an intermediate elasticity of substitution.
 
 \begin{proposition}[Substitution and wage growth]
 \label{prop:rewrite-wage-growth-maximizer}
-Suppose $\overline B>\mathcal B(\sigma)$ for some $\sigma>1$.
-Within the AI-dominated regime, long-run wage growth increases strictly with $\sigma$ up to a finite elasticity $\sigma^\star>1$ and decreases strictly thereafter.
+Suppose $\mathcal B(\sigma_\infty)<\overline B<\infty$ for some $\sigma_\infty>1$.
+Holding all other parameters fixed, long-run wage growth in the AI-dominated regime increases strictly with $\sigma_\infty$ up to a unique finite elasticity $\sigma_\infty^\star$ and decreases strictly thereafter.
+The maximizing elasticity is independent of $\xi$.
 \end{proposition}
 \begin{proof}
-See Appendix~\ref{app:rewrite-proofs},
-\hyperref[proof:rewrite-wage-growth-maximizer]{Proof of
-Proposition~\ref*{prop:rewrite-wage-growth-maximizer}}.
+See Appendix~\ref{app:rewrite-bounded-proofs}, \hyperref[proof:rewrite-wage-growth-maximizer]{Proof of Proposition~\ref*{prop:rewrite-wage-growth-maximizer}}.
 \end{proof}

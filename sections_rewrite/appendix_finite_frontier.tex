@@ -421,44 +421,40 @@ Since $wL/Y=w/(Y/N)$, labor's income share is lower in case~(ii).
 \phantomsection
 \label{proof:rewrite-wage-growth-maximizer}
 \begin{proof}[Proof of Proposition~\ref{prop:rewrite-wage-growth-maximizer}]
-With all parameters other than $\sigma$ fixed, define
+Holding all parameters other than $\sigma_\infty$ fixed, define
 \[
- H(\sigma)=\mathcal R(\overline B)+\delta,\qquad
+ H(\sigma_\infty)=\mathcal R(\overline B)+\delta,\qquad
  \kappa=-\frac{1-\alpha}{\alpha}\log\omega_X>0,\qquad
  D=\rho+\gamma+\delta.
 \]
 Equation~\eqref{eq:rewrite-ai-terminal-ratio} gives
 \[
  \begin{aligned}
- H'(\sigma)&=\frac{\kappa H(\sigma)}{(\sigma-1)^2}>0,\\
- H_\infty\equiv\lim_{\sigma\to\infty}H(\sigma)
+ H'(\sigma_\infty)&=\frac{\kappa H(\sigma_\infty)}{(\sigma_\infty-1)^2}>0,\\
+ H_\infty\equiv\lim_{\sigma_\infty\to\infty}H(\sigma_\infty)
  &=\alpha\left[(1-\alpha)^2\overline B\omega_X\right]^{(1-\alpha)/\alpha}
  <\infty.
  \end{aligned}
 \]
-The AI-dominated domain is $H(\sigma)>D$. Since this domain is nonempty
-and $H$ is strictly increasing, $H_\infty>D$.
-By equation~\eqref{eq:rewrite-substitutes-wage-growth}, limiting wage growth
-is $\overline g_w(\sigma)=\gamma+[H(\sigma)-D]/\sigma$, so
+The AI-dominated regime requires $H(\sigma_\infty)>D$.
+Since this inequality holds for some $\sigma_\infty>1$ and $H$ is strictly increasing, $H_\infty>D$.
+By equation~\eqref{eq:rewrite-substitutes-wage-growth}, long-run wage growth in this regime is
+$\overline g_w(\sigma_\infty)=\gamma+[H(\sigma_\infty)-D]/\sigma_\infty$.
+Differentiating gives
 \[
- \overline g_w'(\sigma)
- =\frac{D-H(\sigma)\left[1-\kappa\sigma/(\sigma-1)^2\right]}{\sigma^2}.
+ \overline g_w'(\sigma_\infty)
+ =\frac{D-H(\sigma_\infty)\left[1-\kappa\sigma_\infty/(\sigma_\infty-1)^2\right]}{\sigma_\infty^2}.
 \]
-The factor $1-\kappa\sigma/(\sigma-1)^2$ increases strictly from $-\infty$ to $1$ as
-$\sigma$ increases from $1$ to infinity. While this factor is nonpositive,
-$\overline g_w'(\sigma)>0$. Once this factor is positive,
-$H(\sigma)[1-\kappa\sigma/(\sigma-1)^2]$ increases strictly with $\sigma$
-from zero to $H_\infty>D$. The product
-therefore equals $D$ at exactly one finite $\sigma^\star>1$.
-At that point the factor is less than one, so $H(\sigma^\star)>D$:
-the critical point lies inside the AI-dominated domain.
-Limiting wage growth increases with $\sigma$ below $\sigma^\star$ and decreases above it
-within that domain. Hence $\sigma^\star$ is its unique maximizer.
-All other regimes characterized in
-Proposition~\ref{prop:rewrite-equilibrium-regimes} have long-run wage growth
-equal to $\gamma$, whereas $\overline g_w(\sigma^\star)>\gamma$.
-Hence $\sigma^\star$ uniquely maximizes long-run wage growth across these
-regimes.
+The factor $1-\kappa\sigma_\infty/(\sigma_\infty-1)^2$ increases strictly from $-\infty$ to $1$ as $\sigma_\infty$ increases from $1$ to infinity.
+While this factor is nonpositive, $\overline g_w'(\sigma_\infty)>0$.
+Once it is positive, its product with $H(\sigma_\infty)$ increases strictly from zero to $H_\infty>D$.
+The product therefore equals $D$ at exactly one finite elasticity $\sigma_\infty^\star>1$.
+At that point the factor is less than one, so $H(\sigma_\infty^\star)>D$ and the maximizer lies inside the AI-dominated regime.
+Within this regime, long-run wage growth increases strictly below $\sigma_\infty^\star$ and decreases strictly above it.
+
+In cases~(i) and~(ii) of Proposition~\ref{prop:rewrite-equilibrium-regimes}, long-run wage growth equals $\gamma$, whereas $\overline g_w(\sigma_\infty^\star)>\gamma$.
+Finally, neither the growth threshold $\mathcal B(\sigma_\infty)$ nor the limiting return $\mathcal R(\overline B)$ depends on $\xi$.
+Hence $\xi$ affects neither the range of elasticities that sustain AI-dominated growth nor the elasticity that maximizes long-run wage growth.
 \end{proof}
 
 %\Needspace{20\baselineskip}
