@@ -845,14 +845,17 @@ The prospect of profitable sales in the future may nevertheless give the develop
 % \label{eq:rewrite-profit-envelope}
 %\end{equation}
 %The $B^2$ term does not represent quadratic returns to AI efficiency. It results from differentiating the inference cost $X/B$: at a fixed $X$, a marginal increase in AI efficiency saves $X/B^2$ units of compute.
-At date $t$, the developer's net profit is $\Pi_t=\pi(B_t)-M_t$, where $\pi(B_t)$ is the operating profit defined in~\eqref{eq:rewrite-service-choice}.
-Spending more on research today reduces current net profit but raises future operating profits by lowering the cost of supplying AI services.
+At date $t$, the developer's net profit is $\Pi_t=\pi_t(B_t)-M_t$, where $\pi_t(B_t)$ denotes the operating profit defined in~\eqref{eq:rewrite-service-choice}.
+Research raises AI efficiency and thereby reduces the marginal cost of supplying AI services.
+For a developer already selling AI services, this increases operating profit.
+For a developer whose marginal cost exceeds final-good firms' willingness to pay, research may bring forward the date at which selling AI services becomes profitable.
+
 Taking the paths of $r,K,A,$ and $L$ as given, the developer chooses the path of research compute $M$ to maximize the present value of net profits,
 \begin{equation}
-\max_{\{M_t\}_{t\geq0}}
+\max_{\{M_t\geq0\}_{t\geq0}}
  \int_0^\infty
  \exp\left\{-\int_0^t r_s\dd s\right\}
- [\pi(B_t)-M_t]\dd t,
+ [\pi_t(B_t)-M_t]\dd t,
  \label{eq:rewrite-developer-reduced}
 \end{equation}
 subject to the RSI technology in~\eqref{eq:rewrite-capability-law} and given initial AI efficiency $B_0$. %This reduction does not replace the dynamic problem with a static problem. It solves the within-date choice $X$ inside the original intertemporal problem and leaves $M$ as the dynamic control.
@@ -861,10 +864,11 @@ subject to the RSI technology in~\eqref{eq:rewrite-capability-law} and given ini
 %Profit can be negative at a date because the model imposes no separate cash-flow constraint. A negative \(\Pi\) represents an equity injection from the household that owns the developer.
 
 Let $q$ denote the current-value shadow price of AI efficiency, measured in units of the final good per unit of $B$.
-At an interior optimum, the developer equates the value of the marginal product of research compute to its unit cost,
+Whenever $q>0$, the developer equates the value of the marginal product of research compute to its unit cost.
+When $q=0$, the developer undertakes no research.
+Both cases are characterized by
 \begin{equation}
- q\frac{\partial\dot B}{\partial M}
- =q\chi\eta B(BM)^{\eta-1}\psi(B)=1.
+ M=\left[q\chi\eta B^\eta\psi(B)\right]^{\frac{1}{1-\eta}}.
  \label{eq:rewrite-research-foc}
 \end{equation}
 %or, equivalently,
@@ -902,7 +906,20 @@ The developer's transversality condition is
 \end{equation}
 %It does not require $q$, $B$, or their undiscounted product to converge to zero.
 
-When AI efficiency is bounded, Lemma~\ref{lem:rewrite-developer-verification} in Appendix~\ref{app:rewrite-proofs} gives conditions under which a feasible research path satisfying \eqref{eq:rewrite-research-foc}, \eqref{eq:rewrite-costate}, and~\eqref{eq:rewrite-developer-tvc} maximizes the present value of the developer's net profits.
+Combining equations~\eqref{eq:rewrite-research-foc}--\eqref{eq:rewrite-developer-tvc} gives
+\[
+ M_t^{1-\eta}
+ =\eta\chi\int_t^\infty
+ \exp\left\{-\int_t^s r_u\dd u\right\}
+ B_s^{\eta-2}\psi(B_s)X_s\dd s.
+\]
+
+Research expenditure therefore depends on the entire future path of AI sales.
+In particular, if the developer expects to sell AI services over any future interval, it undertakes research today, even if current sales are zero.
+Since $\eta<1$, the marginal product of research compute becomes arbitrarily large as research expenditure approaches zero.
+Any positive shadow value of AI efficiency therefore induces the developer to undertake research.
+
+When AI efficiency is bounded, Lemma~\ref{lem:rewrite-developer-verification} in Appendix~\ref{app:rewrite-developer-proofs} provides sufficient conditions under which a feasible research trajectory satisfying~\eqref{eq:rewrite-research-foc}, \eqref{eq:rewrite-costate}, and~\eqref{eq:rewrite-developer-tvc} maximizes the present value of the developer's net profits.
 
 %\begin{proposition}[Research is interior]
 %\label{prop:rewrite-research-interior}
