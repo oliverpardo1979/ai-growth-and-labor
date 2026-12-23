@@ -107,246 +107,131 @@ The left-hand derivative is also zero.
 Thus, operating profit is continuously differentiable with respect to $B$, and equation~\eqref{eq:rewrite-profit-envelope} holds throughout.
 \end{proof}
 
-The first-order and transversality conditions alone do not establish that
-a research trajectory maximizes discounted net profit. The next lemma
-provides a sufficient condition using only the research elasticity $\eta$, the
-production parameters, and initial AI efficiency relative to its upper
-bound. For this verification, the given paths of $K,A,L$ are continuous
-and $r$ is locally integrable.
+The first-order and transversality conditions alone do not establish that a research trajectory maximizes the present value of net profits.
+To verify optimality, hold fixed the positive, continuous paths of $K,A,L$ and the locally integrable path of $r$.
+Let $X_t^*(b)$ denote the optimal supply of AI services at date $t$ if AI efficiency were $b$, and let $\pi_t(b)$ denote the corresponding operating profit.
 
-\Needspace{12\baselineskip}
+\Needspace{15\baselineskip}
 \begin{lemma}[Sufficient conditions for optimal research]
 \label{lem:rewrite-developer-verification}
-Suppose $\overline B<\infty$ and
+Suppose $0<B_0<\overline B<\infty$ and let $v=(1-\eta)/\eta$.
+Consider a feasible research trajectory $\{B_t,M_t\}_{t\geq0}$ with a finite present value of net profits.
+Suppose a nonnegative, locally absolutely continuous shadow price $q_t$ satisfies equations~\eqref{eq:rewrite-research-foc} and~\eqref{eq:rewrite-costate} almost everywhere and the transversality condition~\eqref{eq:rewrite-developer-tvc}.
+If, for almost every $t$, the function
 \begin{equation}
- \eta\left(1-\frac{B_0}{\overline B}\right)
- \leq\min\left\{\alpha,\frac1\sigma\right\}.
+ \Phi_t(b)\equiv\psi(b)\left[
+ \frac{X_t^*(b)}{b^{1+v}}+v^2\frac{M_t}{B_t^v}
+ \right]
  \label{eq:rewrite-research-optimality-condition}
 \end{equation}
-Consider a feasible research trajectory $\{B_t,M_t\}_{t\geq0}$
-for problem~\eqref{eq:rewrite-developer-reduced},
-with $M_t>0$ at every date and a finite present value of net profit.
-If there exists a continuously differentiable shadow-price trajectory
-$\{q_t\}_{t\geq0}$ satisfying the research condition
-\eqref{eq:rewrite-research-foc}, the costate equation
-\eqref{eq:rewrite-costate}, and the transversality condition
-\eqref{eq:rewrite-developer-tvc}, then the research trajectory
-maximizes the developer's discounted net profit.
+is nonincreasing in $b$ on $[B_0,\overline B)$, then the trajectory solves problem~\eqref{eq:rewrite-developer-reduced}.
 \end{lemma}
 
 \begin{proof}[Proof of Lemma~\ref{lem:rewrite-developer-verification}]
-I first bound the response of optimal AI-service supply to efficiency.
-I then use this bound and
-condition~\eqref{eq:rewrite-research-optimality-condition} to make the
-research-maximized Hamiltonian concave after a change of state variable.
-Concavity bounds the gain from any alternative trajectory by a quantity
-that vanishes under the candidate's transversality condition.
+I transform the state variable so that $\Phi_t$ gives the slope of the maximized Hamiltonian in the new coordinates.
+The monotonicity condition then ensures concavity, which bounds the gain from any alternative research trajectory.
 
-\emph{1. Bounding the response of AI-service supply.}
-Let $X_t^*(b)$ denote optimal supply at efficiency $b$, and let
-$\pi_t(b)$ denote the resulting operating profit in
-problem~\eqref{eq:rewrite-service-choice}.
-Lemma~\ref{lem:rewrite-monopoly-choice} ensures that this supply is unique
-and smooth. Implicit differentiation of the monopoly condition
-\eqref{eq:rewrite-monopoly-foc} gives its elasticity with respect to $b$:
-\begin{equation}
- \varepsilon_{B,t}(b)\equiv
- \frac{\partial\ln X_t^*(b)}{\partial\ln b}
- =\frac{1-e_X}{e_X(1-e_X)
- +(\alpha-\sigma^{-1})(1-\sigma^{-1})s_X(1-s_X)}.
- \label{eq:rewrite-service-capability-elasticity}
-\end{equation}
-Here $s_X$ and $e_X$ are evaluated at $X_t^*(b)$.
-The denominator is positive by
-equation~\eqref{eq:rewrite-monopoly-proof-curvature}, and $0<e_X<1$ at
-the optimum. If $(\alpha-1/\sigma)(1-1/\sigma)\geq0$, the denominator
-is at least $e_X(1-e_X)$, with
-$e_X\geq\min\{\alpha,1/\sigma\}$.
-In the remaining case, $\alpha<1/\sigma<1$. Substituting
-$e_X=\sigma^{-1}(1-s_X)+\alpha s_X$ and subtracting
-$\alpha(1-e_X)$ from the denominator gives
-\[
- (\sigma^{-1}-\alpha)(1-s_X)
- \left[(1-\sigma^{-1})(1-s_X)+(\sigma^{-1}-\alpha)s_X\right]\geq0.
-\]
-Thus, in both cases, the denominator is at least
-$\min\{\alpha,1/\sigma\}(1-e_X)$, so
-\begin{equation}
- 0<\varepsilon_{B,t}(b)\leq\max\{\sigma,1/\alpha\}.
- \label{eq:rewrite-service-elasticity-bound}
-\end{equation}
-This bound holds at every date and every positive efficiency, independently
-of the quantities of capital and effective labor.
-
-\emph{2. Transforming AI efficiency and maximizing over research.}
-Every feasible trajectory remains below $\overline B$ at finite dates.
-Indeed, feasibility requires nonnegative, locally integrable research
-expenditure and a locally absolutely continuous state satisfying the
-RSI technology~\eqref{eq:rewrite-capability-law} almost everywhere.
-Integrating that law gives
+\emph{1. Transforming AI efficiency.}
+Every feasible trajectory remains in $[B_0,\overline B)$ at every finite date.
+Indeed, integrating the RSI technology~\eqref{eq:rewrite-capability-law} gives
 \begin{equation}
  \overline B-B_t=(\overline B-B_0)
  \exp\left\{-\frac{\chi}{\overline B}
  \int_0^t(B_sM_s)^\eta\dd s\right\}>0.
  \label{eq:rewrite-cap-gap}
 \end{equation}
-Continuity of $B$, local integrability of $M$, and $0<\eta<1$ make the
-exponent finite at every finite date. Hence the relevant efficiency domain,
-for both the candidate and every feasible alternative, is $[B_0,\overline B)$.
+The integral is finite on every bounded time interval because $B$ is locally absolutely continuous, $M$ is nonnegative and locally integrable, and $0<\eta<1$.
 
-I express the research problem in terms of an increasing transformation
-$S(B)$ of AI efficiency. The transformation is chosen so that
-condition~\eqref{eq:rewrite-research-optimality-condition} ensures
-concavity of the maximized Hamiltonian, as verified in Step 3. Define
+Define the transformed state and its current-value shadow price by
 \begin{equation}
- v=\frac{1-\eta}{\eta\psi(B_0)},\qquad
- p=\frac1{\eta\psi(B_0)}-1,\qquad
- S(B)=\int_0^B\frac{z^{v-1}}{\psi(z)}\,\dd z.
+ S(b)=\int_{B_0}^b\frac{z^{v-1}}{\psi(z)}\,\dd z,
+ \qquad S_t=S(B_t),\qquad
+ Q_t=q_t\psi(B_t)B_t^{1-v}.
  \label{eq:rewrite-optimality-state}
 \end{equation}
-Both exponents are positive. The transformation maps
-$[B_0,\overline B)$ increasingly onto $[S(B_0),\infty)$ and has
-inverse $B(S)$, with derivative $B'(S)=\psi(B)B^{1-v}$.
-
-Writing $S_t=S(B_t)$, the chain rule applied to the RSI technology gives
+The function $S$ maps $[B_0,\overline B)$ increasingly onto $[0,\infty)$.
+Writing $b=b(S)$ for its inverse gives $\dd b/\dd S=\psi(b)b^{1-v}$.
+Since $v-1+\eta=v(1-\eta)$, the transformed state evolves according to
 \[
- \dot S_t=\chi B_t^{v-1+\eta}M_t^\eta.
+ \dot S_t=\chi B_t^{v(1-\eta)}M_t^\eta.
 \]
-The shadow price in the new coordinates is
-$q_{S,t}=q_tB'(S_t)=q_t\psi(B_t)B_t^{1-v}>0$.
 
-At each date, hold this shadow price at its candidate value and maximize
-the transformed Hamiltonian over research expenditure:
+\emph{2. Maximizing the Hamiltonian.}
+At date $t$, hold $Q_t$ fixed at its candidate value.
+For any $S\geq0$, write $b=b(S)$ and define
 \[
  \widehat{\mathcal H}_t(S)=
- \max_{\widetilde M\geq0}
- \left\{\pi_t(B(S))-\widetilde M+
- q_{S,t}\chi B(S)^{v-1+\eta}\widetilde M^\eta\right\}.
+ \max_{m\geq0}\left\{\pi_t(b)-m+Q_t\chi b^{v(1-\eta)}m^\eta\right\}.
 \]
-The expression is strictly concave in $\widetilde M$. Its first-order
-condition, together with the candidate's research
-condition~\eqref{eq:rewrite-research-foc}, gives
-$\widetilde M=M_t[B(S)/B_t]^p$, since
-$p=(v-1+\eta)/(1-\eta)$. Substituting this choice yields
+For $Q_t>0$, strict concavity in $m$ and equation~\eqref{eq:rewrite-research-foc} give the unique maximizer
+\[
+ m_t^*(b)=(Q_t\chi\eta)^{1/(1-\eta)}b^v
+ =M_t\left(\frac{b}{B_t}\right)^v.
+\]
+This expression also applies when $Q_t=0$, in which case the maximizer is zero.
+In particular, $m_t^*(B_t)=M_t$.
+Substituting the optimal choice yields
 \begin{equation}
  \widehat{\mathcal H}_t(S)
- =\pi_t(B(S))+\frac{1-\eta}{\eta}M_t
- \left[\frac{B(S)}{B_t}\right]^p.
+ =\pi_t(b)+vM_t\left(\frac{b}{B_t}\right)^v.
  \label{eq:rewrite-optimality-hamiltonian}
 \end{equation}
 
-\emph{3. Establishing concavity.}
-Fix a date and write $b=B(S)$. I show that each term in
-\eqref{eq:rewrite-optimality-hamiltonian} is concave in $S$ over the
-entire feasible efficiency domain.
-The envelope condition~\eqref{eq:rewrite-profit-envelope} gives
-$\pi_t'(b)=X_t^*(b)/b^2$. Differentiating this expression gives
-$\pi_t''(b)=X_t^*(b)[\varepsilon_{B,t}(b)-2]/b^3$.
-Using $B'(S)=\psi(b)b^{1-v}$ and $\psi'(b)=-1/\overline B$,
-the chain rule therefore gives
+By Lemma~\ref{lem:rewrite-monopoly-choice}, $\pi_t'(b)=X_t^*(b)/b^2$ even at the adoption threshold.
+Differentiating~\eqref{eq:rewrite-optimality-hamiltonian} gives
 \[
- \frac{\dd^2\pi_t(B(S))}{\dd S^2}
- =X_t^*(b)b^{-1-2v}\psi(b)
- \left[(\varepsilon_{B,t}(b)-1-v)\psi(b)-\frac b{\overline B}\right].
+ \widehat{\mathcal H}'_t(S)
+ =\left[\frac{X_t^*(b)}{b^2}+v^2\frac{M_t}{B_t^v}b^{v-1}\right]
+ \psi(b)b^{1-v}
+ =\Phi_t(b).
 \]
-Applying the same chain rule to the power $B(S)^p$ in the research term gives
-\[
- \frac{\dd^2 B(S)^p}{\dd S^2}
- =p\,b^{p-2v}\psi(b)
- \left[(p-v)\psi(b)-\frac b{\overline B}\right].
-\]
-The parameter condition~\eqref{eq:rewrite-research-optimality-condition}
-and the supply-elasticity bound~\eqref{eq:rewrite-service-elasticity-bound}
-imply
-\[
- \varepsilon_{B,t}(b)\leq\frac1{\eta\psi(B_0)}=p+1.
-\]
-The bracket in the operating-profit derivative is therefore no greater
-than the bracket in the research-term derivative. Substitution of $p$,
-$v$, and $\psi(b)=1-b/\overline B$ reduces the latter bracket to
-\[
- (p-v)\psi(b)-\frac b{\overline B}
- =\frac{B_0-b}{\overline B-B_0}\leq0.
-\]
-Both second derivatives are nonpositive for every $b\geq B_0$.
-Consequently, the maximized Hamiltonian is concave in $S$ and lies
-below its tangent at the candidate state $S_t$.
+Since $b(S)$ is increasing, the hypothesis on~\eqref{eq:rewrite-research-optimality-condition} implies that $\widehat{\mathcal H}_t$ is concave on $[0,\infty)$ for almost every $t$.
 
-\emph{4. Comparing discounted net profits.}
-Let $D_t=\exp(-\int_0^t r_s\dd s)$ and $\mu_t=D_tq_{S,t}$.
-Differentiating~\eqref{eq:rewrite-optimality-hamiltonian} at $S_t$ and
-using the envelope condition gives
+\emph{3. Comparing discounted net profits.}
+Equations~\eqref{eq:rewrite-capability-law} and~\eqref{eq:rewrite-research-foc} imply $\eta q_t\dot B_t=M_t$, including when $M_t=0$.
+Differentiating $Q_t$ in~\eqref{eq:rewrite-optimality-state} and using the costate equation~\eqref{eq:rewrite-costate} and $v-1+\eta=\eta v^2$ gives
 \[
- \widehat{\mathcal H}'_t(S_t)
- =\psi(B_t)B_t^{-v}
- \left[U_t+\frac{1-\eta}{\eta}pM_t\right].
+ r_tQ_t-\dot Q_t
+ =\psi(B_t)B_t^{1-v}
+ \left[\pi_t'(B_t)+(v-1+\eta)\frac{q_t\dot B_t}{B_t}\right]
+ =\Phi_t(B_t).
 \]
-The research condition and the RSI law imply
-$q_t\eta\dot B_t=M_t$. Differentiating
-$q_{S,t}=q_t\psi(B_t)B_t^{1-v}$ and using this identity and the
-costate equation~\eqref{eq:rewrite-costate} gives
-\[
- \dot q_{S,t}=r_tq_{S,t}-\widehat{\mathcal H}'_t(S_t),
- \qquad
+Thus, with $D_t=\exp(-\int_0^t r_s\dd s)$ and $\mu_t=D_tQ_t$,
+\begin{equation}
  \dot\mu_t=-D_t\widehat{\mathcal H}'_t(S_t).
-\]
+ \label{eq:rewrite-optimality-costate}
+\end{equation}
 
-Consider any feasible alternative
-$\{\widetilde B_t,\widetilde M_t\}_{t\geq0}$ starting from the same $B_0$,
-and write $\widetilde S_t=S(\widetilde B_t)$.
-At the candidate shadow price, the alternative's Hamiltonian is at most
-$\widehat{\mathcal H}_t(\widetilde S_t)$, whereas the candidate attains
-$\widehat{\mathcal H}_t(S_t)$.
-The Hamiltonian equals current net profit plus $q_{S,t}\dot S_t$.
-Subtracting these state-accumulation terms and applying concavity
-therefore bounds the difference in discounted net profit, almost everywhere:
+Consider any feasible alternative $\{\widetilde B_t,\widetilde M_t\}_{t\geq0}$ starting from $B_0$ and let $\widetilde S_t=S(\widetilde B_t)$.
+The candidate attains the maximized Hamiltonian at $S_t$, while the alternative's Hamiltonian is at most $\widehat{\mathcal H}_t(\widetilde S_t)$.
+Concavity and equation~\eqref{eq:rewrite-optimality-costate} therefore imply
 \[
  \begin{aligned}
  &D_t\left[\pi_t(\widetilde B_t)-\widetilde M_t-\pi_t(B_t)+M_t\right]\\
- &\quad\leq
- D_t\widehat{\mathcal H}'_t(S_t)(\widetilde S_t-S_t)
+ &\quad\leq D_t\widehat{\mathcal H}'_t(S_t)(\widetilde S_t-S_t)
  -\mu_t(\dot{\widetilde S}_t-\dot S_t)\\
- &\quad=-\frac{\dd}{\dd t}
- \left[\mu_t(\widetilde S_t-S_t)\right].
-\end{aligned}
+ &\quad=-\frac{\dd}{\dd t}\left[\mu_t(\widetilde S_t-S_t)\right].
+ \end{aligned}
 \]
-The last equality uses the transformed costate equation.
-
-Let $J_T$ and $\widetilde J_T$ denote the candidate's and the alternative's
-discounted net profits through date $T$. Integrating and using their
-common initial state gives
-\[
+Let $J_T$ and $\widetilde J_T$ denote the candidate's and the alternative's discounted net profits through date $T$.
+Integrating and using the common initial state, $\mu_T\geq0$, and $\widetilde S_T\geq0$ gives
+\begin{equation}
  \widetilde J_T-J_T
- \leq-\mu_T(\widetilde S_T-S_T)\leq\mu_TS_T,
-\]
-because $\mu_T>0$ and $\widetilde S_T\geq0$.
-Thus any gain from the alternative is bounded above by the candidate's
-terminal value $\mu_TS_T$.
-
-It remains to show that this terminal value vanishes.
-Since $\psi(z)\geq\psi(B_t)$ for $0\leq z\leq B_t$, the definition of $S$
-gives
+ \leq\mu_T(S_T-\widetilde S_T)\leq\mu_TS_T.
+ \label{eq:rewrite-optimality-profit-bound}
+\end{equation}
+Since $\psi(z)\geq\psi(B_T)$ for $B_0\leq z\leq B_T$,
 \[
- 0\leq q_{S,t}S_t
- =q_t\psi(B_t)B_t^{1-v}
- \int_0^{B_t}\frac{z^{v-1}}{\psi(z)}\,\dd z
- \leq\frac{q_tB_t}{v}.
+ 0\leq\mu_TS_T
+ =D_Tq_T\psi(B_T)B_T^{1-v}
+ \int_{B_0}^{B_T}\frac{z^{v-1}}{\psi(z)}\,\dd z
+ \leq\frac{D_Tq_TB_T}{v}\to0
 \]
-The candidate's transversality condition therefore implies
-$\mu_TS_T\leq D_Tq_TB_T/v\to0$.
-Because its present value of net profit is finite,
-\[
- \limsup_{T\to\infty}\widetilde J_T
- \leq\lim_{T\to\infty}J_T<\infty.
-\]
-No feasible alternative yields a higher present value of net profit.
+by the transversality condition~\eqref{eq:rewrite-developer-tvc}.
+The candidate's present value of net profits is finite, so~\eqref{eq:rewrite-optimality-profit-bound} implies
+$\limsup_{T\to\infty}\widetilde J_T\leq\lim_{T\to\infty}J_T$.
+No feasible alternative yields a higher present value of net profits.
 \end{proof}
-
-Condition~\eqref{eq:rewrite-research-optimality-condition} is sufficient,
-not necessary. For any fixed production parameters and research elasticity $\eta$,
-it holds when $B_0$ is sufficiently close to $\overline B$.
-The lemma verifies optimality of a candidate trajectory; it does not
-establish that such a trajectory exists.
 
 \Needspace{9\baselineskip}
 \subsection{Equilibria with bounded AI efficiency}
