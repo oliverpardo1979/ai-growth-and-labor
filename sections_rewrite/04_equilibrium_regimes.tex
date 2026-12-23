@@ -124,53 +124,44 @@ Let $g_{Y/N}$ and $g_w$ denote the growth rates of output per worker and wages, 
 \Needspace{7\baselineskip}
 \begin{proposition}[Equilibrium existence and long-run characterization]
 \label{prop:rewrite-equilibrium-regimes}
-For each parameter configuration below, there is a nonempty open set of
-initial conditions $(A_0,N_0,K_0,B_0)$ for which the economy admits an
-equilibrium with $B_t\to\overline B$ and the following properties:
-\begin{enumerate}[label=(\roman*),ref=\theproposition(\roman*),leftmargin=*,itemsep=0.5em]
- \item \textnormal{\textbf{Complementarity.}}
- \label{prop:rewrite-capped-complements-existence}
- If $\sigma<1$ and $\overline B>\mathcal B(\sigma)$, then
+Suppose $\overline B<\infty$.
+For $\sigma_\infty\leq1$, set $\mathcal B(\sigma_\infty)=+\infty$.
+For each parameter configuration below, there is a nonempty open set of initial conditions $(A_0,N_0,K_0,B_0)$ for which the economy admits an equilibrium with the following properties.
+\begin{enumerate}[label=(\roman*),ref=\theproposition(\roman*),leftmargin=*,itemsep=0.65em]
+ \item \textnormal{\textbf{No AI adoption.}}
+ \label{prop:rewrite-no-adoption}
+ If $\overline B\leq\mathcal B^{\mathrm{ad}}$, then $X_t=M_t=0$ and $B_t=B_0$ at every date.
+ Moreover,
+ \begin{equation}
+  g_{Y/N}\to\gamma,\qquad g_w\to\gamma,\qquad
+  r\to\rho+\gamma,\qquad s_X=0.
+  \label{eq:rewrite-no-adoption-limits}
+ \end{equation}
+ \item \textnormal{\textbf{AI adoption with a labor bottleneck.}}
+ \label{prop:rewrite-capped-active-labor}
+ If $\mathcal B^{\mathrm{ad}}<\overline B<\mathcal B(\sigma_\infty)$, then $B_t\to\overline B$ and AI services per unit of effective labor, $x_t$, converge to a finite, strictly positive limit.
+ In this case,
  \begin{equation}
   g_{Y/N}\to\gamma,\qquad g_w\to\gamma,\qquad
   r\to\rho+\gamma,\qquad \lim_{t\to\infty}s_X\in(0,1).
-  \label{eq:rewrite-complements-terminal}
+  \label{eq:rewrite-active-labor-limits}
  \end{equation}
-
- \item \textnormal{\textbf{Unit elasticity.}}
- \label{prop:rewrite-capped-unit-existence}
- If $\sigma=1$, then
- \begin{equation}
-  g_{Y/N}\to\gamma,\qquad g_w\to\gamma,\qquad r\to\rho+\gamma,\qquad s_X=\omega_X
-  \label{eq:rewrite-unit-terminal}
- \end{equation}
-
- \item \textnormal{\textbf{Substitution with a labor bottleneck.}}
- \label{prop:rewrite-capped-substitutes-labor-existence}
- If $\sigma>1$ and $\overline B<\mathcal B(\sigma)$, then
- \begin{equation}
-  g_{Y/N}\to\gamma,\qquad g_w\to\gamma,\qquad
-  r\to\rho+\gamma,\qquad \lim_{t\to\infty}s_X\in(0,1).
-  \label{eq:rewrite-substitutes-labor-terminal}
- \end{equation}
-
  \item \textnormal{\textbf{AI-dominated growth.}}
  \label{prop:rewrite-capped-substitutes-existence}
- If $\sigma>1$ and $\overline B>\mathcal B(\sigma)$, then
+ If $\overline B>\mathcal B(\sigma_\infty)$, then $B_t\to\overline B$ and $x_t\to\infty$.
+ In this case,
  \begin{gather}
   g_{Y/N}\to\mathcal R(\overline B)-\rho>\gamma,
   \label{eq:rewrite-substitutes-ai-limits}\\
-  g_w\to\left(1-\frac{1}{\sigma}\right)\gamma+
-  \frac{1}{\sigma}\left(\mathcal R(\overline B)-\rho\right)>\gamma,
+  g_w\to\gamma+\frac{\mathcal R(\overline B)-\rho-\gamma}{\sigma_\infty}>\gamma,
   \label{eq:rewrite-substitutes-wage-growth}\\
   r\to\mathcal R(\overline B),\qquad s_X\to1. \nonumber
  \end{gather}
 \end{enumerate}
-%The initial-state sets and the constants $\overline s_X$ depend on the parameters and may differ across cases. The proposition does not cover $\sigma>1$ with $\overline B=\mathcal B(\sigma)$.
 \end{proposition}
 
 \begin{proof}
-See Appendix~\ref{app:rewrite-proofs},
+See Appendix~\ref{app:rewrite-bounded-proofs},
 \hyperref[proof:rewrite-equilibrium-regimes]{Proof of
 Proposition~\ref*{prop:rewrite-equilibrium-regimes}}.
 \end{proof}
@@ -264,7 +255,7 @@ The more easily firms can substitute AI for labor, the lower this threshold.
 \end{figure}
 
 
-Table~\ref{tab:rewrite-finite-existence} summarizes the four cases of Proposition~\ref{prop:rewrite-equilibrium-regimes}. Across these equilibrium regimes, long-run wage growth exceeds $\gamma$ if and only if labor's income share converges to zero.
+Table~\ref{tab:rewrite-finite-existence} summarizes the three cases of Proposition~\ref{prop:rewrite-equilibrium-regimes}. Across these equilibrium regimes, long-run wage growth exceeds $\gamma$ if and only if labor's income share converges to zero.
 \citet{raymookherjee2022} also show that wages can rise without bound as labor's share vanishes. %Proposition~\ref{prop:rewrite-output-wage-wedge} in Appendix~\ref{app:rewrite-proofs} derives the exact relationship between the wage-growth premium and the decline in labor's income share.
 
 
@@ -275,12 +266,11 @@ Table~\ref{tab:rewrite-finite-existence} summarizes the four cases of Propositio
 \small
 \begin{tabular}{@{}c|c|c|c|c|c@{}}
 \toprule
-Elasticity & AI efficiency bound & $\lim g_{Y/N}$ & $\lim g_w$ & $\lim wL/Y$ & $\lim r$ \\
+Case & AI efficiency bound & $\lim g_{Y/N}$ & $\lim g_w$ & $\lim wL/Y$ & $\lim r$ \\
 \midrule
-$0<\sigma<1$ & $\overline B>\mathcal B(\sigma)$ & $\gamma$ & $\gamma$ & Positive & $\rho+\gamma$ \\
-$\sigma=1$ & Any finite $\overline B$ & $\gamma$ & $\gamma$ & $(1-\alpha)\omega_L$ & $\rho+\gamma$ \\
-$\sigma>1$ & $\overline B<\mathcal B(\sigma)$ & $\gamma$ & $\gamma$ & Positive & $\rho+\gamma$ \\
-$\sigma>1$ & $\overline B>\mathcal B(\sigma)$ & $\mathcal R(\overline B) -\rho$ & $\left(1-\frac{1}{\sigma}\right)\gamma+\left(\frac{1}{\sigma}\right)\left(\mathcal R(\overline B)-\rho\right)$ & Zero & $\mathcal R(\overline B)$ \\
+(i) & $\overline B\leq\mathcal B^{\mathrm{ad}}$ & $\gamma$ & $\gamma$ & $1-\alpha$ & $\rho+\gamma$ \\
+(ii) & $\mathcal B^{\mathrm{ad}}<\overline B<\mathcal B(\sigma_\infty)$ & $\gamma$ & $\gamma$ & $(0,1-\alpha)$ & $\rho+\gamma$ \\
+(iii) & $\overline B>\mathcal B(\sigma_\infty)$ & $\mathcal R(\overline B)-\rho$ & $\gamma+\frac{\mathcal R(\overline B)-\rho-\gamma}{\sigma_\infty}$ & $0$ & $\mathcal R(\overline B)$ \\
 \bottomrule
 \end{tabular}
 \end{table}
