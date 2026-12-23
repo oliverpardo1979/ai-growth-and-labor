@@ -7,79 +7,104 @@
 \subsection{Developer optimization}
 \label{app:rewrite-developer-proofs}
 
-The research problem uses operating profit after AI-service supply has
-been chosen optimally. I first establish that
-condition~\eqref{eq:rewrite-monopoly-foc} identifies the unique
-profit-maximizing supply, so I can use this condition when constructing
-equilibrium trajectories.
+The research problem uses operating profit after AI-service supply has been chosen optimally.
+I first establish when the developer supplies AI services and show that its optimal supply is unique.
 
-\Needspace{7\baselineskip}
+\Needspace{11\baselineskip}
 \begin{lemma}[Optimal AI-service supply]
 \label{lem:rewrite-monopoly-choice}
-The developer's operating profit in
-problem~\eqref{eq:rewrite-service-choice} has a unique global maximizer
-$X>0$. This optimal supply of AI services is characterized by
-condition~\eqref{eq:rewrite-monopoly-foc} and varies smoothly with
-$K,A,L,$ and $B$.
+For any $K,A,L,B>0$, problem~\eqref{eq:rewrite-service-choice} has a unique global maximizer $X^*$.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+ \item If $P(0)\leq1/B$, then $X^*=0$.
+ \item If $P(0)>1/B$, then $X^*>0$ is the unique solution to equation~\eqref{eq:rewrite-monopoly-foc}.
+\end{enumerate}
+Optimal supply is continuous in $K,A,L,$ and $B$ and varies smoothly with these variables wherever it is strictly positive.
+Operating profit is continuously differentiable with respect to $B$, with derivative given by equation~\eqref{eq:rewrite-profit-envelope}.
 \end{lemma}
 
 \begin{proof}[Proof of Lemma~\ref{lem:rewrite-monopoly-choice}]
-Hold \(K,A,L,B\) fixed and let \(R(X)=p_X(X)X\) denote AI-service revenue.
-I show that marginal revenue crosses the constant marginal cost \(1/B\)
-exactly once, from above, so operating profit has a unique global maximum.
-The inverse-demand elasticity in \eqref{eq:rewrite-inverse-demand-elasticity}
-and differentiation of \eqref{eq:rewrite-sx} give
+Hold $K,A,L,$ and $B$ fixed and let $R(X)=P(X)X$ denote AI-service revenue.
+Marginal revenue is
 \[
- R'(X)=p_X(X)(1-e_X),\qquad
- \frac{\dd s_X}{\dd\ln X}=\left(1-\frac1\sigma\right)s_X(1-s_X).
+ R'(X)=P(X)(1-e_X).
 \]
-Differentiating \(R'(X)\) with respect to \(X\) gives
+Since $\xi>0$, equation~\eqref{eq:rewrite-ai-price} implies that $P(0)$ is finite and strictly positive.
+Moreover, equations~\eqref{eq:rewrite-task-elasticity}, \eqref{eq:rewrite-sx}, and~\eqref{eq:rewrite-inverse-demand-elasticity} imply that $e_X\to0$ as $X\to0$.
+Hence $R'(0)=P(0)$.
+
+For $X>0$, equation~\eqref{eq:rewrite-inverse-demand-elasticity} implies that $e_X>0$, so inverse demand is strictly decreasing.
+Moreover, $P(X)\to0$ as $X\to\infty$, since $e_X$ is bounded away from zero for sufficiently large $X$.
+
+If $P(0)\leq1/B$, then $P(X)<1/B$ for every $X>0$.
+Supplying any positive quantity therefore entails a strictly negative operating profit.
+This establishes part~(i).
+
+Suppose instead that $P(0)>1/B$.
+There exists a unique $X^C>0$ such that $P(X^C)=1/B$.
+Since
+\[
+ R'(0)>\frac{1}{B}
+ \qquad\text{and}\qquad
+ R'(X^C)<\frac{1}{B},
+\]
+equation~\eqref{eq:rewrite-monopoly-foc} has at least one solution in $(0,X^C)$.
+
+To establish uniqueness, I show that marginal revenue is strictly decreasing wherever it is positive.
+Let
+\[
+ \theta(x)\equiv\frac{1}{\sigma(x)}.
+\]
+By equation~\eqref{eq:rewrite-task-elasticity}, $\theta(x)$ is strictly increasing in $x$.
+Differentiating equation~\eqref{eq:rewrite-sx} gives
+\[
+ \frac{\mathrm d s_X}{\mathrm d\ln X}
+ =[1-\theta(x)]s_X(1-s_X).
+\]
+Using this expression to differentiate equation~\eqref{eq:rewrite-inverse-demand-elasticity} yields
+\[
+ \frac{\mathrm d e_X}{\mathrm d\ln X}
+ =(1-s_X)\left[
+ \frac{\mathrm d\theta(x)}{\mathrm d\ln X}
+ +(e_X-\theta(x))(1-\theta(x))
+ \right].
+\]
+Differentiating marginal revenue and rearranging gives
 \begin{equation}
- -\frac{XR''(X)}{p_X(X)}
- =e_X(1-e_X)+\left(\alpha-\frac1\sigma\right)
- \left(1-\frac1\sigma\right)s_X(1-s_X).
+ \begin{aligned}
+ -\frac{XR''(X)}{P(X)}
+ & = e_X(1-e_X)+\frac{\mathrm d e_X}{\mathrm d\ln X}\\
+ & = (1-e_X)\left[(1-s_X)e_X+\alpha s_X\right]\\
+ &\quad +(1-s_X)\left[(e_X-\theta(x))^2+
+ \frac{\mathrm d\theta(x)}{\mathrm d\ln X}\right].
+ \end{aligned}
  \label{eq:rewrite-monopoly-proof-curvature}
 \end{equation}
-At supply levels with \(R'(X)>0\), we have \(0<e_X<1\), so
-\(e_X(1-e_X)>0\).
-If \((\alpha-1/\sigma)(1-1/\sigma)\geq0\), the remaining term is nonnegative,
-so the right-hand side is positive.
-If \((\alpha-1/\sigma)(1-1/\sigma)<0\), the parameter restrictions imply
-\(0<\alpha<1/\sigma<1\).
-Substituting \(e_X=\sigma^{-1}(1-s_X)+\alpha s_X\) and expanding gives
+Whenever marginal revenue is positive, $0<e_X<1$.
+Since $0<s_X<1$ and $\mathrm d\theta(x)/\mathrm d\ln X>0$, the right-hand side of~\eqref{eq:rewrite-monopoly-proof-curvature} is strictly positive.
+Hence $R''(X)<0$ wherever $R'(X)>0$.
+
+Marginal revenue therefore crosses marginal cost exactly once, from above.
+The unique solution to equation~\eqref{eq:rewrite-monopoly-foc} maximizes operating profit globally.
+This establishes part~(ii).
+
+At any strictly positive optimum, $R''(X^*)<0$.
+The implicit-function theorem applied to equation~\eqref{eq:rewrite-monopoly-foc} therefore implies that optimal supply varies smoothly with $K,A,L,$ and $B$.
+As $P(0)-1/B$ approaches zero from above, $X^C\to0$.
+Since $0<X^*<X^C$, optimal supply is continuous at the adoption threshold.
+
+Finally, the envelope theorem gives
 \[
- \begin{aligned}
- -\frac{XR''(X)}{p_X(X)}
- ={}&\frac1\sigma\left(1-\frac1\sigma\right)(1-s_X)^2\\
- &+\left[\frac1{\sigma^2}+2\alpha-\frac{3\alpha}{\sigma}\right]s_X(1-s_X)
- +\alpha(1-\alpha)s_X^2.
- \end{aligned}
+ \pi_B(B)=\frac{X^*(B)}{B^2}
 \]
-All three coefficients in this expansion are positive. For the coefficient
-of \(s_X(1-s_X)\), this follows from
+whenever optimal supply is strictly positive.
+Below the adoption threshold, operating profit is identically zero.
+At the threshold, the inequality
 \[
- \frac1{\sigma^2}+2\alpha-\frac{3\alpha}{\sigma}
- =\left(\frac1\sigma-\alpha\right)^2
- +\alpha\left(2-\frac1\sigma-\alpha\right)>0.
+ 0\leq\pi(B)\leq X^*(B)\left[P(0)-\frac{1}{B}\right]
 \]
-Hence \(R''(X)<0\) at every supply level where marginal revenue
-\(R'(X)\) is positive.
-
-As \(X\downarrow0\), the price \(p_X(X)\) tends to infinity, while
-\(1-e_X\) converges to a strictly positive value in all three substitution
-regimes. Hence \(R'(X)=p_X(X)(1-e_X)\to\infty\). For sufficiently large
-\(X\), marginal revenue falls below marginal cost \(1/B\): it converges
-to zero from above if \(\sigma\geq1\) and becomes negative if \(\sigma<1\).
-
-Marginal revenue therefore crosses marginal cost at least once. Because
-\(R''(X)<0\) wherever \(R'(X)>0\), the crossing is unique and occurs from
-above. The unique solution to \(R'(X)=1/B\) therefore maximizes operating
-profit globally and satisfies
-condition~\eqref{eq:rewrite-monopoly-foc}.
-
-At this solution, \(R''(X)<0\), so the implicit-function theorem applied
-to \(R'(X)=1/B\) implies that optimal supply is smooth in \(K,A,L,B\)
-for each fixed \(\sigma\).
+for $P(0)>1/B$, together with the continuity of optimal supply, implies that the right-hand derivative of operating profit is zero.
+The left-hand derivative is also zero.
+Thus, operating profit is continuously differentiable with respect to $B$, and equation~\eqref{eq:rewrite-profit-envelope} holds throughout.
 \end{proof}
 
 The first-order and transversality conditions alone do not establish that

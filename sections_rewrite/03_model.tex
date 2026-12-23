@@ -725,28 +725,43 @@ For a given flow of research services $BM$, halving the gap $\overline B-B$ halv
 \label{subsubsec:rewrite-market-structure}
 
 The AI developer has exclusive control over the technology underlying $B$.
-As the sole supplier of AI services to final-good firms, it faces the inverse demand curve $p_X(X)$ derived in Section~\ref{subsec:rewrite-final-production}.
+As the sole supplier of AI services to final-good firms, it faces the inverse demand curve $P(X)$ derived in Section~\ref{subsec:rewrite-final-production}.
 Given $B$, supplying $X$ units of AI services requires $U=X/B$ units of inference compute.
 For a given amount of research compute $M$, selling more AI services today leaves the rate of improvement in AI efficiency unchanged (equation~\eqref{eq:rewrite-capability-law}).
 The developer therefore chooses $X$ at each date to maximize current operating profit,
 \begin{equation}
  \pi(B)=\max_{X\geq0}
- \left\{p_X(X)X-\frac{X}{B}\right\}.
+ \left\{P(X)X-\frac{X}{B}\right\}.
  \label{eq:rewrite-service-choice}
 \end{equation}
 The notation \(\pi(B)\) leaves its dependence on current \(K,A,\) and \(L\) implicit.
-The first-order condition equates marginal revenue to the compute cost of one additional service unit:
+
+When the developer expands its supply of AI services, it must lower the price on all units it would otherwise sell.
+The resulting loss of revenue becomes negligible as sales approach zero.
+Indeed, equations~\eqref{eq:rewrite-task-elasticity}, \eqref{eq:rewrite-sx}, and~\eqref{eq:rewrite-inverse-demand-elasticity} imply that
+\[
+ \lim_{X\to0}e_X=0.
+\]
+Consequently, the marginal revenue from the first unit of AI services equals $P(0)$, the maximum price final-good firms are willing to pay for AI services.
+
+If $P(0)\leq1/B$, supplying any positive quantity of AI services entails an operating loss.
+Otherwise, the developer supplies a strictly positive quantity that equates marginal revenue to marginal cost,
 \begin{equation}
- p_X(1-e_X)=\frac{1}{B}.
+ P(X)(1-e_X)=\frac{1}{B}.
  \label{eq:rewrite-monopoly-foc}
 \end{equation}
 
-Lemma~\ref{lem:rewrite-monopoly-choice} in
-Appendix~\ref{app:rewrite-proofs} shows that
-problem~\eqref{eq:rewrite-service-choice} has a unique, strictly positive
-global maximizer characterized by condition~\eqref{eq:rewrite-monopoly-foc}.
-Thus, the developer charges the unit cost $1/B$ multiplied by the monopoly
-markup $1/(1-e_X)$.
+Lemma~\ref{lem:rewrite-monopoly-choice} in Appendix~\ref{app:rewrite-developer-proofs} establishes that the profit-maximizing supply is unique.
+Whenever the developer sells AI services, it charges the unit cost $1/B$ multiplied by the monopoly markup $1/(1-e_X)$.
+
+Suppose competitive suppliers had free access to the nonrival technology underlying $B$.
+Free entry would drive the price of AI services down to marginal cost, $1/B$.
+Final-good firms would therefore purchase AI services if and only if $P(0)>1/B$.
+Thus, for given levels of capital, effective labor, and AI efficiency, the condition for AI adoption is the same under monopoly and competition.
+Whenever firms adopt AI, however, they purchase fewer AI services under monopoly.
+
+Under competition, a developer that financed research would bear its cost, while the resulting efficiency gains would be passed on to final-good firms through lower prices.
+Exclusive ownership allows the developer to appropriate part of these gains, as in \citet{romer1990}.
 %At \(\sigma=1\), define
 %\(\beta=(1-\alpha)\omega_X\). The solution is explicit:
 %\begin{equation}
@@ -761,11 +776,8 @@ The envelope theorem gives
 \end{equation}
 %The $B^2$ term does not represent quadratic returns to AI efficiency. It results from differentiating the inference cost $X/B$:
 The marginal gain in operating profit from higher AI efficiency equals the reduction in the cost of supplying the current volume of AI services.
-
-Suppose competitive suppliers had free access to the nonrival technology underlying $B$.
-Free entry would drive the price of AI services down to marginal cost, $1/B$.
-A developer that financed research would bear its cost, while the resulting efficiency gains would be passed on to final-good firms through lower prices.
-Exclusive ownership allows the developer to appropriate part of these gains, as in \citet{romer1990}.
+When sales are zero, a marginal improvement in AI efficiency has no first-order effect on current operating profit.
+The prospect of profitable sales in the future may nevertheless give the developer an incentive to invest in research today.
 %The problem is therefor one of research incentives, not the physical availability of compute.
 %I therefore assign exclusive ownership of $B$ to an integrated developer that conducts research and sells effective AI production services.
 
