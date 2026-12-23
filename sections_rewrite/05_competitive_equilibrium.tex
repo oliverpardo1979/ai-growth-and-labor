@@ -5,10 +5,7 @@ I now replace the monopolistic developer with competitive AI suppliers.
 At a given level of AI efficiency, monopoly pricing restricts the use of AI services.
 Yet the prospect of monopoly profits encourages research that raises AI efficiency.
 I examine how these two opposing effects shape long-run growth.
-I focus on $\sigma>1$, where both
-labor-bottleneck and AI-dominated growth are possible. I first characterize
-the competitive equilibrium and then compare it with the monopoly
-equilibria in Section~\ref{sec:rewrite-regimes}.
+I first characterize the competitive equilibrium and then compare it with the monopoly equilibria in Section~\ref{sec:rewrite-regimes}.
 
 \subsection{Characterization}
 \label{subsec:rewrite-competitive-equilibrium}
@@ -19,73 +16,86 @@ Every improvement becomes immediately available to all suppliers without royalti
 I rule out research subsidies and publicly financed research.
 All agents take prices as given.
 
-Competition drives the price of AI services down to marginal cost, $p_X=1/B$.
-Since $X=BU$, revenue exactly covers expenditure on inference compute, $p_X X=U$.
-Any improvement in AI efficiency lowers marginal cost for all suppliers.
-The entire cost reduction is therefore passed on to final-good firms through a lower price.
-Since the innovator receives no royalties, it cannot recover its research expenditure.
-Consequently, no supplier invests in research, and AI efficiency remains at its initial level.
+Whenever firms purchase AI services, competition drives their price down to marginal cost, $p_X=1/B$.
+I use the same price when sales are zero.
+Since $X=BU$, sales revenue exactly covers expenditure on inference compute, $p_XX=U$.
+An improvement in AI efficiency would lower marginal cost for all suppliers.
+Competition would pass the entire cost reduction on to final-good firms, leaving the innovator unable to recover its research expenditure.
+Consequently, no supplier invests in research, and AI efficiency remains at its initial level $B_0$.
 
 Final-good firms continue to solve problem~\eqref{eq:rewrite-final-firm-problem}.
-Equation~\eqref{eq:rewrite-ai-price} implies that they spend a fraction $(1-\alpha)s_X$ of output on AI services.
-Under competition, suppliers spend all of this revenue on inference compute, so $U=(1-\alpha)s_XY$.
+Equations~\eqref{eq:rewrite-sx} and~\eqref{eq:rewrite-ai-price} imply that $U=p_XX=(1-\alpha)s_XY$.
 The household's Euler equation~\eqref{eq:rewrite-euler} and transversality condition~\eqref{eq:rewrite-household-tvc} remain unchanged.
 Capital accumulation follows the resource constraint~\eqref{eq:rewrite-resource} with $M=0$.
 
-As in Section~\ref{subsec:rewrite-return-threshold}, consider the limit as $X/(AL)\to\infty$.
-Since $s_X\to1$, marginal-cost pricing implies $X/Y=BU/Y\to(1-\alpha)B$.
-The net return on capital then converges to
+Consider again the balanced growth path without AI in Section~\ref{subsec:rewrite-equilibrium-existence}.
+Firms purchase AI services if the marginal product of the first unit, $P(0)$, exceeds $1/B_0$.
+At zero sales, $P(0)$ is also the monopolist's marginal revenue.
+The adoption threshold $\mathcal B^{\mathrm{ad}}$ in equation~\eqref{eq:rewrite-adoption-threshold} therefore applies under both market structures.
+
+To derive the competitive growth threshold, suppose $\sigma_\infty>1$ and consider the limit as $x\to\infty$.
+Since $s_X\to1$ and $X=BU$, marginal-cost pricing implies $X/Y\to(1-\alpha)B$.
+As in Section~\ref{subsec:rewrite-return-threshold}, equation~\eqref{eq:rewrite-ces} implies $Z/X\to\omega_X^{\sigma_\infty/(\sigma_\infty-1)}$.
+The net return on capital therefore converges to
 \begin{equation}
  \mathcal R^{\mathrm{mc}}(B)
  =\alpha\left[(1-\alpha)B\,
- \omega_X^{\sigma/(\sigma-1)}\right]^{(1-\alpha)/\alpha}-\delta.
+ \omega_X^{\sigma_\infty/(\sigma_\infty-1)}\right]^{(1-\alpha)/\alpha}-\delta.
  \label{eq:rewrite-marginal-cost-return}
 \end{equation}
-Let $\mathcal B^{\mathrm{mc}}(\sigma)$ denote the unique level of AI efficiency at which the net return on capital in equation~\eqref{eq:rewrite-marginal-cost-return} equals $\rho+\gamma$.
-Since AI efficiency remains at $B_0$ under competition, the long-run growth regime depends on whether $B_0$ lies above or below this threshold.
+Let $\mathcal B^{\mathrm{mc}}(\sigma_\infty)$ denote the unique level of AI efficiency at which this return equals $\rho+\gamma$.
+For $\sigma_\infty\leq1$, set $\mathcal B^{\mathrm{mc}}(\sigma_\infty)=+\infty$.
+The competitive growth threshold exceeds the adoption threshold.
+Initial AI efficiency can therefore be high enough for firms to use AI indefinitely without raising long-run growth in output per worker.
 
 %\Needspace{24\baselineskip}
 \begin{proposition}[Competitive equilibrium]
 \label{prop:rewrite-competitive-equilibrium}
-Suppose $\sigma>1$.
-For any $A_0,N_0,K_0\!>\!0$ and $0<B_0\leq\overline B$, there exists a unique competitive equilibrium.
+For any $A_0,N_0,K_0>0$ and $0<B_0\leq\overline B$, a competitive equilibrium exists and the aggregate allocation is unique.
 At every date,
 \begin{equation}
- M=0,\qquad B=B_0,\qquad p_{X}=1/B_0,\qquad \Pi=0.
+ M=0,\qquad B=B_0,\qquad p_X=1/B_0,\qquad \Pi=0.
  \label{eq:rewrite-competitive-no-research}
 \end{equation}
-Its long-run outcomes on either side of the threshold are:
-\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=0.5em]
-\item If $B_0<\mathcal B^{\mathrm{mc}}(\sigma)$, labor remains a bottleneck:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=0.65em]
+\item \textnormal{\textbf{No AI use on the limiting balanced growth path.}}
+If $B_0\leq\mathcal B^{\mathrm{ad}}$, then $x\to0$ and
 \[
  g_{Y/N}\to\gamma,\qquad g_w\to\gamma,\qquad
- r\to\rho+\gamma,\qquad \lim_{t\to\infty}wL/Y>0.
+ r\to\rho+\gamma,\qquad \frac{wL}{Y}\to1-\alpha.
 \]
-\item If $B_0>\mathcal B^{\mathrm{mc}}(\sigma)$, growth is AI-dominated:
+\item \textnormal{\textbf{AI adoption with a labor bottleneck.}}
+If $\mathcal B^{\mathrm{ad}}<B_0<\mathcal B^{\mathrm{mc}}(\sigma_\infty)$, then $x$ converges to a finite, strictly positive limit and
+\[
+ g_{Y/N}\to\gamma,\qquad g_w\to\gamma,\qquad
+ r\to\rho+\gamma,\qquad 0<\lim_{t\to\infty}\frac{wL}{Y}<1-\alpha.
+\]
+\item \textnormal{\textbf{AI-dominated growth.}}
+If $B_0>\mathcal B^{\mathrm{mc}}(\sigma_\infty)$, then $x\to\infty$ and
 \begin{equation}
  \begin{aligned}
  g_{Y/N}&\to\mathcal R^{\mathrm{mc}}(B_0)-\rho>\gamma,\\
- g_w&\to\left(1-\frac1\sigma\right)\gamma
- +\frac1\sigma\left(\mathcal R^{\mathrm{mc}}(B_0)-\rho\right)>\gamma,\\
- r&\to\mathcal R^{\mathrm{mc}}(B_0),\qquad wL/Y\to0.
+ g_w&\to\gamma+\frac{\mathcal R^{\mathrm{mc}}(B_0)-\rho-\gamma}{\sigma_\infty}>\gamma,\\
+ r&\to\mathcal R^{\mathrm{mc}}(B_0),\qquad \frac{wL}{Y}\to0.
  \end{aligned}
  \label{eq:rewrite-competitive-ai-growth}
 \end{equation}
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-See Appendix~\ref{app:rewrite-proofs},
-\hyperref[proof:rewrite-competitive-equilibrium]{Proof of
-Proposition~\ref*{prop:rewrite-competitive-equilibrium}}.
+See Appendix~\ref{app:rewrite-competitive-proofs}, \hyperref[proof:rewrite-competitive-equilibrium]{Proof of Proposition~\ref*{prop:rewrite-competitive-equilibrium}}.
 \end{proof}
 
-Neither monopoly nor RSI is necessary to sustain AI-dominated growth. At fixed
-efficiency, $X=B_0U$ can continue expanding through greater compute use.
-When $B_0$ exceeds the competitive threshold
-$\mathcal B^{\mathrm{mc}}(\sigma)$, capital and AI services
-grow together faster than effective labor. This is the capital-accumulation
-mechanism identified in Section~\ref{subsec:rewrite-equilibrium-existence},
-now sustained without private research. Below the threshold, capital per unit of effective labor converges to a finite, positive level at which the net return on capital equals $\rho+\gamma$. %Since $B=B_0$, the competitive economy cannot escape this bottleneck.
+Case~(i) allows for temporary AI adoption.
+Even when $B_0<\mathcal B^{\mathrm{ad}}$, a sufficiently high initial stock of capital per unit of effective labor makes it profitable for firms to purchase AI services.
+As capital per unit of effective labor declines, $P(0)$ eventually falls below $1/B_0$ and firms stop buying AI services.
+
+Case~(iii) shows that neither monopoly nor further research is necessary to sustain AI-dominated growth.
+At the constant price $1/B_0$, capital accumulation raises the demand for AI services.
+Competitive suppliers meet this demand by using more compute for inference.
+Capital and AI services thus grow together faster than effective labor even though AI efficiency remains constant.
+
+%Since $B=B_0$, the competitive economy cannot escape this bottleneck.
 
 %AI-industry revenue remains distinct from profit. In the competitive AI-dominated regime, $p_XX/Y\to1-\alpha$, just as under monopoly. Here, however, all of that revenue pays for inference compute, and net AI-industry profit is zero. A large AI revenue share therefore need not represent monopoly rents.
 
