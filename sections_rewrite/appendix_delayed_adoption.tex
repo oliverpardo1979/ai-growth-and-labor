@@ -2,8 +2,7 @@
 \begin{proof}[Proof of Proposition~\ref{prop:rewrite-delayed-adoption}]
 \phantomsection
 \label{proof:rewrite-delayed-adoption}
-I first establish immediate research, eventual adoption, and the welfare ranking conditional on equilibrium existence for any $\chi>0$.
-I then construct an equilibrium with uninterrupted sales after adoption for sufficiently large $\chi$.
+Fix any monopoly equilibrium following the grant.
 
 \par\medskip\noindent\emph{Step 1. Research before the first sale.}
 Write $H_t=A_tN_t=H_0e^{gt}$, $g=n+\gamma>0$, $k=K/H$, $x=X/H$, $z(x)=Z(1,x)$, and $r_*=\rho+\gamma>g$. Use superscripts $C$ and $M$ for continued competition and monopoly. Write $P(x;k)$ for the inverse demand $P(X)$ evaluated at $X=xH$ and $K=kH$. On the initial balanced growth path,
@@ -16,7 +15,7 @@ Write $H_t=A_tN_t=H_0e^{gt}$, $g=n+\gamma>0$, $k=K/H$, $x=X/H$, $z(x)=Z(1,x)$, a
 Since $B_0<\mathcal B^{\mathrm{ad}}$, the initial cost $1/B_0$ strictly exceeds $P(0;k_0)$. Capital and AI efficiency are continuous at the grant. Hence the developer sells no services over an initial interval of positive length.
 
 \par\smallskip\noindent\emph{Ruling out perpetual inactivity.}
-Fix any monopoly equilibrium. Suppose that the developer never sells AI services. Any positive research expenditure would yield a loss relative to setting both research and sales to zero. Consequently $M=0$ almost everywhere and $B=B_0$. The economy then follows the unique no-AI Ramsey path from the given initial capital stock, so $k_t=k_0$ and $r_t=r_*$ for all $t$. This is also the competitive path from Proposition~\ref{prop:rewrite-competitive-equilibrium}.
+Suppose that the developer never sells AI services. Any positive research expenditure would yield a loss relative to setting both research and sales to zero. Consequently $M=0$ almost everywhere and $B=B_0$. The economy then follows the unique no-AI Ramsey path from the given initial capital stock, so $k_t=k_0$ and $r_t=r_*$ for all $t$. This is also the competitive path from Proposition~\ref{prop:rewrite-competitive-equilibrium}.
 
 Choose $b\in(\mathcal B^{\mathrm{ad}},\overline B)$. Starting at any date $T$, one unit of research compute per unit of time suffices to attain $b$ in the finite time
 \[
@@ -73,134 +72,4 @@ The left side has a strictly positive limit inferior, since $D_TK_T^C\geq0$ and 
 Taking limits establishes strict preference. This argument permits negative current profits and lower consumption during part of the transition.
 
 Both utilities are finite. Since $z(x)\leq c_1(1+x)$ and $X\leq\overline B(1-\alpha)Y$, production implies $Y\leq c_2(K+H)$ for constants $c_1,c_2>0$. Hence capital and output grow at most exponentially. The Euler equation bounds $\dot C/C$ below by $n-\rho-\delta$, so $C_t$ is bounded above by a constant times $\int_t^{t+1} C_s\dd s\leq K_t+\int_t^{t+1}Y_s\dd s$ and below by an exponential. The conclusion follows from $\rho>n$.
-
-\par\medskip\noindent\emph{Step 3. The range of capital stocks.}
-Assume $\mathcal B^{\mathrm{ad}}<\overline B<\mathcal B(\sigma_\infty)$. I construct a fixed point in paths of capital per unit of effective labor and interest rates. First take these paths as given and solve the developer's global research problem. Then take the resulting efficiency and research paths as given and solve the resource constraint and household Euler equation. Unless stated otherwise, the bounds below are uniform for sufficiently large $\lambda=\chi H_0^\eta$, with the remaining primitives fixed.
-
-\par\smallskip\noindent\emph{Static choices.}
-Write $x(k,b)$ for optimal sales per unit of effective labor at capital intensity $k$ and efficiency $b$. Define
-\[
- \begin{aligned}
- P(x;k)&=(1-\alpha)[k/z(x)]^\alpha z'(x),&
- \pi(k,b)&=\max_{x\geq0}\{[P(x;k)-1/b]x\},\\
- y(k,b)&=k^\alpha z(x(k,b))^{1-\alpha},&
- r(k,b)&=\alpha y(k,b)/k-\delta,\\
- F(k,b)&=y(k,b)-x(k,b)/b-(\delta+g)k,&
- R(k,b)&=r(k,b)-r_* .
- \end{aligned}
-\]
-Lemma~\ref{lem:rewrite-monopoly-choice} gives $\pi_b=x(k,b)/b^2$ and $x(k,b)>0$ exactly when $bP(0;k)>1$. The static functions are locally Lipschitz on $k,b>0$ and smooth on either side of the adoption boundary. At this boundary the derivative of marginal revenue with respect to $x$ is $2P_x(0;k)<0$ since $\xi>0$. Taking the positive part of the smooth local solution therefore preserves local Lipschitz continuity.
-
-\par\smallskip\noindent\emph{The reference capital stock.}
-Step~1 of the proof of Proposition~\ref{prop:rewrite-equilibrium-regimes} gives that $r(k,b)$ is strictly decreasing in $k$. It is nondecreasing in $b$ because sales are nondecreasing in $b$. At $(k_0,\overline B)$ sales are positive and $r(k_0,\overline B)>r_*$. Step~3 of that proof gives a unique $\bar k>k_0$ with $r(\bar k,\overline B)=r_*$ under the stated growth restriction. The cap is used here only to evaluate a limiting allocation.
-
-Choose a compact interval $I=[k_-,k_+]$ with $0<k_-<k_0<\bar k<k_+$, taking $k_-$ sufficiently close to $k_0$ and $k_+$ sufficiently close to $\bar k$ that
-\[
- \overline B P(0;k_-)>1,\qquad \min_{k\in I}r(k,\overline B)>g .
-\]
-Then $F(k,\overline B)>0$ on $I$, since $x/b\leq(1-\alpha)y$ at optimal sales. Also $R(k_-,b)>0>R(k_+,b)$ for every $B_0\leq b\leq\overline B$.
-
-Choose $r_->g$ strictly below both $r_*$ and $\min_I r(k,\overline B)$, and $r_+$ above $\max_{I\times[B_0,\overline B]}r(k,b)$. Trial paths are continuous, with $k(0)=k_0$, $k(t)\in I$, $|k(t)-k(s)|\leq L|t-s|$ for a common constant $L$ chosen below, and $r(t)\in[r_-,r_+]$. The two trial paths need not yet be consistent with each other.
-
-\par\smallskip\noindent\emph{Why a separate existence argument is needed.}
-The local construction in Appendix~\ref{app:rewrite-bounded-proofs} starts close to the limiting allocation with positive sales. Here operating profits are flat over an initial range of efficiency levels and become strictly increasing thereafter. The sufficient condition in Lemma~\ref{lem:rewrite-developer-verification} cannot simply be assumed along such a transition. I solve the global research problem directly.
-
-\par\medskip\noindent\emph{Step 4. Optimal research and uniform bounds.}
-Put $s=\lambda t$, $p=1/\eta$, $h(s)=e^{gs/\lambda}$ and $D(s)=\exp(-\int_0^s r(j/\lambda)\dd j/\lambda)$. Define
-\[
- u(s)=\int_{B_0}^{B_t}\frac{\dd b}{b^\eta\psi(b)},\qquad v=u'\geq0,
- \qquad M_t=H_0v(s)^p .
-\]
-The inverse $b(u)$ increases from $B_0$ to $\overline B$ as $u$ goes from zero to infinity. Let
-\[
- L_0(k,u)=\pi(k,\overline B)-\pi(k,b(u)),\qquad
- G(k,u)=-\partial_u L_0(k,u)=x(k,b(u))b(u)^{\eta-2}\psi(b(u)).
-\]
-Subtracting profits from the payoff at the cap, and dropping a positive constant factor, gives the equivalent minimization problem
-\[
- \min_{v\geq0}\int_0^\infty D(s)
- \big[h(s)L_0(k(s/\lambda),u(s))+v(s)^p\big]\dd s,\qquad u(0)=0 .
-\]
-Here $L_0>0$ at every finite $u$. Uniformly on $I$, $G\leq C L_0$ and $V(u)=\max_I L_0(k,u)$ decays at least exponentially. Indeed, $\overline B-b(u)$ decays exponentially since $b'=b^\eta\psi(b)$, and $\pi_b$ is smooth and strictly positive near the cap on $I$. There is a common $U$ beyond which $G$ decreases in $u$ and sales are positive for all $k\in I$.
-
-A minimizer exists. Zero research has finite loss since $r_->g$. Any minimizing sequence has bounded $L^p$ norms on compact intervals. Weak compactness, local uniform convergence of the integrated controls along a diagonal subsequence, and lower semicontinuity on each finite interval give an admissible minimizer by nonnegativity of the integrand.
-
-For this minimizer, variation of $v$ on compact intervals gives
-\begin{equation}
- W(s)\equiv p v(s)^{p-1}
- =\int_s^\infty \frac{D(j)}{D(s)}h(j)G(k(j/\lambda),u(j))\dd j .
- \label{eq:rewrite-delay-research}
-\end{equation}
-At zero effort, the one-sided variation requires the nonnegative right side to be zero, so equality still holds. Bounded $G$ and $r_->g$ justify differentiation under the integral. Use the continuous version of $v$ given by~\eqref{eq:rewrite-delay-research}.
-
-Starting at $s$, the trial rule $u'(j)=[h(s)V(u(j))]^{1/p}$ bounds the optimal remaining loss in date-$s$ units by
-\begin{equation}
- 2h(s)^{1-1/p}\int_{u(s)}^\infty V(a)^{1-1/p}\dd a .
- \label{eq:rewrite-delay-tail}
-\end{equation}
-Indeed $D(j)h(j)\leq D(s)h(s)$. By~\eqref{eq:rewrite-delay-research} and $G\leq C L_0$, $W$ is at most $C$ times the bound in~\eqref{eq:rewrite-delay-tail}. Thus $m(t)=M_t/H_t=v(s)^p/h(s)$ is uniformly bounded independently of $L$ and $\lambda$, and tends uniformly to zero as $u(s)$ grows.
-
-\par\medskip\noindent\emph{Step 5. Uniqueness for sufficiently productive research.}
-Every minimizer has $u(s)\to\infty$. Otherwise $L_0$ would be bounded away from zero, giving a lower bound proportional to $h(s)$ on the loss over $[s,s+1]$ for fixed $\lambda$, contrary to~\eqref{eq:rewrite-delay-tail}. Hence $W>0$ at every finite date by~\eqref{eq:rewrite-delay-research}.
-
-\par\smallskip\noindent\emph{The limiting research path.}
-For any sequence $\lambda\to\infty$ and trial paths with the same Lipschitz bound, $k(s/\lambda)\to k_0$ locally uniformly. The bounds on $v$ and the equation
-\begin{equation}
- W'=\frac{r(s/\lambda)}{\lambda} W-h(s)G(k(s/\lambda),u)
- \label{eq:rewrite-delay-costate}
-\end{equation}
-give local compactness of $u,W$ and hence of $v$. Each subsequential limit satisfies $u'=v$, $W=pv^{p-1}$, $W'=-G(k_0,u)$. By~\eqref{eq:rewrite-delay-tail} at zero and lower semicontinuity, $\int_0^\infty[L_0(k_0,u)+v^p]\dd s<\infty$. The derivative of $(p-1)v^p-L_0(k_0,u)$ vanishes. Integrability forces this constant to equal zero, so the unique limit satisfies
-\begin{equation}
- u_*' =v_*=\left[L_0(k_0,u_*)/(p-1)\right]^{1/p},\qquad u_*(0)=0.
- \label{eq:rewrite-delay-limit}
-\end{equation}
-It increases without bound and crosses the adoption boundary once. The convergence is uniform over trial paths on each bounded $s$ interval. By monotonicity of $u$ and~\eqref{eq:rewrite-delay-tail}, $B_t\to\overline B$ and $m(t)\to0$ uniformly for $t\geq\tau$ as $\lambda\to\infty$, for every fixed $\tau>0$.
-
-\par\smallskip\noindent\emph{Uniqueness.}
-Suppose there were two distinct minimizers for the same trial paths along a sequence $\lambda\to\infty$. They have different initial $W$ by uniqueness of the initial value problem with $W>0$. Divide their differences in $u,W$ by their positive initial difference in $W$. On compact intervals these normalized differences converge to $a,d$ satisfying
-\[
- a'=\frac{d}{p(p-1)v_*^{p-2}},\qquad
- d'=-G_u(k_0,u_*)a,\qquad a(0)=0,\quad d(0)=1 .
-\]
-Indeed the difference quotients of $G$ are locally bounded and converge almost everywhere, except possibly at the unique crossing in~\eqref{eq:rewrite-delay-limit}. The coefficients converge in $L^1$ on compact intervals, so the linear systems converge by Gronwall's inequality.
-
-The identity $v_*d+G(k_0,u_*)a=v_*(0)>0$ follows by differentiation. Hence $a(s)>0$ for $s>0$, since at any zero its derivative is positive. There are arbitrarily late dates with $d>0$. Otherwise $a$ would be bounded and $G\to0$, contradicting the identity. Choose such a date with $u_*>U$. For large $\lambda$, both differences are then positive and both states exceed $U$. Since $G$ decreases there,~\eqref{eq:rewrite-delay-costate} implies that $D\,\Delta W$ stays positive and nondecreasing, keeping $\Delta u$ positive. This contradicts $D W\to0$ for both paths by~\eqref{eq:rewrite-delay-research}.
-
-\par\medskip\noindent\emph{Step 6. Capital accumulation and consumption.}
-Given the resulting $B(t),m(t)$, solve for capital and consumption per unit of effective labor, denoted here by $\hat k=K/H$ and $c=C/H$,
-\begin{equation}
- \dot{\hat k}=F(\hat k,B(t))-m(t)-c,\qquad
- \dot c=cR(\hat k,B(t)),\qquad \hat k(0)=k_0 .
- \label{eq:rewrite-delay-household}
-\end{equation}
-I show that, for large $\lambda$, there is exactly one positive consumption path keeping $\hat k$ in $I$ forever. In the initial value problems below, evaluate $F,R$ at the projection of $\hat k$ onto $I$ whenever $\hat k$ leaves $I$. This gives global solutions and preserves the ordering of paths. A higher initial $c$ gives strictly lower $\hat k$ at every positive date, since $R$ is nonincreasing in the projected capital stock and the consumption ratio cannot fall while the capital paths are so ordered.
-
-Choose $J>1$ bounding $|F-m|$ and $|R|$ uniformly, using~\eqref{eq:rewrite-delay-tail}, and write $\ell=k_+-k_-$. Put $C_+=(J+\ell+1)e^J$. If $c(0)\geq C_+$, capital falls below $k_-$ by date one and stays below, since there $R>0$ and consumption already exceeds $J$. For $0\leq c(0)\leq C_+$, choose $\tau\in(0,1)$ small enough that all paths stay strictly inside $I$ up to $\tau$, using $|\dot{\hat k}|\leq J+C_+e^J$ there. For $t\geq\tau$ and large $\lambda$, $F(\cdot,B(t))-m(t)$ is uniformly positive on $I$ by~\eqref{eq:rewrite-delay-limit}. Hence $c(0)=0$ sends capital above $k_+$ for large $t$. For each sufficiently large $T$ there is a unique initial consumption yielding $\hat k(T)=\bar k$.
-
-\par\smallskip\noindent\emph{Interior paths.}
-At a first lower contact $t_0\geq\tau$, $c(t_0)\geq F(k_-,\overline B)-o(1)$ uniformly as $\lambda\to\infty$. Compare for one unit of time with the projected autonomous system at $B=\overline B$, $m=0$, starting at $(k_-,F(k_-,\overline B))$. In that system consumption grows, so capital moves strictly below $k_-$ and consumption strictly above $F(k_-,\overline B)$. By ordering and uniform continuous dependence over one time unit, the actual path cannot reach $\bar k$ during that unit and then stays below $k_-$ permanently. Indeed, at its end consumption exceeds the upper bound on $F(k_-,B(t))-m(t)$ for all later dates. The upper contact is symmetric, with $c(t_0)\leq F(k_+,\overline B)+o(1)$, $R<0$ and capital subsequently above $k_+$. Both contacts contradict the terminal condition.
-
-Passing to a subsequence of initial consumptions as $T\to\infty$ gives a path in $I$ forever. Its initial consumption is positive since the zero-consumption path exits. Consumption stays below $C_+$ by the same one-unit argument. It is also bounded away from zero. Otherwise $|\dot c/c|\leq J$ would keep it arbitrarily small over a fixed interval long enough for the positive drift of capital to force an exit.
-
-\par\medskip\noindent\emph{Step 7. Consistency of prices and allocations.}
-Two different paths remaining in $I$ are impossible. If $c_2(0)>c_1(0)$, ordering implies $c_2(t)/c_1(t)\geq c_2(0)/c_1(0)>1$. The consumption gap is therefore bounded below by a positive constant. The capital gap $d_k\geq0$ would satisfy $\dot d_k\geq-Cd_k+\epsilon$ for some $C,\epsilon>0$, by the Lipschitz property of $F$. This keeps the capital gap away from zero eventually. Strict decrease of $R$ in capital and compactness would then force the consumption ratio to diverge, a contradiction.
-
-\par\smallskip\noindent\emph{A fixed point.}
-Set the common Lipschitz bound $L=J+C_+$, independently of $\lambda$. All large-$\lambda$ statements now apply to this fixed choice of $L$. Map trial paths $(k,r)$ into $(\hat k,\hat r)$ from~\eqref{eq:rewrite-delay-household}, with $\hat r(t)=r(\hat k(t),B(t))$, using the static return function. The bounds on capital and its derivative hold by construction. For a short initial interval, $\hat k$ is uniformly close to $k_0$ and $r(k_0,b)\geq r_*$ for all $b$. After this interval $B$ is uniformly close to the cap for sufficiently large $\lambda$. Thus $r_-\leq\hat r\leq r_+$ throughout.
-
-For fixed sufficiently large $\lambda$, this map is continuous for locally uniform convergence. For converging trial paths, the bounds~\eqref{eq:rewrite-delay-research}--\eqref{eq:rewrite-delay-costate} give locally convergent subsequences of the optimal states and controls. Every limit is optimal. Indeed, the loss tails of these optimal paths are uniformly bounded by a constant times $\int_S^\infty e^{-(r_- -g)s/\lambda}\dd s$. Comparisons pass to the limit first for controls stopped at a finite date and then for all finite-loss controls by truncation. Uniqueness identifies the limit. The same subsequence argument applies to~\eqref{eq:rewrite-delay-household}, using its bounds and uniqueness.
-
-The trial set is closed and convex in the weighted uniform norm $\sup_{t\geq0}e^{-t}(|k(t)|+|r(t)|)$ on continuous paths vanishing after weighting at infinity. Its image is relatively compact by uniform boundedness and equicontinuity on compact intervals, since $m$ bounds $\dot B$ there for fixed $\lambda$. Schauder's fixed point theorem gives consistent paths.
-
-\par\smallskip\noindent\emph{Optimality and adoption.}
-Set $q_t=H_0W(\lambda t)/[\lambda B_t^\eta\psi(B_t)]$. Equations~\eqref{eq:rewrite-delay-research} and~\eqref{eq:rewrite-delay-costate} give the research and costate equations. Since $G(k,u)\leq C\psi(b(u))$,~\eqref{eq:rewrite-delay-research} yields $q_t\leq C' H_t$. Thus both transversality conditions hold by $r_->g$, bounded $\hat k$, and the Euler equation. The household's problem is concave, the developer is globally optimizing, and~\eqref{eq:rewrite-delay-household} clears the goods market. Set $X_t=H_tx(k_t,B_t)$. Use $p_{X,t}=P(x_t;k_t)$ when sales are positive and $p_{X,t}=1/B_t$ otherwise. The remaining quantities and factor prices follow from~\eqref{eq:rewrite-equilibrium-static}.
-
-Finally, choose $S$ with $u_*(S)>U$. For $s\leq S$,~\eqref{eq:rewrite-delay-limit} and local uniform convergence give
-\[
- \frac{\mathrm d}{\mathrm ds}\log B_{s/\lambda}
- =B_{s/\lambda}^{\eta-1}\psi(B_{s/\lambda})v(s)\geq c_0>0,\qquad
- \left|\frac{\mathrm d}{\mathrm ds}\log P(0;k(s/\lambda))\right|
- \leq\frac{\alpha L}{\lambda k_-}
-\]
-almost everywhere, with $c_0$ independent of large $\lambda$. Thus $B_tP(0;k_t)$ crosses one exactly once. For $s>S$, sales remain positive by monotonicity of $u$ and the choice of $U$.
 \end{proof}

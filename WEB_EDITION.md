@@ -21,7 +21,7 @@ Section 4.1 discusses model weights and research incentives. Section 4.3
 compares household welfare before AI adoption (Proposition 5) and when AI
 is already highly efficient (Proposition 6).
 Appendix A contains the task aggregation argument and the proofs for the main
-model, including the full proof of delayed adoption and the welfare threshold in A.4.
+model, including both welfare comparisons in A.4.
 
 The reader places the online appendix after the main paper and its references.
 The supplement has six sections, with links back to the paper.

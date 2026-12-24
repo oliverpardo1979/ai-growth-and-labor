@@ -740,11 +740,18 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('href="#proof:rewrite-delayed-adoption"', policy)
         self.assertIn('href="#prop:rewrite-delayed-adoption">5</a>', before)
         self.assertIn('id="proof:rewrite-delayed-adoption"', before)
-        self.assertIn('Step 7. Consistency of prices and allocations.', before)
+        statement = html.unescape(policy.split('id="prop:rewrite-delayed-adoption"', 1)[1].split(
+            '</div>', 1)[0])
+        self.assertIn(r"0<B_0<\mathcal B^{\mathrm{ad}}<\overline B<\infty", statement)
+        self.assertIn("Whenever a monopoly equilibrium exists", statement)
+        self.assertIn("strictly prefers monopoly to continued competition", statement)
+        self.assertNotIn(r"\chi", statement)
+        proof = before.split('id="proof:rewrite-delayed-adoption"', 1)[1].split('</div>', 1)[0]
+        self.assertEqual(re.findall(r"Step (\d+)\.", proof), ["1", "2"])
+        self.assertIn("Research before the first sale.", proof)
+        self.assertIn("Household welfare.", proof)
+        self.assertNotIn("eq:rewrite-delay-", self.content)
         self.assertIn('href="#prop:rewrite-complements-welfare">6</a>', after)
-        for name in ("research", "tail", "costate", "limit", "household"):
-            self.assertIn(f'id="eq:rewrite-delay-{name}"', before)
-            self.assertIn(f'href="#eq:rewrite-delay-{name}"', before)
 
     def test_competitive_pricing_and_research_incentives(self):
         competition = self.content.split('id="subsec:rewrite-competitive-equilibrium"', 1)[1].split(
