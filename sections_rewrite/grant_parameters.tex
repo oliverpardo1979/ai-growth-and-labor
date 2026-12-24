@@ -3,38 +3,38 @@
 \caption{Simulation parameters and initial stocks}
 \label{tab:rewrite-rsi-parameters}
 \small\setstretch{1.0}
-\setlength{\tabcolsep}{5pt}
+\setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.10}
-\begin{tabular}{@{}P{0.09\textwidth}P{0.105\textwidth}P{0.35\textwidth}*{4}{c}@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}P{0.09\textwidth}P{0.105\textwidth}P{0.35\textwidth}*{6}{c}@{}}
 \toprule
-\multicolumn{7}{l}{\emph{Panel A. Parameters and initial stocks common to all economies}}\\
+\multicolumn{9}{l}{\emph{Panel A. Parameters and initial stocks common to all economies}}\\
 \midrule
-Symbol & Value & Interpretation & \multicolumn{4}{l}{Source}\\
+Symbol & Value & Interpretation & \multicolumn{6}{l}{Source}\\
 \midrule
-$\alpha$ & 0.33 & Capital share & \multicolumn{4}{l}{Standard calibration value}\\
-$\delta$ & 0.05 & Depreciation rate & \multicolumn{4}{l}{Standard calibration value}\\
-$\rho$ & 0.04 & Discount rate & \multicolumn{4}{l}{Standard calibration value}\\
-$n$ & 0.003 & Population growth rate & \multicolumn{4}{l}{\citet{unwpp2024}}\\
-$\gamma$ & 0.01 & Growth of labor-augmenting technology & \multicolumn{4}{l}{\citet{oecdlongrun2025}}\\
-$\eta$ & 0.20 & Research elasticity & \multicolumn{4}{l}{Illustrative}\\
-$\omega_X$ & 0.10 & AI weight & \multicolumn{4}{l}{Illustrative}\\
-$\omega_L$ & 0.90 & Effective-labor weight & \multicolumn{4}{l}{$1-\omega_X$}\\
-$\xi$ & 0.10 & Workers' ability to perform tasks that AI can also perform & \multicolumn{4}{l}{Illustrative}\\
-$\overline B$ & 1,361 & Upper bound on AI efficiency & \multicolumn{4}{l}{$1.10\times\mathcal B(1.50)$}\\
-$A_0$ & 1 & Initial labor productivity & \multicolumn{4}{l}{Normalization}\\
-$N_0$ & 1 & Initial population & \multicolumn{4}{l}{Normalization}\\
+$\alpha$ & 0.33 & Capital share & \multicolumn{6}{l}{Standard calibration value}\\
+$\delta$ & 0.05 & Depreciation rate & \multicolumn{6}{l}{Standard calibration value}\\
+$\rho$ & 0.04 & Discount rate & \multicolumn{6}{l}{Standard calibration value}\\
+$n$ & 0.003 & Population growth rate & \multicolumn{6}{l}{\citet{unwpp2024}}\\
+$\gamma$ & 0.01 & Growth of labor-augmenting technology & \multicolumn{6}{l}{\citet{oecdlongrun2025}}\\
+$\eta$ & 0.20 & Research elasticity & \multicolumn{6}{l}{Illustrative}\\
+$\omega_X$ & 0.10 & AI weight & \multicolumn{6}{l}{Illustrative}\\
+$\omega_L$ & 0.90 & Effective-labor weight & \multicolumn{6}{l}{$1-\omega_X$}\\
+$\xi$ & 0.10 & Workers' ability to perform tasks that AI can also perform & \multicolumn{6}{l}{Illustrative}\\
+$\overline B$ & 1,361 & Upper bound on AI efficiency & \multicolumn{6}{l}{$1.10\times\mathcal B(1.50)$}\\
+$A_0$ & 1 & Initial labor productivity & \multicolumn{6}{l}{Normalization}\\
+$N_0$ & 1 & Initial population & \multicolumn{6}{l}{Normalization}\\
 \midrule
-\multicolumn{7}{l}{\emph{Panel B. Parameters and initial stocks specific to each economy}}\\
+\multicolumn{9}{l}{\emph{Panel B. Parameters and initial stocks specific to each economy}}\\
 \midrule
-\multicolumn{3}{l}{Economy} & A & B & C & D\\
+\multicolumn{3}{l}{Economy} & $A_1$ & $A_2$ & $B_1$ & $B_2$ & $C_1$ & $C_2$\\
 \midrule
-\multicolumn{3}{l}{Limiting elasticity of substitution, $\sigma_\infty$} & 0.90 & 0.90 & 0.90 & 1.50\\
-\multicolumn{3}{l}{Research productivity, $\chi$} & 1.5 & 1.5 & 7.5 & 1.5\\
-\multicolumn{3}{l}{Initial AI efficiency, $B_0$} & 0.428 & 13.610 & 13.610 & 13.610\\
-\multicolumn{3}{l}{Initial capital stock, $K_0$} & 4.587 & 6.235 & 6.235 & 6.535\\
-\multicolumn{3}{l}{AI adoption before the grant} & No & Yes & Yes & Yes\\
+\multicolumn{3}{l}{Limiting elasticity of substitution, $\sigma_\infty$} & 0.90 & 0.90 & 0.90 & 0.90 & 1.50 & 1.50\\
+\multicolumn{3}{l}{Research productivity, $\chi$} & 1.5 & 7.5 & 1.5 & 7.5 & 1.5 & 7.5\\
+\multicolumn{3}{l}{Initial AI efficiency, $B_0$} & 0.428 & 0.428 & 13.610 & 13.610 & 13.610 & 13.610\\
+\multicolumn{3}{l}{Initial capital stock, $K_0$} & 4.587 & 4.587 & 6.235 & 6.235 & 6.535 & 6.535\\
+\multicolumn{3}{l}{AI adoption before the grant} & No & No & Yes & Yes & Yes & Yes\\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \par\vspace{4pt}
-\parbox{0.89\textwidth}{\footnotesize\emph{Note.} All rates are expressed in annual terms. The initial capital stock is determined by the competitive balanced growth path. The values of $\sigma_\infty$ and $\chi$ are illustrative.}
+\parbox{\textwidth}{\footnotesize\emph{Note.} All rates are expressed in annual terms. The initial capital stock is determined by the competitive balanced growth path. The values of $\sigma_\infty$ and $\chi$ are illustrative.}
 \end{table}

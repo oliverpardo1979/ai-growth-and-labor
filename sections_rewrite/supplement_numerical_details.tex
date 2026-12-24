@@ -15,8 +15,14 @@ characterization in Proposition~\ref{prop:rewrite-equilibrium-regimes}
 to construct terminal conditions.
 
 \phantomsection\label{app:rewrite-competitive-transition-numerics}
-For each $\sigma$, I obtain $K_0$ from equation~\eqref{eq:rewrite-rsi-initial-ratio} with marginal-cost pricing $p_X=1/B_0$.
-For example, $K_0=6.535$ at $\sigma=1.50$.
+For the six economies in Table~\ref{paper-tab:rewrite-rsi-parameters}, I obtain $K_0$ from equation~\eqref{eq:rewrite-rsi-initial-ratio} at the competitive unit cost $1/B_0$.
+I solve for the logarithms of capital, consumption, and the shadow price per unit of effective labor, together with $\log[B/(\overline B-B)]$.
+I impose the limiting consumption--capital and shadow price--capital ratios at the terminal date, using the limiting capital stock per unit of effective labor in pairs A and B.
+In pair A, sales remain zero until the marginal willingness to pay for the first unit exceeds its marginal cost.
+I extend the horizon and tighten the solver tolerance to check the paths and the date of adoption.
+
+The remaining numerical details in this subsection and the accuracy checks that follow refer to the separate constant-elasticity exercises.
+For each $\sigma$ in Section~\ref{app:rewrite-competitive-transition}, I obtain $K_0$ at the competitive price $1/B_0$.
 For the introduction of RSI under an existing monopoly in Section~\ref{app:rewrite-rsi-paths},
 I use the same capital--output ratio under monopoly pricing. A scalar
 root search in $\log K_0$ solves equation~\eqref{eq:rewrite-rsi-initial-ratio}
@@ -63,10 +69,8 @@ each solution as the initial guess for the next. This procedure changes
 the initial conditions of the numerical problem, not the dates on the
 economic trajectory.
 
-For the grant of monopoly rights in Section~\ref{paper-subsec:rewrite-rsi-activation}
-of the main paper, I use the RSI-activation trajectories as initial guesses.
+For the grant of monopoly rights in Section~\ref{app:rewrite-competitive-transition}, I use the RSI-activation trajectories as initial guesses.
 These guesses do not restrict consumption or research along the equilibrium path.
-I follow the same procedure for the comparisons in Section~\ref{app:rewrite-competitive-transition}.
 
 \subsection{Accuracy and equilibrium checks}
 \label{app:rewrite-accuracy-checks}
@@ -109,7 +113,7 @@ Beyond the terminal date, I use the asymptotic decay of both transversality expr
 \paragraph{Optimality of research.}
 \phantomsection\label{app:rewrite-numerical-support-checks}
 Small equation residuals do not establish global developer optimality.
-All eight economies in Section~\ref{sec:rewrite-quantitative} have $\alpha=0.33$, $\eta=0.20$,
+All eight economies in Section~\ref{app:rewrite-competitive-transition} have $\alpha=0.33$, $\eta=0.20$,
 and $B_0/\overline B=0.01$. For each of the four elasticities
 $\sigma\in\{0.90,1.00,1.10,1.50\}$,
 condition~\eqref{eq:rewrite-research-optimality-condition} holds because
