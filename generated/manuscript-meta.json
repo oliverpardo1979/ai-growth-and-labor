@@ -2,7 +2,7 @@
   "title": "The Upside of Being Replaceable:\nAI, Market Structure, and Growth",
   "author": "Oliver Pardo\nDepartamento de Administración\nPontificia Universidad Javeriana",
   "date": "December 2026",
-  "abstract": "I develop an endogenous-growth model in which a monopolistic AI developer supplies AI services and invests in recursive AI self-improvement. I characterize two long-run regimes when AI efficiency—the quantity of AI services produced per unit of compute—is bounded. The first is a labor-bottleneck regime. It arises when AI and labor are complements or when the upper bound on AI efficiency is sufficiently low. In this regime, both output per worker and wages grow at the exogenous rate of labor-augmenting technological progress. The second is an AI-dominated regime. It arises when AI and labor are substitutes and the upper bound on AI efficiency is sufficiently high. In this regime, capital accumulates faster than effective labor, raising long-run wage growth above the rate of labor-augmenting technological progress. Within this regime, greater substitutability always raises long-run growth in output per worker. Long-run wage growth, however, peaks at a unique finite elasticity of substitution between labor and AI. Even at the elasticity that maximizes wage growth, output per worker grows faster than wages. Labor’s income share therefore converges to zero. Monopoly rents can help an economy reach the AI-dominated regime by encouraging investment in research, but they are not necessary to sustain it. A competitive economy can sustain this regime without further research if AI is already sufficiently efficient. Because monopoly pricing restricts AI use, the economy can grow faster under competition even if the monopolist develops more efficient AI.",
+  "abstract": "I develop an endogenous-growth model in which a monopolistic AI developer supplies AI services to firms and invests in recursive AI self-improvement. Firms combine physical capital with a continuum of tasks that can be performed by workers or AI. Workers can perform every task, whereas some tasks may lie beyond the capabilities of AI. I characterize three long-run equilibrium outcomes. In the first, firms never adopt AI. In the second, they adopt AI, but labor remains a bottleneck to growth. Output per worker and wages therefore grow in the long run at the exogenous rate of labor-augmenting technological progress. Nevertheless, AI adoption raises the long-run level of real wages and reduces labor’s income share. The third is an AI-dominated regime, possible only if AI can perform every task. Capital accumulates faster than effective labor, sustaining permanently faster wage growth. Output per worker grows even faster than wages, so labor’s income share converges to zero. If AI is already sufficiently efficient, a perfectly competitive economy can sustain this regime without further research. Because monopoly pricing restricts AI use, the economy can grow faster under competition even if the monopolist develops more efficient AI. If some tasks require human labor and AI is already sufficiently efficient, the household prefers competition to monopoly even if AI efficiency can increase without bound.",
   "schema_version": 2,
   "sections": [
     {
@@ -30,46 +30,52 @@
       "number": "2.2"
     },
     {
+      "id": "subsec:rewrite-task-aggregation",
+      "title": "Task allocation and aggregation",
+      "level": 2,
+      "number": "2.3"
+    },
+    {
       "id": "subsec:rewrite-final-production",
       "title": "Final-good production",
       "level": 2,
-      "number": "2.3"
+      "number": "2.4"
     },
     {
       "id": "subsec:rewrite-developer",
       "title": "The AI developer",
       "level": 2,
-      "number": "2.4"
+      "number": "2.5"
     },
     {
       "id": "subsubsec:rewrite-ai-services",
       "title": "AI production and research services",
       "level": 3,
-      "number": "2.4.1"
+      "number": "2.5.1"
     },
     {
       "id": "subsubsec:rewrite-capability",
       "title": "RSI technology",
       "level": 3,
-      "number": "2.4.2"
+      "number": "2.5.2"
     },
     {
       "id": "subsubsec:rewrite-market-structure",
       "title": "Supply of AI production services",
       "level": 3,
-      "number": "2.4.3"
+      "number": "2.5.3"
     },
     {
       "id": "subsubsec:rewrite-dynamic-developer",
       "title": "The dynamic problem",
       "level": 3,
-      "number": "2.4.4"
+      "number": "2.5.4"
     },
     {
       "id": "subsec:rewrite-equilibrium",
       "title": "Equilibrium",
       "level": 2,
-      "number": "2.5"
+      "number": "2.6"
     },
     {
       "id": "sec:rewrite-regimes",
@@ -115,7 +121,7 @@
     },
     {
       "id": "subsec:rewrite-competition-policy",
-      "title": "Research incentives and policy",
+      "title": "Welfare and research incentives",
       "level": 2,
       "number": "4.3"
     },
@@ -138,6 +144,24 @@
       "number": "5.2"
     },
     {
+      "id": "subsubsec:rewrite-grant-delayed-adoption",
+      "title": "AI adoption with a labor bottleneck",
+      "level": 3,
+      "number": "5.2.1"
+    },
+    {
+      "id": "subsubsec:rewrite-grant-delayed-growth",
+      "title": "AI-dominated growth",
+      "level": 3,
+      "number": "5.2.2"
+    },
+    {
+      "id": "subsubsec:rewrite-grant-comparison",
+      "title": "Comparing the transitions",
+      "level": 3,
+      "number": "5.2.3"
+    },
+    {
       "id": "subsec:rewrite-welfare",
       "title": "Welfare comparison",
       "level": 2,
@@ -145,27 +169,9 @@
     },
     {
       "id": "sec:rewrite-discussion",
-      "title": "Extensions",
+      "title": "Multiple intermediate goods",
       "level": 1,
       "number": "6"
-    },
-    {
-      "id": "sec:rewrite-uncapped",
-      "title": "Unbounded AI efficiency",
-      "level": 2,
-      "number": "6.1"
-    },
-    {
-      "id": "subsec:rewrite-labor-bottleneck",
-      "title": "Multiple intermediate goods",
-      "level": 2,
-      "number": "6.2"
-    },
-    {
-      "id": "subsec:rewrite-labor-reallocation",
-      "title": "Labor mobility frictions",
-      "level": 2,
-      "number": "6.3"
     },
     {
       "id": "sec:rewrite-conclusion",
@@ -181,21 +187,9 @@
     },
     {
       "id": "app:rewrite-task-aggregation",
-      "title": "A task-based foundation for the aggregate production function",
+      "title": "Aggregation across tasks",
       "level": 2,
       "number": "A.1"
-    },
-    {
-      "id": "production-at-the-task-level.",
-      "title": "Production at the task level.",
-      "level": 4,
-      "number": ""
-    },
-    {
-      "id": "economic-interpretation.",
-      "title": "Economic interpretation.",
-      "level": 4,
-      "number": ""
     },
     {
       "id": "app:rewrite-developer-proofs",
@@ -282,100 +276,22 @@
       "number": "S2.1"
     },
     {
-      "id": "app:rewrite-additional-bounded-results",
-      "title": "Additional results with bounded AI efficiency",
-      "level": 1,
-      "number": "S3"
-    },
-    {
-      "id": "app:rewrite-uncapped-proofs",
-      "title": "Proofs and derivations for the extensions",
-      "level": 1,
-      "number": "S4"
-    },
-    {
-      "id": "app:rewrite-uncapped-details",
-      "title": "Unbounded AI efficiency",
-      "level": 2,
-      "number": "S4.1"
-    },
-    {
-      "id": "subsec:rewrite-uncapped-complements",
-      "title": "Complementarity",
-      "level": 3,
-      "number": "S4.1.1"
-    },
-    {
-      "id": "subsec:rewrite-uncapped-unit-bgp",
-      "title": "Unit elasticity",
-      "level": 3,
-      "number": "S4.1.2"
-    },
-    {
-      "id": "subsec:rewrite-uncapped",
-      "title": "Substitution",
-      "level": 3,
-      "number": "S4.1.3"
-    },
-    {
       "id": "app:rewrite-intermediate-goods",
       "title": "Multiple intermediate goods",
-      "level": 2,
-      "number": "S4.2"
-    },
-    {
-      "id": "subsec:rewrite-complementary-goods",
-      "title": "Substitution across and within activities",
-      "level": 3,
-      "number": "S4.2.1"
-    },
-    {
-      "id": "subsec:rewrite-essential-growth",
-      "title": "Cobb–Douglas aggregation",
-      "level": 3,
-      "number": "S4.2.2"
-    },
-    {
-      "id": "sec:rewrite-labor-heterogeneity",
-      "title": "Labor mobility frictions",
-      "level": 2,
-      "number": "S4.3"
-    },
-    {
-      "id": "subsec:rewrite-sector-specific-labor",
-      "title": "Sector-specific labor",
-      "level": 3,
-      "number": "S4.3.1"
-    },
-    {
-      "id": "app:rewrite-joint-demand",
-      "title": "Joint demand and global monopoly supply with sector-specific labor.",
-      "level": 4,
-      "number": ""
-    },
-    {
-      "id": "subsec:rewrite-mobile-labor",
-      "title": "Mobile labor",
-      "level": 3,
-      "number": "S4.3.2"
-    },
-    {
-      "id": "proof:rewrite-mobile-labor-threshold",
-      "title": "A finite supply threshold for mobile labor.",
-      "level": 4,
-      "number": ""
+      "level": 1,
+      "number": "S3"
     },
     {
       "id": "app:rewrite-numerical-details",
       "title": "Numerical methods, welfare and sensitivity analysis",
       "level": 1,
-      "number": "S5"
+      "number": "S4"
     },
     {
       "id": "app:rewrite-algorithm",
       "title": "Numerical solution",
       "level": 2,
-      "number": "S5.1"
+      "number": "S4.1"
     },
     {
       "id": "computational-coordinates-and-initial-guesses.",
@@ -387,7 +303,7 @@
       "id": "app:rewrite-accuracy-checks",
       "title": "Accuracy and equilibrium checks",
       "level": 2,
-      "number": "S5.2"
+      "number": "S4.2"
     },
     {
       "id": "app:rewrite-numerical-support-checks",
@@ -399,7 +315,7 @@
       "id": "app:rewrite-welfare-numerics",
       "title": "Welfare calculation",
       "level": 2,
-      "number": "S5.3"
+      "number": "S4.3"
     },
     {
       "id": "welfare-bound-under-complementarity.",
@@ -417,7 +333,7 @@
       "id": "app:rewrite-ces-sensitivity",
       "title": "Sensitivity of long-run growth rates",
       "level": 2,
-      "number": "S5.4"
+      "number": "S4.4"
     },
     {
       "id": "sensitivity-to-the-ces-specification.",
@@ -429,49 +345,51 @@
       "id": "app:rewrite-rsi-paths",
       "title": "RSI under an existing monopoly",
       "level": 1,
-      "number": "S6"
+      "number": "S5"
     },
     {
       "id": "subsec:rewrite-rsi-half-decline",
       "title": "Higher research productivity",
       "level": 2,
-      "number": "S6.1"
+      "number": "S5.1"
     },
     {
       "id": "subsec:rewrite-rsi-research-share",
       "title": "Lower research productivity",
       "level": 2,
-      "number": "S6.2"
+      "number": "S5.2"
+    },
+    {
+      "id": "app:rewrite-grant-pairs",
+      "title": "Monopoly grants before and after AI adoption",
+      "level": 1,
+      "number": "S6"
     }
   ],
-  "source_sha256": "7c0cc195dbdcbf72fe6647aa2b51a21d6a7d236ba8b6f32fa7bb584c6a236885",
+  "source_sha256": "751e3dd1359722adc97430886dad8b23ab8746cfeb29b26b182b688a29054673",
   "supplement": {
     "source": "online_appendix.tex",
-    "source_sha256": "00e004e007a1d7381f87a5f8e7e28679d8d4860b041d30c97059ebb76aa701cd",
+    "source_sha256": "6dd710ac4721b243bd5678f585d1f5e5906d91a136bdae424e0a9f7712f3b2f7",
     "source_files": [
       "online_appendix.tex",
       "sections_rewrite/appendix_competitive_transition.tex",
       "sections_rewrite/grant_recovery.tex",
       "sections_rewrite/15_monopoly_growth_reversal.tex",
       "sections_rewrite/growth_reversal_numerics.tex",
-      "sections_rewrite/supplement_bounded_results.tex",
-      "sections_rewrite/supplement_uncapped_proofs.tex",
-      "sections_rewrite/05_uncapped_equilibria.tex",
-      "sections_rewrite/appendix_uncapped_complements_proofs.tex",
-      "sections_rewrite/appendix_uncapped_unit_proofs.tex",
-      "sections_rewrite/appendix_labor_heterogeneity.tex",
-      "sections_rewrite/appendix_extension_details.tex",
+      "sections_rewrite/appendix_multiple_intermediate_goods.tex",
       "sections_rewrite/supplement_numerical_details.tex",
       "sections_rewrite/rsi_illustrative_accuracy.tex",
       "sections_rewrite/appendix_rsi_illustrative.tex",
       "sections_rewrite/appendix_ces_sensitivity.tex",
       "sections_rewrite/supplement_rsi_paths.tex",
-      "sections_rewrite/first_decade_growth.tex"
+      "sections_rewrite/first_decade_growth.tex",
+      "sections_rewrite/supplement_grant_pairs.tex",
+      "sections_rewrite/grant_all_levels.tex"
     ],
     "build_inputs": {
-      "aux": "e9903217e7c3aa92f00f1b674c7b48c9d8685199ba2030359b7f54897e7c5112",
-      "bbl": "eb8d07605b65096dceb65362da779ebbe08df514a1cfa3b7e8b1449571647aa7",
-      "pdf": "cb83bb96dd9139c85c992a9c497a29390902618460c339d4b6bc031daaa98b35"
+      "aux": "0287a4cb912b55b60b642af50babb3e2bc0ee57a9570031cc71a5f4aa84acbff",
+      "bbl": "dbd23634dcb7734deac5460c92d772c6a34e2bb4304ec8cda7972aa8190b2af5",
+      "pdf": "07b85f9f700ae82e2b9690a8c5352f6fdbca70a70ea28ceb6e73d57fd64fd8b8"
     }
   },
   "source_files": [
@@ -482,82 +400,98 @@
     "sections_rewrite/05_competitive_equilibrium.tex",
     "sections_rewrite/competitive_threshold_figure.tex",
     "sections_rewrite/numerical_simulations.tex",
-    "sections_rewrite/grant_parameters.tex",
-    "sections_rewrite/grant_levels_prices.tex",
+    "sections_rewrite/grant_delayed_parameters.tex",
+    "sections_rewrite/grant_transition_levels.tex",
+    "sections_rewrite/grant_transition_comparison.tex",
     "sections_rewrite/17_discussion_and_extensions.tex",
     "sections_rewrite/06_conclusion.tex",
     "sections_rewrite/appendix.tex",
     "sections_rewrite/appendix_task_aggregation.tex",
     "sections_rewrite/appendix_finite_frontier.tex",
-    "sections_rewrite/appendix_competitive_equilibrium.tex"
+    "sections_rewrite/appendix_competitive_equilibrium.tex",
+    "sections_rewrite/appendix_delayed_adoption.tex"
   ],
   "source": "main_rewrite.tex",
   "figures": [
     {
-      "id": "fig:rewrite-model-flow",
+      "id": "fig:rewrite-task-elasticity",
       "number": "1",
+      "asset": "generated/assets/fig-rewrite-task-elasticity.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/task_allocation_elasticity.pdf"
+    },
+    {
+      "id": "fig:rewrite-model-flow",
+      "number": "2",
       "asset": "generated/assets/fig-rewrite-model-flow.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 8,
+      "pdf_page": 11,
       "crop": [
         104.12882995605469,
-        199.3154296875,
+        66.69200897216797,
         507.8712158203125,
-        356.35821533203125
+        223.73477172851562
       ]
     },
     {
       "id": "fig:rewrite-capability-flow",
-      "number": "2",
+      "number": "3",
       "asset": "generated/assets/fig-rewrite-capability-flow.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 9,
+      "pdf_page": 11,
       "crop": [
         132.209716796875,
-        66.7005615234375,
+        528.837646484375,
         479.688720703125,
-        174.96041870117188
+        637.0974731445312
       ]
     },
     {
       "id": "fig:rewrite-frontier-regimes",
-      "number": "3",
+      "number": "4",
       "asset": "generated/assets/fig-rewrite-frontier-regimes.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 15,
+      "pdf_page": 19,
       "crop": [
-        85.77465057373047,
-        315.5489501953125,
-        525.7593994140625,
-        557.14599609375
+        94.49835205078125,
+        71.6711196899414,
+        513.37939453125,
+        255.33485412597656
       ]
     },
     {
       "id": "fig:rewrite-competitive-thresholds",
-      "number": "4",
+      "number": "5",
       "asset": "generated/assets/fig-rewrite-competitive-thresholds.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 19,
+      "pdf_page": 24,
       "crop": [
-        84.23225402832031,
-        142.64732360839844,
-        526.30322265625,
-        389.4320373535156
+        88.76853942871094,
+        126.19316101074219,
+        521.6707763671875,
+        340.712890625
       ]
     },
     {
-      "id": "fig:rewrite-grant-selected",
-      "number": "5",
-      "asset": "generated/assets/fig-rewrite-grant-selected.svg",
+      "id": "fig:rewrite-grant-late",
+      "number": "6",
+      "asset": "generated/assets/fig-rewrite-grant-late.svg",
       "kind": "pdf-figure",
-      "source": "figures_rewrite/grant_transition_selected.pdf"
+      "source": "figures_rewrite/grant_labor_bottleneck.pdf"
+    },
+    {
+      "id": "fig:rewrite-grant-delayed-growth",
+      "number": "7",
+      "asset": "generated/assets/fig-rewrite-grant-delayed-growth.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/grant_ai_dominated_growth.pdf"
     },
     {
       "id": "fig:rewrite-welfare-grid",
-      "number": "6",
+      "number": "8",
       "asset": "generated/assets/fig-rewrite-welfare-grid.svg",
       "kind": "pdf-figure",
-      "source": "figures_rewrite/welfare_grid/welfare_heatmap.pdf"
+      "source": "figures_rewrite/welfare_grid/welfare_initial_efficiency.pdf"
     },
     {
       "id": "fig:rewrite-competitive-sigma15-revenue",
@@ -705,6 +639,34 @@
       "asset": "generated/assets/fig-rewrite-rsi-research-distribution.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/equilibrium_rsi_chi_1_5_ai_distribution_windows.pdf"
+    },
+    {
+      "id": "fig:rewrite-grant-paths-a",
+      "number": "S22",
+      "asset": "generated/assets/fig-rewrite-grant-paths-a.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/grant_delayed.pdf"
+    },
+    {
+      "id": "fig:rewrite-grant-paths-b",
+      "number": "S23",
+      "asset": "generated/assets/fig-rewrite-grant-paths-b.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/grant_delayed_ai_dominated_B.pdf"
+    },
+    {
+      "id": "fig:rewrite-grant-paths-c",
+      "number": "S24",
+      "asset": "generated/assets/fig-rewrite-grant-paths-c.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/grant_bottleneck_C.pdf"
+    },
+    {
+      "id": "fig:rewrite-grant-paths-d",
+      "number": "S25",
+      "asset": "generated/assets/fig-rewrite-grant-paths-d.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/grant_ai_dominated_D.pdf"
     }
   ],
   "mathjax": {
@@ -715,13 +677,13 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 301,
-    "numbered_equation_rows": 157,
-    "display_math": 291,
-    "figures": 27,
-    "tables": 8,
-    "bibliography_entries": 38,
-    "citation_keys": 38
+    "labels": 229,
+    "numbered_equation_rows": 98,
+    "display_math": 205,
+    "figures": 33,
+    "tables": 11,
+    "bibliography_entries": 31,
+    "citation_keys": 31
   },
   "validation": {
     "all_active_labels_present": true,
@@ -729,13 +691,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 29456,
+    "visible_text_tokens_verified": 25695,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "38ae0b2c85d44e9bde9d90e3bb370106eb478a74d248d9139215a52cba0dd981",
-    "bbl": "37c523d8e7c9c2a1e3cefc6ea4b7cdcbb708e7a57357677d088745fac8adf617",
-    "pdf": "2d458fc0eb48112db41d8147eb3faef21a3aa31bbbd851d7088d82abcdf8fc99"
+    "aux": "ae87d5d4f30348289fec54bf3d6a9e7e49d193d8b0bfaa3abc2a848561a1fa4a",
+    "bbl": "5e8ea5cae22c596d7a3520824ba79dd09ab16e2d906febc837987ebc54da4926",
+    "pdf": "a6a30e593c9892d6390f54000e21c2ae08411512e4f694118c99310218fe780f"
   }
 }
