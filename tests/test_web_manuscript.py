@@ -763,8 +763,15 @@ class GeneratedManuscriptTests(unittest.TestCase):
         comparison, policy = remainder.split('id="subsec:rewrite-competition-policy"', 1)
         self.assertIn("Long-run price under monopoly", comparison)
         self.assertIn("Price under competition", comparison)
-        self.assertIn('href="#prop:rewrite-competitive-equilibrium">3</a>', policy)
-        self.assertIn('href="#ref-kremer1998"', policy)
+        self.assertIn("Welfare and research incentives", policy)
+        closing = policy.split('id="prop:rewrite-complements-welfare"', 1)[1]
+        opening = self.content.split('id="sec:rewrite-quantitative"', 1)[1].split(
+            'id="subsec:rewrite-rsi-activation"', 1)[0]
+        for part in (closing, opening):
+            self.assertIn('href="#prop:rewrite-delayed-adoption">5</a>', part)
+            self.assertIn('href="#prop:rewrite-complements-welfare">6</a>', part)
+        self.assertLess(closing.index('href="#ref-kydlandprescott1977"'),
+                        closing.index('href="#ref-kremer1998"'))
 
     def test_growth_and_wages_with_multiple_activities(self):
         headings = {item["id"]: item for item in self.meta["sections"]}
