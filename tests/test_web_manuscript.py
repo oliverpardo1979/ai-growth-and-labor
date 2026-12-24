@@ -557,7 +557,21 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(detail, transition[paths:figure])
         design = self.content.split('id="subsec:rewrite-rsi-activation"', 1)[1].split(
             'id="subsec:rewrite-rsi-dynamics"', 1)[0]
-        self.assertIn('href="#app:rewrite-ces-sensitivity"', design)
+        self.assertIn('href="#eq:rewrite-critical-frontier">(33)</a>', design)
+        self.assertIn('href="#eq:rewrite-adoption-threshold">(34)</a>', design)
+        self.assertIn('online-appendix.pdf">online appendix</a>', design)
+        params = design.split('id="tab:rewrite-rsi-parameters"', 1)[1].split("</table>", 1)[0]
+        self.assertIn("Panel A. Parameters and initial stocks common to all economies", params)
+        self.assertIn("Panel B. Parameters and initial stocks specific to each economy", params)
+        rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", params, re.S)
+        for row, expected in zip(rows[-6:], (("A", "B", "C", "D"),
+                                             ("0.90", "0.90", "0.90", "1.50"),
+                                             ("1.5", "1.5", "7.5", "1.5"),
+                                             ("0.428", "13.610", "13.610", "13.610"),
+                                             ("4.587", "6.235", "6.235", "6.535"),
+                                             ("No", "Yes", "Yes", "Yes")), strict=True):
+            cells = re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row, re.S)
+            self.assertEqual(tuple(re.sub("<[^>]+>", "", c).strip() for c in cells[-4:]), expected)
         self.assertIn('href="#app:rewrite-algorithm"', transition)
         self.assertNotIn("13.89", transition)
         self.assertNotIn("6.74", transition)
@@ -767,7 +781,10 @@ class GeneratedManuscriptTests(unittest.TestCase):
         closing = policy.split('id="prop:rewrite-complements-welfare"', 1)[1]
         opening = self.content.split('id="sec:rewrite-quantitative"', 1)[1].split(
             'id="subsec:rewrite-rsi-activation"', 1)[0]
-        for part in (closing, opening):
+        self.assertIn("More productive research brings forward the consumption gains", opening)
+        design = self.content.split('id="subsec:rewrite-rsi-activation"', 1)[1].split(
+            'id="subsec:rewrite-rsi-dynamics"', 1)[0]
+        for part in (closing, design):
             self.assertIn('href="#prop:rewrite-delayed-adoption">5</a>', part)
             self.assertIn('href="#prop:rewrite-complements-welfare">6</a>', part)
         self.assertLess(closing.index('href="#ref-kydlandprescott1977"'),
@@ -1090,7 +1107,6 @@ class GeneratedManuscriptTests(unittest.TestCase):
             "proof:rewrite-heterogeneous-wages": "online appendix",
             "app:rewrite-algorithm": "S5.1",
             "app:rewrite-welfare-numerics": "S5.3",
-            "app:rewrite-ces-sensitivity": "S5.4",
         }.items():
             with self.subTest(key=key):
                 self.assertNotIn(f'id="{key}"', main)
@@ -1102,6 +1118,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
                     self.assertEqual(text, "consumption-equivalent variation")
                 else:
                     self.assertIn(number, text.split())
+        self.assertNotIn('id="app:rewrite-ces-sensitivity"', main)
+        self.assertIn('id="app:rewrite-ces-sensitivity"', supplement)
         self.assertNotIn("Appendix B.", main)
         self.assertNotIn("Appendix C.", main)
 

@@ -646,51 +646,96 @@
 % When it is low, both take more than 87 years to catch up.
 % Monopoly raises long-run consumption per person by $65.8\%$ in both cases.
 % Only with more productive research do the gains arrive soon enough for the household to prefer monopoly.
-For intermediate levels of initial AI efficiency, Propositions~\ref{prop:rewrite-delayed-adoption} and~\ref{prop:rewrite-complements-welfare} leave the welfare ranking open.
-I use numerical simulations to examine how this ranking varies with research productivity and the ease with which firms can substitute AI for labor.
 
-Monopoly pricing restricts AI use immediately, whereas research raises AI efficiency only gradually.
-To trace the effects on output per worker, wages, and consumption, I compare continued competition with an unexpected, permanent grant of monopoly rights to a single AI developer in each of eight economies.
+% Previous opening, eight economies.
+% For intermediate levels of initial AI efficiency, Propositions~\ref{prop:rewrite-delayed-adoption} and~\ref{prop:rewrite-complements-welfare} leave the welfare ranking open.
+% I use numerical simulations to examine how this ranking varies with research productivity and the ease with which firms can substitute AI for labor.
+%
+% Monopoly pricing restricts AI use immediately, whereas research raises AI efficiency only gradually.
+% To trace the effects on output per worker, wages, and consumption, I compare continued competition with an unexpected, permanent grant of monopoly rights to a single AI developer in each of eight economies.
+%
+% I find that output per worker and wages fall on impact in all eight economies.
+% In the two economies where labor and AI are complements, both remain below their competitive paths throughout the simulation.
+% In the other six economies, both catch up much sooner when research is more productive.
+% For a given elasticity of substitution, higher research productivity leaves long-run growth rates unchanged but allows the household to enjoy the consumption gains from more efficient AI sooner.
+% At two of the four elasticities considered, the household prefers continued competition when research productivity is low and monopoly when it is high.
 
-I find that output per worker and wages fall on impact in all eight economies.
-In the two economies where labor and AI are complements, both remain below their competitive paths throughout the simulation.
-In the other six economies, both catch up much sooner when research is more productive.
-For a given elasticity of substitution, higher research productivity leaves long-run growth rates unchanged but allows the household to enjoy the consumption gains from more efficient AI sooner.
-At two of the four elasticities considered, the household prefers continued competition when research productivity is low and monopoly when it is high.
+I use numerical simulations to examine how granting monopoly rights to an AI developer affects output per worker, real wages, consumption, and household welfare.
+I consider economies in which firms have yet to adopt AI and economies in which they already use it.
+I find that even when monopoly raises long-run consumption by the same proportion in two otherwise identical economies, the household may prefer competition in one and monopoly in the other.
+More productive research brings forward the consumption gains from improvements in AI efficiency, making monopoly more attractive to the household.
 
 \subsection{Parameters and initial conditions}
 \label{subsec:rewrite-rsi-activation}
 
-Each of the eight economies starts on a competitive balanced growth path.
-Firms buy AI services at marginal cost, $1/B_0$.
-Although suppliers have access to RSI, none invests in research because any improvement in AI efficiency would immediately become available to its competitors free of charge.
-At date zero, a single developer unexpectedly receives perpetual exclusive rights to the existing AI technology and all subsequent improvements.
-The developer can now charge a markup on AI services and earn a return on research.
+% Previous parameterization, eight economies.
+% Each of the eight economies starts on a competitive balanced growth path.
+% Firms buy AI services at marginal cost, $1/B_0$.
+% Although suppliers have access to RSI, none invests in research because any improvement in AI efficiency would immediately become available to its competitors free of charge.
+% At date zero, a single developer unexpectedly receives perpetual exclusive rights to the existing AI technology and all subsequent improvements.
+% The developer can now charge a markup on AI services and earn a return on research.
+%
+% I consider four elasticities of substitution between labor and AI, $\sigma=0.90,1.00,1.10,1.50$, and two levels of research productivity, $\chi=1.5,7.5$.
+% All eight economies have the same initial labor productivity, population, and AI efficiency.
+% Although the initial capital stock varies with the elasticity of substitution, the initial capital-output ratio is the same in all eight economies.
+% On the competitive balanced growth path, the household's Euler equation and the firms' demand for capital imply
+% \begin{equation}
+%  r=\rho+\gamma,\qquad
+%  \frac{K}{Y}=\frac{\alpha}{\rho+\gamma+\delta}=3.30.
+%  \label{eq:rewrite-rsi-initial-ratio}
+% \end{equation}
+% For each value of $\sigma$, I compute the initial capital stock consistent with this capital-output ratio at the competitive price of AI services.
+% Since competitive suppliers undertake no research, the initial capital stock is independent of research productivity, $\chi$.
+%
+% \input{sections_rewrite/grant_parameters}
+%
+% The values of $\sigma$, $\omega_X$, $\eta$, and $\chi$ in Table~\ref{tab:rewrite-rsi-parameters} are illustrative.
+% I choose the upper bound on AI efficiency to illustrate both long-run regimes when labor and AI are substitutes.
+% Specifically, I set $\overline B\simeq 1{,}361$, $10\%$ above the monopoly threshold at $\sigma=1.50$ but below the corresponding threshold at $\sigma=1.10$.
+% Labor therefore remains a bottleneck at $\sigma=1.10$, whereas the economy enters the AI-dominated regime at $\sigma=1.50$.
+% \href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#app:rewrite-ces-sensitivity}{Section~S5.4 of the online appendix} examines how sensitive long-run growth is to the upper bound on AI efficiency and the elasticity of substitution.
+%
+% I set initial AI efficiency at $1\%$ of its upper bound ($B_0\simeq 13.6$).
+% Under continued competition, AI efficiency remains at $B_0$, and output per worker and wages grow at $1\%$ per year in all eight economies.
+% Under monopoly, AI efficiency converges to $\overline B=100B_0$.
+% I use this deliberately large difference in long-run AI efficiency to examine whether the welfare losses from monopoly pricing can outweigh the gains from research.
 
-I consider four elasticities of substitution between labor and AI, $\sigma=0.90,1.00,1.10,1.50$, and two levels of research productivity, $\chi=1.5,7.5$.
-All eight economies have the same initial labor productivity, population, and AI efficiency.
-Although the initial capital stock varies with the elasticity of substitution, the initial capital-output ratio is the same in all eight economies.
+Each of the four economies in Table~\ref{tab:rewrite-rsi-parameters} starts on a competitive balanced growth path.
+Although AI suppliers have access to RSI, none invests in research because any improvement in AI efficiency would immediately become available to its competitors free of charge.
+At date zero, a single developer unexpectedly receives perpetual exclusive rights to the existing AI technology and all subsequent improvements.
+For each economy, I also compute the equilibrium path under continued competition.
+
+All four economies have the same initial labor productivity and population.
+Although their initial capital stocks differ, their initial capital-output ratios are identical.
 On the competitive balanced growth path, the household's Euler equation and the firms' demand for capital imply
 \begin{equation}
  r=\rho+\gamma,\qquad
  \frac{K}{Y}=\frac{\alpha}{\rho+\gamma+\delta}=3.30.
  \label{eq:rewrite-rsi-initial-ratio}
 \end{equation}
-For each value of $\sigma$, I compute the initial capital stock consistent with this capital-output ratio at the competitive price of AI services.
-Since competitive suppliers undertake no research, the initial capital stock is independent of research productivity, $\chi$.
+For each economy, I compute the initial capital stock consistent with this ratio at the competitive price of AI services, $1/B_0$.
 
 \input{sections_rewrite/grant_parameters}
 
-The values of $\sigma$, $\omega_X$, $\eta$, and $\chi$ in Table~\ref{tab:rewrite-rsi-parameters} are illustrative.
-I choose the upper bound on AI efficiency to illustrate both long-run regimes when labor and AI are substitutes.
-Specifically, I set $\overline B\simeq 1{,}361$, $10\%$ above the monopoly threshold at $\sigma=1.50$ but below the corresponding threshold at $\sigma=1.10$.
-Labor therefore remains a bottleneck at $\sigma=1.10$, whereas the economy enters the AI-dominated regime at $\sigma=1.50$.
-\href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#app:rewrite-ces-sensitivity}{Section~S5.4 of the online appendix} examines how sensitive long-run growth is to the upper bound on AI efficiency and the elasticity of substitution.
+\begingroup
+\setstretch{1.10}
+In economies A, B, and C, some tasks can only be performed by workers ($\sigma_\infty=0.90$).
+In economy D, AI can perform every task ($\sigma_\infty=1.50$).
+I set the upper bound on AI efficiency at $10\%$ above the growth threshold in equation~\eqref{eq:rewrite-critical-frontier} for $\sigma_\infty=1.50$.
+Under monopoly, labor therefore remains a bottleneck to growth in the first three economies, whereas economy D enters the AI-dominated regime.
 
-I set initial AI efficiency at $1\%$ of its upper bound ($B_0\simeq 13.6$).
-Under continued competition, AI efficiency remains at $B_0$, and output per worker and wages grow at $1\%$ per year in all eight economies.
-Under monopoly, AI efficiency converges to $\overline B=100B_0$.
-I use this deliberately large difference in long-run AI efficiency to examine whether the welfare losses from monopoly pricing can outweigh the gains from research.
+In economy A, I set initial AI efficiency at half the adoption threshold in equation~\eqref{eq:rewrite-adoption-threshold}.
+Firms would therefore never adopt AI under continued competition.
+This economy illustrates the case studied in Proposition~\ref{prop:rewrite-delayed-adoption}, in which the prospect of future monopoly profits induces the developer to undertake research before it can sell any AI services.
+
+In the remaining three economies, I set initial AI efficiency at $1\%$ of its upper bound.
+Firms already use AI under competition, yet research under monopoly can eventually increase AI efficiency a hundredfold.
+In economies B and C, initial AI efficiency also lies below the threshold in Proposition~\ref{prop:rewrite-complements-welfare}, leaving the welfare ranking open.
+These two economies differ only in research productivity, allowing me to isolate its effect on the transition to monopoly and on household welfare.
+
+Under continued competition, AI efficiency remains at $B_0$, and output per worker and real wages grow at $1\%$ per year in all four economies.
+The \href{https://oliverpardo1979.github.io/ai-growth-and-labor/paper/online-appendix.pdf}{online appendix} describes how I compute the transition to monopoly.
+\par\endgroup
 
 % BEGIN PRESERVED SECTION 5.2 WITH THE IMPACT TABLE AND INVESTMENT PANELS (2026-12-17)
 % \subsection{Transitional dynamics}
