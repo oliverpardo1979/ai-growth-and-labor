@@ -522,13 +522,13 @@ class GeneratedManuscriptTests(unittest.TestCase):
         welfare = self.content.index('id="subsec:rewrite-welfare"')
         discussion = self.content.index('id="sec:rewrite-discussion"')
         transition = self.content[start:welfare]
-        self.assertEqual(transition.count("<h3"), 3)
-        self.assertEqual(transition.count("<figure "), 3)
+        self.assertEqual(transition.count("<h3"), 4)
+        self.assertEqual(transition.count("<figure "), 4)
         self.assertEqual(transition.count("<table "), 1)
         self.assertNotIn("tab:rewrite-grant-decade", self.content)
         self.assertNotIn("fig:rewrite-grant-selected", transition)
         self.assertNotIn("gross investment", transition)
-        self.assertNotIn("eight economies", transition)
+        self.assertNotIn("six economies", transition)
         self.assertNotIn("first 24 months", transition.lower())
         levels = transition.index('id="tab:rewrite-grant-qualitative"')
         self.assertIn('href="#tab:rewrite-grant-qualitative">3</a>', transition[:levels])
@@ -542,7 +542,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for n, (suffix, fig, group) in enumerate((
                 ("delayed-adoption", "late", "A"),
                 ("bottleneck", "bottleneck", "B"),
-                ("ai-dominated", "growth", "C")), start=1):
+                ("ai-dominated", "growth", "C"),
+                ("delayed-growth", "delayed-growth", "D")), start=1):
             part = sections[n]
             self.assertIn(f'id="subsubsec:rewrite-grant-{suffix}"', part)
             self.assertIn(f"5.2.{n}</span>", part)
@@ -558,16 +559,19 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for phrase in ("scale effect outweighs the substitution effect", "7.5",
                        "lower investment", "same monopoly balanced growth path"):
             self.assertIn(phrase, sections[2])
-        for phrase in ("logarithmic vertical scale", "within five years", "3.13", "2.42",
-                       "first decade", "just before or just after the grant"):
+        for phrase in ("logarithmic vertical scale", "within five years", "3.13", "2.42"):
             self.assertIn(phrase, sections[3])
+        for phrase in ("logarithmic vertical scale", "29 months", "four months", "14.6",
+                       "3.13", "2.42", "first decade", "just before or just after the grant"):
+            self.assertIn(phrase, sections[4])
+        self.assertIn('href="#fig:rewrite-grant-delayed-growth">9</a>', transition[:levels])
         self.assertIn('href="#eq:rewrite-critical-frontier">(33)</a>', sections[3])
         design = self.content.split('id="subsec:rewrite-rsi-activation"', 1)[1].split(
             'id="subsec:rewrite-rsi-dynamics"', 1)[0]
         self.assertIn('href="#eq:rewrite-critical-frontier">(33)</a>', design)
         self.assertIn('href="#eq:rewrite-adoption-threshold">(34)</a>', design)
         self.assertIn('online-appendix.pdf">online appendix</a>', design)
-        self.assertIn("six economies", design)
+        self.assertIn("eight economies", design)
         self.assertIn("only research productivity differs", design)
 
         def cells(row):
@@ -575,18 +579,19 @@ class GeneratedManuscriptTests(unittest.TestCase):
             return tuple(re.sub("<[^>]+>", "", c).strip().removeprefix(r"\(").removesuffix(r"\)")
                          for c in raw)
 
-        economies = ("A_1", "A_2", "B_1", "B_2", "C_1", "C_2")
+        economies = ("A_1", "A_2", "B_1", "B_2", "C_1", "C_2", "D_1", "D_2")
         params = design.split('id="tab:rewrite-rsi-parameters"', 1)[1].split("</table>", 1)[0]
         self.assertIn("Panel A. Parameters and initial stocks common to all economies", params)
         self.assertIn("Panel B. Parameters and initial stocks specific to each economy", params)
         rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", params, re.S)
-        for row, expected in zip(rows[-6:], (economies, ("0.90",)*4 + ("1.50",)*2,
-                                             ("1.5", "7.5")*3, ("0.428",)*2 + ("13.610",)*4,
-                                             ("4.587",)*2 + ("6.235",)*2 + ("6.535",)*2,
-                                             ("No",)*2 + ("Yes",)*4), strict=True):
+        for row, expected in zip(rows[-6:], (economies, ("0.90",)*4 + ("1.50",)*4,
+                                             ("1.5", "7.5")*4,
+                                             ("0.428",)*2 + ("13.610",)*4 + ("0.428",)*2,
+                                             ("4.587",)*2 + ("6.235",)*2 + ("6.535",)*2 + ("5.037",)*2,
+                                             ("No",)*2 + ("Yes",)*4 + ("No",)*2), strict=True):
             self.assertEqual(cells(row)[1:], expected)
         self.assertNotIn('id="tab:rewrite-first-decade"', transition)
-        for suffix, groups, cases in (("grant-qualitative", [3, 3, 3, 3], 6),
+        for suffix, groups, cases in (("grant-qualitative", [3, 3, 3, 3], 8),
                                       ("market-growth", [2, 2], 8)):
             body = self.content.split(f'id="tab:rewrite-{suffix}"', 1)[1].split("</table>", 1)[0]
             self.assertEqual(body.count("<tr"), 2 + cases)
@@ -602,14 +607,16 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertEqual(tuple(row[0] for row in rows), economies)
         for row in rows:
             self.assertEqual(len(row), 13)
-        for i in (0, 2, 4):
+        for i in (0, 2, 4, 6):
             for col in (1, 3, 4, 6, 7, 9, 12):
                 self.assertEqual(rows[i][col], rows[i + 1][col])
-        self.assertEqual([row[1] for row in rows[::2]], ["—", "4.307", "2.183"])
-        self.assertEqual([row[3] for row in rows[::2]], ["0.025", "0.802", "0.015"])
-        self.assertEqual([row[8] for row in rows], ["+10.0", "+19.1", "-10.8", "-7.5", "-6.4", "+23.0"])
-        self.assertEqual(table.count(r"\infty"), 6)
-        self.assertEqual(sections[0].count(r"\infty"), 7)  # six cells plus the note
+        self.assertEqual([row[1] for row in rows[::2]], ["—", "4.307", "2.183", "—"])
+        self.assertEqual([row[3] for row in rows[::2]], ["0.025", "0.802", "0.015", "0.00047"])
+        self.assertEqual([row[8] for row in rows], ["+10.0", "+19.1", "-10.8", "-7.5", "-6.4", "+23.0", "+5.6", "+40.1"])
+        self.assertEqual([row[5] for row in rows[-2:]], ["-0.02", "+14.6"])
+        self.assertEqual([row[10:12] for row in rows[-2:]], [("-0.6", "+1.7"), ("+3.1", "+22.6")])
+        self.assertEqual(table.count(r"\infty"), 12)
+        self.assertEqual(sections[0].count(r"\infty"), 13)  # twelve cells plus the note
         self.assertIn("unbounded ratio of levels", sections[0])
         self.assertNotIn("Experiment B", self.content[start:discussion])
         s1 = self.content.index('id="app:rewrite-competitive-transition"')
@@ -659,7 +666,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         welfare = self.content.split('id="subsec:rewrite-welfare"', 1)[1].split(
             'id="sec:rewrite-discussion"', 1)[0]
         opening = welfare.split("</p>", 1)[0]
-        for detail in ("lifetime utility", "all six economies", "prefers continued competition", "B_1"):
+        for detail in ("lifetime utility", "all eight economies", "prefers continued competition", "B_1"):
             self.assertIn(detail, opening)
         self.assertIn('href="#tab:rewrite-grant-qualitative">3</a>', opening)
         self.assertNotIn("18 years", opening)
@@ -667,7 +674,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertNotIn('id="tab:rewrite-welfare"', self.content)
         self.assertNotIn("sections_rewrite/grant_consumption_welfare.tex", self.meta["source_files"])
         self.assertNotIn("<table ", welfare)
-        self.assertIn('href="#fig:rewrite-welfare-grid">9</a>', welfare)
+        self.assertIn('href="#fig:rewrite-welfare-grid">10</a>', welfare)
         self.assertIn('href="#tab:rewrite-grant-qualitative">3</a>', welfare)
         self.assertIn('href="#prop:rewrite-complements-welfare">6</a>', welfare)
         self.assertNotIn("subsec:rewrite-market-structure-complements", headings)
@@ -693,12 +700,12 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for detail in (r"\sigma=1.10", "65.8", "year 49", "-2.9", "+11.3"):
             self.assertNotIn(detail, results)
         regions, rest = results.split("Greater substitutability between labor and AI", 1)
-        self.assertRegex(regions, r'</p>\s*<p>Figure\s+<a href="#fig:rewrite-welfare-grid">9</a>')
+        self.assertRegex(regions, r'</p>\s*<p>Figure\s+<a href="#fig:rewrite-welfare-grid">10</a>')
         self.assertEqual(regions.count("</p>"), 2)
         intro, rest_regions = regions.split("At the points above the curve", 1)
         above, below = rest_regions.split("At the points below the curve", 1)
         substitution, productivity = rest.split("The monopolist restricts the supply of AI services", 1)
-        self.assertIn('href="#fig:rewrite-welfare-grid">9</a>', intro)
+        self.assertIn('href="#fig:rewrite-welfare-grid">10</a>', intro)
         self.assertIn(r"\mathrm{CEV}=0", intro)
         self.assertIn("prefers monopoly", above)
         self.assertIn(r"\mathrm{CEV}&gt;0", above)

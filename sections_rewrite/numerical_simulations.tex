@@ -700,15 +700,15 @@ More productive research brings forward the consumption gains from improvements 
 % Under monopoly, AI efficiency converges to $\overline B=100B_0$.
 % I use this deliberately large difference in long-run AI efficiency to examine whether the welfare losses from monopoly pricing can outweigh the gains from research.
 
-Each of the six economies in Table~\ref{tab:rewrite-rsi-parameters} starts on a competitive balanced growth path.
+Each of the eight economies in Table~\ref{tab:rewrite-rsi-parameters} starts on a competitive balanced growth path.
 Although AI suppliers have access to RSI, none invests in research because any improvement in AI efficiency would immediately become available to its competitors free of charge.
 At date zero, a single developer unexpectedly receives perpetual exclusive rights to the existing AI technology and all subsequent improvements.
 For each economy, I also compute the equilibrium path under continued competition.
 
-I group the economies into three pairs. Within each pair, only research productivity differs. I set $\chi=1.5$ in the first economy and $\chi=7.5$ in the second.
-All six economies start with the same labor productivity and population.
+The four pairs of economies combine two levels of initial AI efficiency with two task technologies. Within each pair, only research productivity differs. I set $\chi=1.5$ in the first economy and $\chi=7.5$ in the second.
+All eight economies start with the same labor productivity and population.
 
-The initial capital stock varies across pairs, but the capital-output ratio is the same in all six economies.
+The initial capital stock varies across pairs, but the capital-output ratio is the same in all eight economies.
 On the competitive balanced growth path, the household's Euler equation and the firms' demand for capital imply
 \begin{equation}
  r=\rho+\gamma,\qquad
@@ -716,17 +716,17 @@ On the competitive balanced growth path, the household's Euler equation and the 
  \label{eq:rewrite-rsi-initial-ratio}
 \end{equation}
 For each economy, I compute the initial capital stock consistent with this ratio at the competitive price of AI services, $1/B_0$.
-Under continued competition, $B=B_0$ and output per worker and real wages grow at $1\%$ per year in all six economies.
+Under continued competition, $B=B_0$ and output per worker and real wages grow at $1\%$ per year in all eight economies.
 
 \input{sections_rewrite/grant_parameters}
 
 \begingroup
 \setstretch{1.00}
-In pairs A and B, some tasks require human labor ($\sigma_\infty=0.90$). In pair C, AI can perform every task ($\sigma_\infty=1.50$).
+In pairs A and B, some tasks require human labor ($\sigma_\infty=0.90$). In pairs C and D, AI can perform every task ($\sigma_\infty=1.50$).
 I set the upper bound on AI efficiency at $10\%$ above the growth threshold in equation~\eqref{eq:rewrite-critical-frontier} for $\sigma_\infty=1.50$.
-Under monopoly, labor remains a bottleneck in pairs A and B, whereas pair C enters the AI-dominated regime.
+Under monopoly, labor remains a bottleneck in pairs A and B, whereas pairs C and D enter the AI-dominated regime.
 
-In pair A, I set initial AI efficiency at half the adoption threshold in equation~\eqref{eq:rewrite-adoption-threshold}.
+In pairs A and D, I set $B_0=0.428$. This is half the adoption threshold in equation~\eqref{eq:rewrite-adoption-threshold} for $\sigma_\infty=0.90$ and below the threshold for $\sigma_\infty=1.50$.
 Firms would therefore never adopt AI under continued competition.
 As in Proposition~\ref{prop:rewrite-delayed-adoption}, the prospect of future monopoly profits induces the developer to undertake research before it can sell any AI services.
 
@@ -1337,22 +1337,22 @@ The \href{https://oliverpardo1979.github.io/ai-growth-and-labor/paper/online-app
 \setlength{\abovecaptionskip}{3pt}
 \setlength{\belowcaptionskip}{1pt}
 Table~\ref{tab:rewrite-grant-qualitative} reports the effects of the monopoly grant on the price of AI services, real wages, output per worker, and consumption per person relative to continued competition.
-Figures~\ref{fig:rewrite-grant-late}--\ref{fig:rewrite-grant-growth} trace the transition in each pair. Dotted lines show competitive paths. The horizontal axes use a logarithmic scale for $1+t$, where $t$ is the number of years since the grant.
+Figures~\ref{fig:rewrite-grant-late}--\ref{fig:rewrite-grant-delayed-growth} trace the transition in each pair. Dotted lines show competitive paths. The horizontal axes use a logarithmic scale for $1+t$, where $t$ is the number of years since the grant.
 
 \clearpage
 \input{sections_rewrite/grant_levels_human_fallback}
 
-\subsubsection{Delayed AI adoption}
+\subsubsection{Delayed adoption with a labor bottleneck}
 \label{subsubsec:rewrite-grant-delayed-adoption}
-In $A_1$ and $A_2$, AI is initially too costly to use, so the grant leaves output per worker and real wages unchanged on impact. Research begins immediately, but sales start about nine months later in $A_1$ and less than two months later in $A_2$.
+In $A_1$ and $A_2$, the grant leaves output per worker and real wages unchanged on impact. Research begins immediately, but firms adopt AI after about nine months in $A_1$ and less than two months in $A_2$.
 
-When firms first adopt AI, output per worker grows faster while the real wage falls for a few months (Figure~\ref{fig:rewrite-grant-late}). Firms can initially shift tasks from workers to AI so readily that the decline in labor's income share more than offsets the rise in output per worker. By year ten, both wages and output per worker exceed their competitive levels.
+At adoption, output per worker grows faster while real wages fall for a few months (Figure~\ref{fig:rewrite-grant-late}). Firms shift tasks to AI so rapidly that the fall in labor's income share outweighs the rise in output per worker. By year ten, both wages and output per worker exceed their competitive levels.
 
 \begin{figure}[H]
 \small\setstretch{1.0}
 \centering
 \includegraphics[width=\textwidth]{figures_rewrite/grant_delayed.pdf}
-\caption{Delayed AI adoption (open circles). In Figures~\ref{fig:rewrite-grant-late}--\ref{fig:rewrite-grant-growth}, rates are annual. Panel C shows the net real interest rate (left) and per capita consumption growth (right).}
+\caption{Delayed AI adoption (open circles). In Figures~\ref{fig:rewrite-grant-late}--\ref{fig:rewrite-grant-delayed-growth}, rates are annual. Panel C shows the net real interest rate (left) and per capita consumption growth (right).}
 \label{fig:rewrite-grant-late}
 \end{figure}
 \par\endgroup
@@ -1401,8 +1401,28 @@ In $C_1$, output per worker and real wages take more than two decades to regain 
 \end{figure}
 
 In both economies, the upper bound on AI efficiency exceeds the growth threshold in equation~\eqref{eq:rewrite-critical-frontier}. Capital eventually accumulates faster than effective labor, sustaining permanently faster wage growth. In the long run, output per worker grows at $3.13\%$ per year and the real wage at $2.42\%$, compared with $1\%$ for both under continued competition.
+\par\endgroup
 
-The long-run growth advantage of $C_1$ and $C_2$ need not be apparent in the first decade. When research is less productive, output per worker grows faster on average over that decade in $A_1$ than in $C_1$. When research is more productive, it grows faster in $C_2$ than in $A_2$. Both comparisons hold whether I measure growth from just before or just after the grant.
+\clearpage
+\subsubsection{Delayed adoption and AI-dominated growth}
+\label{subsubsec:rewrite-grant-delayed-growth}
+\begingroup
+\setstretch{1.08}
+\setlength{\intextsep}{7pt}
+\setlength{\abovecaptionskip}{5pt}
+I now combine the initial AI efficiency of pair A ($B_0=0.428$) with the task technology of pair C ($\sigma_\infty=1.50$). AI can perform every task, but initially firms find it cheaper to assign every task to workers. Under continued competition, they would never adopt AI. Under monopoly, research begins immediately and firms start using AI after about 29 months in $D_1$ and four months in $D_2$.
+
+\begin{figure}[H]
+\small\setstretch{1.0}
+\centering
+\includegraphics[width=\textwidth]{figures_rewrite/grant_delayed_ai_dominated.pdf}
+\caption{Delayed adoption and AI-dominated growth. Open circles mark adoption. Dotted lines show competitive growth and interest rates. Panel D uses a logarithmic vertical scale and expresses the price of AI services as a multiple of the competitive unit cost, $1/B_0$.}
+\label{fig:rewrite-grant-delayed-growth}
+\end{figure}
+
+When firms start using AI, output per worker grows faster in both economies (Figure~\ref{fig:rewrite-grant-delayed-growth}). In $D_1$, real wages continue to rise, albeit more slowly. In $D_2$, firms reassign tasks to AI so rapidly that the decline in labor's income share more than offsets the rise in output per worker. Real wages fall for just over four months. By year ten, however, the real wage in $D_2$ exceeds its competitive level by $14.6\%$, while the wage in $D_1$ is close to its competitive level.
+
+In the long run, output per worker and real wages grow at the same rates as in pair C, $3.13\%$ and $2.42\%$ per year, respectively. Yet when research is less productive, output per worker grows faster on average over the first decade in $A_1$, where labor remains a bottleneck, than in either $C_1$ or $D_1$. When research is more productive, output per worker grows faster in both $C_2$ and $D_2$ than in $A_2$ over that decade. These comparisons hold whether I measure growth from just before or just after the grant.
 \par\endgroup
 
 %In all four economies with $\sigma>1$, consumption per person rises on impact (Table~\ref{tab:rewrite-grant-qualitative}) even though its growth rate turns negative.
@@ -2242,7 +2262,7 @@ The long-run growth advantage of $C_1$ and $C_2$ need not be apparent in the fir
 
 Even when monopoly raises long-run consumption per person, consumption can remain below its competitive path for decades.
 To assess whether the eventual gains compensate for these losses, I compare the household's lifetime utility under monopoly and continued competition.
-Monopoly raises long-run consumption per person in all six economies in Table~\ref{tab:rewrite-grant-qualitative}, yet the household in $B_1$ prefers continued competition.
+Monopoly raises long-run consumption per person in all eight economies in Table~\ref{tab:rewrite-grant-qualitative}, yet the household in $B_1$ prefers continued competition.
 
 Let $c_t^{\mathrm{mon}}$ and $c_t^{\mathrm{comp}}$ denote consumption per person under monopoly and continued competition, respectively.
 The \href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#app:rewrite-welfare-numerics}{consumption-equivalent variation} (CEV) is the proportional change in consumption that, if applied at every date under continued competition, would make the household as well off as under monopoly.
