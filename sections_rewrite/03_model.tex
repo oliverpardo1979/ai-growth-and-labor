@@ -378,17 +378,118 @@ Its transversality condition is
 %
 % END PRESERVED SECTION 2.3 WITH THE WAGE REMARK AFTER EQUATION (15)
 
+% BEGIN PRESERVED SECTION 2.3 BEFORE THE EXPLANATION OF TASK PRODUCTIVITIES AND ADOPTION
+% \subsection{Task allocation and aggregation}
+% \label{subsec:rewrite-task-aggregation}
+%
+% A job typically comprises several tasks, some of which AI can perform more efficiently than humans.
+% A law firm, for instance, may use AI to draft contracts while relying on lawyers to review them.
+% As AI services become cheaper relative to labor, the firm may find it profitable to assign additional tasks to AI.
+% How readily firms can substitute AI for labor depends on both the relative productivity of workers and AI across tasks and the extent to which tasks substitute for one another.
+%
+% Building on \citet{jonestonetti2026} and \citet{jonesetal2026rsi}, I derive an aggregate production function from a model in which firms optimally allocate tasks between workers and AI.
+% I assume that workers can perform every task, whereas some tasks may be beyond the capabilities of AI.
+% This asymmetry allows firms to produce without AI services even when human labor remains indispensable to production.
+%
+% Producing the composite input $Z$ requires a continuum of tasks indexed by $i$, with a finite measure $\nu$.
+% Task outputs are combined according to
+% \[
+%  Z=\left[\int z_i^{(\tau-1)/\tau}\dd\nu(i)\right]^{\tau/(\tau-1)},
+%  \qquad 0<\tau<1,
+% \]
+% where $\tau$ is the elasticity of substitution across tasks.
+% Each task is produced according to
+% \[
+%  z_i=a_i h_i+b_i x_i,
+%  \qquad a_i>0,\quad b_i\geq0,
+% \]
+% where $h_i$ and $x_i$ denote effective labor and AI services allocated to task $i$, respectively.
+% Workers and AI are perfect substitutes within any task that both can perform.
+% Tasks for which $b_i=0$ can only be performed by workers.
+% I assume that producing one unit of $Z$ without AI requires a finite amount of labor.
+%
+% Let $X$ denote the flow of AI services that the developer sells to competitive final-good firms.
+% Given $AL$ and $X$, these firms allocate effective labor and AI services across tasks to maximize $Z$ subject to
+% \[
+%  \int h_i\dd\nu(i)=AL,
+%  \qquad
+%  \int x_i\dd\nu(i)=X.
+% \]
+%
+% Let $p_X$ denote the price of AI services.
+% Since the cost of one unit of effective labor is $w/A$, firms find it cheaper to assign task $i$ to AI whenever
+% \[
+%  \frac{b_i}{a_i}>\frac{p_X}{w/A}.
+% \]
+% As the relative price of AI services falls, firms assign to AI tasks in which its comparative advantage is progressively smaller.
+%
+% The following lemma establishes that, for a suitable distribution of task-specific productivities, the optimal allocation of tasks admits a particularly simple aggregate representation.
+%
+% \Needspace{12\baselineskip}
+% \begin{lemma}[Aggregation across tasks]
+% \label{lem:rewrite-task-aggregation}
+% For any $0<\tau<1$, $\sigma_\infty>\tau$, $\xi>0$, and positive weights satisfying $\omega_L+\omega_X=1$, there exists a distribution of task-specific productivities under which the optimal allocation of tasks yields, for all $AL>0$ and $X\geq0$,
+% \begin{equation}
+%  \boxed{
+%  Z=\left[
+%  \omega_L(AL)^{\frac{\sigma_\infty-1}{\sigma_\infty}}
+%  +\omega_X(X+\xi AL)^{\frac{\sigma_\infty-1}{\sigma_\infty}}
+%  \right]^{\frac{\sigma_\infty}{\sigma_\infty-1}}.
+%  }
+%  \label{eq:rewrite-ces}
+% \end{equation}
+% Under this distribution, a positive measure of tasks can only be performed by workers if and only if $\sigma_\infty<1$.
+% \end{lemma}
+% \begin{proof}
+% See Appendix~\ref{app:rewrite-task-aggregation}.
+% \end{proof}
+%
+% The parameter $\xi$ captures the ability of workers to perform tasks that firms might otherwise assign to AI.
+% A higher $\xi$ raises the quantity of $Z$ that a given workforce can produce without AI services.
+% In the law firm example, lawyers can draft contracts themselves if the price of AI services is sufficiently high, although doing so leaves them less time to review contracts.
+%
+% An important implication of equation~\eqref{eq:rewrite-ces} is that the aggregate elasticity of substitution between effective labor and AI services depends on the quantity of AI services per unit of effective labor, $x\equiv X/(AL)$.
+% For $x>0$, this elasticity is
+% \begin{equation}
+%  \sigma(x)\equiv-\frac{\mathrm d\log x}{\mathrm d\log[p_X/(w/A)]}
+%  =\sigma_\infty\left(1+\frac{\xi}{x}\right)
+%  \left[1+\frac{\omega_X}{\omega_L}
+%  \frac{\xi}{(x+\xi)^{1/\sigma_\infty}}\right].
+%  \label{eq:rewrite-task-elasticity}
+% \end{equation}
+%
+% \begin{figure}[H]
+%  \centering
+%  \small\setstretch{1.0}
+%  \setlength{\abovecaptionskip}{3pt}
+%  \includegraphics[width=0.81\textwidth,trim=0 6bp 0 7bp,clip]{figures_rewrite/task_allocation_elasticity.pdf}
+%  \caption{Substitution between labor and AI at different levels of AI use.
+%  The curves plot equation~\eqref{eq:rewrite-task-elasticity} for $\omega_L=0.90$, $\omega_X=0.10$, and $\xi=0.10$.
+%  The horizontal axis is logarithmic.
+%  The dot marks the threshold above which labor and AI are complements when $\sigma_\infty=0.90$.}
+%  \label{fig:rewrite-task-elasticity}
+% \end{figure}
+%
+% The elasticity decreases monotonically from infinity to $\sigma_\infty$ as $x$ increases (Figure~\ref{fig:rewrite-task-elasticity}).
+% If $\sigma_\infty\geq1$, labor and AI are substitutes for every positive level of AI use.
+% If $\sigma_\infty<1$, there exists a unique level of AI services per unit of effective labor below which labor and AI are substitutes and above which they are complements.
+%
+% To understand the latter case, consider again the law firm.
+% When AI drafts only a small fraction of contracts, a modest decline in the relative price of AI services can induce a large percentage increase in their use as lawyers devote more time to reviewing contracts.
+% Suppose, however, that only lawyers can review contracts.
+% As AI takes over the drafting of contracts, the firm's ability to handle additional contracts becomes increasingly constrained by the time lawyers can devote to reviewing them.
+% Consequently, labor and AI can become complements even though firms initially substitute AI for labor.
+% END PRESERVED SECTION 2.3 BEFORE THE EXPLANATION OF TASK PRODUCTIVITIES AND ADOPTION
+
 \subsection{Task allocation and aggregation}
 \label{subsec:rewrite-task-aggregation}
 
-A job typically comprises several tasks, some of which AI can perform more efficiently than humans.
-A law firm, for instance, may use AI to draft contracts while relying on lawyers to review them.
-As AI services become cheaper relative to labor, the firm may find it profitable to assign additional tasks to AI.
-How readily firms can substitute AI for labor depends on both the relative productivity of workers and AI across tasks and the extent to which tasks substitute for one another.
+A law firm can have its lawyers draft and review each contract.
+Using AI to draft contracts frees up lawyers' time for review.
+How much the firm can expand as AI services become cheaper depends in part on whether AI can also review contracts.
 
-Building on \citet{jonestonetti2026} and \citet{jonesetal2026rsi}, I derive an aggregate production function from a model in which firms optimally allocate tasks between workers and AI.
-I assume that workers can perform every task, whereas some tasks may be beyond the capabilities of AI.
-This asymmetry allows firms to produce without AI services even when human labor remains indispensable to production.
+I build on the task models of \citet{jonestonetti2026} and \citet{jonesetal2026rsi}.
+In my model, workers can perform every task, whereas AI can perform some or all of them.
 
 Producing the composite input $Z$ requires a continuum of tasks indexed by $i$, with a finite measure $\nu$.
 Task outputs are combined according to
@@ -404,11 +505,11 @@ Each task is produced according to
 \]
 where $h_i$ and $x_i$ denote effective labor and AI services allocated to task $i$, respectively.
 Workers and AI are perfect substitutes within any task that both can perform.
-Tasks for which $b_i=0$ can only be performed by workers.
+If $b_i=0$, only workers can perform task $i$.
 I assume that producing one unit of $Z$ without AI requires a finite amount of labor.
 
-Let $X$ denote the flow of AI services that the developer sells to competitive final-good firms.
-Given $AL$ and $X$, these firms allocate effective labor and AI services across tasks to maximize $Z$ subject to
+Let $X$ denote the flow of AI services sold to competitive final-good firms.
+These firms allocate $AL$ and $X$ across tasks to maximize $Z$ subject to
 \[
  \int h_i\dd\nu(i)=AL,
  \qquad
@@ -416,13 +517,22 @@ Given $AL$ and $X$, these firms allocate effective labor and AI services across 
 \]
 
 Let $p_X$ denote the price of AI services.
-Since the cost of one unit of effective labor is $w/A$, firms find it cheaper to assign task $i$ to AI whenever
+Since a unit of effective labor costs $w/A$ and produces $a_i$ units of task $i$, the labor cost per unit of the task is $(w/A)/a_i$.
+If AI can perform the task, the corresponding cost is $p_X/b_i$.
+The firm assigns the task to AI whenever
 \[
+ \frac{p_X}{b_i}<\frac{w/A}{a_i}
+ \qquad\Longleftrightarrow\qquad
  \frac{b_i}{a_i}>\frac{p_X}{w/A}.
 \]
-As the relative price of AI services falls, firms assign to AI tasks in which its comparative advantage is progressively smaller.
+A unit of AI services can replace $b_i/a_i$ units of effective labor on task $i$. As AI services become cheaper, the firm starts with the tasks on which they save the most labor.
 
-The following lemma establishes that, for a suitable distribution of task-specific productivities, the optimal allocation of tasks admits a particularly simple aggregate representation.
+Even if workers can perform every task, AI could be arbitrarily productive relative to workers on some tasks.
+I consider distributions of task productivities for which $b_i/a_i$ has a finite upper bound.
+When the relative price exceeds this bound, the firm assigns every task to workers.
+
+For each set of parameters in Lemma~\ref{lem:rewrite-task-aggregation}, Appendix~\ref{app:rewrite-task-aggregation} constructs one such distribution.
+Under this distribution, the task model and equation~\eqref{eq:rewrite-ces} yield the same cost per unit of $Z$ at every relative price.
 
 \Needspace{12\baselineskip}
 \begin{lemma}[Aggregation across tasks]
@@ -443,12 +553,48 @@ Under this distribution, a positive measure of tasks can only be performed by wo
 See Appendix~\ref{app:rewrite-task-aggregation}.
 \end{proof}
 
-The parameter $\xi$ captures the ability of workers to perform tasks that firms might otherwise assign to AI.
-A higher $\xi$ raises the quantity of $Z$ that a given workforce can produce without AI services.
-In the law firm example, lawyers can draft contracts themselves if the price of AI services is sufficiently high, although doing so leaves them less time to review contracts.
+Equation~\eqref{eq:rewrite-ces} gives the maximum amount of $Z$ the firm can produce with $AL$ and $X$.
+Although $AL$ appears twice, the firm allocates each hour of work only once.
+When $X=0$, for instance, lawyers divide their time between drafting and reviewing contracts.
+The term $X+\xi AL$ remains positive because the lawyers themselves can do the drafting.
 
-An important implication of equation~\eqref{eq:rewrite-ces} is that the aggregate elasticity of substitution between effective labor and AI services depends on the quantity of AI services per unit of effective labor, $x\equiv X/(AL)$.
-For $x>0$, this elasticity is
+Let $x\equiv X/(AL)$ denote AI services per unit of effective labor.
+Since $X+\xi AL=AL(x+\xi)$, factoring $AL$ out of equation~\eqref{eq:rewrite-ces} gives
+\[
+ Z(AL,X)=AL\,z(x),\qquad
+ z(x)=\left[\omega_L+\omega_X(x+\xi)^{\frac{\sigma_\infty-1}{\sigma_\infty}}\right]^{\frac{\sigma_\infty}{\sigma_\infty-1}}.
+\]
+The technology exhibits constant returns to scale. Doubling $AL$ and $X$ leaves $x$ unchanged and doubles $Z$.
+The firm achieves this by doubling the resources assigned to each task.
+
+The parameter $\xi$ has a direct interpretation in terms of labor savings at adoption.
+To see this, consider a firm that uses only labor.
+At $X=0$, the marginal products of effective labor and AI services are $z(0)$ and $z'(0)$, respectively.
+To keep $Z$ constant, the firm can therefore reduce effective labor by $z'(0)/z(0)$ per unit of AI services at the margin.
+Differentiating $z(x)$ gives
+\[
+ p_0\equiv\frac{z'(0)}{z(0)}
+ =\frac{1}{\xi+(\omega_L/\omega_X)\xi^{1/\sigma_\infty}}.
+\]
+Since the firm first assigns AI to the tasks on which it saves the most labor, $p_0$ is also the upper bound on $b_i/a_i$ in the distribution constructed in Appendix~\ref{app:rewrite-task-aggregation}.
+For given weights and $\sigma_\infty$, specifying this bound determines $\xi$ uniquely.
+A higher $\xi$ raises $z(0)$ and reduces the labor savings from the first use of AI.
+The firm then requires a lower relative price to adopt AI.
+
+Setting $\xi=0$ would give the standard CES production function.
+If $\sigma_\infty\leq1$, the firm could then produce nothing with labor alone.
+If $\sigma_\infty>1$, it could produce with labor alone, but the marginal product of AI services at $X=0$ would be infinite.
+The firm would use AI at any finite relative price.
+A positive $\xi$ allows the firm to operate without AI and makes it optimal to do so whenever $p_X/(w/A)\geq p_0$.
+
+Once firms adopt AI, the marginal product of AI services is $z'(x)$.
+An increase in effective labor at a given $X$ reduces $x$, so the marginal product of effective labor is $z(x)-xz'(x)$.
+Cost minimization equates the relative price of AI services to the ratio of these marginal products,
+\[
+ \frac{p_X}{w/A}=\frac{z'(x)}{z(x)-xz'(x)}
+ =\frac{1}{\xi+(\omega_L/\omega_X)(x+\xi)^{1/\sigma_\infty}}.
+\]
+Logarithmic differentiation gives the elasticity of substitution between effective labor and AI services for $x>0$,
 \begin{equation}
  \sigma(x)\equiv-\frac{\mathrm d\log x}{\mathrm d\log[p_X/(w/A)]}
  =\sigma_\infty\left(1+\frac{\xi}{x}\right)
@@ -473,8 +619,8 @@ The elasticity decreases monotonically from infinity to $\sigma_\infty$ as $x$ i
 If $\sigma_\infty\geq1$, labor and AI are substitutes for every positive level of AI use.
 If $\sigma_\infty<1$, there exists a unique level of AI services per unit of effective labor below which labor and AI are substitutes and above which they are complements.
 
-To understand the latter case, consider again the law firm.
-When AI drafts only a small fraction of contracts, a modest decline in the relative price of AI services can induce a large percentage increase in their use as lawyers devote more time to reviewing contracts.
+When $\sigma_\infty<1$, some tasks require human labor even when AI services become arbitrarily cheap. Consider again the law firm.
+When AI drafts only a small fraction of contracts, a modest decline in the relative price of AI services can induce a large percentage increase in their use as lawyers devote more time to review.
 Suppose, however, that only lawyers can review contracts.
 As AI takes over the drafting of contracts, the firm's ability to handle additional contracts becomes increasingly constrained by the time lawyers can devote to reviewing them.
 Consequently, labor and AI can become complements even though firms initially substitute AI for labor.

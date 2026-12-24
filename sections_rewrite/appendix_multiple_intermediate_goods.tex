@@ -1,0 +1,377 @@
+\section{Multiple intermediate goods}
+\label{app:rewrite-intermediate-goods}
+
+\begin{proof}[Proof of Proposition~\ref{prop:rewrite-essential-good}]
+\phantomsection
+\label{proof:rewrite-essential-good}
+I use the household, research technology and equilibrium concept of Section~\ref{sec:rewrite-model}.
+The only change is how competitive firms allocate capital, effective labor and AI services across activities.
+In particular, the developer anticipates this reallocation when choosing total sales at a common price.
+It takes the paths of $K$, $H=AN$ and $r$ as given when choosing research.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textit{Step 1. A bound on output when goods are complements.}
+Write $H_j=AL_j$, $s_j=\sigma_{\infty,j}$, and $v_j=(s_j-1)/s_j$.
+Each activity uses
+\[
+ Y_j=K_j^\alpha Z_j^{1-\alpha},\qquad
+ Z_j=\left[\omega_{Lj}H_j^{v_j}+
+             \omega_{Xj}(X_j+\xi_j H_j)^{v_j}\right]^{1/v_j}.
+\]
+The weights are positive and sum to one within each activity, $\xi_j>0$, and the distributions satisfy Lemma~\ref{lem:rewrite-task-aggregation}.
+At $s_j=1$ use the continuous limit
+$Z_j=H_j^{\omega_{Lj}}(X_j+\xi_jH_j)^{\omega_{Xj}}$.
+The three aggregate input constraints are $\sum K_j=K$, $\sum H_j=H$ and $\sum X_j=X$.
+Write $\mathcal F(K,H,X)$ for the maximum final output under these constraints.
+Concavity and constant returns allow competitive firms to implement this allocation.
+With $p_j$ in final-good units,
+\[
+ \frac{Y_j}{Y}=\lambda_j p_j^{-\varepsilon},\qquad
+ \frac{p_j Y_j}{Y}=\lambda_j p_j^{1-\varepsilon},\qquad
+ r+\delta=\alpha\,Y/K.
+\]
+The last identity follows by summing capital payments across activities.
+The common price of AI services equals the marginal contribution of aggregate AI supply to $\mathcal F$ whenever that derivative exists and sales are positive.
+To see why, the value of output at the competitive allocation equals total factor payments.
+At those same input prices, every alternative production plan earns weakly negative profits, so the factor prices support $\mathcal F$ from above.
+In particular, $p_X X\leq Y$ even when some firms choose $X_j=0$.
+
+By Lemma~\ref{lem:rewrite-task-aggregation}, some $h$ has $s_h<1$.
+Since $v_h<0$, dropping the second term in $Z_h$ gives $Z_h\leq \omega_{Lh}^{1/v_h}H_h$, irrespective of $X_h$ or $B$.
+If $\varepsilon<1$, the outer CES gives $Y\leq\lambda_h^{-1/(1-\varepsilon)}Y_h$.
+Hence for some finite $D>0$,
+\[
+ y\equiv \frac YH\leq D k^\alpha,\qquad
+ k\equiv\frac KH,\qquad \dot k\leq y-dk,\qquad d=\delta+n+\gamma>0.
+\]
+In particular $k_t\leq\max\{k_0,(D/d)^{1/(1-\alpha)}\}$.
+The resource constraint therefore bounds both $k$ and $y$ on every feasible path, even with $\overline B=\infty$.
+
+For $\varepsilon=1$ and $\overline B<\infty$, nonnegative operating profit implies $X/B\leq p_XX\leq Y$, so $X/Y\leq\overline B$.
+At dates when $y\geq dk$, one also has $K/Y\leq 1/d$.
+If $y$ were unbounded at such dates, along a subsequence $H/Y\to0$.
+By homogeneity and continuity, every $Y_j/Y$ would remain bounded, while $Y_h/Y\to0$.
+This contradicts $1=\prod_j[Y_j/(\lambda_jY)]^{\lambda_j}$.
+Hence $y$ is bounded whenever $y\geq dk$, which bounds $k$ by the differential inequality above and then bounds $y$ at all dates.
+
+In both cases $Y/N=Ay$ implies
+\[
+ \limsup_{T\to\infty}\frac1T\log\frac{Y_T/N_T}{Y_0/N_0}\leq\gamma .
+\]
+This proves Proposition~\ref{prop:rewrite-bounded-bottleneck} without assuming that the growth rate converges.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textit{Step 2. Reallocation across activities when goods are substitutes.}
+Throughout the remaining proof let $\varepsilon>1$ and $\overline B<\infty$.
+Define
+\[
+ \theta=(1-\alpha)(\varepsilon-1),\qquad
+ b_j=\begin{cases}
+ \omega_{Xj}^{s_j/(s_j-1)} & s_j>1,\\
+ 0 & s_j\leq 1,
+ \end{cases}
+ \qquad
+ b_{\varepsilon}=\left(\sum_j\lambda_j b_j^\theta\right)^{1/\theta}.
+\]
+For given $(H_j,X_j)_j$, the optimal capital shares are proportional to
+$\lambda_j^{1/(1+\theta)}Z_j^{\theta/(1+\theta)}$.
+Substitution gives
+\[
+ \mathcal F=K^\alpha\mathcal Z(H,X)^{1-\alpha},\qquad
+ \mathcal Z(H,X)=\max_{\sum H_j=H,\ \sum X_j=X}
+ \left[\sum_j\lambda_j^{1/(1+\theta)}
+ Z_j^{\theta/(1+\theta)}\right]^{(1+\theta)/\theta},
+\]
+where all allocations are nonnegative.
+At $H=0$, the technology gives $Z_j(0,X_j)=b_jX_j$ by continuity.
+Maximizing over AI allocations yields $\mathcal Z(0,X)=b_{\varepsilon} X$ and, if $b_{\varepsilon}>0$, shares $X_j/X=\lambda_j b_j^\theta/b_{\varepsilon}^\theta$.
+The shift $\xi_jH_j$ affects adoption at finite input ratios but drops out when $H=0$.
+This limiting calculation imposes no restriction on which goods firms use at finite dates.
+
+If $b_{\varepsilon}=0$, the normalized-input argument in Step 1 still applies.
+Along the proposed subsequence, $\mathcal F(K/Y,H/Y,X/Y)$ would tend to zero, contradicting its value of one.
+Thus faster growth is impossible, as required by~\eqref{eq:rewrite-goods-growth-test}.
+Take $b_{\varepsilon}>0$ henceforth.
+
+\medskip
+\noindent\textit{Input demand near the limit.}
+Let $z=p_X/(w/A)$ and measure input costs in units of the AI service price.
+The cost of $(H_j,X_j)$ is $H_j/z+X_j$.
+Setting $V_j=X_j+\xi_jH_j$ gives
+\[
+ (z^{-1}-\xi_j)H_j+V_j,\qquad V_j\geq\xi_jH_j .
+\]
+For sufficiently small $z>0$, $z^{-1}>\xi_j$ and the unrestricted cost-minimizing ratio is
+\[
+ \frac{V_j}{H_j}=
+ \left[\frac{\omega_{Xj}}{\omega_{Lj}}(z^{-1}-\xi_j)\right]^{s_j}>\xi_j .
+\]
+The inequality holds simultaneously in all activities because $J$ is finite.
+Consequently, every activity uses AI in this neighborhood.
+Elsewhere, some activities may optimally use none.
+
+The minimum cost of one unit of $Z_j$ and the reciprocal of the minimum cost of one unit of $\mathcal Z$ are, respectively,
+\[
+ a_j(z)=
+ \left[\omega_{Xj}^{s_j}+\omega_{Lj}^{s_j}(z^{-1}-\xi_j)^{1-s_j}\right]^{1/(1-s_j)},
+ \qquad
+ D(z)=\left[\sum_j\lambda_j a_j(z)^{-\theta}\right]^{1/\theta}.
+\]
+At $s_j=1$, $a_j(z)=[(z^{-1}-\xi_j)/\omega_{Lj}]^{\omega_{Lj}}\omega_{Xj}^{-\omega_{Xj}}$.
+The expenditure shares on intermediates equal the shares of the cost of $\mathcal Z$ spent on the corresponding composites, since capital receives the same share in every activity.
+Therefore
+\[
+ \frac{p_jY_j}{Y}=\frac{\lambda_j a_j(z)^{-\theta}}{D(z)^\theta}
+ \ \longrightarrow\ \frac{\lambda_j b_j^\theta}{b_{\varepsilon}^\theta}
+ \quad\text{as }z\downarrow0 .
+\]
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textit{Step 3. The developer's optimal sales.}
+Let $\ell=zD'(z)/D(z)$ be labor's share in the cost of $\mathcal Z$.
+Differentiating the minimum cost $1/D$ with respect to $1/z$ yields the conditional demand for effective labor.
+Since $\mathcal Z/D=H/z+X$,
+\[
+ \frac HX=\frac{z\ell}{1-\ell},\qquad
+ \mathcal Z=\frac{XD}{1-\ell},\qquad
+ p_X X=(1-\alpha)(1-\ell)Y .
+\]
+
+\noindent\textit{Regularity at the limiting allocation.}
+For $z$ small, the cost formulas give
+\[
+ a_j^{-\theta}=b_j^\theta+d_jz^{\nu_j}+O(z^{\nu_j+\kappa}),
+ \qquad
+ \nu_j=\begin{cases}
+ \theta & s_j<1,\\
+ \theta\omega_{Lj} & s_j=1,\\
+ s_j-1 & s_j>1 ,
+ \end{cases}
+ \quad d_j>0
+\]
+for some common $\kappa>0$.
+For $s_j<1$, factor $z^{s_j-1}$ out of the cost bracket.
+For $s_j>1$, expand around $\omega_{Xj}^{s_j}$ using
+$(z^{-1}-\xi_j)^{1-s_j}=z^{s_j-1}(1-\xi_j z)^{1-s_j}$.
+The unit-elastic case follows directly from its cost formula.
+All remainders retain their orders under repeated application of $z\,\dd/\dd z$, as the factored expressions are analytic functions of finitely many positive powers of $z$.
+
+Set $\nu=\min_j\nu_j>0$.
+Since the leading coefficients are positive, even when exponents coincide, for some $c>0$ and possibly smaller $\kappa>0$,
+\[
+ D=b_{\varepsilon}+cz^\nu+O(z^{\nu+\kappa}),\qquad
+ \ell=c_\ell z^\nu+O(z^{\nu+\kappa}),\qquad c_\ell=\nu c/b_{\varepsilon}.
+\]
+\Needspace{6\baselineskip}
+Put $\varphi=\nu/(1+\nu)$ and $m=(H/X)^\varphi$.
+Then
+$m=c_\ell^\varphi z^\nu(1+O(z^\kappa))$ is strictly increasing near zero since
+$\dd\log m/\dd\log z=\nu+O(z^\kappa)$.
+Thus all sufficiently small positive input ratios are supported by these prices.
+As functions of $m$, both $D$ and $\ell$ have a constant term, a term linear in $m$ and a remainder $O(m^{1+\kappa/\nu})$.
+These orders persist under logarithmic differentiation because
+$m\partial_m=(\dd\log m/\dd\log z)^{-1}z\partial_z$.
+
+\medskip
+\noindent\textit{Profit per unit of capital.}
+Write $h=(H/K)^\varphi$, $a=X/K$ and let $b$ be any current efficiency.
+For $a$ in a compact subset of $(0,\infty)$ and $h$ small, $m=ha^{-\varphi}$ and
+\[
+ f(h,a)\equiv\frac YK=\left[\frac{aD}{1-\ell}\right]^{1-\alpha},\qquad
+ P(h,a,b)\equiv\frac{p_XX-X/b}{K}
+ =(1-\alpha)(1-\ell) f(h,a)-\frac ab .
+\]
+Here $D$ and $\ell$ are evaluated at the price ratio corresponding to $m$.
+On $D$ and $\ell$, $a\partial_a=-\varphi m\partial_m$ at fixed $h$.
+For example, $a\partial_a[(1-\ell)f]=(1-\alpha)(1-\ell)f-\varphi a^{1-\alpha}m\partial_m[D^{1-\alpha}(1-\ell)^\alpha]$.
+Thus $f,P,P_a,P_{aa}$ admit $C^1$ extensions to $h=0$.
+The limiting profit function and its unique maximizer are
+\begin{align*}
+ P(0,a,b)&=(1-\alpha)(b_{\varepsilon} a)^{1-\alpha}-a/b,\\
+ a_*(b)&=\arg\max_{a\geq0} P(0,a,b)
+       =[(1-\alpha)^2b\,b_{\varepsilon}^{1-\alpha}]^{1/\alpha}.
+\end{align*}
+One factor $1-\alpha$ comes from the marginal product of AI services.
+The other comes from lowering the price on all units sold.
+Finally, $p_j/p_i=(a_j/a_i)^{1-\alpha}$ since each activity faces the same capital rental rate.
+Thus $p_j/p_i\to\infty$ for $s_j<1<s_i$ as $z\downarrow0$.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textit{Step 4. Global maximization and the growth threshold.}
+We have $\mathcal Z(H,X)\leq D_0(H+X)$ for some $D_0<\infty$ by continuity and homogeneity.
+Since $p_XX\leq Y$, for every $a\geq0$ and $b\in[B_0,\overline B]$,
+\[
+ \frac{p_XX-X/b}{K}\leq
+ [D_0(h^{1/\varphi}+a)]^{1-\alpha}-a/\overline B .
+\]
+A sufficiently small fixed $a>0$ has strictly positive limiting profit even at $B_0$.
+The upper bound therefore excludes both very small and very large $a$, uniformly in $b$ for all sufficiently small $h$.
+All global optima are in a common compact subinterval of $(0,\infty)$, where Step 3 applies.
+Uniform convergence and uniqueness of the limiting maximum imply $a-a_*(b)\to0$ uniformly in $b$, for every maximizing selection.
+Moreover $P_{aa}(0,a_*(\overline B),\overline B)<0$.
+The implicit function theorem applied to $P_a=0$ gives a unique $C^1$ global choice $a(h,b)$ near $(0,\overline B)$.
+Extend one-sided $C^1$ functions by reflection about their boundary values.
+
+Consequently, as $K/H\to\infty$ and $B\to b>0$,
+\[
+ \frac YK\to y_*(b)=[(1-\alpha)^2b\,b_{\varepsilon}]^{(1-\alpha)/\alpha},
+ \qquad r\to\mathcal R_J(b)\equiv\alpha y_*(b)-\delta .
+\]
+The threshold in equation~\eqref{eq:rewrite-critical-frontier} is $\mathcal B_j=\Omega/b_j$ for $b_j>0$, where
+$\Omega=[(\rho+\gamma+\delta)/\alpha]^{\alpha/(1-\alpha)}/(1-\alpha)^2$.
+Thus $\mathcal R_J(\overline B)>\rho+\gamma$ is equivalent to $\overline B\,b_{\varepsilon}>\Omega$, or exactly~\eqref{eq:rewrite-goods-growth-test}.
+
+\medskip
+\noindent\textit{Necessity.}
+Suppose $g_{Y/N}\to g>\gamma$.
+Then $Y/H\to\infty$.
+Since $X/Y\leq\overline B$,
+\[
+ 1\leq (K/Y)^\alpha [D_0(H/Y+\overline B)]^{1-\alpha}.
+\]
+Thus $K/Y$ is bounded away from zero and $K/H\to\infty$.
+Since $B$ is nondecreasing, $B\to b\in[B_0,\overline B]$.
+The sales limit gives $X/K\to a_*(b)>0$, hence $H/X\to0$ and $z\to0$.
+Step 2 proves the stated expenditure result.
+
+In fact $b=\overline B$.
+If $b<\overline B$, fix $b'\in(b,\overline B)$.
+Starting at any late date $T$, add one unit of research compute per unit of time for $(b'-B_0)/[\chi B_0^\eta\psi(b')]$ units of time.
+Until reaching $b'$, efficiency rises at least at rate $\chi B_0^\eta\psi(b')$.
+After this interval resume the original research schedule.
+At the same sales volumes, savings are at least $(1/b-1/b')X$ per unit of time after this interval.
+Discounted to $T$, the savings in the next year alone diverge as $T\to\infty$, since $X\to\infty$ and $r$ converges.
+The additional cost stays bounded.
+This contradicts research optimality.
+
+To complete the argument, let $D_t=\exp(-\int_0^t r_s\dd s)$.
+The household budget, Euler equation and transversality condition give
+\[
+ \frac{C_t}{\rho-n}=K_t+\int_t^\infty(D_s/D_t)(w_sN_s+\Pi_s)\dd s .
+\]
+The option to stop research and sales makes the continuation value nonnegative.
+The identity bounds this value from above and gives $C\geq(\rho-n)K$.
+In particular, the research comparison above involves a finite candidate value.
+Since $K/Y$ has a positive limit, $C/Y$ cannot tend to zero.
+Nor can it diverge to infinity, since then the resource constraint would eventually imply $\dot K<0$ despite $K\to\infty$.
+The Euler equation therefore requires
+\[
+ g=\mathcal R_J(\overline B)-\rho>\gamma .
+\]
+In particular, equality in~\eqref{eq:rewrite-goods-growth-test} cannot support permanently faster growth.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textit{Step 5. Existence for an open set of initial conditions.}
+Suppose~\eqref{eq:rewrite-goods-growth-test} holds.
+I construct a trajectory near the high-growth limit, then verify global optimality.
+Let $g_H=n+\gamma$.
+Write $\tau_K=1/K$.
+The other state coordinates are $h=(H/K)^\varphi$ and $\Delta=(\overline B-B)K$.
+Define $c=C/K$, $\widehat q=q/K$ and $\mu=\chi(BM)^\eta/\overline B$.
+With $a=a(h,B)$, $y_K=f(h,a)$ and $r=\alpha y_K-\delta$, the envelope condition is $\pi_B=Ka/B^2$.
+Equation~\eqref{eq:rewrite-equilibrium-dynamics} and the research first-order condition give
+\begin{align*}
+ B&=\overline B-\tau_K\Delta,
+ &M&=\left(\eta\chi B^\eta\widehat q\Delta/\overline B\right)^{1/(1-\eta)},\\
+ G&\equiv\dot K/K=y_K-a/B-c-\delta-\tau_K M,
+ &\dot\tau_K&=-G\tau_K,\\
+ \dot h&=\varphi h(g_H-G),
+ &\dot c/c&=n+r-\rho-G,\\
+ \dot\Delta/\Delta&=G-\mu,
+ &\dot{\widehat q}/\widehat q&=r-\frac{a}{\widehat q B^2}
+       -\frac{\eta\mu\tau_K\Delta}{B}+\mu-G .
+\end{align*}
+This is the system in the proof of Proposition~\ref{prop:rewrite-capped-substitutes-existence}, with the sales and output functions established in Steps 3 and 4.
+It is $C^1$ near the limiting point.
+For $h=\tau_K=0$ set $a_*=a_*(\overline B)$, $y_*=y_*(\overline B)$, $r_*=\mathcal R_J(\overline B)$ and $G_*=n+r_*-\rho>g_H$.
+Since $a_*/\overline B=(1-\alpha)^2y_*$, the positive stationary values are
+\[
+ \begin{aligned}
+ c_*&=\alpha(1-\alpha)y_*+\rho-n, &
+ M_*&=(G_*\overline B^{1-\eta}/\chi)^{1/\eta},\\
+ \widehat q_*&=\frac{a_*}{r_*\overline B^2},&
+ \Delta_*&=\frac{M_*}{\eta G_*\widehat q_*}.
+ \end{aligned}
+\]
+These follow by imposing $\mu_*=G_*$, the stationary costate equation and $M_*=\eta\mu_*\Delta_*\widehat q_*$.
+Order the coordinates as $\tau_K$, $(h,\log c)$ and $(\log\Delta,\log\widehat q)$.
+At the stationary point the linearization is block lower triangular.
+At $\tau_K=0$ neither $B$ nor $\tau_K M$ varies to first order with $\Delta$ or $\widehat q$.
+The first three eigenvalues are $-G_*<0$, $\varphi(g_H-G_*)<0$ and $c_*>0$.
+With $v=(1-\eta)/\eta$, the final block is
+\[
+ \begin{pmatrix}
+ -G_*/v & -G_*/v\\
+ G_*/v & r_*+G_*/v
+ \end{pmatrix},\qquad \det=-G_*r_*/v<0.
+\]
+The stable subspace has dimension three.
+Its projection onto $(\tau_K,h,\Delta)$ is invertible.
+Indeed, in a decaying linearized solution with zero initial deviations in those three coordinates, the deviations in $\tau_K$ and $h$ remain zero.
+The consumption deviation must vanish because $c_*>0$.
+In the final block the stable eigenvector has a nonzero first component, so the shadow-price deviation must vanish as well.
+
+The stable-manifold and inverse-function theorems give a local graph selecting $c_0,\widehat q_0$ over nearby state coordinates.
+Restrict it to $\tau_{K,0},h_0>0$.
+Then $K_0=1/\tau_{K,0}$, $B_0=\overline B-\tau_{K,0}\Delta_0$ and $A_0N_0=K_0h_0^{1/\varphi}$ describe a nonempty open set of admissible initial stocks.
+Positivity of $\tau_K,h,\Delta$ is preserved at every finite date.
+The paths stay arbitrarily close to the limiting point and converge to it when started sufficiently near it.
+Setting $K=1/\tau_K$ recovers $H=Kh^{1/\varphi}$, which grows at $g_H$ and hence equals $AN$.
+The recovered efficiency satisfies $\dot B=\mu(\overline B-B)$, so $B$ remains below $\overline B$ at every finite date.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textit{Step 6. Optimal research, market clearing and growth.}
+
+\noindent\textit{Global research optimality.}
+The local construction must withstand deviations in both current sales and the entire future research path.
+Fix the constructed paths of $K,H,r$.
+By Step 4, for every date and every alternative efficiency $b\in[B_0,\overline B)$, the global sales optimum is $X_t^*(b)=K_ta(h_t,b)$ when the initial neighborhood is small enough.
+Indeed, $h_t$ stays near zero, $B_0$ can be chosen arbitrarily close to $\overline B$, and no admissible research plan lowers efficiency below $B_0$.
+On a fixed closed neighborhood of $(0,\overline B)$, $a$ is positive and $C^1$.
+Hence $b\,a_b/a$ is bounded above by some finite $L$, independently of the date and of the deviation.
+
+The envelope formula $\pi_t'(b)=X_t^*(b)/b^2$ therefore holds on the entire interval available to a deviating developer.
+This envelope formula is the only input from the single-good supply problem used in the proof of Lemma~\ref{lem:rewrite-developer-verification}.
+With $v=(1-\eta)/\eta$,
+\[
+ \frac{\partial}{\partial\log b}
+ \log\left[\psi(b)\frac{X_t^*(b)}{b^{1+v}}\right]
+ \leq L-\frac1\eta-\frac{B_0}{\overline B-B_0}<0
+\]
+after shrinking the initial neighborhood.
+The second term of the function in Lemma~\ref{lem:rewrite-developer-verification}, $\psi(b)v^2 M_t/B_t^v$, is nonincreasing as well.
+Thus the sufficient condition holds for all alternative efficiency levels, even if operating profit is not globally concave in sales at arbitrary states.
+
+Along the candidate path $G-r\to n-\rho<0$, so $D_tK_t$ decays exponentially.
+Since $q_t=K_t\widehat q_t$ and $\widehat q_t$ is bounded, $D_t q_tB_t\to0$.
+As $y_K,a/B$ and $M/K$ are bounded and $p_XX\leq Y$, discounted net profit is absolutely integrable.
+Lemma~\ref{lem:rewrite-developer-verification} now establishes global optimality for any $0<\eta<1$.
+
+\medskip
+\noindent\textit{Firms and the household.}
+The cost-minimizing allocations in Step 2 and their supporting prices clear all input markets.
+All goods have positive demand at every finite date along the constructed paths.
+Competitive profits are zero, and the common AI price implements the global sales choice.
+Distributing the developer's net profits to the household turns the resource constraint into its budget constraint.
+Moreover,
+\[
+ e^{-\rho t}N_t K_t/C_t=N_0 e^{(n-\rho)t}/c_t\to0.
+\]
+For $\Lambda_t=e^{-\rho t}N_t/C_t$, the Euler equation gives $\dot\Lambda_t=-r_t\Lambda_t$.
+Concavity of the logarithm bounds any feasible household plan's utility gain through $T$ by $\Lambda_T(K_T-\widetilde K_T)\leq\Lambda_TK_T\to0$.
+Here $\widetilde K_T\geq0$ is the alternative terminal capital stock.
+The candidate has finite utility because $\rho>n$ and log consumption per person grows at most linearly.
+
+\medskip
+\noindent\textit{Growth.}
+The normalized path converges to the stationary point, so $\dot y_K\to0$ by continuous differentiability.
+Consequently
+\[
+ B\to\overline B,\quad X/K\to a_*>0,\quad
+ g_{Y/N}=G-n+\dot y_K/y_K\to\mathcal R_J(\overline B)-\rho>\gamma .
+\]
+Since $H/X\to0$, the expenditure limits in Step 2 apply.
+Moreover, $wN/Y=(1-\alpha)\ell\to0$.
+The existence proof is local in the initial stocks.
+Research optimality holds against every admissible deviation.
+\end{proof}

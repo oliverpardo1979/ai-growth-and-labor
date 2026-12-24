@@ -1,0 +1,40 @@
+\begin{table}[H]
+\centering
+\caption{Simulation parameters and initial stocks}
+\label{tab:rewrite-rsi-parameters}
+\small\setstretch{1.0}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}P{0.10\textwidth}P{0.10\textwidth}P{0.365\textwidth}*{2}{c}@{}}
+\toprule
+\multicolumn{5}{l}{\emph{Panel A. Parameters and initial stocks common to all economies}}\\
+\midrule
+Symbol & Value & Interpretation & \multicolumn{2}{l}{Source}\\
+\midrule
+$\alpha$ & 0.33 & Capital share & \multicolumn{2}{l}{Standard calibration value}\\
+$\delta$ & 0.05 & Depreciation rate & \multicolumn{2}{l}{Standard calibration value}\\
+$\rho$ & 0.04 & Discount rate & \multicolumn{2}{l}{Standard calibration value}\\
+$n$ & 0.003 & Population growth rate & \multicolumn{2}{l}{\citet{unwpp2024}}\\
+$\gamma$ & 0.01 & Growth of labor-augmenting technology & \multicolumn{2}{l}{\citet{oecdlongrun2025}}\\
+$\eta$ & 0.20 & Research elasticity & \multicolumn{2}{l}{Illustrative}\\
+$\omega_X$ & 0.10 & AI weight & \multicolumn{2}{l}{Illustrative}\\
+$\omega_L$ & 0.90 & Effective-labor weight & \multicolumn{2}{l}{$1-\omega_X$}\\
+$\xi$ & 0.10 & Workers' ability to perform tasks that AI can also perform & \multicolumn{2}{l}{Illustrative}\\
+$\overline B$ & 1,361 & Upper bound on AI efficiency & \multicolumn{2}{l}{$1.10\times\mathcal B(1.50)$}\\
+% $A_0$ & 1 & Initial labor productivity & \multicolumn{2}{l}{Normalization}\\
+$A_0$ & 1 & Initial labor-augmenting technology & \multicolumn{2}{l}{Normalization}\\
+$N_0$ & 1 & Initial population & \multicolumn{2}{l}{Normalization}\\
+$B_0$ & 0.428 & Initial AI efficiency & \multicolumn{2}{l}{Half the threshold for $\sigma_\infty=0.90$}\\
+\midrule
+\multicolumn{5}{l}{\emph{Panel B. Parameters and initial capital by long-run regime under monopoly}}\\
+\midrule
+\multicolumn{3}{l}{} & Labor bottleneck & AI-dominated growth\\
+\midrule
+\multicolumn{3}{l}{Limiting elasticity of substitution, $\sigma_\infty$} & 0.90 & 1.50\\
+\multicolumn{3}{l}{Research productivity, $\chi$} & 1.5, 7.5 & 1.5, 7.5\\
+\multicolumn{3}{l}{Initial capital stock, $K_0$} & 4.587 & 5.037\\
+\bottomrule
+\end{tabular*}
+\par\vspace{4pt}
+\parbox{\textwidth}{\footnotesize\emph{Note.} All rates are annual. The values of $\sigma_\infty$ and $\chi$ are illustrative.}
+\end{table}

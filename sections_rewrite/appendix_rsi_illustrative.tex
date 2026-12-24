@@ -1,40 +1,54 @@
 \subsection{Welfare calculation}
 \label{app:rewrite-welfare-numerics}
 
-Equation~\eqref{eq:rewrite-welfare-equivalent} compares the original
-consumption paths, including their initial adjustment after the
-unexpected monopoly grant. At each elasticity in Section~\ref{subsec:rewrite-welfare}, competitive
-consumption per person follows $c_t^{\mathrm{comp}}=c_0^{\mathrm{comp}}e^{\gamma t}$.
-Because population is identical across the two paths, the ratio of
-aggregate consumption equals the ratio of consumption per person.
-Population weighting in the household's objective gives the effective
-discount rate $\rho-n=0.037$, rather than $\rho$.
+% BEGIN PRESERVED CALCULATION BEFORE THE TWO AI EFFICIENCY MAPS
+% Equation~\eqref{eq:rewrite-welfare-equivalent} compares the original
+% consumption paths, including their initial adjustment after the
+% unexpected monopoly grant. At each elasticity in Section~\ref{subsec:rewrite-welfare}, competitive
+% consumption per person follows $c_t^{\mathrm{comp}}=c_0^{\mathrm{comp}}e^{\gamma t}$.
+% Because population is identical across the two paths, the ratio of
+% aggregate consumption equals the ratio of consumption per person.
+% Population weighting in the household's objective gives the effective
+% discount rate $\rho-n=0.037$, rather than $\rho$.
+%
+% I integrate the discounted log consumption ratio over each interval of
+% the original numerical solution. The final comparison horizons exceed
+% 3,000 years. Beyond each endpoint $T$, I continue the log ratio with slope $\Delta g$,
+% equal to limiting consumption growth under monopoly minus that under competition.
+% If $\ell_T$ is the log consumption ratio at that date, the remaining utility difference
+% per initial person is approximated by
+% \[
+%  e^{-(\rho-n)T}
+%  \left[\frac{\ell_T}{\rho-n}
+%  +\frac{\Delta g}{(\rho-n)^2}\right].
+% \]
+% I apply this continuation at the end of the solved interval, well beyond
+% the horizons shown in the figures.
+%
+% I compare quadrature with 8 and 16 nodes per interval and check the
+% result with a separate adaptive integration routine. I also recompute
+% welfare from the less precise and shorter-horizon solutions retained by
+% the equilibrium audit. The last refinement changes the
+% CEV by less than $10^{-6}$ percentage point in
+% all eight constant-elasticity economies in Section~\ref{app:rewrite-competitive-transition}. Replacing the path after year 500 by its limiting-growth
+% continuation changes the CEV by less than $10^{-6}$ percentage point
+% as well. The scalar consumption splines, source hashes, and numerical
+% comparisons are retained with the replication files. I apply the same
+% equilibrium, integration, refinement, and horizon checks to the additional
+% parameter combinations in Figure~\ref{fig:rewrite-welfare-grid}.
+% END PRESERVED CALCULATION BEFORE THE TWO AI EFFICIENCY MAPS
 
-I integrate the discounted log consumption ratio over each interval of
-the original numerical solution. The final comparison horizons exceed
-3,000 years. Beyond each endpoint $T$, I continue the log ratio with slope $\Delta g$,
-equal to limiting consumption growth under monopoly minus that under competition.
-If $\ell_T$ is the log consumption ratio at that date, the remaining utility difference
-per initial person is approximated by
+Equation~\eqref{eq:rewrite-welfare-equivalent} includes the initial change in consumption at the grant date. Under continued competition, $c_t^{\mathrm{comp}}=c_0^{\mathrm{comp}}e^{\gamma t}$ for every parameter combination in Section~\ref{subsec:rewrite-welfare}. Population is identical along the two paths, so the aggregate and per capita consumption ratios coincide. The effective discount rate is $\rho-n=0.037$.
+
+For Figure~\ref{fig:rewrite-welfare-grid}, I solve each of the 1,450 transitions over 1,440 years. Computing the CEV from initial consumption and interest rates via the household's Euler equation yields values within $0.00002$ percentage point of those obtained directly from consumption paths. Doubling the horizon and tightening the solver tolerance at 80 grid points and 46 points on the indifference curves changes the CEV by less than $0.00003$ percentage point in every case.
+
+For the eight constant-elasticity economies in Section~\ref{app:rewrite-competitive-transition}, I integrate the discounted log consumption ratio over each interval of the numerical solution. At the terminal date $T>3{,}000$, I extrapolate the log ratio $\ell_T$ at the difference $\Delta g$ between limiting consumption growth under monopoly and competition. The remaining utility difference per initial person is approximately
 \[
  e^{-(\rho-n)T}
  \left[\frac{\ell_T}{\rho-n}
  +\frac{\Delta g}{(\rho-n)^2}\right].
 \]
-I apply this continuation at the end of the solved interval, well beyond
-the horizons shown in the figures.
-
-I compare quadrature with 8 and 16 nodes per interval and check the
-result with a separate adaptive integration routine. I also recompute
-welfare from the less precise and shorter-horizon solutions retained by
-the equilibrium audit. The last refinement changes the
-CEV by less than $10^{-6}$ percentage point in
-all eight constant-elasticity economies in Section~\ref{app:rewrite-competitive-transition}. Replacing the path after year 500 by its limiting-growth
-continuation changes the CEV by less than $10^{-6}$ percentage point
-as well. The scalar consumption splines, source hashes, and numerical
-comparisons are retained with the replication files. I apply the same
-equilibrium, integration, refinement, and horizon checks to the additional
-parameter combinations in Figure~\ref{fig:rewrite-welfare-grid}.
+I compare quadrature with 8 and 16 nodes per interval and check the result by adaptive integration. Both the last numerical refinement and extrapolating from year 500 change the CEV by less than $10^{-6}$ percentage point in each economy. The replication files retain the consumption splines, source hashes, and comparisons.
 
 % BEGIN PRESERVED ORIGINAL CALCULATION OF THE WELFARE BOUND (2026-12-17)
 % \paragraph{Welfare bound under complementarity.}
@@ -69,7 +83,7 @@ parameter combinations in Figure~\ref{fig:rewrite-welfare-grid}.
 % END PRESERVED ORIGINAL CALCULATION OF THE WELFARE BOUND
 
 \paragraph{Welfare bound under complementarity.}
-I quantify the welfare loss at $\sigma=0.90$ in Section~\ref{subsec:rewrite-welfare}
+I quantify the welfare loss at $\sigma=0.90$ in the constant-elasticity exercise of Section~\ref{app:rewrite-competitive-transition}
 using the notation of the proof of Proposition~\ref{prop:rewrite-complements-welfare}.
 Consider the household's problem with interest rate $r^C=\rho+\gamma$
 and an income stream $aH_t$ in addition to the return on capital, where

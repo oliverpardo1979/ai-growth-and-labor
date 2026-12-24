@@ -180,6 +180,9 @@ class Pandoc:
             raise ConversionError(f"Pandoc failed: {proc.stderr}")
         if proc.stderr.strip():
             self.warnings.append(proc.stderr.strip())
+        # Pandoc omits the CSS hash when converting xcolor's HTML notation.
+        if target == "html5":
+            return re.sub(r'(style="color: )([0-9A-Fa-f]{6})(?=[";])', r'\1#\2', proc.stdout)
         return proc.stdout
 
     def ast(self, text: str) -> dict[str, Any]:

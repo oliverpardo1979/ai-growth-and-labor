@@ -26,18 +26,16 @@ model, including both welfare comparisons in A.4.
 The reader places the online appendix after the main paper and its references.
 The supplement has six sections, with links back to the paper.
 
-- S1 and S2 report the additional experiments. S3 gives the additional results
-  for bounded AI efficiency.
-- [S4](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-uncapped-proofs)
-  groups the derivations and proofs in the order of Section 6. S4.1 covers
-  unbounded AI efficiency (Proposition 7), S4.2 covers intermediate goods
-  (Proposition 8, Corollary 4 and the Cobb–Douglas example in Proposition S1),
-  and S4.3 covers labor mobility (Proposition 9).
-- [S5](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-numerical-details)
+- S1 and S2 report the additional experiments.
+- [S3](https://oliverpardo1979.github.io/ai-growth-and-labor/#proof:rewrite-essential-good)
+  proves Proposition 7 on intermediate goods and aggregate growth. It derives
+  the threshold in equation (50) and verifies the developer's research plan.
+- [S4](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-numerical-details)
   covers the numerical solution, accuracy checks, welfare calculation and sensitivity
-  of long-run growth. S5.4 contains Figures S12 and S13 and retains the earlier
+  of long-run growth. S4.4 contains Figures S12 and S13 and retains the earlier
   anchors for the sensitivity analysis.
-- S6 presents the RSI activation experiments for both research productivities.
+- S5 presents the RSI activation experiments for both research productivities.
+- S6 compares monopoly grants before and after AI adoption.
 
 The main paper links to the relevant HTML sections and proofs. Its title page
 also links to the downloadable supplementary PDF.

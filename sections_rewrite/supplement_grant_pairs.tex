@@ -1,0 +1,78 @@
+\section{Monopoly grants before and after AI adoption}
+\label{app:rewrite-grant-pairs}
+
+I extend the simulations in Section~\ref{paper-subsec:rewrite-rsi-dynamics} of the main paper to all eight economies with the task technology in equation~\eqref{eq:rewrite-ces} with $\xi=0.10$.
+Table~\ref{tab:rewrite-grant-all-design} combines two task technologies, two initial levels of AI efficiency, and two values of research productivity.
+For each economy, I compare the unexpected grant of perpetual monopoly rights with continued competition from the same initial stocks.
+Table~\ref{tab:rewrite-grant-complete-levels} reports the resulting differences in prices and levels.
+
+\begin{table}[H]
+\centering
+\caption{Initial conditions, adoption, and welfare in all eight economies}
+\label{tab:rewrite-grant-all-design}
+\small\setstretch{1}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}cccccccc@{}}
+\toprule
+Economy & $\sigma_\infty$ & $\chi$ & $B_0$ & $K_0$ & \shortstack{AI use before\\the grant} & \shortstack{Months to\\adoption} & CEV (\%)\\
+\midrule
+$A_1$ & 0.90 & 1.5 & 0.428 & 4.587 & No & 9.0 & $+11.60$\\
+$A_2$ & 0.90 & 7.5 & 0.428 & 4.587 & No & 1.7 & $+20.35$\\
+\addlinespace[2pt]
+$B_1$ & 1.50 & 1.5 & 0.428 & 5.037 & No & 29.5 & $+14.57$\\
+$B_2$ & 1.50 & 7.5 & 0.428 & 5.037 & No & 4.4 & $+136.77$\\
+\addlinespace[2pt]
+$C_1$ & 0.90 & 1.5 & 13.610 & 6.235 & Yes & --- & $-2.40$\\
+$C_2$ & 0.90 & 7.5 & 13.610 & 6.235 & Yes & --- & $+2.07$\\
+\addlinespace[2pt]
+$D_1$ & 1.50 & 1.5 & 13.610 & 6.535 & Yes & --- & $+11.83$\\
+% $D_2$ & 1.50 & 7.5 & 13.610 & 6.535 & Yes & --- & $+130.35$\\
+$D_2$ & 1.50 & 7.5 & 13.610 & 6.535 & Yes & --- & $+130.13$\\
+\bottomrule
+\end{tabular*}
+\par\vspace{4pt}
+\parbox{\textwidth}{\small\emph{Note.} All other parameters are as in Table~\ref{paper-tab:rewrite-rsi-parameters} of the main paper. Months to adoption are measured from the grant. A dash indicates prior adoption. A positive CEV indicates that the household prefers monopoly.}
+\end{table}
+
+\input{sections_rewrite/grant_all_levels}
+
+In pairs A and B, firms would never adopt AI under continued competition. In pairs C and D, firms already use AI when the developer receives monopoly rights.
+Labor remains a bottleneck in pairs A and C. In pairs B and D, the economy eventually enters the AI-dominated regime under monopoly.
+
+\clearpage
+\begingroup
+\setstretch{1.0}
+\setlength{\intextsep}{3pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+\noindent\textbf{Firms do not initially use AI.}
+In Figures~\ref{fig:rewrite-grant-paths-a} and~\ref{fig:rewrite-grant-paths-b}, open circles mark adoption. Dotted lines show competitive rates. Panel C shows the annual interest rate (left) and per capita consumption growth (right).
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.845\textwidth]{figures_rewrite/grant_delayed.pdf}
+\caption{Delayed adoption with a labor bottleneck in $A_1$ and $A_2$.}
+\label{fig:rewrite-grant-paths-a}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.845\textwidth]{figures_rewrite/grant_delayed_ai_dominated_B.pdf}
+\caption{Delayed adoption and AI-dominated growth in $B_1$ and $B_2$. Panel D uses a log scale.}
+\label{fig:rewrite-grant-paths-b}
+\end{figure}
+
+\clearpage
+\noindent\textbf{Firms already use AI.}
+In Figures~\ref{fig:rewrite-grant-paths-c} and~\ref{fig:rewrite-grant-paths-d}, the grant raises the price of AI services and reduces output and wages on impact. Table~\ref{tab:rewrite-grant-complete-levels} reports these initial changes in levels. Panels A and B show growth rates after the grant.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.845\textwidth]{figures_rewrite/grant_bottleneck_C.pdf}
+\caption{Prior adoption with a labor bottleneck in $C_1$ and $C_2$.}
+\label{fig:rewrite-grant-paths-c}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.845\textwidth]{figures_rewrite/grant_ai_dominated_D.pdf}
+\caption{Prior adoption and AI-dominated growth in $D_1$ and $D_2$. Panel D uses a log scale.}
+\label{fig:rewrite-grant-paths-d}
+\end{figure}
+\par\endgroup
