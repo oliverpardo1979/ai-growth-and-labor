@@ -18,9 +18,10 @@ proposition, section, figure, table, and citation references. The TikZ
 diagrams are extracted from the compiled paper; simulation figures in the main
 text and appendices use the existing figure PDFs. No simulation is rerun by the web build.
 Section 4.1 discusses model weights and research incentives. Section 4.3
-presents the welfare comparison under complementarity (Proposition 5).
+compares household welfare before AI adoption (Proposition 5) and when AI
+is already highly efficient (Proposition 6).
 Appendix A contains the task aggregation argument and the proofs for the main
-model, including the welfare threshold in A.4.
+model, including the full proof of delayed adoption and the welfare threshold in A.4.
 
 The reader places the online appendix after the main paper and its references.
 The supplement has six sections, with links back to the paper.
@@ -29,9 +30,9 @@ The supplement has six sections, with links back to the paper.
   for bounded AI efficiency.
 - [S4](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-uncapped-proofs)
   groups the derivations and proofs in the order of Section 6. S4.1 covers
-  unbounded AI efficiency (Proposition 6), S4.2 covers intermediate goods
-  (Proposition 7, Corollary 4 and the Cobb–Douglas example in Proposition S1),
-  and S4.3 covers labor mobility (Proposition 8).
+  unbounded AI efficiency (Proposition 7), S4.2 covers intermediate goods
+  (Proposition 8, Corollary 4 and the Cobb–Douglas example in Proposition S1),
+  and S4.3 covers labor mobility (Proposition 9).
 - [S5](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-numerical-details)
   covers the numerical solution, accuracy checks, welfare calculation and sensitivity
   of long-run growth. S5.4 contains Figures S12 and S13 and retains the earlier

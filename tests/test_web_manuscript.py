@@ -643,7 +643,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertNotIn("<table ", welfare)
         self.assertIn('href="#fig:rewrite-welfare-grid">7</a>', welfare)
         self.assertIn('href="#tab:rewrite-grant-qualitative">3</a>', welfare)
-        self.assertIn('href="#prop:rewrite-complements-welfare">5</a>', welfare)
+        self.assertIn('href="#prop:rewrite-complements-welfare">6</a>', welfare)
         self.assertNotIn("subsec:rewrite-market-structure-complements", headings)
         self.assertEqual(headings["subsec:rewrite-competition-policy"]["number"], "4.3")
         self.assertEqual(headings["app:rewrite-competitive-proofs"]["number"], "A.4")
@@ -679,7 +679,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn("leaves long-run growth unchanged", above)
         self.assertIn("prefers continued competition", below)
         self.assertIn(r"\mathrm{CEV}&lt;0", below)
-        self.assertIn('href="#prop:rewrite-complements-welfare">5</a>', below)
+        self.assertIn('href="#prop:rewrite-complements-welfare">6</a>', below)
         self.assertIn("additional simulations with initial AI efficiency below this threshold", below)
         self.assertIn("prefers monopoly even when labor and AI are complements", below)
         for detail in ("a smaller markup", "the incentive to invest in research",
@@ -724,6 +724,27 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(detail, normalization)
             if detail in ("1.4887", "1.5284"):
                 self.assertNotIn(detail, appendix)
+
+    def test_delayed_adoption_and_welfare_proofs_in_main_appendix(self):
+        policy = self.content.split('id="subsec:rewrite-competition-policy"', 1)[1].split(
+            'id="sec:rewrite-quantitative"', 1)[0]
+        proofs = self.content.split('id="app:rewrite-competitive-proofs"', 1)[1].split(
+            'Declaration of AI use', 1)[0]
+        self.assertIn("sections_rewrite/appendix_delayed_adoption.tex", self.meta["source_files"])
+        self.assertLess(policy.index('id="prop:rewrite-delayed-adoption"'),
+                        policy.index('id="prop:rewrite-complements-welfare"'))
+        before, after = proofs.rsplit('<div class="proof">', 1)
+        self.assertIn('id="proof:rewrite-complements-welfare"', after)
+        self.assertEqual(self.content.count('id="prop:rewrite-delayed-adoption"'), 1)
+        self.assertEqual(self.content.count('id="proof:rewrite-delayed-adoption"'), 1)
+        self.assertIn('href="#proof:rewrite-delayed-adoption"', policy)
+        self.assertIn('href="#prop:rewrite-delayed-adoption">5</a>', before)
+        self.assertIn('id="proof:rewrite-delayed-adoption"', before)
+        self.assertIn('Step 7. Consistency of prices and allocations.', before)
+        self.assertIn('href="#prop:rewrite-complements-welfare">6</a>', after)
+        for name in ("research", "tail", "costate", "limit", "household"):
+            self.assertIn(f'id="eq:rewrite-delay-{name}"', before)
+            self.assertIn(f'href="#eq:rewrite-delay-{name}"', before)
 
     def test_competitive_pricing_and_research_incentives(self):
         competition = self.content.split('id="subsec:rewrite-competitive-equilibrium"', 1)[1].split(
@@ -788,7 +809,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertNotIn('href="#subsec:rewrite-labor-reallocation"', goods)
         self.assertIn('href="#subsec:rewrite-labor-bottleneck">6.2</a>', self.content)
         self.assertIn('href="#subsec:rewrite-labor-reallocation">6.3</a>', self.content)
-        self.assertIn('href="#prop:rewrite-heterogeneous-wages">8</a>', wages)
+        self.assertIn('href="#prop:rewrite-heterogeneous-wages">9</a>', wages)
         self.assertIn('href="#cor:rewrite-goods-output">4</a>', self.content)
         for detail in ("1.86", "1.23", "3.13", "open- and closed-weight models", "58.42"):
             self.assertNotIn(detail, discussion)
@@ -855,8 +876,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
                    "proof:rewrite-mobile-labor-threshold"]
         positions = [appendix.index(f'id="{key}"') for key in anchors]
         self.assertEqual(positions, sorted(positions))
-        self.assertIn('href="#prop:rewrite-essential-good">7</a>', appendix[positions[3]:positions[4]])
-        self.assertNotIn('>7</a> below', appendix[positions[3]:positions[4]])
+        self.assertIn('href="#prop:rewrite-essential-good">8</a>', appendix[positions[3]:positions[4]])
+        self.assertNotIn('>8</a> below', appendix[positions[3]:positions[4]])
         proof = html.unescape(appendix[positions[0]:positions[2]])
         for detail in (r"\nu=\min\{\theta,\underline{\sigma}-1\}", r"\frac{g_{Y/N}-\gamma}{1+\nu}",
                        r"\frac{L_j}{N}", r"\dot k\leq m_h k^\alpha-dk", r"\mathcal I=\{j:\nu_j=\nu\}",
@@ -938,7 +959,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(detail, proof)
         for key, part in (("bounded-bottleneck", "i"), ("goods-unit", "ii"),
                           ("complementary-goods", "iii"), ("goods-ai", "iv")):
-            self.assertIn(f'href="#prop:rewrite-{key}">7({part})</a>', self.content)
+            self.assertIn(f'href="#prop:rewrite-{key}">8({part})</a>', self.content)
         premise = html.unescape(cases).split("<li>", 1)[0]
         self.assertIn("Suppose labor and AI are complements in some activities and substitutes in all remaining activities.", premise)
         self.assertNotIn(r"\sigma_j\ne1", premise)
@@ -1002,9 +1023,9 @@ class GeneratedManuscriptTests(unittest.TestCase):
         supplement = self.content.split('id="app:rewrite-uncapped-proofs"', 1)[1].split(
             'id="app:rewrite-numerical-details"', 1)[0]
         for part, (label, number, condition) in zip(parts, (
-            ("uncapped-complements-bounds", "6(i)", r"\limsup"),
-            ("uncapped-unit-bgp", "6(ii)", r"\eta+\omega_X<1"),
-            ("research-scale", "6(iii)", r"\eta>\alpha"),
+            ("uncapped-complements-bounds", "7(i)", r"\limsup"),
+            ("uncapped-unit-bgp", "7(ii)", r"\eta+\omega_X<1"),
+            ("research-scale", "7(iii)", r"\eta>\alpha"),
         )):
             with self.subTest(label=label):
                 self.assertIn(f'id="prop:rewrite-{label}"', part)

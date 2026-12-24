@@ -908,13 +908,52 @@ A buyout inspired by \citet{kremer1998} could mitigate this incentive.
 The government could offer the developer a fixed payment upon reaching the target in exchange for granting competitors free access to its technology.
 Faster innovation would then bring forward both the payment and the loss of monopoly profits.
 
-Perpetual monopoly rights over the existing AI technology and all subsequent improvements would remove this incentive to delay innovation.
-They would also allow the developer to charge a markup on AI services indefinitely.
-This trade-off also arises when labor remains a bottleneck to growth.
-Even then, research can raise consumption by reducing the amount of compute needed to supply a given quantity of AI services.
+Perpetual monopoly rights remove this incentive to delay innovation but allow the developer to charge a markup indefinitely.
+To assess the welfare consequences of granting such rights, I consider an economy initially on a competitive balanced growth path.
+At date zero, a single developer unexpectedly receives perpetual monopoly rights over the existing AI technology and all subsequent improvements.
+I compare household welfare under this grant with welfare under continued competition.
 
-To gauge the scope for such savings, I compare competitive economies with different levels of initial AI efficiency, $B_0$.
-Each economy is on a balanced growth path along which AI efficiency remains constant at $B_0$, firms use AI, and output per worker grows at rate $\gamma$.
+\Needspace{14\baselineskip}
+\begin{proposition}[Granting monopoly rights before AI adoption]
+\label{prop:rewrite-delayed-adoption}
+Suppose firms initially use no AI services and
+\[
+ 0<B_0<\mathcal B^{\mathrm{ad}}<\overline B<\mathcal B(\sigma_\infty),
+ \qquad \overline B<\infty.
+\]
+If research productivity $\chi$ is sufficiently high, there exists a monopoly equilibrium with the following properties.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=0.15em,topsep=0.25em]
+\item The developer invests in research immediately.
+\item Firms begin purchasing AI services after a finite delay and continue to do so thereafter.
+\item The household strictly prefers monopoly to continued competition.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+See Appendix~\ref{app:rewrite-competitive-proofs},
+\hyperref[proof:rewrite-delayed-adoption]{Proof of Proposition~\ref*{prop:rewrite-delayed-adoption}}.
+\end{proof}
+
+Under continued competition, AI efficiency remains at $B_0$ and firms never adopt AI.
+Along this path, the potential market for AI services grows with effective labor, while the cost of making AI commercially viable remains fixed.
+A monopolist that waited long enough could therefore recover its entire research expenditure from a single year's operating profits.
+Since the marginal product of research compute becomes arbitrarily large as research expenditure approaches zero, the prospect of future sales induces the developer to invest from the outset.
+
+The grant leaves firms free to produce without AI, just as they would under continued competition.
+Once firms choose to use AI, the capital and labor they would have employed under competition earn more at the prevailing rental rate and wage than the value of the output they could produce without AI.
+The household owns both factors and also receives the developer's profits.
+Although it finances research before sales begin, the present value of profits net of research costs must be nonnegative because the developer can always forgo the investment.
+The household therefore gains in lifetime utility even if consumption initially falls.
+
+I assume sufficiently high research productivity to establish the existence of an equilibrium with delayed adoption.
+Under the other assumptions of Proposition~\ref{prop:rewrite-delayed-adoption}, the household prefers monopoly whenever a monopoly equilibrium exists.
+Whether such an equilibrium exists for arbitrarily low values of $\chi$ remains open.
+
+Now suppose firms already use AI under competition.
+Granting monopoly rights immediately restricts their use of AI services.
+Research can offset the resulting losses by reducing the amount of compute needed to supply a given quantity of services, even when labor remains a bottleneck to growth.
+
+To gauge the scope for such savings, I compare competitive balanced growth paths along which firms use AI and output per worker grows at rate $\gamma$.
+AI efficiency remains constant along each path but differs across economies.
 I use a superscript $C$ to denote the competitive allocation.
 Since $r=\rho+\gamma$, equations~\eqref{eq:rewrite-output} and~\eqref{eq:rewrite-capital-return} imply that $Y/Z$ is the same across economies.
 At the competitive price $p_X=1/B_0$, equations~\eqref{eq:rewrite-task-elasticity} and~\eqref{eq:rewrite-ai-price} then imply that the elasticity of AI use per unit of output with respect to $B_0$ is $\sigma(x^C)$.
@@ -929,26 +968,24 @@ More efficient AI reduces the amount of compute needed per service, but cheaper 
 When $\sigma_\infty\geq1$, AI use per unit of output rises more than proportionately with $B_0$, so the share of output devoted to inference compute also rises.
 When $\sigma_\infty<1$, this share first rises, peaks at $\sigma(x^C)=1$, and then falls toward zero.
 At low levels of AI use, firms can readily reassign tasks from workers to AI.
-As AI use expands, the tasks that only workers can perform limit how much further firms can substitute AI for labor.
-
-Consider an economy initially on a competitive balanced growth path.
-At date zero, a single AI developer unexpectedly receives perpetual monopoly rights over the existing AI technology and all subsequent improvements.
-I compare household welfare under this grant with welfare under continued competition.
+When some tasks require human labor, they eventually limit how much further firms can substitute AI for workers.
 
 \Needspace{10\baselineskip}
-\begin{proposition}[Welfare under competition and monopoly]
+\begin{proposition}[Granting monopoly rights when AI is highly efficient]
 \label{prop:rewrite-complements-welfare}
 Suppose some tasks can only be performed by workers ($\sigma_\infty<1$).
 There exists a finite threshold $\mathcal B^W>\mathcal B^{\mathrm{ad}}$ such that, whenever $B_0\geq\mathcal B^W$, the household strictly prefers continued competition to monopoly.
 This threshold is independent of research productivity and the upper bound on AI efficiency.
 \end{proposition}
 \begin{proof}
-See Appendix~\ref{app:rewrite-competitive-proofs},
-\hyperref[proof:rewrite-complements-welfare]{Proof of Proposition~\ref*{prop:rewrite-complements-welfare}}.
+See Appendix~\ref{app:rewrite-competitive-proofs}, \hyperref[proof:rewrite-complements-welfare]{Proof of Proposition~\ref*{prop:rewrite-complements-welfare}}.
 \end{proof}
 
-When some tasks can only be performed by workers, the gains from further improvements in AI efficiency eventually become small.
-Under competition, sufficiently efficient AI allows firms to use large quantities of AI services while devoting a negligible fraction of output to inference compute.
-A monopolist, however, would restrict the supply of AI services even if it could produce them at zero cost.
-When AI is sufficiently efficient to begin with, the welfare losses from restricting AI use outweigh the gains from research, however productive that research may be.
+When some tasks require human labor and AI is already highly efficient, competitive suppliers devote a negligible fraction of output to inference compute.
+Eliminating this cost entirely would free up few resources.
+Even at zero marginal cost, however, a monopolist would restrict sales to keep the price of AI services above zero.
+For sufficiently high $B_0$, the welfare loss from restricting AI use outweighs the gains from research, however productive that research may be.
+
+For intermediate levels of initial AI efficiency, the two propositions leave the welfare ranking open.
+In Section~\ref{sec:rewrite-quantitative}, I use numerical simulations to examine how this ranking varies with research productivity and the ease with which firms can substitute AI for labor.
 \endgroup
