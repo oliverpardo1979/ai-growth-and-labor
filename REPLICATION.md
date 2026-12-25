@@ -174,7 +174,7 @@ $$
 \alpha\left[(1-\alpha)^2\overline B\,b_\sigma\right]^{(1-\alpha)/\alpha}-\delta.
 $$
 
-For the regimes in Proposition 1, annual growth in output per worker is
+For the regimes in Proposition 2, annual growth in output per worker is
 $\gamma$ if $\mathcal R(\overline B)<\rho+\gamma$ and
 $\mathcal R(\overline B)-\rho$ if $\mathcal R(\overline B)>\rho+\gamma$.
 Figure S13 joins the branches by continuity at equality.

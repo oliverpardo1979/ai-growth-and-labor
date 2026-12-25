@@ -449,7 +449,11 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('href="#app:rewrite-task-aggregation">A.1</a>', allocation)
         self.assertIn('href="#ref-jonestonetti2026"', allocation)
         self.assertIn('href="#ref-jonesetal2026rsi"', allocation)
-        self.assertIn('id="lem:rewrite-task-aggregation"', allocation)
+        self.assertIn('id="lem:rewrite-task-aggregation"', allocation)  # Legacy link.
+        self.assertIn('id="prop:rewrite-task-aggregation"', allocation)
+        self.assertIn("Proposition 1 (Task aggregation and substitution between labor and AI)", allocation)
+        self.assertIn('id="prop:rewrite-human-tasks"', allocation)
+        self.assertIn('id="prop:rewrite-all-tasks"', allocation)
         self.assertIn('id="eq:rewrite-ces"', allocation)
         equation = allocation.index('id="eq:rewrite-task-elasticity"')
         figure = allocation.index('id="fig:rewrite-task-elasticity"')
@@ -458,12 +462,12 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('href="#fig:rewrite-task-elasticity">1</a>', allocation[figure:])
         for part in (allocation, production, proof):
             self.assertIn('href="#eq:rewrite-ces">(7)</a>', part)
-        self.assertIn('href="#lem:rewrite-task-aggregation">1</a>', proof)
+        self.assertIn('href="#prop:rewrite-task-aggregation">1</a>', proof)
         self.assertIn('href="#eq:rewrite-task-elasticity">(8)</a>', proof)
         self.assertIn('id="lem:rewrite-limiting-return"', self.content[:tasks])
         bounded_proofs = self.content[bounded:positions[3]]
         self.assertIn('id="proof:rewrite-limiting-return"', bounded_proofs)
-        self.assertIn('href="#lem:rewrite-limiting-return">2</a>', bounded_proofs)
+        self.assertIn('href="#lem:rewrite-limiting-return">1</a>', bounded_proofs)
 
     def test_adoption_corollary_and_proof_are_linked(self):
         start = self.content.index('id="subsec:rewrite-equilibrium-existence"')
@@ -765,7 +769,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
                        "When firms already use AI", "consumption gains from research"):
             self.assertIn(detail, opening)
         self.assertIn('href="#subsec:rewrite-rsi-dynamics">5.2</a>', opening)
-        self.assertIn('href="#prop:rewrite-delayed-adoption">5</a>', opening)
+        self.assertIn('href="#prop:rewrite-delayed-adoption">6</a>', opening)
         self.assertNotIn("B_1", opening)
         self.assertNotIn("18 years", opening)
         self.assertIn('href="#app:rewrite-welfare-numerics">consumption-equivalent variation</a> (CEV)', welfare)
@@ -813,7 +817,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('href="#fig:rewrite-grant-delayed-growth">7</a>', gains)
         for value in ("11.60", "20.35", "14.57", "136.77"):
             self.assertIn(value, gains)
-        self.assertIn('href="#prop:rewrite-complements-welfare">6</a>', regions)
+        self.assertIn('href="#prop:rewrite-complements-welfare">7</a>', regions)
         for detail in ("Below the dashed curve", "Between the two curves", "Above the solid curve",
                        r"\sigma_\infty", "inference compute"):
             self.assertIn(detail, regions)
@@ -922,7 +926,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertEqual(self.content.count('id="prop:rewrite-delayed-adoption"'), 1)
         self.assertEqual(self.content.count('id="proof:rewrite-delayed-adoption"'), 1)
         self.assertIn('href="#proof:rewrite-delayed-adoption"', policy)
-        self.assertIn('href="#prop:rewrite-delayed-adoption">5</a>', before)
+        self.assertIn('href="#prop:rewrite-delayed-adoption">6</a>', before)
         self.assertIn('id="proof:rewrite-delayed-adoption"', before)
         statement = html.unescape(policy.split('id="prop:rewrite-delayed-adoption"', 1)[1].split(
             '</div>', 1)[0])
@@ -935,7 +939,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn("Research before the first sale.", proof)
         self.assertIn("Household welfare.", proof)
         self.assertNotIn("eq:rewrite-delay-", self.content)
-        self.assertIn('href="#prop:rewrite-complements-welfare">6</a>', after)
+        self.assertIn('href="#prop:rewrite-complements-welfare">7</a>', after)
 
     def test_competitive_pricing_and_research_incentives(self):
         competition = self.content.split('id="subsec:rewrite-competitive-equilibrium"', 1)[1].split(
@@ -956,8 +960,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
             'id="subsec:rewrite-welfare"', 1)[0]
         self.assertIn("prospect of future sales induces the developer to invest in research immediately",
                       transition)
-        self.assertIn('href="#prop:rewrite-delayed-adoption">5</a>', closing)
-        self.assertIn('href="#prop:rewrite-complements-welfare">6</a>', closing)
+        self.assertIn('href="#prop:rewrite-delayed-adoption">6</a>', closing)
+        self.assertIn('href="#prop:rewrite-complements-welfare">7</a>', closing)
         self.assertLess(closing.index('href="#ref-kydlandprescott1977"'),
                         closing.index('href="#ref-kremer1998"'))
 
@@ -980,7 +984,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
             'id="sec:rewrite-conclusion"', 1)[0]
         self.assertEqual(goods.count('class="theorem proposition"'), 1)
         self.assertNotIn('class="theorem corollary"', goods)
-        self.assertIn("Proposition 7 (Labor bottlenecks and aggregate growth)", goods)
+        self.assertIn("Proposition 8 (Labor bottlenecks and aggregate growth)", goods)
         for key, number in (("ces", 7), ("output", 9), ("critical-frontier", 33),
                             ("goods-growth-test", 50)):
             self.assertIn(f'href="#eq:rewrite-{key}">({number})</a>', goods)
@@ -1004,18 +1008,19 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for old in ("17_discussion.tex", "07_labor_heterogeneity.tex", "intermediate_growth_frontier.tex"):
             self.assertNotIn("sections_rewrite/" + old, self.meta["source_files"])
 
-    def test_proposition_seven_proof_in_section_s3(self):
+    def test_proposition_eight_proof_in_section_s3(self):
         proof = self.content.split('id="app:rewrite-intermediate-goods"', 1)[1].split(
             'id="app:rewrite-numerical-details"', 1)[0]
         self.assertEqual(proof.count('class="proof"'), 1)
         self.assertIn('id="proof:rewrite-essential-good"', proof)
-        for key, number in (("prop:rewrite-essential-good", "7"),
-                            ("prop:rewrite-bounded-bottleneck", "7(i)"),
-                            ("prop:rewrite-capped-substitutes-existence", "1(iii)"),
+        for key, number in (("prop:rewrite-essential-good", "8"),
+                            ("prop:rewrite-bounded-bottleneck", "8(i)"),
+                            ("prop:rewrite-capped-substitutes-existence", "2(iii)"),
                             ("eq:rewrite-goods-growth-test", "(50)"),
                             ("eq:rewrite-equilibrium-dynamics", "(29)"),
-                            ("lem:rewrite-task-aggregation", "1"),
-                            ("lem:rewrite-developer-verification", "4")):
+                            ("prop:rewrite-task-aggregation", "1"),
+                            ("prop:rewrite-human-tasks", "1(i)"),
+                            ("lem:rewrite-developer-verification", "3")):
             self.assertIn(f'href="#{key}">{number}</a>', proof)
         self.assertEqual(re.findall(r"<em>Step (\d+)\.", proof), list("123456"))
         self.assertNotIn('id="proof:rewrite-essential-good"', self.content.split(

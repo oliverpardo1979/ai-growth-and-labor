@@ -1,7 +1,7 @@
 \subsection{Aggregation across tasks}
 \label{app:rewrite-task-aggregation}
 
-\begin{proof}[Proof of Lemma~\ref{lem:rewrite-task-aggregation}]
+\begin{proof}[Proof of Proposition~\ref{prop:rewrite-task-aggregation}]
 I construct a distribution of task-specific productivities that reproduces the unit cost implied by equation~\eqref{eq:rewrite-ces} at every pair of positive input prices.
 Measure costs in units of effective labor and let $p=p_X/(w/A)$.
 Write $z(x)=Z(1,x)$ for the quantity of the composite input in equation~\eqref{eq:rewrite-ces} per unit of effective labor.
@@ -18,6 +18,8 @@ At an interior solution, the relative price equals the ratio of the marginal pro
 The right-hand side decreases strictly from $p_0=[\xi+(\omega_L/\omega_X)\xi^{1/\sigma_\infty}]^{-1}$ to zero.
 Thus the minimizing ratio $x(p)$ is the inverse of~\eqref{eq:rewrite-task-relative-price} for $0<p<p_0$ and equals zero for $p\geq p_0$.
 Logarithmic differentiation gives equation~\eqref{eq:rewrite-task-elasticity}.
+Both factors multiplying $\sigma_\infty$ in that equation decrease strictly to one as $x\to\infty$, and the first diverges as $x$ tends to zero.
+Thus $\sigma(x)$ crosses one exactly once if $\sigma_\infty<1$ and exceeds one at every finite $x>0$ otherwise.
 
 Set $a_i=1$ for every task and let $F(b)$ denote the measure of tasks with $b_i\leq b$.
 A firm assigns tasks with $b_i\leq p$ to workers and the remaining tasks to AI.
@@ -69,6 +71,13 @@ It follows from~\eqref{eq:rewrite-task-measure} that the measure of tasks only w
  0,&\sigma_\infty\geq1.
  \end{cases}
 \]
+
+To assign these productivities to a continuum of tasks, index tasks by $i\in(0,F(p_0)]$ with Lebesgue measure and set
+\[
+ b_i=\inf\{b\in[0,p_0]:F(b)\geq i\}.
+\]
+Then $b_i=0$ exactly for $0<i\leq F(0)$.
+Hence a positive measure of tasks requires human labor if $\sigma_\infty<1$, whereas AI can perform every task if $\sigma_\infty\geq1$.
 \end{proof}
 
 % BEGIN PRESERVED TASK AGGREGATION WITH A CONSTANT ELASTICITY
