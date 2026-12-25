@@ -547,6 +547,7 @@ There exists a distribution of task productivities under which the optimal alloc
 \end{equation}
 for all $AL>0$ and $X\geq0$.
 Under this distribution, $\sigma(x)$ decreases strictly from infinity to $\sigma_\infty$ as $x$ increases.
+Whether it falls below one depends on the set of tasks AI can perform.
 \begin{enumerate}[label=(\roman*),ref=\theproposition(\roman*),leftmargin=*,itemsep=0.35em]
  \item \label{prop:rewrite-human-tasks}A positive measure of tasks requires human labor if and only if $\sigma_\infty<1$.
  There is then a unique threshold for $x$ below which labor and AI are substitutes and above which they are complements.
@@ -591,14 +592,14 @@ If $\sigma_\infty>1$, it could produce with labor alone, but the marginal produc
 The firm would use AI at any finite relative price.
 A positive $\xi$ allows the firm to operate without AI and makes it optimal to do so whenever $p_X/(w/A)\geq p_0$.
 
-Once firms adopt AI, the marginal product of AI services is $z'(x)$.
-An increase in effective labor at a given $X$ reduces $x$, so the marginal product of effective labor is $z(x)-xz'(x)$.
+To derive the elasticity in Proposition~\ref{prop:rewrite-task-aggregation}, differentiate $Z=AL\,z(x)$ with respect to $X$ and $AL$.
+Since $x=X/(AL)$, the marginal products are $z'(x)$ and $z(x)-xz'(x)$, respectively.
 Cost minimization equates the relative price of AI services to the ratio of these marginal products,
 \[
  \frac{p_X}{w/A}=\frac{z'(x)}{z(x)-xz'(x)}
  =\frac{1}{\xi+(\omega_L/\omega_X)(x+\xi)^{1/\sigma_\infty}}.
 \]
-Logarithmic differentiation gives the elasticity of substitution between effective labor and AI services for $x>0$,
+Logarithmic differentiation gives
 \begin{equation}
  \sigma(x)\equiv-\frac{\mathrm d\log x}{\mathrm d\log[p_X/(w/A)]}
  =\sigma_\infty\left(1+\frac{\xi}{x}\right)
@@ -619,15 +620,15 @@ Logarithmic differentiation gives the elasticity of substitution between effecti
  \label{fig:rewrite-task-elasticity}
 \end{figure}
 
-Figure~\ref{fig:rewrite-task-elasticity} illustrates why an elasticity above one does not establish that AI can perform every task.
-At low levels of AI use, labor and AI are substitutes in all three cases.
-Yet only the two upper curves describe economies in which AI can perform every task.
+The aggregate elasticity of substitution is endogenous.
+At low levels of AI use per unit of effective labor, labor and AI are substitutes in all three economies in Figure~\ref{fig:rewrite-task-elasticity}.
+As $x$ rises, they become complements only in the economy in which some tasks require human labor ($\sigma_\infty=0.90$).
+An elasticity above one therefore does not establish that AI can perform every task.
 
-To see why the lower curve crosses one, consider again the law firm.
-When AI drafts only a small fraction of contracts, a modest decline in the relative price of AI services can induce a large percentage increase in their use as lawyers devote more time to review.
-Suppose, however, that only lawyers can review contracts.
-As AI takes over the drafting of contracts, the firm's ability to handle additional contracts becomes increasingly constrained by the time lawyers can devote to reviewing them.
-Consequently, labor and AI can become complements even though firms initially substitute AI for labor.
+This shift from substitution to complementarity can occur even if the set of tasks AI can perform remains unchanged.
+Suppose AI can draft contracts but only lawyers can review them.
+When lawyers do most of the drafting, a small decline in the relative price of AI services can induce a large percentage increase in their use as lawyers shift from drafting to review.
+Once AI drafts most contracts, further price declines free up little additional time for review.
 
 % BEGIN PRESERVED CONSTANT-ELASTICITY TECHNOLOGY BEFORE TASK AGGREGATION
 % \subsection{Final-good production}
