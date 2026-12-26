@@ -372,7 +372,7 @@
       "number": "S6"
     }
   ],
-  "source_sha256": "d4e2c828de718a42e17b274fe5dd80890ab5ac6a78f1b3b8a55221b5100f9cc9",
+  "source_sha256": "29db4775d6df1f2a1e16bbf35d7a1b96f9212c1c1fd0fa6ad9f03b80e2d9610a",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "861b4d4a2ab3906ee66066db4ef78f204dbcec2e7ab574b55c9bdbb394b0b41c",
@@ -395,7 +395,7 @@
     "build_inputs": {
       "aux": "0287a4cb912b55b60b642af50babb3e2bc0ee57a9570031cc71a5f4aa84acbff",
       "bbl": "dbd23634dcb7734deac5460c92d772c6a34e2bb4304ec8cda7972aa8190b2af5",
-      "pdf": "05f916de4e2ee7b9b7f906838a99f73c1744e48e026728064ef203f1a0319e30"
+      "pdf": "9be882362e69bb852d2723ed1b669059eb60c125e8ca79d652f0d8dab7b683cc"
     }
   },
   "source_files": [
@@ -470,12 +470,12 @@
       "number": "5",
       "asset": "generated/assets/fig-rewrite-competitive-thresholds.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 23,
+      "pdf_page": 24,
       "crop": [
-        88.76852416992188,
-        398.5079345703125,
+        88.76856994628906,
+        67.16532897949219,
         521.6707763671875,
-        613.0276489257812
+        281.68505859375
       ]
     },
     {
@@ -697,13 +697,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 25698,
+    "visible_text_tokens_verified": 25549,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "dbe300a96e94c4f476cc84464d5390f9602e20b9c6c6df823fade56cd6db6c68",
+    "aux": "730626c121ffcb182622370bf60446eb9dfb3965ec42139686f03f40223356f9",
     "bbl": "1480bab71a58ce364dc460a152daf457faba67fd74ffeffcb6de55485d2a39fe",
-    "pdf": "b4f7204173264c7b09370fa84ce28e4b67992237404568d556423e1b65c0fbd7"
+    "pdf": "2cf7d9855c6e35c5ff5048589f96b409a1eb87c1449dbd429f7ee856654e158d"
   }
 }
