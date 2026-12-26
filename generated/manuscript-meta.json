@@ -84,22 +84,28 @@
       "number": "3"
     },
     {
-      "id": "subsec:rewrite-return-threshold",
-      "title": "The return to capital and the efficiency threshold",
+      "id": "subsec:rewrite-adoption-threshold",
+      "title": "The AI adoption threshold",
       "level": 2,
       "number": "3.1"
+    },
+    {
+      "id": "subsec:rewrite-return-threshold",
+      "title": "The return to capital and the growth threshold",
+      "level": 2,
+      "number": "3.2"
     },
     {
       "id": "subsec:rewrite-equilibrium-existence",
       "title": "Equilibrium existence and long-run regimes",
       "level": 2,
-      "number": "3.2"
+      "number": "3.3"
     },
     {
       "id": "subsec:rewrite-substitution-wage-growth",
       "title": "Substitution and wage growth",
       "level": 2,
-      "number": "3.3"
+      "number": "3.4"
     },
     {
       "id": "sec:rewrite-competition",
@@ -366,7 +372,7 @@
       "number": "S6"
     }
   ],
-  "source_sha256": "b6f7d8322d7861523055812a24855f677347e5da5cab3fe32627aa9ba1183cc5",
+  "source_sha256": "d4e2c828de718a42e17b274fe5dd80890ab5ac6a78f1b3b8a55221b5100f9cc9",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "861b4d4a2ab3906ee66066db4ef78f204dbcec2e7ab574b55c9bdbb394b0b41c",
@@ -389,7 +395,7 @@
     "build_inputs": {
       "aux": "0287a4cb912b55b60b642af50babb3e2bc0ee57a9570031cc71a5f4aa84acbff",
       "bbl": "dbd23634dcb7734deac5460c92d772c6a34e2bb4304ec8cda7972aa8190b2af5",
-      "pdf": "78404acfa2200a02fbbeb4b9d1a4b46cc57d639540638acf30bcaf88b14c87ad"
+      "pdf": "05f916de4e2ee7b9b7f906838a99f73c1744e48e026728064ef203f1a0319e30"
     }
   },
   "source_files": [
@@ -451,12 +457,12 @@
       "number": "4",
       "asset": "generated/assets/fig-rewrite-frontier-regimes.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 18,
+      "pdf_page": 19,
       "crop": [
         94.49835205078125,
-        180.48439025878906,
+        71.6711196899414,
         513.37939453125,
-        364.1481018066406
+        255.33485412597656
       ]
     },
     {
@@ -466,10 +472,10 @@
       "kind": "tikz-pdf-crop",
       "pdf_page": 23,
       "crop": [
-        88.76853942871094,
-        126.19316101074219,
+        88.76852416992188,
+        398.5079345703125,
         521.6707763671875,
-        340.712890625
+        613.0276489257812
       ]
     },
     {
@@ -679,7 +685,7 @@
   "counts": {
     "labels": 231,
     "numbered_equation_rows": 97,
-    "display_math": 203,
+    "display_math": 206,
     "figures": 33,
     "tables": 11,
     "bibliography_entries": 32,
@@ -691,13 +697,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 25656,
+    "visible_text_tokens_verified": 25698,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "2c291f55fc17a752988db5141303fb7b82a4009291b7d1d9453f626e0bd743d5",
+    "aux": "dbe300a96e94c4f476cc84464d5390f9602e20b9c6c6df823fade56cd6db6c68",
     "bbl": "1480bab71a58ce364dc460a152daf457faba67fd74ffeffcb6de55485d2a39fe",
-    "pdf": "245bd1575acf84c5da6ed25b350935999b7aff842b7273e342bb2ca0b0a0aea2"
+    "pdf": "b4f7204173264c7b09370fa84ce28e4b67992237404568d556423e1b65c0fbd7"
   }
 }
