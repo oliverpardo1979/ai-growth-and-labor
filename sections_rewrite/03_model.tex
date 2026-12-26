@@ -484,12 +484,10 @@ Its transversality condition is
 \subsection{Task allocation and aggregation}
 \label{subsec:rewrite-task-aggregation}
 
-A law firm can have its lawyers draft and review each contract.
-Using AI to draft contracts frees up lawyers' time for review.
-How much the firm can expand as AI services become cheaper depends in part on whether AI can also review contracts.
-
 I build on the task models of \citet{jonestonetti2026} and \citet{jonesetal2026rsi}.
+Like them, I assume that tasks are complements and that inputs are perfect substitutes within any task they can both perform.
 In my model, workers can perform every task, whereas AI can perform some or all of them.
+I extend their CES benchmarks by deriving an aggregate production function in which the elasticity of substitution between labor and AI declines as firms use more AI services per unit of effective labor.
 
 Producing the composite input $Z$ requires a continuum of tasks indexed by $i$, with a finite measure $\nu$.
 Task outputs are combined according to
@@ -559,18 +557,21 @@ Whether it falls below one depends on the set of tasks AI can perform.
 See Appendix~\ref{app:rewrite-task-aggregation}.
 \end{proof}
 
+A similar functional form appears in \citet{lankischetal2017} and \citet{abelianskyprettner2023}, who assume that automation capital and low-skilled labor are perfect substitutes.
+Here, workers are homogeneous, and the aggregate production function follows from the optimal allocation of tasks between workers and AI.
+
 Equation~\eqref{eq:rewrite-ces} gives the maximum amount of $Z$ the firm can produce with $AL$ and $X$.
 Although $AL$ appears twice, the firm allocates each hour of work only once.
-When $X=0$, for instance, lawyers divide their time between drafting and reviewing contracts.
+Consider, for instance, a law firm that drafts and reviews contracts.
+When $X=0$, its lawyers divide their time between these two tasks.
 The term $X+\xi AL$ remains positive because the lawyers themselves can do the drafting.
 
-Since $X+\xi AL=AL(x+\xi)$, factoring $AL$ out of equation~\eqref{eq:rewrite-ces} gives
+Factoring $AL$ out of equation~\eqref{eq:rewrite-ces} gives
 \[
  Z(AL,X)=AL\,z(x),\qquad
  z(x)=\left[\omega_L+\omega_X(x+\xi)^{\frac{\sigma_\infty-1}{\sigma_\infty}}\right]^{\frac{\sigma_\infty}{\sigma_\infty-1}}.
 \]
-The technology exhibits constant returns to scale. Doubling $AL$ and $X$ leaves $x$ unchanged and doubles $Z$.
-The firm achieves this by doubling the resources assigned to each task.
+The technology exhibits constant returns to scale.
 
 The parameter $\xi$ has a direct interpretation in terms of labor savings at adoption.
 To see this, consider a firm that uses only labor.
@@ -586,13 +587,15 @@ For given weights and $\sigma_\infty$, specifying this bound determines $\xi$ un
 A higher $\xi$ raises $z(0)$ and reduces the labor savings from the first use of AI.
 The firm then requires a lower relative price to adopt AI.
 
-Setting $\xi=0$ would give the standard CES production function.
-If $\sigma_\infty\leq1$, the firm could then produce nothing with labor alone.
-If $\sigma_\infty>1$, it could produce with labor alone, but the marginal product of AI services at $X=0$ would be infinite.
-The firm would use AI at any finite relative price.
-A positive $\xi$ allows the firm to operate without AI and makes it optimal to do so whenever $p_X/(w/A)\geq p_0$.
+To see why a positive $\xi$ matters, suppose instead that $\xi=0$.
+Equation~\eqref{eq:rewrite-ces} would then reduce to a standard CES production function in effective labor and AI services.
+If $\sigma_\infty\leq1$, firms could not produce without AI, contradicting the assumption that workers can perform every task.
+If $\sigma_\infty>1$, firms could produce with labor alone, but the marginal product of AI services at $X=0$ would be infinite.
+Firms would therefore use AI at any finite relative price, contradicting the assumption that $b_i/a_i$ is bounded above.
+With $\xi>0$, firms can produce with labor alone and find it optimal to do so whenever $p_X/(w/A)\geq p_0$.
 
-To derive the elasticity in Proposition~\ref{prop:rewrite-task-aggregation}, differentiate $Z=AL\,z(x)$ with respect to $X$ and $AL$.
+When the relative price of AI services falls below $p_0$, the firm uses both labor and AI.
+To determine how much AI it uses per unit of effective labor, differentiate $Z=AL\,z(x)$ with respect to $X$ and $AL$.
 Since $x=X/(AL)$, the marginal products are $z'(x)$ and $z(x)-xz'(x)$, respectively.
 Cost minimization equates the relative price of AI services to the ratio of these marginal products,
 \[
@@ -726,6 +729,7 @@ Given $K$, $A$, and $L=N$, let $P(X)$ denote the marginal product of AI services
 This function gives the inverse demand schedule faced by the AI developer.
 Since workers can perform every task, firms can produce the final good without purchasing AI services.
 Moreover, since $\xi>0$, the marginal product of AI services is finite at $X=0$.
+At $X=0$, firms are willing to pay up to $P(0)=(w/A)p_0$ for the first unit of AI services, the value of the effective labor it saves.
 Firms therefore purchase no AI services at any price $p_X\geq P(0)$.
 
 For $X>0$, the absolute elasticity of inverse demand is
@@ -735,10 +739,9 @@ For $X>0$, the absolute elasticity of inverse demand is
  =\frac{1-s_X}{\sigma(x)}+\alpha s_X.
  \label{eq:rewrite-inverse-demand-elasticity}
 \end{equation}
-An increase in the supply of AI services reduces their marginal product through two channels.
-First, holding effective labor constant, each additional unit of AI services contributes less to the production of $Z$.
-Second, holding physical capital constant, each additional unit of $Z$ contributes less to the production of the final good.
-The first term in equation~\eqref{eq:rewrite-inverse-demand-elasticity} captures the former effect and the second term captures the latter.
+The two terms in equation~\eqref{eq:rewrite-inverse-demand-elasticity} explain why the inverse demand for AI services slopes downward.
+With effective labor fixed, each additional unit of AI services contributes less to $Z$.
+With physical capital fixed, each additional unit of $Z$ contributes less to final output.
 
 \subsection{The AI developer}
 \label{subsec:rewrite-developer}
@@ -746,37 +749,38 @@ The first term in equation~\eqref{eq:rewrite-inverse-demand-elasticity} captures
 \subsubsection{AI production and research services}
 \label{subsubsec:rewrite-ai-services}
 
-I use \emph{compute} to denote the computational resources used by AI systems \citep{sastryetal2024}. %The variables $U$ and $M$ are rates of compute use rather than stocks of processors or data centers.
-Compute can be measured in
-floating-point operations, with flows measured in operations per unit
-of time. I assume that each unit of compute requires one unit of the
-final good, which could otherwise be consumed or invested in physical
-capital.
+The AI developer purchases computational resources, or \emph{compute}, to train and run AI models \citep{sastryetal2024}.
+%The variables $U$ and $M$ are rates of compute use rather than stocks of processors or data centers.
+Compute use is a flow that can be measured in floating-point operations per unit of time.
+I assume that each unit of compute requires one unit of the final good, which could otherwise be consumed or invested in physical capital.
 
-Consider the example of the law firm.
-Suppose that all contracts are equally complex and that each draft must meet the same quality standards.
-The quantity of AI services purchased by the firm can then be measured by the number of contracts drafted by AI.
-The amount of compute required to draft each contract depends on the efficiency of the algorithms used by the AI developer.
-As these algorithms improve, the developer can draft more contracts with the same amount of compute.
-More generally, I define AI efficiency $B$ as the quantity of AI services produced per unit of compute.
-This definition parallels measures of algorithmic efficiency based on the compute required to achieve a given level of performance \citep{hernandezbrown2020,erdilbesiroglu2022}.
+I use $B$ to denote an index of algorithmic efficiency.
+Consider again the law firm. Suppose that all contracts are equally complex and that each draft must meet the same quality standards.
+If a new algorithm halves the amount of compute required per draft, the developer can draft twice as many contracts with the same amount of compute.
+In this example, $B$ doubles.
+This interpretation of $B$ parallels measures of algorithmic efficiency based on the compute required to achieve a given level of performance \citep{hernandezbrown2020,erdilbesiroglu2022}.
 
-I distinguish between two uses of compute \citep[see also][]{korinekmckelvey2026}.
-The developer uses inference compute $U$ to supply AI services to final-good firms and research compute $M$ to improve AI efficiency.
-Research compute includes both the compute used to train new AI models and the compute used to run existing AI models to develop better algorithms. %The distinction between $U$ and $M$ therefore concerns their economic use, not a strict separation between inference and training.
+I classify compute according to its economic use \citep[see also][]{korinekmckelvey2026}.
+The developer uses inference compute $U$ to supply AI services to final-good firms and research compute $M$ to improve its models.
 
-Advances in general-purpose AI algorithms can raise the productivity of both inference and research compute.
-For instance, an improvement that reduces the amount of compute required to generate code of a given quality can benefit the developer both when writing software for a client and when designing and testing new AI algorithms.
-I capture these productivity gains through a common AI efficiency index $B$.
-The flow of AI services devoted to research is therefore $BM$, while the flow supplied to final-good firms is
+%The distinction between $U$ and $M$ therefore concerns their economic use, not a strict separation between inference and training.
+Each new generation of AI models can contribute to the development of the next.
+For instance, the same model that drafts contracts for the law firm can also help the developer write the code needed to train and test its successor.
+Research compute includes the resources used to write that code as well as those used to train and test the new model.
+
+As the developer improves its models, each unit of inference compute allows it to supply more AI services to firms.
+At the same time, each unit of research compute allows it to conduct more research on the next generation of models.
+I assume that these productivity gains are the same in percentage terms.
+
+Just as $AL$ measures effective labor, $BU$ and $BM$ measure effective inference compute and effective research compute, respectively.
+I measure the flow of AI services supplied to final-good firms in units of effective inference compute, so that
 \begin{equation}
  X=BU.
  \label{eq:rewrite-ai-service}
 \end{equation}
 
 %In practice, AI research also uses human researchers, data, and complementary infrastructure. The benchmark does not treat $M$ as a complete measure of R\&D. It isolates its computational component and assumes that human research is no longer the binding input.
-
-Figure~\ref{fig:rewrite-model-flow} summarizes the production block.
+Figure~\ref{fig:rewrite-model-flow} shows how firms combine AI services with labor and physical capital to produce the final good.
 
 \begin{figure}[H]
  \centering
@@ -804,7 +808,7 @@ Figure~\ref{fig:rewrite-model-flow} summarizes the production block.
   \draw[rewrite-flow] (K) -- (Y);
  \end{tikzpicture}%
  }
- \caption{Production of final output and AI production services. AI efficiency $B$ augments inference compute $U$ to produce $X=BU$, the flow of AI production services. These services combine with effective labor $AL$ to produce $Z$, which combines with capital $K$ to produce $Y$.}
+ \caption{Production of final output and AI services. Final-good firms combine effective labor $AL$ and AI services $X=BU$ to produce $Z$, which they combine with physical capital $K$ to produce $Y$.}
  \label{fig:rewrite-model-flow}
 \end{figure}
 
@@ -815,11 +819,10 @@ Figure~\ref{fig:rewrite-model-flow} summarizes the production block.
 % Even if the law firm uses a standard template, the AI system must process the terms of each transaction.
 % If doing so requires a strictly positive minimum amount of compute per contract, there is a limit to the number of contracts the system can draft per unit of compute.
 
-I assume that the rate at which AI efficiency improves depends on the flow of research services $BM$ and on the scope for further reductions in the amount of compute required per unit of AI services.
+I assume that the rate at which AI efficiency improves depends on effective research compute $BM$ and on the scope for further reductions in the amount of compute required per unit of AI services.
 
-Performing a task at a given level of quality may require a minimum amount of compute, regardless of the algorithm used.
 By equation~\eqref{eq:rewrite-ai-service}, the developer needs $1/B$ units of compute to supply one unit of AI services.
-Since each unit of compute costs one unit of the final good, a finite upper bound $\overline B$ on AI efficiency is equivalent to a strictly positive lower bound $1/\overline B$ on the marginal cost of supplying AI services.
+If no algorithm can reduce this requirement below a strictly positive minimum while maintaining the same quality of service, AI efficiency has a finite upper bound $\overline B$.
 
 Given initial AI efficiency \(B_0>0\) and an upper bound
 \(\overline B\in(B_0,\infty]\), AI efficiency evolves according to the RSI technology
@@ -839,9 +842,9 @@ Figure~\ref{fig:rewrite-capability-flow} summarizes the RSI mechanism.
   \node[rewrite-input] (M) at (-5.9,0.9) {\(M\)\\research compute};
   \node[rewrite-state] (B) at (-5.9,-0.9) {\(B\)\\AI efficiency};
   \node[rewrite-technology] (BM) at (-1.9,0.9)
-   {\(BM\)\\AI research services};
+   {\(BM\)\\Effective\\research compute};
   \node[rewrite-technology] (psi) at (-1.9,-0.9)
-   {\(\psi(B)\)\\remaining room};
+   {\(\psi(B)\)\\Scope for\\improvement};
   \node[rewrite-technology] (Bd) at (2.2,0.0)
    {\(\dot B=\chi(BM)^\eta\psi(B)\)\\efficiency improvement};
 
@@ -854,21 +857,14 @@ Figure~\ref{fig:rewrite-capability-flow} summarizes the RSI mechanism.
     (-5.9,-2.0) -- (B.south);
  \end{tikzpicture}%
  }
- \caption{Recursive self-improvement in AI efficiency. AI efficiency $B$ augments
- research compute $M$ to produce $BM$, the flow of AI research services. These services and the remaining
- room for improvement $\psi(B)$ determine \(\dot B\), which increases $B$.}
+ \caption{Recursive AI self-improvement. Effective research compute $BM$ and the remaining scope for improvement $\psi(B)$ determine the rate at which AI efficiency increases.}
  \label{fig:rewrite-capability-flow}
 \end{figure}
 The parameter $\chi$ shifts research productivity, and $\eta$ is the elasticity of $\dot B$ with respect to $M$ at a given $B$.
 As Figure~\ref{fig:rewrite-capability-flow} illustrates, an increase in AI efficiency has two opposing effects on the pace of further improvements.
-For a given amount of research compute $M$, a higher $B$ generates more research services $BM$, reinforcing the process of recursive self-improvement studied by \citet{davidsonetal2026}.
-At the same time, when AI efficiency has a finite upper bound, a higher $B$ leaves less room for further improvement.
-As AI efficiency approaches its upper bound, a given amount of research compute generates more research services but yields progressively smaller gains in AI efficiency.
-
-With a finite upper bound, the choice of $\psi(B)$ imposes a further restriction on the pace of innovation.
-For a given flow of research services $BM$, halving the gap $\overline B-B$ halves the rate of improvement $\dot B$.
-\citet{erdiletal2025gate} also allow research productivity to decline as hardware and software efficiency approach their respective upper bounds.
-\citet{bloometal2020} document declining research productivity across a range of industries, products, and firms.
+For a given $M$, a higher $B$ raises effective research compute $BM$, reinforcing the process of recursive self-improvement studied by \citet{davidsonetal2026}.
+When AI efficiency has a finite upper bound, however, a higher $B$ also leaves less scope for further improvement \citep[see also][]{erdiletal2025gate}.
+As $B$ approaches $\overline B$, the developer can conduct more research with the same amount of compute but achieves progressively smaller gains in AI efficiency.
 %Following thisinterpretation, \citet{davidsonetal2026} use their estimates to discipline diminishing returns in idea production.
 %instead produce a finite-time singularity: one or more endogenous quantities---such as AI efficiency, output, capital, or research compute---become unbounded at a finite date, so the trajectory cannot be continued as a path of finite allocations. %Section~\ref{subsec:rewrite-uncapped} explains why the uncapped economy requires a separate equilibrium analysis. %AI efficiency may approach the upper bound asymptotically but cannot cross it in finite time. %Appendix~\ref{app:rewrite-cap-invariance} gives the derivation.
 
@@ -877,23 +873,16 @@ For a given flow of research services $BM$, halving the gap $\overline B-B$ halv
 
 The AI developer has exclusive control over the technology underlying $B$.
 As the sole supplier of AI services to final-good firms, it faces the inverse demand curve $P(X)$ derived in Section~\ref{subsec:rewrite-final-production}.
-Given $B$, supplying $X$ units of AI services requires $U=X/B$ units of inference compute.
-For a given amount of research compute $M$, selling more AI services today leaves the rate of improvement in AI efficiency unchanged (equation~\eqref{eq:rewrite-capability-law}).
-The developer therefore chooses $X$ at each date to maximize current operating profit,
+To supply $X$ units of AI services, the developer purchases $U=X/B$ units of inference compute.
+Since each unit of compute costs one unit of the final good, the marginal cost of supplying AI services is $1/B$.
+
+For any given level of AI efficiency $B$, the developer chooses $X$ at each date to maximize operating profit,
 \begin{equation}
  \pi(B)=\max_{X\geq0}
  \left\{P(X)X-\frac{X}{B}\right\}.
  \label{eq:rewrite-service-choice}
 \end{equation}
 The notation \(\pi(B)\) leaves its dependence on current \(K,A,\) and \(L\) implicit.
-
-When the developer expands its supply of AI services, it must lower the price on all units it would otherwise sell.
-The resulting loss of revenue becomes negligible as sales approach zero.
-Indeed, equations~\eqref{eq:rewrite-task-elasticity}, \eqref{eq:rewrite-sx}, and~\eqref{eq:rewrite-inverse-demand-elasticity} imply that
-\[
- \lim_{X\to0}e_X=0.
-\]
-Consequently, the marginal revenue from the first unit of AI services equals $P(0)$, the maximum price final-good firms are willing to pay for AI services.
 
 If $P(0)\leq1/B$, supplying any positive quantity of AI services entails an operating loss.
 Otherwise, the developer supplies a strictly positive quantity that equates marginal revenue to marginal cost,
@@ -903,16 +892,16 @@ Otherwise, the developer supplies a strictly positive quantity that equates marg
 \end{equation}
 
 Lemma~\ref{lem:rewrite-monopoly-choice} in Appendix~\ref{app:rewrite-developer-proofs} establishes that the profit-maximizing supply is unique.
-Whenever the developer sells AI services, it charges the unit cost $1/B$ multiplied by the monopoly markup $1/(1-e_X)$.
+Whenever the developer sells AI services, it charges the marginal cost $1/B$ multiplied by the monopoly markup $1/(1-e_X)$.
 
 Suppose competitive suppliers had free access to the nonrival technology underlying $B$.
 Free entry would drive the price of AI services down to marginal cost, $1/B$.
-Final-good firms would therefore purchase AI services if and only if $P(0)>1/B$.
-Thus, for given levels of capital, effective labor, and AI efficiency, the condition for AI adoption is the same under monopoly and competition.
-Whenever firms adopt AI, however, they purchase fewer AI services under monopoly.
+Final-good firms would therefore adopt AI if and only if $P(0)>1/B$.
+Whenever this inequality holds, the monopolist can charge a price above marginal cost and still sell a positive quantity of AI services.
+Thus, for given levels of capital, effective labor, and AI efficiency, the adoption threshold is the same under monopoly and competition.
+Once firms adopt AI, however, the monopoly markup reduces the quantity they purchase.
 
-Under competition, a developer that financed research would bear its cost, while the resulting efficiency gains would be passed on to final-good firms through lower prices.
-Exclusive ownership allows the developer to appropriate part of these gains, as in \citet{romer1990}.
+Exclusive ownership allows the developer to appropriate part of the gains from innovation, as in \citet{romer1990}.
 %At \(\sigma=1\), define
 %\(\beta=(1-\alpha)\omega_X\). The solution is explicit:
 %\begin{equation}
@@ -920,7 +909,7 @@ Exclusive ownership allows the developer to appropriate part of these gains, as 
 % (AL)^{(1-\alpha)\omega_L}\right]^{1/(1-\beta)}.
 % \label{eq:rewrite-monopoly-cd-solution}
 %\end{equation}
-The envelope theorem gives
+Applying the envelope theorem to equation~\eqref{eq:rewrite-service-choice} gives
 \begin{equation}
  \pi_B=\frac{X}{B^2}=\frac{U}{B}.
  \label{eq:rewrite-profit-envelope}
@@ -997,10 +986,6 @@ The prospect of profitable sales in the future may nevertheless give the develop
 %\end{equation}
 %The $B^2$ term does not represent quadratic returns to AI efficiency. It results from differentiating the inference cost $X/B$: at a fixed $X$, a marginal increase in AI efficiency saves $X/B^2$ units of compute.
 At date $t$, the developer's net profit is $\Pi_t=\pi_t(B_t)-M_t$, where $\pi_t(B_t)$ denotes the operating profit defined in~\eqref{eq:rewrite-service-choice}.
-Research raises AI efficiency and thereby reduces the marginal cost of supplying AI services.
-For a developer already selling AI services, this increases operating profit.
-For a developer whose marginal cost exceeds final-good firms' willingness to pay, research may bring forward the date at which selling AI services becomes profitable.
-
 Taking the paths of $r,K,A,$ and $L$ as given, the developer chooses the path of research compute $M$ to maximize the present value of net profits,
 \begin{equation}
 \max_{\{M_t\geq0\}_{t\geq0}}
@@ -1015,9 +1000,8 @@ subject to the RSI technology in~\eqref{eq:rewrite-capability-law} and given ini
 %Profit can be negative at a date because the model imposes no separate cash-flow constraint. A negative \(\Pi\) represents an equity injection from the household that owns the developer.
 
 Let $q$ denote the current-value shadow price of AI efficiency, measured in units of the final good per unit of $B$.
-Whenever $q>0$, the developer equates the value of the marginal product of research compute to its unit cost.
-When $q=0$, the developer undertakes no research.
-Both cases are characterized by
+Given $B$ and $q$, the developer chooses $M$ to maximize $q\dot B-M$, the value of the improvement in AI efficiency net of research expenditure.
+Substituting~\eqref{eq:rewrite-capability-law} for $\dot B$ and solving for $M$ gives
 \begin{equation}
  M=\left[q\chi\eta B^\eta\psi(B)\right]^{\frac{1}{1-\eta}}.
  \label{eq:rewrite-research-foc}
@@ -1037,17 +1021,8 @@ The current-value costate equation can be written as
  \label{eq:rewrite-costate}
 \end{equation}
 %For a finite upper bound,\(\psi'/\psi=-1/(\overline B-B)\); for the uncapped economy, the derivative is zero.
-Using equations~\eqref{eq:rewrite-capability-law} and~\eqref{eq:rewrite-profit-envelope} gives
-\begin{equation}
- rq=\frac{U}{B}+q\eta\frac{\dot B}{B}
- +q\dot B\frac{\psi'(B)}{\psi(B)}+\dot q.
- \label{eq:rewrite-capability-return}
-\end{equation}
 At the optimum, a marginal unit of AI efficiency must yield the same return as investing its shadow value $q$ at the market interest rate $r$.
-Equation~\eqref{eq:rewrite-costate} decomposes this return into the increase in operating profit from lower inference costs, the value of the change in the pace of innovation, and the capital gain or loss $\dot q$.
-Equation~\eqref{eq:rewrite-capability-return} shows why higher AI efficiency can either accelerate or slow further innovation.
-For a given amount of research compute, a higher $B$ increases the flow of research services.
-With a finite upper bound, however, it also reduces the scope for further improvement.
+The three components of this return are the savings on inference compute $\pi_B$, the value of the change in the pace of innovation $q\,\partial\dot B/\partial B$, and the capital gain or loss $\dot q$.
 
 The developer's transversality condition is
 \begin{equation}
@@ -1057,20 +1032,10 @@ The developer's transversality condition is
 \end{equation}
 %It does not require $q$, $B$, or their undiscounted product to converge to zero.
 
-Combining equations~\eqref{eq:rewrite-research-foc}--\eqref{eq:rewrite-developer-tvc} gives
-\[
- M_t^{1-\eta}
- =\eta\chi\int_t^\infty
- \exp\left\{-\int_t^s r_u\dd u\right\}
- B_s^{\eta-2}\psi(B_s)X_s\dd s.
-\]
+The prospect of future sales gives AI efficiency a positive shadow value even when current sales are zero.
+Equation~\eqref{eq:rewrite-research-foc} therefore implies that the developer invests in research before making its first sale.
 
-Research expenditure therefore depends on the entire future path of AI sales.
-In particular, if the developer expects to sell AI services over any future interval, it undertakes research today, even if current sales are zero.
-Since $\eta<1$, the marginal product of research compute becomes arbitrarily large as research expenditure approaches zero.
-Any positive shadow value of AI efficiency therefore induces the developer to undertake research.
-
-When AI efficiency is bounded, Lemma~\ref{lem:rewrite-developer-verification} in Appendix~\ref{app:rewrite-developer-proofs} provides sufficient conditions under which a feasible research trajectory satisfying~\eqref{eq:rewrite-research-foc}, \eqref{eq:rewrite-costate}, and~\eqref{eq:rewrite-developer-tvc} maximizes the present value of the developer's net profits.
+When AI efficiency is bounded, Lemma~\ref{lem:rewrite-developer-verification} in Appendix~\ref{app:rewrite-developer-proofs} provides sufficient conditions for a feasible research trajectory satisfying~\eqref{eq:rewrite-research-foc}--\eqref{eq:rewrite-developer-tvc} to be optimal.
 
 %\begin{proposition}[Research is interior]
 %\label{prop:rewrite-research-interior}
@@ -1187,5 +1152,4 @@ Combining equations~\eqref{eq:rewrite-capital-return} and~\eqref{eq:rewrite-fina
  \label{eq:rewrite-income-decomposition}
 \end{equation}
 Since the gross capital income share is constant at $\alpha$, any decline in labor's income share is matched by an equal increase in AI revenue as a share of output.
-The change in the developer's net profit share also depends on the fractions of output spent on inference and research compute.
 %It is an accounting consequence of equilibrium, not an additional equilibrium condition.

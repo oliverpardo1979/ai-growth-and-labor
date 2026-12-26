@@ -29,7 +29,7 @@ The supplement has six sections, with links back to the paper.
 - S1 and S2 report the additional experiments.
 - [S3](https://oliverpardo1979.github.io/ai-growth-and-labor/#proof:rewrite-essential-good)
   proves Proposition 8 on intermediate goods and aggregate growth. It derives
-  the threshold in equation (50) and verifies the developer's research plan.
+  the threshold in equation (49) and verifies the developer's research plan.
 - [S4](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-numerical-details)
   covers the numerical solution, accuracy checks, welfare calculation and sensitivity
   of long-run growth. S4.4 contains Figures S12 and S13 and retains the earlier

@@ -476,8 +476,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('id="cor:rewrite-adoption-wages"', section)
         self.assertIn('href="#proof:rewrite-adoption-wages"', section)
         figure = section.split('id="fig:rewrite-frontier-regimes"', 1)[1].split('</figure>', 1)[0]
-        self.assertIn('href="#eq:rewrite-adoption-threshold">(34)</a>', figure)
-        self.assertIn('href="#eq:rewrite-critical-frontier">(33)</a>', figure)
+        self.assertIn('href="#eq:rewrite-adoption-threshold">(33)</a>', figure)
+        self.assertIn('href="#eq:rewrite-critical-frontier">(32)</a>', figure)
         first = self.content.index('id="proof:rewrite-equilibrium-regimes"')
         second = self.content.index('id="proof:rewrite-wage-growth-maximizer"', first)
         proof = self.content[first:second]
@@ -593,8 +593,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertNotIn("unit cost", transition.lower())
         design = self.content.split('id="subsec:rewrite-rsi-activation"', 1)[1].split(
             'id="subsec:rewrite-rsi-dynamics"', 1)[0]
-        self.assertIn('href="#eq:rewrite-critical-frontier">(33)</a>', design)
-        self.assertIn('href="#eq:rewrite-adoption-threshold">(34)</a>', design)
+        self.assertIn('href="#eq:rewrite-critical-frontier">(32)</a>', design)
+        self.assertIn('href="#eq:rewrite-adoption-threshold">(33)</a>', design)
         self.assertIn('online-appendix.pdf">online appendix</a>', design)
         self.assertIn("four economies", design)
         self.assertIn("two levels of research productivity", design)
@@ -778,7 +778,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertNotIn("<table ", welfare)
         self.assertIn('href="#fig:rewrite-welfare-grid">8</a>', welfare)
         self.assertIn('href="#subsec:rewrite-rsi-dynamics">5.2</a>', welfare)
-        self.assertIn(r"\tag{48}", welfare)
+        self.assertIn(r"\tag{47}", welfare)
         self.assertNotIn("subsec:rewrite-market-structure-complements", headings)
         self.assertEqual(headings["subsec:rewrite-competition-policy"]["number"], "4.3")
         self.assertEqual(headings["app:rewrite-competitive-proofs"]["number"], "A.4")
@@ -985,10 +985,10 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertEqual(goods.count('class="theorem proposition"'), 1)
         self.assertNotIn('class="theorem corollary"', goods)
         self.assertIn("Proposition 8 (Labor bottlenecks and aggregate growth)", goods)
-        for key, number in (("ces", 7), ("output", 9), ("critical-frontier", 33),
-                            ("goods-growth-test", 50)):
+        for key, number in (("ces", 7), ("output", 9), ("critical-frontier", 32),
+                            ("goods-growth-test", 49)):
             self.assertIn(f'href="#eq:rewrite-{key}">({number})</a>', goods)
-        for key, number in (("intermediate-aggregator", 49), ("goods-growth-test", 50)):
+        for key, number in (("intermediate-aggregator", 48), ("goods-growth-test", 49)):
             self.assertIn(f'id="eq:rewrite-{key}"', goods)
             self.assertIn(r"\tag{" + str(number) + "}", goods)
         cases = html.unescape(goods).split("<ol>", 1)[1].split("</ol>", 1)[0].split("<li>")[1:]
@@ -1016,8 +1016,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for key, number in (("prop:rewrite-essential-good", "8"),
                             ("prop:rewrite-bounded-bottleneck", "8(i)"),
                             ("prop:rewrite-capped-substitutes-existence", "2(iii)"),
-                            ("eq:rewrite-goods-growth-test", "(50)"),
-                            ("eq:rewrite-equilibrium-dynamics", "(29)"),
+                            ("eq:rewrite-goods-growth-test", "(49)"),
+                            ("eq:rewrite-equilibrium-dynamics", "(28)"),
                             ("prop:rewrite-task-aggregation", "1"),
                             ("prop:rewrite-human-tasks", "1(i)"),
                             ("lem:rewrite-developer-verification", "3")):

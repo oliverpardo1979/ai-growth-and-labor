@@ -29,15 +29,28 @@ Once $b$ is attained, the developer can stop research. Since $P(0;k_0)>1/b$, the
 This expression is positive for all sufficiently large finite $T$. Thus perpetual inactivity cannot be optimal, however small $\chi>0$ may be.
 
 \par\smallskip\noindent\emph{Dating adoption.}
-Let $T_a=\inf\{t\geq0:X_t^M>0\}$. The static sales rule and continuity imply $0<T_a<\infty$ and $B_{T_a}P(0;k_{T_a})=1$. Sales are positive over an interval. The research optimality condition in Section~\ref{subsubsec:rewrite-dynamic-developer} gives
+Let $T_a=\inf\{t\geq0:X_t^M>0\}$. The static sales rule and continuity imply $0<T_a<\infty$ and $B_{T_a}P(0;k_{T_a})=1$. By continuity, sales are strictly positive on some interval after $T_a$.
+
+To show that research begins before sales, let $D_t=\exp(-\int_0^t r_s^M\dd s)$ and $F(B)=B^\eta\psi(B)$.
+Equation~\eqref{eq:rewrite-research-foc} gives $M_t^{1-\eta}=\chi\eta q_t F(B_t)$.
+Since $\dot B_t=\chi M_t^\eta F(B_t)$ by~\eqref{eq:rewrite-capability-law}, we have
+$\dd F(B_t)/\dd t=F(B_t)\,\partial\dot B_t/\partial B_t$.
+Thus the terms involving $\partial\dot B_t/\partial B_t$ cancel when we differentiate $D_t q_t F(B_t)$ and substitute for $\dot q_t$ from~\eqref{eq:rewrite-costate}.
+Using~\eqref{eq:rewrite-profit-envelope} gives
+\[
+ \frac{\dd}{\dd t}\bigl(D_t M_t^{1-\eta}\bigr)
+ =-\chi\eta D_t B_t^{\eta-2}\psi(B_t)X_t^M.
+\]
+Since $0<F(B_t)/B_t\leq B_0^{\eta-1}$, the transversality condition~\eqref{eq:rewrite-developer-tvc} implies $D_t M_t^{1-\eta}\to0$.
+Integrating from $t$ to infinity and dividing by $D_t$ gives
 \[
  M_t^{1-\eta}=\chi\eta\int_t^\infty
  e^{-\int_t^s r_u^M\dd u} B_s^{\eta-2}\psi(B_s)X_s^M\dd s .
 \]
-For every $t<T_a$ the integral is positive. The developer therefore conducts research from date zero even though sales remain zero up to and including the crossing.
+For every $t<T_a$, the integral is strictly positive because $X_s^M>0$ on a future interval and $\psi(B_s)>0$ at every finite date. The developer therefore invests in research from date zero, even though $X_t^M=0$ for $t\leq T_a$.
 
 \par\medskip\noindent\emph{Step 2. Household welfare.}
-Let $D_t=\exp(-\int_0^t r_s^M\dd s)$. The household's Euler equation and transversality condition under monopoly imply
+The household's Euler equation and transversality condition under monopoly imply
 \[
  e^{-\rho t}\frac{N_t}{C_t^M}=\frac{N_0}{C_0^M}D_t,
  \qquad \lim_{t\to\infty}D_tK_t^M=0 .

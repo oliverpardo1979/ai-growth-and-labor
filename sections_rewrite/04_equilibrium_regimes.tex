@@ -1,9 +1,10 @@
 \section{Equilibrium characterization}
 \label{sec:rewrite-regimes}
 
-I first characterize long-run equilibria when AI efficiency has a finite upper bound $\overline B$.
-I show that when labor and AI are substitutes and $\overline B$ is sufficiently high, output per worker can grow permanently faster than labor-augmenting technology.
-In these equilibria, capital and AI services continue to expand faster than effective labor even as AI efficiency converges to its upper bound.
+I first characterize long-run equilibria when AI efficiency is bounded.
+I derive two necessary conditions for the long-run growth rate of output per worker to exceed $\gamma$, the exogenous rate of labor-augmenting technological progress.
+The limiting elasticity of substitution between labor and AI, $\sigma_\infty$, must exceed one, and the upper bound on AI efficiency, $\overline B$, must be sufficiently high.
+I then show that when both conditions hold, the economy admits an equilibrium in which the long-run growth rate of output per worker exceeds $\gamma$.
 %The parameter restrictions used in all three propositions are
 %\begin{equation}
 % \begin{gathered}
@@ -22,24 +23,6 @@ In these equilibria, capital and AI services continue to expand faster than effe
 
 \subsection{The return to capital and the efficiency threshold}
 \label{subsec:rewrite-return-threshold}
-
-Suppose output per worker grows permanently faster than labor-augmenting technology.
-The economy cannot sustain this growth through capital accumulation alone.
-With output growing at a positive limiting rate, the capital--output ratio must remain bounded because gross investment cannot exceed output.
-Equation~\eqref{eq:rewrite-output} then implies that $Z$ must keep pace with output.
-For $Z$ to grow faster than effective labor, equation~\eqref{eq:rewrite-ces} requires that AI services per unit of effective labor, $x$, grow without bound.
-
-The relevant elasticity of substitution is therefore $\sigma_\infty$, the limit of $\sigma(x)$ as $x\to\infty$.
-To see why it must exceed one, use equations~\eqref{eq:rewrite-output} and~\eqref{eq:rewrite-capital-return} to write the gross return on capital, for $X>0$, as
-\[
- r+\delta=\alpha\left(\frac{Z}{Y}\right)^{(1-\alpha)/\alpha}
- =\alpha\left(\frac{Z}{X}\frac{X}{Y}\right)^{(1-\alpha)/\alpha}.
-\]
-Since the developer earns nonnegative operating profits, $U\leq p_XX\leq Y$.
-With AI efficiency bounded above by $\overline B$, this implies $X/Y=BU/Y\leq\overline B$.
-If $\sigma_\infty\leq1$, equation~\eqref{eq:rewrite-ces} implies that $Z/X\to0$ as $x\to\infty$.
-The marginal product of capital would then converge to zero, contradicting the boundedness of the capital--output ratio.
-In particular, when $\sigma_\infty=1$, the elasticity of substitution exceeds one at every finite $x>0$ and yet labor remains a bottleneck to growth.
 
 \Needspace{10\baselineskip}
 \begin{lemma}[AI efficiency and the limiting return on capital]
@@ -62,11 +45,29 @@ where
 See Appendix~\ref{app:rewrite-bounded-proofs}, \hyperref[proof:rewrite-limiting-return]{Proof of Lemma~\ref*{lem:rewrite-limiting-return}}.
 \end{proof}
 
-When $\sigma_\infty>1$, equation~\eqref{eq:rewrite-ces} implies that $Z/X$ converges to the positive constant $\omega_X^{\sigma_\infty/(\sigma_\infty-1)}$.
+For output per worker to grow permanently faster than labor-augmenting technology, the economy must be able to produce each unit of output with arbitrarily little effective labor.
+Capital accumulation alone cannot accomplish this.
+Since gross investment cannot exceed output, the capital--output ratio remains bounded, and firms still require a minimum quantity of the composite input $Z$ per unit of output.
+They must therefore use increasingly more AI services per unit of effective labor.
+
+By Proposition~\ref{prop:rewrite-task-aggregation}, AI can perform every task if and only if $\sigma_\infty\geq1$.
+Lemma~\ref{lem:rewrite-limiting-return} shows that this ability is necessary but insufficient for permanently faster growth.
+To see why, consider the case $\sigma_\infty=1$.
+Equation~\eqref{eq:rewrite-ces} then becomes
+\[
+ Z=(AL)^{\omega_L}(X+\xi AL)^{\omega_X}.
+\]
+Producing a given quantity of $Z$ with arbitrarily little effective labor would require an arbitrarily large quantity of AI services.
+Yet even if the economy devoted its entire output to inference compute, it could supply at most $\overline B$ units of AI services per unit of output.
+Labor therefore remains a bottleneck to growth even though AI can perform every task.
+
+When $\sigma_\infty>1$, a finite quantity of AI services suffices to produce a unit of $Z$ as effective labor approaches zero.
+Indeed, equation~\eqref{eq:rewrite-ces} implies that $Z/X$ converges to the positive constant $\omega_X^{\sigma_\infty/(\sigma_\infty-1)}$ as $x\to\infty$.
 The ability of workers to perform tasks in place of AI, captured by $\xi$, drops out of the limiting return on capital because $\xi AL$ becomes negligible relative to $X$.
 
+Even when AI can substitute for labor to this extent, AI efficiency must be sufficiently high to sustain the return on capital required for permanently faster growth.
 By Lemma~\ref{lem:rewrite-limiting-return} and the household's Euler equation~\eqref{eq:rewrite-euler}, consumption per person and output per worker grow at the same limiting rate, $\mathcal R(\overline B)-\rho$.
-For this rate to exceed $\gamma$, AI efficiency must be able to rise above the threshold at which $\mathcal R(B)=\rho+\gamma$.
+For this rate to exceed $\gamma$, the limiting return on capital must exceed $\rho+\gamma$.
 Since $\mathcal R(B)$ is strictly increasing in $B$, this requires $\overline B>\mathcal B(\sigma_\infty)$, where
 \begin{equation}
  \mathcal B(\sigma_\infty)
@@ -99,7 +100,7 @@ By equation~\eqref{eq:rewrite-output},
 Since $Z$ exhibits constant returns to scale, I normalize effective labor to one when evaluating $Z_X(1,0)$.
 
 Along this balanced growth path, consumption per person grows at rate $\gamma$, so the household's Euler equation implies that $r=\rho+\gamma$.
-Using the expression for the return on capital derived in Section~\ref{subsec:rewrite-return-threshold} gives
+Substituting this interest rate into~\eqref{eq:rewrite-capital-return} and using~\eqref{eq:rewrite-output} gives
 \[
  \frac{Y}{Z}
  =\left(\frac{\alpha}{\rho+\gamma+\delta}\right)^{\frac{\alpha}{1-\alpha}}.
