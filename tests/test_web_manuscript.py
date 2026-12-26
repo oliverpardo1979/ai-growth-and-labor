@@ -951,8 +951,10 @@ class GeneratedManuscriptTests(unittest.TestCase):
     def test_competitive_pricing_and_research_incentives(self):
         competition = self.content.split('id="subsec:rewrite-competitive-equilibrium"', 1)[1].split(
             'id="subsec:rewrite-monopoly-threshold"', 1)[0]
-        self.assertIn("without royalties or other compensation to its developer", competition)
-        self.assertIn("no supplier invests in research", competition)
+        self.assertIn("imitation is instantaneous and costless", competition)
+        self.assertIn("without compensating the developer", competition)
+        self.assertIn("leaving the innovator unable to recover its research expenditure", competition)
+        self.assertIn(r"M=0,\qquad B=B_0,\qquad p_X=1/B_0,\qquad \Pi=0", competition)
         remainder = self.content.split('id="subsec:rewrite-monopoly-threshold"', 1)[1].split(
             'id="sec:rewrite-quantitative"', 1)[0]
         comparison, policy = remainder.split('id="subsec:rewrite-competition-policy"', 1)
