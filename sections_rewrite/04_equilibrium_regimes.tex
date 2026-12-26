@@ -1,10 +1,12 @@
 \section{Equilibrium characterization}
 \label{sec:rewrite-regimes}
 
-I first characterize long-run equilibria when AI efficiency is bounded.
-I derive two necessary conditions for the long-run growth rate of output per worker to exceed $\gamma$, the exogenous rate of labor-augmenting technological progress.
+I characterize long-run equilibria when AI efficiency is bounded.
+I first derive the efficiency threshold for AI adoption.
+I then establish two necessary conditions for the long-run growth rate of output per worker to exceed $\gamma$, the exogenous rate of labor-augmenting technological progress.
 The limiting elasticity of substitution between labor and AI, $\sigma_\infty$, must exceed one, and the upper bound on AI efficiency, $\overline B$, must be sufficiently high.
-I then show that when both conditions hold, the economy admits an equilibrium in which the long-run growth rate of output per worker exceeds $\gamma$.
+I subsequently show that when both conditions hold, the economy admits an equilibrium in which the long-run growth rate of output per worker exceeds $\gamma$.
+Finally, I examine how the substitutability between labor and AI affects long-run wage growth.
 %The parameter restrictions used in all three propositions are
 %\begin{equation}
 % \begin{gathered}
@@ -21,14 +23,54 @@ I then show that when both conditions hold, the economy admits an equilibrium in
 
 %Each proposition below states the restrictions on $\sigma$, the upper bound, and the initial stocks that are specific to its construction. The results do not concern the uncapped economy. They are local in initial stocks, not in time: each constructs a trajectory defined for every $t\geq0$, including both transversality conditions and agent optimality. The initial stocks need not lie on a balanced-growth path. The neighborhoods are in normalized coordinates and require initial AI efficiency sufficiently close to its upper bound. Local uniqueness below means uniqueness among solutions that remain near the indicated normalized long-run limit and converge to it; it does not exclude other equilibria outside that neighborhood.
 
-\subsection{The return to capital and the efficiency threshold}
+\subsection{The AI adoption threshold}
+\label{subsec:rewrite-adoption-threshold}
+
+To derive the efficiency threshold for AI adoption, consider the balanced growth path of an economy in which AI services are unavailable.
+Suppose an AI developer can now supply AI services to final-good firms.
+The maximum price these firms are willing to pay for the first unit of AI services equals its marginal product.
+By equation~\eqref{eq:rewrite-output},
+\[
+ P(0)=
+ \underbrace{\quad(1-\alpha)\frac{Y}{Z}\quad}_{\substack{\text{Marginal product}\\\text{of }Z}}
+ \;\times\;
+ \underbrace{\qquad z'(0)\vphantom{\frac{Y}{Z}}\qquad}_{\substack{\text{Marginal contribution}\\\text{of AI to }Z}}.
+\]
+
+Along this balanced growth path, consumption per person grows at rate $\gamma$, so the household's Euler equation implies that $r=\rho+\gamma$.
+Substituting this interest rate into~\eqref{eq:rewrite-capital-return} and using~\eqref{eq:rewrite-output} gives
+\[
+ \frac{Y}{Z}
+ =\left(\frac{\alpha}{\rho+\gamma+\delta}\right)^{\frac{\alpha}{1-\alpha}}.
+\]
+
+By Lemma~\ref{lem:rewrite-monopoly-choice}, the developer finds it profitable to supply AI services if and only if its marginal cost, $1/B$, falls below $P(0)$.
+Substituting the preceding expression into $P(0)$ gives the condition $B>\mathcal B^{\mathrm{ad}}$, where
+\begin{equation}
+ \boxed{
+ \mathcal B^{\mathrm{ad}}\equiv\frac{1}{P(0)}
+ =\frac{[(\rho+\gamma+\delta)/\alpha]^{\frac{\alpha}{1-\alpha}}}
+ {(1-\alpha)z'(0)}.
+ }
+ \label{eq:rewrite-adoption-threshold}
+\end{equation}
+
+The adoption threshold increases with $\xi$.
+The more productive workers are at tasks that AI can also perform, the less the first unit of AI services contributes to $Z$.
+Firms are therefore willing to pay less for it.
+The developer must consequently attain a higher level of AI efficiency to supply AI services profitably.
+
+\subsection{The return to capital and the growth threshold}
 \label{subsec:rewrite-return-threshold}
 
-\Needspace{10\baselineskip}
+I now determine how high the upper bound on AI efficiency, $\overline B$, must be for the long-run growth rate of output per worker to exceed $\gamma$.
+To do so, I characterize the limiting net return on capital in any such equilibrium.
+
+\Needspace{8\baselineskip}
 \begin{lemma}[AI efficiency and the limiting return on capital]
 \label{lem:rewrite-limiting-return}
 Suppose $\overline B<\infty$.
-If the growth rate of output per worker converges to $g>\gamma$ in equilibrium, then $\sigma_\infty>1$ and
+If the growth rate of output per worker converges to $g>\gamma$, then $\sigma_\infty>1$ and
 \[
  x\to\infty,\qquad B\to\overline B,\qquad
  r\to\mathcal R(\overline B)=\rho+g,
@@ -45,36 +87,75 @@ where
 See Appendix~\ref{app:rewrite-bounded-proofs}, \hyperref[proof:rewrite-limiting-return]{Proof of Lemma~\ref*{lem:rewrite-limiting-return}}.
 \end{proof}
 
-For output per worker to grow permanently faster than labor-augmenting technology, the economy must be able to produce each unit of output with arbitrarily little effective labor.
-Capital accumulation alone cannot accomplish this.
-Since gross investment cannot exceed output, the capital--output ratio remains bounded, and firms still require a minimum quantity of the composite input $Z$ per unit of output.
-They must therefore use increasingly more AI services per unit of effective labor.
-
-By Proposition~\ref{prop:rewrite-task-aggregation}, AI can perform every task if and only if $\sigma_\infty\geq1$.
-Lemma~\ref{lem:rewrite-limiting-return} shows that this ability is necessary but insufficient for permanently faster growth.
-To see why, consider the case $\sigma_\infty=1$.
-Equation~\eqref{eq:rewrite-ces} then becomes
+To see where the three factors in brackets in equation~\eqref{eq:rewrite-ai-terminal-ratio} come from, combine equations~\eqref{eq:rewrite-output}, \eqref{eq:rewrite-capital-return}, and~\eqref{eq:rewrite-ai-service} to express the gross return on capital whenever $X>0$ as
 \[
- Z=(AL)^{\omega_L}(X+\xi AL)^{\omega_X}.
+\begin{aligned}
+ r+\delta
+ &=\alpha\frac{Y}{K}\\
+ &=\alpha\left(\frac{Z}{Y}\right)^{\frac{1-\alpha}{\alpha}}\\
+ &=\alpha\biggl[
+ \underbrace{\quad\frac{U}{Y}\quad}_{\displaystyle\to(1-\alpha)^2}
+ \quad\times\quad
+ \underbrace{\quad B\vphantom{\frac{U}{Y}}\quad}_{\displaystyle\to\overline B}
+ \quad\times\quad
+ \underbrace{\qquad\frac{Z}{X}\qquad}_{\displaystyle\to\omega_X^{\frac{\sigma_\infty}{\sigma_\infty-1}}}
+ \;\biggr]^{\frac{1-\alpha}{\alpha}}.
+\end{aligned}
 \]
-Producing a given quantity of $Z$ with arbitrarily little effective labor would require an arbitrarily large quantity of AI services.
-Yet even if the economy devoted its entire output to inference compute, it could supply at most $\overline B$ units of AI services per unit of output.
-Labor therefore remains a bottleneck to growth even though AI can perform every task.
+Consider the limiting value of each of the three factors in brackets in this last expression.
 
-When $\sigma_\infty>1$, a finite quantity of AI services suffices to produce a unit of $Z$ as effective labor approaches zero.
-Indeed, equation~\eqref{eq:rewrite-ces} implies that $Z/X$ converges to the positive constant $\omega_X^{\sigma_\infty/(\sigma_\infty-1)}$ as $x\to\infty$.
-The ability of workers to perform tasks in place of AI, captured by $\xi$, drops out of the limiting return on capital because $\xi AL$ becomes negligible relative to $X$.
+The first factor, $U/Y$, is the fraction of output devoted to inference compute.
+As $x\to\infty$, equation~\eqref{eq:rewrite-sx} implies that $s_X\to1$ when $\sigma_\infty>1$.
+By equation~\eqref{eq:rewrite-ai-price}, final-good firms therefore spend a fraction $1-\alpha$ of output on AI services in the limit.
+Moreover, since $s_X\to1$, the absolute elasticity of inverse demand for AI services converges to $\alpha$ by equation~\eqref{eq:rewrite-inverse-demand-elasticity}.
+The developer's optimal pricing condition~\eqref{eq:rewrite-monopoly-foc} then implies that it spends a fraction $1-\alpha$ of its revenue on inference compute.
+Hence,
+\[
+ \frac{U}{Y}
+ =
+ \underbrace{\;\frac{U}{p_X X}\;}_{\displaystyle\to1-\alpha}
+ \quad\times\quad
+ \underbrace{\;\frac{p_X X}{Y}\;}_{\displaystyle\to1-\alpha}
+ \;\longrightarrow\;(1-\alpha)^2.
+\]
 
-Even when AI can substitute for labor to this extent, AI efficiency must be sufficiently high to sustain the return on capital required for permanently faster growth.
-By Lemma~\ref{lem:rewrite-limiting-return} and the household's Euler equation~\eqref{eq:rewrite-euler}, consumption per person and output per worker grow at the same limiting rate, $\mathcal R(\overline B)-\rho$.
-For this rate to exceed $\gamma$, the limiting return on capital must exceed $\rho+\gamma$.
-Since $\mathcal R(B)$ is strictly increasing in $B$, this requires $\overline B>\mathcal B(\sigma_\infty)$, where
+The second factor, $B$, measures the quantity of AI services supplied per unit of inference compute.
+As sales of AI services grow without bound, the developer finds it profitable to keep improving AI efficiency until it approaches its upper bound, $\overline B$.
+
+The third factor, $Z/X$, measures the quantity of the composite input obtained per unit of AI services.
+Dividing equation~\eqref{eq:rewrite-ces} by $X$ gives
+\[
+ \frac{Z}{X}
+ =
+ \left[
+ \omega_L\left(\frac{1}{x}\right)^{\frac{\sigma_\infty-1}{\sigma_\infty}}
+ +\omega_X\left(1+\frac{\xi}{x}\right)^{\frac{\sigma_\infty-1}{\sigma_\infty}}
+ \right]^{\frac{\sigma_\infty}{\sigma_\infty-1}}.
+\]
+As $x\to\infty$, this ratio converges to $\omega_X^{\sigma_\infty/(\sigma_\infty-1)}$ if $\sigma_\infty>1$ and to zero if $\sigma_\infty\leq1$.
+In the latter case, since both $U/Y$ and $B$ are bounded, the gross return on capital would converge to zero, ruling out sustained growth in output per worker above $\gamma$.
+
+When $\sigma_\infty>1$, a higher upper bound on AI efficiency allows the economy to obtain more AI services from the same fraction of output devoted to inference compute.
+Final-good firms can therefore produce more output per unit of capital, sustaining a higher return on capital.
+
+By Lemma~\ref{lem:rewrite-limiting-return}, sustaining a long-run growth rate of output per worker above $\gamma$ requires
+\[
+ \mathcal R(\overline B)=\rho+g>\rho+\gamma.
+\]
+\Needspace{5\baselineskip}
+Substituting equation~\eqref{eq:rewrite-ai-terminal-ratio} into this inequality and solving for $\overline B$ yields the necessary condition $\overline B>\mathcal B(\sigma_\infty)$, where
 \begin{equation}
- \mathcal B(\sigma_\infty)
- \equiv\frac{[(\rho+\gamma+\delta)/\alpha]^{\alpha/(1-\alpha)}}
- {(1-\alpha)^2\omega_X^{\sigma_\infty/(\sigma_\infty-1)}}.
+ \mathcal B(\sigma_\infty)\equiv
+ \begin{cases}
+ \displaystyle\frac{[(\rho+\gamma+\delta)/\alpha]^{\frac{\alpha}{1-\alpha}}}
+ {(1-\alpha)^2\omega_X^{\frac{\sigma_\infty}{\sigma_\infty-1}}}
+ & \text{if }\sigma_\infty>1,\\
+ \vphantom{\dfrac{1}{2}}+\infty & \text{if }\sigma_\infty\leq1.
+ \end{cases}
  \label{eq:rewrite-critical-frontier}
 \end{equation}
+For $\sigma_\infty>1$, the growth threshold in equation~\eqref{eq:rewrite-critical-frontier} is strictly decreasing in $\sigma_\infty$.
+The more readily firms can substitute AI for labor in the long run, the less efficient AI needs to become for output per worker to grow permanently faster than labor-augmenting technology.
 A similar restriction on the limiting marginal product of capital arises in the CES growth model discussed by \citet{duffypapageorgiou2000}.
 %One factor $1-\alpha$ comes from the marginal product of AI services; the other comes from the developer's marginal-revenue condition.
 %Dividing the production function in equation~\eqref{eq:rewrite-output} by $Y$ gives $1=(K/Y)^\alpha(Z/Y)^{1-\alpha}$.
@@ -84,49 +165,13 @@ A similar restriction on the limiting marginal product of capital arises in the 
 \subsection{Equilibrium existence and long-run regimes}
 \label{subsec:rewrite-equilibrium-existence}
 
-Firms may find it profitable to use AI services even when AI is insufficiently efficient to sustain permanently faster growth in output per worker.
-I therefore distinguish between the efficiency threshold for AI adoption and the growth threshold derived in Section~\ref{subsec:rewrite-return-threshold}.
-
-Consider the balanced growth path of an economy in which AI services are unavailable.
-Suppose an AI developer can now supply AI services to final-good firms.
-The maximum price these firms would be willing to pay for the first unit of AI services depends on how much it contributes to the production of $Z$ and, in turn, how much an additional unit of $Z$ contributes to final output.
-By equation~\eqref{eq:rewrite-output},
-\[
- P(0)=
- \underbrace{\quad(1-\alpha)\frac{Y}{Z}\quad}_{\substack{\text{Marginal product}\\\text{of }Z}}
- \;\times\;
- \underbrace{\qquad Z_X(1,0)\vphantom{\frac{Y}{Z}}\qquad}_{\substack{\text{Marginal contribution}\\\text{of AI to }Z}}.
-\]
-Since $Z$ exhibits constant returns to scale, I normalize effective labor to one when evaluating $Z_X(1,0)$.
-
-Along this balanced growth path, consumption per person grows at rate $\gamma$, so the household's Euler equation implies that $r=\rho+\gamma$.
-Substituting this interest rate into~\eqref{eq:rewrite-capital-return} and using~\eqref{eq:rewrite-output} gives
-\[
- \frac{Y}{Z}
- =\left(\frac{\alpha}{\rho+\gamma+\delta}\right)^{\frac{\alpha}{1-\alpha}}.
-\]
-
-By Lemma~\ref{lem:rewrite-monopoly-choice}, the developer finds it profitable to supply AI services if and only if its marginal cost, $1/B$, falls below $P(0)$.
-Substituting the preceding expression into $P(0)$ yields the adoption threshold
-\begin{equation}
- \mathcal B^{\mathrm{ad}}\equiv\frac{1}{P(0)}
- =\frac{[(\rho+\gamma+\delta)/\alpha]^{\frac{\alpha}{1-\alpha}}}
- {(1-\alpha)Z_X(1,0)}.
- \label{eq:rewrite-adoption-threshold}
-\end{equation}
-
-The adoption threshold increases with $\xi$.
-The more productive workers are at performing tasks that AI can also perform, the more efficient AI must be for firms to find it profitable to use it.
-
-When $\sigma_\infty>1$, the adoption threshold is strictly below the growth threshold, $\mathcal B^{\mathrm{ad}}<\mathcal B(\sigma_\infty)$.
-AI adoption and continued investment in recursive self-improvement are therefore consistent with labor remaining a bottleneck to growth.
+I now characterize the equilibria that can arise depending on where the upper bound on AI efficiency, $\overline B$, lies relative to the adoption and growth thresholds derived in Sections~\ref{subsec:rewrite-adoption-threshold} and~\ref{subsec:rewrite-return-threshold}.
 Let $g_{Y/N}$ and $g_w$ denote the growth rates of output per worker and wages, respectively.
 
 \Needspace{7\baselineskip}
 \begin{proposition}[Equilibrium existence and long-run characterization]
 \label{prop:rewrite-equilibrium-regimes}
 Suppose $\overline B<\infty$.
-For $\sigma_\infty\leq1$, set $\mathcal B(\sigma_\infty)=+\infty$.
 For each parameter configuration below, there is a nonempty open set of initial conditions $(A_0,N_0,K_0,B_0)$ for which the economy admits an equilibrium with the following properties.
 \begin{enumerate}[label=(\roman*),ref=\theproposition(\roman*),leftmargin=*,itemsep=0.65em]
  \item \textnormal{\textbf{No AI adoption.}}
@@ -168,9 +213,9 @@ See Appendix~\ref{app:rewrite-bounded-proofs}, \hyperref[proof:rewrite-equilibri
 Figure~\ref{fig:rewrite-frontier-regimes} illustrates why AI adoption need not lead to permanently faster growth.
 In case~(i), even if AI efficiency reached $\overline B$, the cost of supplying the first unit of AI services would be at least as high as firms' willingness to pay for it.
 With no prospect of profitable sales, the developer undertakes no research.
-In case~(ii), the developer sells AI services and invests in research.
-Although AI efficiency approaches its upper bound, AI services per unit of effective labor converge to a finite level.
-Output per worker and wages therefore grow at the same long-run rate $\gamma$ as in case~(i).
+In case~(ii), the developer invests in research and firms adopt AI.
+As AI efficiency approaches its upper bound, both capital and AI services continue to grow, but eventually at the same rate as effective labor.
+Output per worker and wages therefore grow at rate $\gamma$ in the long run, just as in case~(i).
 
 \begin{figure}[H]
 \centering
@@ -244,8 +289,8 @@ I set $\alpha=0.33$, $\rho=0.04$, $\gamma=0.01$, $\delta=0.05$, $\omega_L=0.90$,
 
 In case~(iii), AI efficiency also approaches its upper bound.
 Here, however, the limiting return on capital exceeds $\rho+\gamma$, so capital accumulates faster than effective labor.
-As in \citet{jonesmanuelli1990} and \citet{rebelo1991}, output becomes asymptotically proportional to capital.
-Since the share of output spent on inference compute converges to a positive constant, the developer can expand the supply of AI services in proportion to capital even as the gains from RSI become negligible.
+As in \citet{jonesmanuelli1990} and \citet{rebelo1991}, output per unit of capital converges to a positive constant even as capital per unit of effective labor grows without bound.
+Since the developer devotes a fixed share of output to inference compute in the long run, the supply of AI services keeps pace with capital accumulation even as the gains from RSI become negligible.
 \citet{restrepo2025agi} also emphasizes the role of expanding compute in sustaining growth.
 
 \begin{table}[H]
@@ -264,34 +309,27 @@ Case & AI efficiency bound & $\lim g_{Y/N}$ & $\lim g_w$ & $\lim wL/Y$ & $\lim r
 \end{tabular}
 \end{table}
 
-\Needspace{15\baselineskip}
-Table~\ref{tab:rewrite-finite-existence} summarizes the three cases.
-Without AI, workers receive the entire share of output left after payments to capital, $1-\alpha$.
-In case~(ii), part of that share goes to the developer as revenue from AI sales.
-A comparison of real wages across the two economies must also account for the difference in output per worker.
-To isolate the effects of AI adoption, I compare cases~(i) and~(ii) of Proposition~\ref{prop:rewrite-equilibrium-regimes}, holding fixed the path of labor-augmenting technology and all parameters other than the upper bound on AI efficiency.
-
-\begin{corollary}[AI adoption, wages, and labor's income share]
-\label{cor:rewrite-adoption-wages}
-Even when labor remains a bottleneck to growth, AI adoption raises the long-run level of real wages and reduces labor's income share without affecting long-run wage growth.
-\end{corollary}
+\Needspace{9\baselineskip}
+\begin{proposition}[AI adoption and wages]
+\label{prop:rewrite-adoption-wages}
+In the long run, AI adoption raises wages and reduces labor's income share.
+\end{proposition}
 \begin{proof}
-See Appendix~\ref{app:rewrite-bounded-proofs}, \hyperref[proof:rewrite-adoption-wages]{Proof of Corollary~\ref*{cor:rewrite-adoption-wages}}.
+See Appendix~\ref{app:rewrite-bounded-proofs}, \hyperref[proof:rewrite-adoption-wages]{Proof of Proposition~\ref*{prop:rewrite-adoption-wages}}.
 \end{proof}
 
-Capital adjusts in this comparison.
-Firms using AI produce more of the composite input $Z$ per worker.
-Since the long-run ratio of capital to $Z$ is the same in both economies, these firms also employ more capital per worker.
-The increase in output per worker more than covers the cost of renting the additional capital and purchasing AI services. Workers receive the difference in the form of higher wages.
+To see why wages rise even when labor remains a bottleneck, compare cases~(i) and~(ii) in Table~\ref{tab:rewrite-finite-existence}.
+Recall from Section~\ref{subsec:rewrite-task-aggregation} that workers can perform every task.
+Firms therefore always have the option of producing without AI.
+Since the long-run rental rate of capital is the same in both economies, a firm in case~(ii) could replicate the production plan of a firm in case~(i) and break even at the same wage.
+The firm chooses to adopt AI and adjust its capital stock because doing so leaves more output per worker after paying for capital and AI services.
+At the original wage, the firm would earn positive profits.
+Under perfect competition in final-good production, firms bid up wages until these profits disappear.
 
-\Needspace{6\baselineskip}
-\begin{remark}[Wages and AI revenue in the AI-dominated regime]
-\label{rem:rewrite-ai-revenue-share}
-Case~(iii) is the only one in which wages grow permanently faster than labor-augmenting technology.
-Yet output per worker grows even faster, so labor's income share converges to zero.
-Since the gross capital income share remains constant at $\alpha$, the developer's revenue as a share of output converges to $1-\alpha$.
-\citet{raymookherjee2022} also show that wages can rise without bound as labor's income share vanishes.
-\end{remark}
+In case~(ii), AI adoption raises wages and output per worker without affecting their long-run growth rates.
+The proportional gain is larger for output per worker, so labor's income share is lower than in case~(i) but remains positive.
+In case~(iii), AI adoption also raises long-run wage growth.
+Yet output per worker grows even faster, so labor's income share converges to zero even as wages rise without bound \citep[see also][]{raymookherjee2022}.
 
 % BEGIN PRESERVED SECTION 3.2 AFTER PROPOSITION 1 BEFORE THE ADOPTION COROLLARY
 % \begin{proof}
@@ -634,9 +672,8 @@ Since the gross capital income share remains constant at $\alpha$, the developer
 \subsection{Substitution and wage growth}
 \label{subsec:rewrite-substitution-wage-growth}
 
-In the AI-dominated regime, the elasticity of substitution between labor and AI falls toward $\sigma_\infty$ as firms use more AI services per unit of effective labor.
-Across economies in this regime, a higher $\sigma_\infty$ raises long-run growth in output per worker.
-Whether it also raises long-run wage growth depends on how large $\sigma_\infty$ already is.
+Consider two economies in the AI-dominated regime that differ only in the limiting elasticity of substitution between labor and AI, $\sigma_\infty$.
+In the long run, output per worker grows faster in the economy with the higher $\sigma_\infty$, but wages may grow more slowly.
 To see why, I use equations~\eqref{eq:rewrite-ces}, \eqref{eq:rewrite-output}, and~\eqref{eq:rewrite-wage} to express the wage per unit of effective labor as
 \begin{equation}
  \frac{w}{A}=(1-\alpha)
@@ -646,14 +683,9 @@ To see why, I use equations~\eqref{eq:rewrite-ces}, \eqref{eq:rewrite-output}, a
  \label{eq:rewrite-wage-scale}
 \end{equation}
 
-The second term in brackets captures the contribution of workers to tasks that firms could also assign to AI.
 As in the task-based models of \citet{acemoglurestrepo2018} and \citet{korineksuh2024}, the long-run response of wages to automation depends on the pace of capital accumulation.
-In all three cases of Proposition~\ref{prop:rewrite-equilibrium-regimes}, the ratio of capital to the composite input $Z$ converges to a positive constant.
-In cases~(i) and~(ii), capital per unit of effective labor converges to a positive constant, and $x$ converges to a finite limit.
-Hence $Z/(AL)$ and the expression in brackets in equation~\eqref{eq:rewrite-wage-scale} converge to positive constants, and wages eventually grow at rate $\gamma$.
-
 In the AI-dominated regime, capital accumulates faster than effective labor.
-The ratio $Z/(AL)$ therefore rises without bound.
+Since $K/Z$ converges to a positive constant, the composite input $Z$ also grows faster than effective labor.
 As $x\to\infty$, the expression in brackets in equation~\eqref{eq:rewrite-wage-scale} converges to $\omega_L$.
 The long-run growth rate of $w/A$ is therefore $1/\sigma_\infty$ times that of $Z/(AL)$.
 Since $L=N$ and $Z$ keeps pace with output, the long-run growth rate of $Z/(AL)$ equals that of output per worker minus $\gamma$.
@@ -673,11 +705,11 @@ When $\sigma_\infty$ is just high enough to sustain the AI-dominated regime, the
 As $\sigma_\infty$ increases without bound, the gap approaches a finite limit while $1/\sigma_\infty$ approaches zero.
 This trade-off suggests that long-run wage growth peaks at an intermediate elasticity of substitution.
 
+\Needspace{6\baselineskip}
 \begin{proposition}[Substitution and wage growth]
 \label{prop:rewrite-wage-growth-maximizer}
 Suppose $\mathcal B(\sigma_\infty)<\overline B<\infty$ for some $\sigma_\infty>1$.
-Holding all other parameters fixed, long-run wage growth in the AI-dominated regime increases strictly with $\sigma_\infty$ up to a unique finite elasticity $\sigma_\infty^\star$ and decreases strictly thereafter.
-The maximizing elasticity is independent of $\xi$.
+In the AI-dominated regime, long-run wage growth increases strictly with $\sigma_\infty$ up to a unique finite elasticity $\sigma_\infty^\star$ and decreases strictly thereafter.
 \end{proposition}
 \begin{proof}
 See Appendix~\ref{app:rewrite-bounded-proofs}, \hyperref[proof:rewrite-wage-growth-maximizer]{Proof of Proposition~\ref*{prop:rewrite-wage-growth-maximizer}}.
