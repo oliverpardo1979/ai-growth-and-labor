@@ -9,6 +9,8 @@ For **Section 5 and S3**, start with [the current task model](replication/README
 After installation, `python replication/replicate.py --figures` computes the statistics
 and redraws Figures 6–9 plus the archived consumption and interest rate example. The additional options `--solve` and `--welfare` run the solvers.
 
+For **the four economies in Section 5.2**, the [research optimality check](replication/research_optimality/README.md) reproduces the continuous-time comparison in S4.2. It uses Lemma S3 and bounds the possible gain from changing the simulated spending path.
+
 For **Figure 10 and Section 6.3**, use the [two-activity solver and continuous-time verification](replication/immobile_labor/README.md). The interval check in S2.3 requires python-flint in addition to the dependencies for Section 5.
 
 The commands in Section 2 below and the related historical manifests cover the
@@ -401,10 +403,13 @@ fixed while varying counterfactual AI efficiency. Counterfactual-state
 minimization and the analytical continuation bound implemented in
 `scripts/audit_rewrite_equilibria.py` supplement these grids.
 These diagnostics and the recorded admission procedure are retained for
-reproducibility. The current manuscript establishes sufficient conditions
-for developer optimality using
-`eta * (1 - B0/Bbar) <= min(alpha, 1/sigma)`, which holds for all the
-illustrative RSI and competitive-to-monopoly configurations.
+reproducibility. For the constant-elasticity cases with positive sales,
+the sufficient condition in Lemma S2 follows from
+`eta * (1 - B0/Bbar) <= min(alpha, 1/sigma)`, as explained in R3
+of the replication notes. With delayed adoption and a positive shift,
+this scalar test does not establish global optimality. For the four
+baseline paths use Lemma S3 and the calculation in S4.2. The sensitivity
+and welfare grids have separate numerical checks.
 The asymptotic decay rate of both transversality expressions is `n - rho < 0`.
 
 The activation audit checks the pre-event Euler, resource, and monopoly

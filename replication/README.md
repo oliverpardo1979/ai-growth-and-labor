@@ -2,6 +2,8 @@
 
 The main experiment starts from a competitive balanced growth path. At time zero the developer receives monopoly rights. The counterfactual keeps competition in place. The task technology has a positive shift (ξ = 0.10). The [replication notes](experiments.pdf) report the constant-elasticity illustration in S5 and the eight paths in the interactive explorer. See the [replication guide](../REPLICATION.md) for the corresponding code.
 
+For **the four economies in Section 5.2**, the [research optimality check](research_optimality/README.md) reproduces the continuous-time comparison in S4.2. It uses Lemma S3 and bounds the possible gain from changing the simulated spending path.
+
 For **Figure 10 and Section 6.3**, use the [two-activity solver and continuous-time verification](immobile_labor/README.md). The interval check in S2.3 requires python-flint in addition to the dependencies for Section 5.
 
 ## Run from the top-level folder

@@ -24,7 +24,7 @@ After year 150 the rate ranges for the successive intervals ending at years 180,
 
 ## Reproducing the proof
 
-The functions in `certificate.py` correspond to the arguments in S2.3.
+S2.3 applies Lemma S3 with a jump in sales. The constants check uses the two bounds on the early profit remainder, including the positive variation at the jump. With T = 2.2, m(T) = 30 and speeds between 0.48 and 0.55, the lower bound on Γ exceeds the early coefficient 0.228 by more than 0.0443. This margin is a sufficient condition, not an estimate of the simulation error.
 
 - `static` parameterizes marginal revenue by the log of one plus sectoral AI intensity divided by the shift. On the upper branch it scales both quantities and their derivatives by exp(-ell). For ell at least 21 it covers the remaining range down to the limit using exp(-ell/3). `gridproof` verifies decreasing marginal revenue on each smooth branch and bounds the positive variation, including the discrete increase at the profit tie.
 - `make_map` bounds the marginal operating return by a mean-value enclosure on each cell and a range tree. Candidate bin indices are only hints. The comparisons of the containing boundaries use interval arithmetic. The cell containing the tie includes both optima.

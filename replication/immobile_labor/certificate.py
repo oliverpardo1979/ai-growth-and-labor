@@ -288,13 +288,13 @@ def constants():
     # Large and small control changes, terminal term and weights.
     T=A('2.2')
     assert (-A('.07')*T).exp()>A('.85')
-    assert A('.85')*4*A('.48')**3>A('.376')
+    # Lemma S3, kappa=5. The early bound includes the switch in sales.
+    mT=A(30)
+    assert mT*A('.48')>T*A('.55')
+    gamma=4*A('.85')*(A('.48')**3-A('2.5')*T/mT*A('.55')**3)
+    assert gamma-A('.228')>A('.0443')
     assert A('.075')*2*T**A('1.5')/3<A('.164')
     assert A('.093')*T/(2*A('.45'))<A('.228')
-    assert 10*A('.55')**3*T/30<A('.123')
-    assert T/30*(A('.55')/A('.48'))**3<A('.12')
-    assert A('.228')+A('.123')<A('.376')
-    assert A('.228')<(1-A('.12'))*A('.376')
     b=A(37)
     assert (b**A('.8')-b0**A('.8'))/6>A('.55')*T+T.sqrt()
     assert (b*A('4.9')**a).log()<A('4.2')
