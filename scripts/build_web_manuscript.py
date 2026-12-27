@@ -957,7 +957,7 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
     active_labels.extend(supplement["labels"])
     expected_displays += supplement["displays"]
     cited.update(supplement["cited"])
-    sections.append({"id": "additional-results", "title": "Additional proofs and simulations", "level": 1, "number": ""})
+    sections.append({"id": "additional-results", "title": "Online appendix", "level": 1, "number": ""})
     sections.extend(supplement["sections"])
     abstract_html = pandoc.fragment(abstract)
     bibliography = merge_bibliographies(read_bibliography(build_dir / "main_rewrite.bbl"),
@@ -980,9 +980,9 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
               + abstract_html + "\n" + note_html + "</section>\n" + fragment
               + '<section class="manuscript-references" id="references"><h1>References</h1>\n'
               + bib_html + "\n</section>\n"
-              + '<section class="supplementary-results" id="additional-results"><h1>Additional proofs and simulations</h1>'
-              + '<p>Supplementary simulations, additional proofs, and numerical implementation details. '
-                '<a href="paper/online-appendix.pdf">Download this material as a PDF ↗</a>.</p>'
+              + '<section class="supplementary-results" id="additional-results"><h1>Online appendix</h1>'
+              + '<p>Proofs, additional simulations and numerical methods. '
+                '<a href="paper/online-appendix.pdf">Download the online appendix as a PDF ↗</a>.</p>'
               + supplement["fragment"] + "\n</section>\n")
     try:
         from bs4 import BeautifulSoup

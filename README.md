@@ -29,9 +29,12 @@ solve the model again. To recompute all eight trajectories and their audits:
 python scripts/reproduce_rewrite_results.py --solve
 ```
 
-The paper compares research productivity **7.5** and **1.5**, each with substitution
-elasticities **0.9, 1.0, 1.1, 1.5**. These are illustrative scenarios, not estimated
-forecasts. [Section S5 of the online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-numerical-details) explains the algorithm and its checks.
+Section 5 compares research productivities **7.5** and **1.5** and limiting
+elasticities **0.90** and **1.50**. The [online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-grant-pairs)
+adds four economies with prior AI adoption. [Section S4](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-numerical-details)
+explains the algorithm and the numerical checks. The eight paths in the
+interactive explorer correspond to the separate [constant-elasticity experiments
+under an existing monopoly](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-rsi-paths).
 
 ## Files
 

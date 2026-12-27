@@ -17,25 +17,24 @@ material, and uses the compiled AUX and bibliography to retain equation,
 proposition, section, figure, table, and citation references. The TikZ
 diagrams are extracted from the compiled paper; simulation figures in the main
 text and appendices use the existing figure PDFs. No simulation is rerun by the web build.
-Section 4.1 discusses model weights and research incentives. Section 4.3
-compares household welfare before AI adoption (Proposition 6) and when AI
-is already highly efficient (Proposition 7).
-Appendix A contains the proof of Proposition 1 on task aggregation and the other proofs for the main
-model, including both welfare comparisons in A.4.
+The article retains [Appendix A](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-task-aggregation),
+which proves Proposition 1 on task aggregation. The reader places the online
+appendix after the main paper and its references.
 
-The reader places the online appendix after the main paper and its references.
-The supplement has six sections, with links back to the paper.
-
-- S1 and S2 report the additional experiments.
-- [S3](https://oliverpardo1979.github.io/ai-growth-and-labor/#proof:rewrite-essential-good)
-  proves Proposition 8 on intermediate goods and aggregate growth. It derives
-  the threshold in equation (49) and verifies the developer's research plan.
+- [S1](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-proofs) covers
+  developer optimization (Lemmas S1 and S2), the limiting return (Lemma 1),
+  Propositions 2–8 and Corollaries 1 and 2.
+- [S2](https://oliverpardo1979.github.io/ai-growth-and-labor/#proof:rewrite-essential-good)
+  proves Proposition 9 on growth with multiple intermediate goods.
+- [S3](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-grant-pairs)
+  compares monopoly grants before and after AI adoption.
 - [S4](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-numerical-details)
-  covers the numerical solution, accuracy checks, welfare calculation and sensitivity
-  of long-run growth. S4.4 contains Figures S12 and S13 and retains the earlier
-  anchors for the sensitivity analysis.
-- S5 presents the RSI activation experiments for both research productivities.
-- S6 compares monopoly grants before and after AI adoption.
+  covers numerical methods, accuracy checks, welfare and sensitivity analysis.
+- Sections [S5](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-competitive-transition),
+  [S6](https://oliverpardo1979.github.io/ai-growth-and-labor/#subsec:rewrite-monopoly-growth-reversal)
+  and [S7](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-rsi-paths)
+  study the constant-elasticity specification. They cover the monopoly grant,
+  the reversal of AI-dominated growth and RSI under an existing monopoly.
 
 The main paper links to the relevant HTML sections and proofs. Its title page
 also links to the downloadable supplementary PDF.

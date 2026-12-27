@@ -1,15 +1,16 @@
 # From competitive AI to monopoly
 
-This experiment asks whether research financed by monopoly rents can offset
-restricted AI use and allow an escape from the labor bottleneck. Sections 5.1–5.3
-use the same eight paths starting on competitive balanced growth paths.
-Section 5.2 separates the immediate losses from subsequent growth and
-compares recovery times. Section 5.3 compares discounted utility.
-Table S2 in Section S1 of the online appendix reports the gaps in output
+[Experiment A in Section S5](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-competitive-transition)
+uses a constant elasticity of substitution. In all eight economies firms use
+AI under competition before the grant. Table S8 reports the gaps in output
 per worker and wages at year 10 and the time each takes to catch up with
-continued competition. Sections S2 and S6 report Experiment B and the
-original RSI experiment under an existing monopoly, respectively.
-These are illustrative results.
+continued competition. Sections S6 and S7 report the growth reversal
+(Experiment B) and the introduction of RSI under an existing monopoly.
+
+[Section 5 of the main paper](https://oliverpardo1979.github.io/ai-growth-and-labor/#sec:rewrite-quantitative)
+uses the task technology with a positive shift and delayed adoption.
+[Section S3](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-grant-pairs)
+includes four additional economies with prior adoption under that technology.
 
 ## Economic experiment
 

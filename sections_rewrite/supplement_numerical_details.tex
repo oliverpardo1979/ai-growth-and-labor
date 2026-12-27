@@ -15,7 +15,7 @@ characterization in Proposition~\ref{prop:rewrite-equilibrium-regimes}
 to construct terminal conditions.
 
 \phantomsection\label{app:rewrite-competitive-transition-numerics}
-For the economies in Table~\ref{tab:rewrite-grant-all-design}, I obtain $K_0$ from equation~\eqref{eq:rewrite-rsi-initial-ratio} at the competitive unit cost $1/B_0$.
+For the economies in Table~\ref{tab:rewrite-grant-all-design}, I combine the capital--output ratio in equation~\eqref{eq:rewrite-rsi-initial-ratio} with the production function and the demand for AI services at the competitive price $1/B_0$ to obtain $K_0$.
 I solve for the logarithms of capital, consumption, and the shadow price per unit of effective labor, together with $\log[B/(\overline B-B)]$.
 I impose the limiting consumption--capital and shadow price--capital ratios at the terminal date, using the limiting capital stock per unit of effective labor in pairs A and C.
 In pairs A and B, sales remain zero until the marginal willingness to pay for the first unit exceeds its marginal cost.
@@ -32,7 +32,7 @@ with $M=0$ and $\dot K=(n+\gamma)K$ gives pre-event consumption.
 The post-event monopoly BVP inherits the stocks but selects consumption,
 research, and the shadow price anew.
 
-In the normalized coordinates of Appendix~\ref{app:rewrite-finite-existence},
+In the normalized coordinates of the \hyperref[proof:rewrite-equilibrium-regimes]{proof of Proposition~\ref*{prop:rewrite-equilibrium-regimes}},
 I require the terminal deviation from the limiting point to lie in the
 stable subspace of the linearized dynamics. The resulting two terminal
 restrictions, together with the initial stocks, select initial consumption
@@ -100,7 +100,7 @@ tolerance for changes in $\log C_0$ and $\log q_0$.
 At the terminal date, the largest coordinate deviation from the
 analytical limiting point must be below $10^{-4}$. This last check uses
 the regime-specific normalized coordinates of
-Appendix~\ref{app:rewrite-finite-existence}, with logarithms for coordinates
+the \hyperref[proof:rewrite-equilibrium-regimes]{proof of Proposition~\ref*{prop:rewrite-equilibrium-regimes}}, with logarithms for coordinates
 having positive limits and with $\tau=(AN)^{-1}$ scaled by
 $\overline d/\overline B$. Here $\overline d$ is the limiting value of the
 normalized efficiency gap $d$ in the corresponding regime. Unlike the
@@ -113,6 +113,18 @@ Beyond the terminal date, I use the asymptotic decay of both transversality expr
 \paragraph{Optimality of research.}
 \phantomsection\label{app:rewrite-numerical-support-checks}
 Small equation residuals do not establish global developer optimality.
+The following check applies to the constant-elasticity experiments in Sections~\ref{app:rewrite-competitive-transition}--\ref{app:rewrite-rsi-paths}, where $\xi=0$ and sales are positive.
+In this case $e_X=(1-s_X)/\sigma+\alpha s_X\geq m$, where $m=\min\{\alpha,1/\sigma\}$.
+Differentiating $R'(X_t^*(b))=1/b$ and using equation~\eqref{eq:rewrite-monopoly-proof-curvature} with $\theta=1/\sigma$ gives
+\[
+ \frac{\partial\log X_t^*(b)}{\partial\log b}
+ =\frac{1-e_X}{-XR''(X)/P(X)}\leq\frac1m.
+\]
+Since $1+v=1/\eta$, the elasticity of $\psi(b)X_t^*(b)/b^{1+v}$ with respect to $b$ is at most $1/m-1/\eta-b/(\overline B-b)$.
+The other term in $\Phi_t(b)$ is nonincreasing.
+Thus $\eta(1-B_0/\overline B)\leq m$ suffices for the monotonicity condition in Lemma~\ref{lem:rewrite-developer-verification}.
+For the task technology with $\xi>0$, sales can start at zero and this bound on the elasticity of sales need not hold.
+
 All eight economies in Section~\ref{app:rewrite-competitive-transition} have $\alpha=0.33$, $\eta=0.20$,
 and $B_0/\overline B=0.01$. For each of the four elasticities
 $\sigma\in\{0.90,1.00,1.10,1.50\}$,

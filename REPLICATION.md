@@ -95,7 +95,7 @@ python scripts/report_rewrite_growth_sensitivity.py
 python -m unittest discover -s tests -p "test_growth_sensitivity.py"
 ```
 
-The first-decade table in [online Appendix S6](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-rsi-paths) uses the log change between the stored observations
+The first-decade table in [online Appendix S7](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-rsi-paths) uses the log change between the stored observations
 at years 0 and 10, divided by ten. For each series measured per unit of
 effective labor, the script adds the growth rate of labor efficiency to recover
 growth in output per worker and in the real wage. For each of the eight paths,
@@ -106,7 +106,7 @@ between the shares at years 10 and 0.
 
 ### CES normalization
 
-Panel B of [Figure S13](https://oliverpardo1979.github.io/ai-growth-and-labor/#fig:rewrite-ces-sensitivity) in [Section S5.4 of the online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-ces-sensitivity)
+Panel B of [Figure S6](https://oliverpardo1979.github.io/ai-growth-and-labor/#fig:rewrite-ces-sensitivity) in [Section S4.4 of the online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-ces-sensitivity)
 compares two ways of varying the
 elasticity of substitution between labor and AI. Both use the upper bound
 on AI efficiency in Table 2, $\overline B=1360.992139\ldots$. Panel A varies
@@ -177,7 +177,7 @@ $$
 For the regimes in Proposition 2, annual growth in output per worker is
 $\gamma$ if $\mathcal R(\overline B)<\rho+\gamma$ and
 $\mathcal R(\overline B)-\rho$ if $\mathcal R(\overline B)>\rho+\gamma$.
-Figure S13 joins the branches by continuity at equality.
+Figure S6 joins the branches by continuity at equality.
 
 | Elasticity | Original CES | Normalized CES |
 |---:|---:|---:|
@@ -191,17 +191,33 @@ under the original CES and $(1.4887,1.5284)$ under the normalized CES.
 The [analytical results](numerical_rewrite/growth_sensitivity/analytical_rates.json)
 record the reference allocation and both pairs of cutoffs.
 
-### Comparing transitions and welfare in Section 5
+### Transitions and welfare in Section 5
 
-Section 5 uses the same eight competitive-to-monopoly paths for transitions,
-recovery relative to continued competition, and welfare. Run
+The main experiment uses the task technology with a shift of 0.10 and four
+economies with delayed adoption. [Section S3](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-grant-pairs)
+reports the results for these economies alongside four with prior adoption.
+The main welfare grid, indifference curves and horizon checks are in
+[numerical_rewrite/welfare_initial_efficiency/](numerical_rewrite/welfare_initial_efficiency/).
+The [welfare calculation](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-welfare-numerics)
+describes the numerical checks for Figure 9. To reproduce Figure 10 from its
+stored consumption and interest rate series, run
+
+```sh
+python numerical_rewrite/welfare_initial_efficiency/plot_consumption_and_interest.py
+```
+
+### Constant-elasticity experiment and archived comparisons
+
+The eight paths below are for [Experiment A](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-competitive-transition)
+with zero shift. Table and figure numbers without an S prefix in this subsection
+refer to the earlier constant-elasticity version of the paper. Run
 
 ```sh
 python scripts/report_grant_transition.py
 python scripts/report_grant_transition.py --check
 ```
 
-The first command writes Table 3 and Figure 5 in Section 5.2, Table S2 in the
+The first command writes Table 3 and Figure 5 in Section 5.2, Table S8 in the
 [online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-competitive-transition), and the archived impact and welfare tables.
 The second command checks the stored paths and the generated tables.
 Figure 5 uses four of the eight economies. The short dashes, dash-dot
@@ -247,11 +263,11 @@ limiting expenditure shares using `C/Y = 1 - I/Y - U/Y - M/Y`. The labor share
 then gives the real wage per unit of labor productivity. In the two economies
 with higher long-run growth under monopoly, the three level ratios diverge.
 The script also checks the initial AI efficiency threshold and the welfare
-bound under complementarity at sigma=0.90 (Appendix A.4).
+bound under complementarity at sigma=0.90 (Sections S1.3 and S4.3 of the online appendix).
 
 Run `python scripts/report_section5_comparisons.py` for the two original
-RSI figures in [online Appendix S6](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-rsi-paths) and the archived consumption comparison
-from Section 5.3. The S6 paths start at a monopoly balanced growth path. Their
+RSI figures in [online Appendix S7](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-rsi-paths) and the archived consumption comparison
+from Section 5.3. The S7 paths start at a monopoly balanced growth path. Their
 initial stocks come from `pre_rsi_reference.json`, so output and the
 price of AI services are continuous at the introduction of RSI.
 
@@ -296,7 +312,7 @@ The solver does not mechanically continue from zero AI weight or zero research
 productivity. It starts near each analytical long-run regime and moves the
 initial stocks to the prescribed pre-RSI BGP. The jump variables are solved,
 not fixed at their pre-event levels. See
-[Section S5.1 of the online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-algorithm).
+[Section S4.1 of the online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-algorithm).
 
 ## 4. Data, audits, and figures
 
@@ -323,8 +339,8 @@ Numerical admission is not an interval-arithmetic proof of existence.
 ### Numerical implementation and tolerances
 
 These implementation details complement the numerical solution and checks in
-[Sections S5.1 and S5.2 of the online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-algorithm).
-[Section S5.3](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-welfare-numerics) explains how the CEV is computed.
+[Sections S4.1 and S4.2 of the online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-algorithm).
+[Section S4.3](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-welfare-numerics) explains how the CEV is computed.
 
 For each RSI-activation configuration, the solver starts near the analytical
 limiting point and moves the initial stocks to the prescribed values in 32
@@ -431,13 +447,12 @@ Those cases use zero limiting growth difference in the tail, rather than
 the AI-dominated growth formula. No new equilibrium is solved for this extension.
 `welfare_results.json` records the results and checks, and
 `sections_rewrite/welfare_table.tex` preserves the joint table for replication.
-Figure 6 includes the eight baseline consumption-equivalent variations (CEVs)
-from `welfare_results.json`. The input for the former Table 4 is commented out
-in Section 5.3. Its source, `sections_rewrite/grant_consumption_welfare.tex`,
-is regenerated for comparison with the eight matching cells in Figure 6.
-The two growth-reversal cases appear in [online Appendix S2](https://oliverpardo1979.github.io/ai-growth-and-labor/#subsec:rewrite-monopoly-growth-reversal).
+The archived constant-elasticity welfare figure (formerly Figure 6) includes the eight baseline consumption-equivalent variations (CEVs)
+from `welfare_results.json`. The source of the former Table 4, `sections_rewrite/grant_consumption_welfare.tex`,
+is regenerated for comparison with the eight matching cells in the archived figure.
+The two growth-reversal cases appear in [online Appendix S6](https://oliverpardo1979.github.io/ai-growth-and-labor/#subsec:rewrite-monopoly-growth-reversal).
 
-The heatmap extends Experiment A to the approved grid
+The archived heatmap extends Experiment A to the approved grid
 sigma={0.9,1.0,1.1,1.2,1.3,1.4,1.5} and chi={1.5,3.0,4.5,6.0,7.5}.
 The eight original cases are reused without changing their data or audits.
 The 27 additional cases are stored separately in `numerical_rewrite/welfare_grid/`.

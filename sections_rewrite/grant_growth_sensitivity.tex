@@ -1,0 +1,55 @@
+% Previous joint sensitivity table.
+% \begin{table}[H]
+% \centering
+% \caption{Sensitivity of growth in output per worker and wages to technological parameters}
+% \label{tab:rewrite-growth-sensitivity}
+% \small\setstretch{1.0}
+% \setlength{\tabcolsep}{3pt}
+% \renewcommand{\arraystretch}{1.08}
+% \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrrrrr@{}}
+% \toprule
+% & & \multicolumn{6}{c}{First decade} & \multicolumn{2}{c}{Long run}\\
+% \cmidrule(lr){3-8}\cmidrule(lr){9-10}
+% & & \multicolumn{2}{c}{$\chi=1.5$} & \multicolumn{2}{c}{$\chi=3.5$} & \multicolumn{2}{c}{$\chi=7.5$} & & \\
+% \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+% $\sigma_\infty$ & $\overline B$ & $g_{Y/N}$ & $g_w$ & $g_{Y/N}$ & $g_w$ & $g_{Y/N}$ & $g_w$ & $g_{Y/N}$ & $g_w$\\
+% \midrule
+% \multicolumn{10}{l}{\textcolor[HTML]{123F67}{\emph{Panel A. Some tasks require human labor}}}\\
+% \textbf{0.90} & \textbf{1,361} & \textbf{1.96} & \textbf{1.19} & \textbf{2.38} & \textbf{1.50} & \textbf{2.75} & \textbf{1.82} & \textbf{1.00} & \textbf{1.00}\\
+% \addlinespace[3pt]
+% \multicolumn{10}{l}{\textcolor[HTML]{AA441C}{\emph{Panel B. AI can perform every task}}}\\
+% 1.50 & 1,175 & 1.54 & 1.00 & 2.48 & 1.38 & 4.34 & 2.35 & 1.00 & 1.00\\
+% \textbf{1.50} & \textbf{1,361} & \textbf{1.54} & \textbf{1.00} & \textbf{2.49} & \textbf{1.38} & \textbf{4.37} & \textbf{2.36} & \textbf{3.13} & \textbf{2.42}\\
+% 1.50 & 1,485 & 1.55 & 1.00 & 2.49 & 1.38 & 4.39 & 2.37 & 5.48 & 3.99\\
+% \addlinespace[2pt]
+% 1.48 & 1,361 & 1.55 & 1.00 & 2.46 & 1.37 & 4.22 & 2.32 & 1.00 & 1.00\\
+% 1.52 & 1,361 & 1.54 & 1.00 & 2.52 & 1.38 & 4.53 & 2.42 & 8.39 & 5.86\\
+% \bottomrule
+% \end{tabular*}
+% \par\vspace{4pt}
+% \parbox{\textwidth}{\footnotesize\emph{Note.} All growth rates are annual rates in percent. First-decade growth rates are average log changes over the ten years following the monopoly grant. The rows in bold correspond to the benchmark values of $\sigma_\infty$ and $\overline B$ in Table~\ref{tab:rewrite-rsi-parameters}. Long-run growth rates are independent of research productivity.}
+% \end{table}
+
+\begin{table}[H]
+\centering
+\caption{Sensitivity to research productivity}
+\label{tab:rewrite-growth-sensitivity}
+\small\setstretch{1.0}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{\textcolor[HTML]{123F67}{Labor-bottleneck regime ($\sigma_\infty=0.90$)}} & \multicolumn{2}{c}{\textcolor[HTML]{AA441C}{AI-dominated regime ($\sigma_\infty=1.50$)}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$\chi$ & $g_{Y/N}$ & $g_w$ & $g_{Y/N}$ & $g_w$\\
+\midrule
+1.5 & 1.96 & 1.19 & 1.54 & 1.00\\
+3.5 & 2.38 & 1.50 & 2.49 & 1.38\\
+7.5 & 2.75 & 1.82 & 4.37 & 2.36\\
+\midrule
+\textbf{Long run} & \textbf{1.00} & \textbf{1.00} & \textbf{3.13} & \textbf{2.42}\\
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}
+\parbox{\textwidth}{\footnotesize\emph{Note.} The first three rows report average annual log changes, in percent, over the ten years following the monopoly grant. Both economies have $\overline B=1{,}361$. The long-run rates apply to all three values of $\chi$.}
+\end{table}

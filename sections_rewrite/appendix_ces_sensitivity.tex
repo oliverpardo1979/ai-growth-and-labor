@@ -92,10 +92,250 @@
 \Needspace{24\baselineskip}
 \subsection{Sensitivity of long-run growth rates}
 \label{app:rewrite-ces-sensitivity}
+\begingroup
+\setstretch{1.05}
+\setlength{\intextsep}{6pt}
 
+% Earlier draft with 24 trajectories and output only.
+% \paragraph{The first decade and the long run.}
+% Table~\ref{tab:rewrite-growth-horizons} compares annual growth in output per worker over the first decade after the monopoly grant with its long-run rate.
+% I vary $\overline B$ and $\sigma_\infty$ one at a time, holding the remaining parameters at their values in Table~\ref{paper-tab:rewrite-rsi-parameters} of the main paper.
+% Each transition starts on the corresponding competitive balanced growth path without AI.
+%
+% \begin{table}[H]
+% \centering
+% \caption{Growth in output per worker after the monopoly grant}
+% \label{tab:rewrite-growth-horizons}
+% \small\setstretch{1.0}
+% \setlength{\tabcolsep}{5pt}
+% \renewcommand{\arraystretch}{1.07}
+% \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+% \toprule
+% & & \multicolumn{2}{c}{$B_{10}/\overline B$ (\%)} & \multicolumn{3}{c}{Annual growth in output per worker (\%)}\\
+% \cmidrule(lr){3-4}\cmidrule(lr){5-7}
+% & & & & \multicolumn{2}{c}{First decade} & Long run\\
+% \cmidrule(lr){5-6}
+% $\sigma_\infty$ & $\overline B$ & $\chi=1.5$ & $\chi=7.5$ & $\chi=1.5$ & $\chi=7.5$ & Both values of $\chi$\\
+% \midrule
+% 0.90 & 1175 & 0.65 & 3.80 & 1.96 & 2.74 & 1.00\\
+% 0.90 & 1299 & 0.59 & 3.44 & 1.96 & 2.74 & 1.00\\
+% 0.90 & 1361 & 0.56 & 3.29 & 1.96 & 2.75 & 1.00\\
+% 0.90 & 1423 & 0.54 & 3.15 & 1.96 & 2.75 & 1.00\\
+% 0.90 & 1485 & 0.52 & 3.02 & 1.96 & 2.75 & 1.00\\
+% \addlinespace[3pt]
+% 1.50 & 1175 & 0.73 & 6.61 & 1.54 & 4.34 & 1.00\\
+% 1.50 & 1299 & 0.66 & 6.04 & 1.54 & 4.36 & 2.04\\
+% 1.50 & 1361 & 0.63 & 5.79 & 1.54 & 4.37 & 3.13\\
+% 1.50 & 1423 & 0.60 & 5.56 & 1.54 & 4.38 & 4.28\\
+% 1.50 & 1485 & 0.58 & 5.35 & 1.55 & 4.39 & 5.48\\
+% \addlinespace[3pt]
+% 1.48 & 1361 & 0.63 & 5.65 & 1.55 & 4.22 & 1.00\\
+% 1.52 & 1361 & 0.63 & 5.93 & 1.54 & 4.53 & 8.39\\
+% \bottomrule
+% \end{tabular*}
+% \par\vspace{4pt}
+% \parbox{\textwidth}{\footnotesize\emph{Note.} Each row reports two simulations. The five bounds equal $95\%$, $105\%$, $110\%$, $115\%$, and $120\%$ of $\mathcal B(1.50)$, rounded here to the nearest unit. First-decade growth is the annualized log change from the date of the grant. Long-run rates follow from Proposition~\ref{prop:rewrite-equilibrium-regimes}.}
+% \end{table}
+
+% Earlier grid of 60 simulations.
+% \paragraph{The first decade and the long run.}
+% Table~\ref{tab:rewrite-growth-horizons} reports all 60 simulations underlying Section~\ref{paper-subsec:rewrite-sensitivity} of the paper.
+% For each combination of the limiting elasticity $\sigma_\infty$ and the upper bound $\overline B$, I solve for the transition to monopoly at five levels of research productivity.
+% Each transition starts on the corresponding competitive balanced growth path without AI.
+%
+% \begin{table}[H]
+% \centering
+% \caption{Growth in output per worker and wages after the monopoly grant}
+% \label{tab:rewrite-growth-horizons}
+% \footnotesize\setstretch{1.0}
+% \setlength{\tabcolsep}{1.5pt}
+% \renewcommand{\arraystretch}{1.10}
+% \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrrrrrrrrr@{}}
+% \toprule
+% & & \multicolumn{10}{c}{First decade} & \multicolumn{2}{c}{Long run}\\
+% \cmidrule(lr){3-12}\cmidrule(lr){13-14}
+% & & \multicolumn{2}{c}{$\chi=1.5$} & \multicolumn{2}{c}{$\chi\simeq3.16$} & \multicolumn{2}{c}{$\chi=3.5$} & \multicolumn{2}{c}{$\chi\simeq4.42$} & \multicolumn{2}{c}{$\chi=7.5$} & & \\
+% \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}
+% $\sigma_\infty$ & $\overline B$ & $g_{Y/N}$ & $g_w$ & $g_{Y/N}$ & $g_w$ & $g_{Y/N}$ & $g_w$ & $g_{Y/N}$ & $g_w$ & $g_{Y/N}$ & $g_w$ & $g_{Y/N}$ & $g_w$\\
+% \midrule
+% 0.90 & 1,175 & 1.96 & 1.19 & 2.33 & 1.46 & 2.38 & 1.50 & 2.49 & 1.59 & 2.74 & 1.82 & 1.00 & 1.00\\
+% 0.90 & 1,299 & 1.96 & 1.19 & 2.33 & 1.46 & 2.38 & 1.50 & 2.49 & 1.59 & 2.74 & 1.82 & 1.00 & 1.00\\
+% 0.90 & 1,361 & 1.96 & 1.19 & 2.33 & 1.46 & 2.38 & 1.50 & 2.49 & 1.59 & 2.75 & 1.82 & 1.00 & 1.00\\
+% 0.90 & 1,423 & 1.96 & 1.19 & 2.33 & 1.46 & 2.38 & 1.50 & 2.49 & 1.59 & 2.75 & 1.82 & 1.00 & 1.00\\
+% 0.90 & 1,485 & 1.96 & 1.19 & 2.33 & 1.46 & 2.38 & 1.50 & 2.49 & 1.59 & 2.75 & 1.82 & 1.00 & 1.00\\
+% \addlinespace[3pt]
+% 1.50 & 1,175 & 1.54 & 1.00 & 2.32 & 1.30 & 2.48 & 1.38 & 2.92 & 1.59 & 4.34 & 2.35 & 1.00 & 1.00\\
+% 1.50 & 1,299 & 1.54 & 1.00 & 2.33 & 1.30 & 2.49 & 1.38 & 2.92 & 1.59 & 4.36 & 2.36 & 2.04 & 1.69\\
+% 1.50 & 1,361 & 1.54 & 1.00 & 2.33 & 1.30 & 2.49 & 1.38 & 2.93 & 1.59 & 4.37 & 2.36 & 3.13 & 2.42\\
+% 1.50 & 1,423 & 1.54 & 1.00 & 2.33 & 1.30 & 2.49 & 1.38 & 2.93 & 1.60 & 4.38 & 2.37 & 4.28 & 3.19\\
+% 1.50 & 1,485 & 1.55 & 1.00 & 2.33 & 1.30 & 2.49 & 1.38 & 2.93 & 1.60 & 4.39 & 2.37 & 5.48 & 3.99\\
+% \addlinespace[3pt]
+% 1.48 & 1,361 & 1.55 & 1.00 & 2.30 & 1.30 & 2.46 & 1.37 & 2.87 & 1.58 & 4.22 & 2.32 & 1.00 & 1.00\\
+% 1.52 & 1,361 & 1.54 & 1.00 & 2.35 & 1.30 & 2.52 & 1.38 & 2.98 & 1.61 & 4.53 & 2.42 & 8.39 & 5.86\\
+% \bottomrule
+% \end{tabular*}
+% \par\vspace{4pt}
+% \parbox{\textwidth}{\footnotesize\emph{Note.} All rates are in percent per year. The first five pairs of columns report average annual log changes in output per worker and wages over the first ten years after the grant. The bounds equal $95\%$, $105\%$, $110\%$, $115\%$, and $120\%$ of $\mathcal B(1.50)$ and are rounded to the nearest unit. Long-run rates follow from Proposition~\ref{prop:rewrite-equilibrium-regimes} and equation~\eqref{eq:rewrite-wage-growth-premium}.}
+% \end{table}
+%
+% With the benchmark bound of $1{,}361$, I choose two values of $\chi$ to match first-decade growth across the economies with $\sigma_\infty=0.90$ and $\sigma_\infty=1.50$.
+% At $\chi\simeq3.1586$, output per worker grows at $2.33\%$ per year in both economies.
+% At $\chi\simeq4.4197$, wages grow at $1.59\%$ per year in both.
+% These comparisons match decade averages, although the annual growth paths differ.
+%
+% For $\sigma_\infty=1.50$ and $\chi=1.5$, I also compare the two extreme bounds year by year.
+% The largest absolute differences in annual growth over the first decade are $0.00284$ percentage points for output per worker and $0.00129$ for wages.
+%
+% With $\sigma_\infty=1.50$ and $\chi=7.5$, raising $\overline B$ from $5\%$ below the growth threshold to $20\%$ above it raises first-decade growth from $4.34\%$ to $4.39\%$ and long-run growth from $1\%$ to $5.48\%$.
+% The factor $1-B/\overline B$ in equation~\eqref{eq:rewrite-capability-law} is still close to one in year ten ($0.934$ and $0.947$, respectively).
+% The developer uses $8.0\%$ more research compute in year ten under the higher bound.
+% With $\eta=0.20$, that increase alone would raise $\dot B$ by just $1.55\%$ at given $B$ and $\overline B$.
+% By year ten, AI efficiency is only $2.2\%$ higher.
+%
+% With $\overline B$ at its benchmark value and $\chi=7.5$, raising $\sigma_\infty$ from $1.48$ to $1.52$ increases first-decade growth from $4.22\%$ to $4.53\%$ and long-run growth from $1\%$ to $8.39\%$.
+% At the benchmark value of $x$ in year ten ($8.26$), this change raises $z(x)$ by only $0.52\%$.
+% In equilibrium, firms use $24.8\%$ more AI per unit of effective labor in year ten.
+% The elasticity of output with respect to AI services equals the share of revenue spent on them, about $12\%$ in both economies.
+% As $x\to\infty$, the same change in $\sigma_\infty$ raises the limiting value of $Z/X$ by $44.6\%$.
+% The growth threshold in equation~\eqref{eq:rewrite-critical-frontier} falls from $1{,}499$ to $1{,}036$, crossing the common upper bound of $1{,}361$.
+
+\paragraph{The upper bound on AI efficiency.}
+Table~\ref{tab:rewrite-bound-sensitivity} extends the comparison in Figure~\ref{paper-fig:rewrite-bound-paths} of Section~\ref{paper-subsec:rewrite-sensitivity} to both levels of research productivity and both task technologies in Table~\ref{paper-tab:rewrite-rsi-parameters}.
+When some tasks require human labor, the upper bound has little effect on first-decade growth and none on long-run growth.
+When AI can perform every task, the bounds in panel B span the growth threshold.
+
+\begin{table}[H]
+\centering
+\caption{Sensitivity to the upper bound on AI efficiency}
+\label{tab:rewrite-bound-sensitivity}
+\small\setstretch{1.0}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{First decade} & \multicolumn{2}{c}{Long run}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+& \multicolumn{2}{c}{$\chi=1.5$} & \multicolumn{2}{c}{$\chi=7.5$} & & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$\overline B$ & $g_{Y/N}$ & $g_w$ & $g_{Y/N}$ & $g_w$ & $g_{Y/N}$ & $g_w$\\
+\midrule
+\multicolumn{7}{l}{{\emph{Panel A. Some tasks require human labor ($\sigma_\infty=0.90$)}}}\\
+1,175 & 1.96 & 1.19 & 2.74 & 1.82 & 1.00 & 1.00\\
+\textbf{1,361} & \textbf{1.96} & \textbf{1.19} & \textbf{2.75} & \textbf{1.82} & \textbf{1.00} & \textbf{1.00}\\
+1,485 & 1.96 & 1.19 & 2.75 & 1.82 & 1.00 & 1.00\\
+\addlinespace[3pt]
+\multicolumn{7}{l}{{\emph{Panel B. AI can perform every task ($\sigma_\infty=1.50$)}}}\\
+1,175 & 1.54 & 1.00 & 4.34 & 2.35 & 1.00 & 1.00\\
+\textbf{1,361} & \textbf{1.54} & \textbf{1.00} & \textbf{4.37} & \textbf{2.36} & \textbf{3.13} & \textbf{2.42}\\
+1,485 & 1.55 & 1.00 & 4.39 & 2.37 & 5.48 & 3.99\\
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}
+\parbox{\textwidth}{\footnotesize\emph{Note.} All rates are in percent per year. First-decade growth rates are average annual log changes following the grant. The bounds equal $95\%$, $110\%$, and $120\%$ of $\mathcal B(1.50)$, rounded to the nearest unit. Bold rows use the benchmark bound.}
+\end{table}
+
+For $\sigma_\infty=1.50$ and $\chi=1.5$, the largest absolute differences in annual growth between the two extreme bounds over the first decade are $0.00284$ percentage points for output per worker and $0.00129$ for wages.
+With $\chi=7.5$, the factor $1-B/\overline B$ in equation~\eqref{eq:rewrite-capability-law} is still close to one in year ten ($0.934$ and $0.947$, respectively).
+The developer uses $8.0\%$ more research compute in year ten under the higher bound.
+With $\eta=0.20$, that increase alone would raise $\dot B$ by just $1.55\%$ at given $B$ and $\overline B$.
+By year ten, AI efficiency is only $2.2\%$ higher.
+
+\paragraph{Matching both growth rates.}
+In Table~\ref{tab:rewrite-matched-growth}, I fix the two bounds at the extremes of panel B of Table~\ref{tab:rewrite-bound-sensitivity}.
+For each economy with the lower bound, I choose $\chi$ and $\sigma_\infty$ in the economy with the higher bound to match average growth in both output per worker and wages over the first decade.
+In each pair, only the economy with the higher bound exhibits AI-dominated growth.
+
+\begin{table}[H]
+\centering
+\caption{Matching first-decade growth in output per worker and wages}
+\label{tab:rewrite-matched-growth}
+\small\setstretch{1.0}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+& & & \multicolumn{2}{c}{First decade} & \multicolumn{2}{c}{Long run}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$\overline B$ & $\chi$ & $\sigma_\infty$ & $g_{Y/N}$ & $g_w$ & $g_{Y/N}$ & $g_w$\\
+\midrule
+1,175 & 7.50000 & 1.50000 & 4.340 & 2.349 & 1.00 & 1.00\\
+1,485 & 7.41137 & 1.49898 & 4.340 & 2.349 & 5.21 & 3.81\\
+\addlinespace[3pt]
+1,175 & 3.50000 & 1.50000 & 2.484 & 1.375 & 1.00 & 1.00\\
+1,485 & 3.48451 & 1.49934 & 2.484 & 1.375 & 5.30 & 3.87\\
+\addlinespace[3pt]
+1,175 & 1.50000 & 1.50000 & 1.544 & 0.998 & 1.00 & 1.00\\
+1,485 & 1.49755 & 1.49893 & 1.544 & 0.998 & 5.19 & 3.80\\
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}
+\parbox{\textwidth}{\footnotesize\emph{Note.} Each pair matches the two average annual log changes over the ten years following the monopoly grant. All rates are in percent per year. The parameters are rounded for display.}
+\end{table}
+
+The matching procedure imposes no restrictions on individual years.
+In the first pair, annual growth rates differ by at most $0.022$ percentage points for output per worker and $0.011$ percentage points for wages over the first ten years.
+Annual growth in consumption per person differs by less than $0.01$ percentage points throughout the decade.
+
+\paragraph{Additional simulations.}
+Table~\ref{tab:rewrite-growth-horizons} reports the full grid of 70 simulations at five common values of $\chi$.
+Each transition starts on the corresponding competitive balanced growth path without AI.
+
+\begin{table}[H]
+\centering
+\caption{Growth in output per worker and wages after the monopoly grant}
+\label{tab:rewrite-growth-horizons}
+\footnotesize\setstretch{1.0}
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{10}{c}{First decade} & \multicolumn{2}{c}{Long run}\\
+\cmidrule(lr){3-12}\cmidrule(lr){13-14}
+& & \multicolumn{2}{c}{$\chi=1.5$} & \multicolumn{2}{c}{$\chi\simeq3.16$} & \multicolumn{2}{c}{$\chi=3.5$} & \multicolumn{2}{c}{$\chi\simeq4.42$} & \multicolumn{2}{c}{$\chi=7.5$} & & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}
+$\sigma_\infty$ & $\overline B$ & $g_{Y/N}$ & $g_w$ & $g_{Y/N}$ & $g_w$ & $g_{Y/N}$ & $g_w$ & $g_{Y/N}$ & $g_w$ & $g_{Y/N}$ & $g_w$ & $g_{Y/N}$ & $g_w$\\
+\midrule
+0.90 & 1,175 & 1.96 & 1.19 & 2.33 & 1.46 & 2.38 & 1.50 & 2.49 & 1.59 & 2.74 & 1.82 & 1.00 & 1.00\\
+0.90 & 1,299 & 1.96 & 1.19 & 2.33 & 1.46 & 2.38 & 1.50 & 2.49 & 1.59 & 2.74 & 1.82 & 1.00 & 1.00\\
+0.90 & 1,361 & 1.96 & 1.19 & 2.33 & 1.46 & 2.38 & 1.50 & 2.49 & 1.59 & 2.75 & 1.82 & 1.00 & 1.00\\
+0.90 & 1,423 & 1.96 & 1.19 & 2.33 & 1.46 & 2.38 & 1.50 & 2.49 & 1.59 & 2.75 & 1.82 & 1.00 & 1.00\\
+0.90 & 1,485 & 1.96 & 1.19 & 2.33 & 1.46 & 2.38 & 1.50 & 2.49 & 1.59 & 2.75 & 1.82 & 1.00 & 1.00\\
+\addlinespace[3pt]
+1.50 & 1,175 & 1.54 & 1.00 & 2.32 & 1.30 & 2.48 & 1.38 & 2.92 & 1.59 & 4.34 & 2.35 & 1.00 & 1.00\\
+1.50 & 1,299 & 1.54 & 1.00 & 2.33 & 1.30 & 2.49 & 1.38 & 2.92 & 1.59 & 4.36 & 2.36 & 2.04 & 1.69\\
+1.50 & 1,361 & 1.54 & 1.00 & 2.33 & 1.30 & 2.49 & 1.38 & 2.93 & 1.59 & 4.37 & 2.36 & 3.13 & 2.42\\
+1.50 & 1,423 & 1.54 & 1.00 & 2.33 & 1.30 & 2.49 & 1.38 & 2.93 & 1.60 & 4.38 & 2.37 & 4.28 & 3.19\\
+1.50 & 1,485 & 1.55 & 1.00 & 2.33 & 1.30 & 2.49 & 1.38 & 2.93 & 1.60 & 4.39 & 2.37 & 5.48 & 3.99\\
+\addlinespace[3pt]
+0.88 & 1,361 & 1.99 & 1.20 & 2.36 & 1.47 & 2.40 & 1.51 & 2.52 & 1.61 & 2.75 & 1.82 & 1.00 & 1.00\\
+0.92 & 1,361 & 1.92 & 1.17 & 2.30 & 1.44 & 2.35 & 1.48 & 2.47 & 1.58 & 2.74 & 1.82 & 1.00 & 1.00\\
+1.48 & 1,361 & 1.55 & 1.00 & 2.30 & 1.30 & 2.46 & 1.37 & 2.87 & 1.58 & 4.22 & 2.32 & 1.00 & 1.00\\
+1.52 & 1,361 & 1.54 & 1.00 & 2.35 & 1.30 & 2.52 & 1.38 & 2.98 & 1.61 & 4.53 & 2.42 & 8.39 & 5.86\\
+\bottomrule
+\end{tabular*}
+\par\vspace{4pt}
+\parbox{\textwidth}{\footnotesize\emph{Note.} All rates are in percent per year. The first five pairs of columns report average annual log changes in output per worker and wages over the first ten years after the grant. The bounds equal $95\%$, $105\%$, $110\%$, $115\%$, and $120\%$ of $\mathcal B(1.50)$ and are rounded to the nearest unit. Long-run rates follow from Proposition~\ref{prop:rewrite-equilibrium-regimes} and equation~\eqref{eq:rewrite-wage-growth-premium}.}
+\end{table}
+
+With the benchmark bound of $1{,}361$, I choose two values of $\chi$ to match first-decade growth across the economies with $\sigma_\infty=0.90$ and $\sigma_\infty=1.50$.
+At $\chi\simeq3.1586$, output per worker grows at $2.33\%$ per year in both economies.
+At $\chi\simeq4.4197$, wages grow at $1.59\%$ per year in both.
+These comparisons match decade averages, although the annual growth paths differ.
+
+With $\overline B$ at its benchmark value and $\chi=7.5$, raising $\sigma_\infty$ from $1.48$ to $1.52$ increases first-decade growth from $4.22\%$ to $4.53\%$ and long-run growth from $1\%$ to $8.39\%$.
+At the benchmark value of $x$ in year ten ($8.26$), this change raises $z(x)$ by only $0.52\%$.
+In equilibrium, firms use $24.8\%$ more AI per unit of effective labor in year ten.
+The elasticity of output with respect to AI services equals the share of revenue spent on them, about $12\%$ in both economies.
+As $x\to\infty$, the same change in $\sigma_\infty$ raises the limiting value of $Z/X$ by $44.6\%$.
+The growth threshold in equation~\eqref{eq:rewrite-critical-frontier} falls from $1{,}499$ to $1{,}036$, crossing the common upper bound of $1{,}361$.
+
+\par\endgroup
+\medskip
 \phantomsection
 \label{subsec:rewrite-long-run-growth}
-I use Proposition~\ref{prop:rewrite-equilibrium-regimes} to calculate the long-run growth rates of output per worker and wages under monopoly.
+\noindent\textbf{Comparison with the constant-elasticity specification.}
+I now set $\xi=0$ and write $\sigma=\sigma_\infty$.
+For $\sigma>1$, the limit of $Z/X$ as $x\to\infty$ is independent of $\xi$.
+The long-run growth formulas in Proposition~\ref{prop:rewrite-equilibrium-regimes} therefore yield the same growth rates in the AI-dominated regime under both specifications.
 Figure~\ref{fig:rewrite-growth-sensitivity} shows how these rates vary with the elasticity of substitution between labor and AI, $\sigma$, and the upper bound on AI efficiency, $\overline B$.
 Other parameters are as in Section~\ref{app:rewrite-competitive-transition}.
 
