@@ -7,7 +7,7 @@ The firms combine physical capital with a continuum of tasks to produce the fina
 Workers can perform every task, whereas AI can perform some or all of them.
 
 The developer divides the compute it purchases between supplying AI services to firms and conducting research to improve its models.
-Research raises AI efficiency, measured by the quantity of AI services supplied per unit of compute.
+Research raises AI efficiency, measured by the quantity of AI services supplied per unit of inference compute.
 I assume that each generation of AI models can develop a more efficient successor without human intervention, a capability known as recursive AI self-improvement (RSI).
 
 %I derive the model in the order in which its agents solve their problems. I first present the household and final-good firms. I then state the developer's intertemporal problem before deriving its within-date service choice and its dynamic research conditions. Only after every agent has been characterized do I combine their conditions in the definition of equilibrium.
@@ -781,7 +781,7 @@ Consequently, an increase in AI use raises the marginal product of labor in each
 \subsection{The AI developer}
 \label{subsec:rewrite-developer}
 
-\subsubsection{AI production and research services}
+\subsubsection{Inference and research compute}
 \label{subsubsec:rewrite-ai-services}
 
 The AI developer purchases computational resources, or \emph{compute}, to train and run AI models \citep{sastryetal2024}.
@@ -821,16 +821,16 @@ Figure~\ref{fig:rewrite-model-flow} shows how firms combine AI services with lab
  \centering
  \resizebox{0.84\textwidth}{!}{%
  \begin{tikzpicture}[>=Latex,font=\small]
-  \node[rewrite-state] (A) at (-7.5,2.0) {\(A\)\\labor-augmenting\\technology};
-  \node[rewrite-input] (L) at (-7.5,0.7) {\(L\)\\production labor};
+  \node[rewrite-state] (A) at (-8.2,2.0) {\(A\)\\labor-augmenting\\technology};
+  \node[rewrite-input] (L) at (-8.2,0.7) {\(L\)\\production labor};
   \node[rewrite-technology] (AL) at (-4.0,1.35) {\(AL\)\\effective labor};
-  \node[rewrite-state] (B) at (-7.5,-0.8) {\(B\)\\AI efficiency};
-  \node[rewrite-input] (U) at (-7.5,-2.1) {\(U\)\\inference compute};
-  \node[rewrite-technology] (X) at (-4.0,-1.45) {\(X=BU\)\\AI production services};
-  \node[rewrite-technology] (Z) at (-0.2,0.0)
+  \node[rewrite-state] (B) at (-8.2,-0.8) {\(B\)\\AI efficiency};
+  \node[rewrite-input] (U) at (-8.2,-2.1) {\(U\)\\inference compute};
+  \node[rewrite-technology] (X) at (-4.0,-1.45) {\(X=BU\)\\AI services\\{\footnotesize(effective inference compute)}};
+  \node[rewrite-technology] (Z) at (0.25,0.0)
    {\(Z=Z(AL,X)\)\\elasticity \(\sigma(x)\)};
-  \node[rewrite-state] (K) at (-0.2,2.2) {\(K\)\\physical capital};
-  \node[rewrite-technology] (Y) at (3.5,1.2)
+  \node[rewrite-state] (K) at (0.25,2.2) {\(K\)\\physical capital};
+  \node[rewrite-technology] (Y) at (4.0,1.2)
    {\(Y=K^\alpha Z^{1-\alpha}\)\\final output};
 
   \draw[rewrite-flow] (A) -- (AL);
@@ -843,7 +843,7 @@ Figure~\ref{fig:rewrite-model-flow} shows how firms combine AI services with lab
   \draw[rewrite-flow] (K) -- (Y);
  \end{tikzpicture}%
  }
- \caption{Production of final output and AI services. Final-good firms combine effective labor $AL$ and AI services $X=BU$ to produce $Z$, which they combine with physical capital $K$ to produce $Y$.}
+ \caption{AI services and final output. Firms combine AI services $X=BU$ with effective labor $AL$ to produce $Z$, and $Z$ with physical capital $K$ to produce $Y$.}
  \label{fig:rewrite-model-flow}
 \end{figure}
 
@@ -856,7 +856,7 @@ Figure~\ref{fig:rewrite-model-flow} shows how firms combine AI services with lab
 
 I assume that the rate at which AI efficiency improves depends on effective research compute $BM$ and on the scope for further reductions in the amount of compute required per unit of AI services.
 
-By equation~\eqref{eq:rewrite-ai-service}, the developer needs $1/B$ units of compute to supply one unit of AI services.
+By equation~\eqref{eq:rewrite-ai-service}, the developer needs $1/B$ units of inference compute to supply one unit of AI services.
 If no algorithm can reduce this requirement below a strictly positive minimum while maintaining the same quality of service, AI efficiency has a finite upper bound $\overline B$.
 
 Given initial AI efficiency \(B_0>0\) and an upper bound
@@ -877,9 +877,9 @@ Figure~\ref{fig:rewrite-capability-flow} summarizes the RSI mechanism.
   \node[rewrite-input] (M) at (-5.9,0.9) {\(M\)\\research compute};
   \node[rewrite-state] (B) at (-5.9,-0.9) {\(B\)\\AI efficiency};
   \node[rewrite-technology] (BM) at (-1.9,0.9)
-   {\(BM\)\\Effective\\research compute};
+   {\(BM\)\\effective\\research compute};
   \node[rewrite-technology] (psi) at (-1.9,-0.9)
-   {\(\psi(B)\)\\Scope for\\improvement};
+   {\(\psi(B)\)\\scope for\\improvement};
   \node[rewrite-technology] (Bd) at (2.2,0.0)
    {\(\dot B=\chi(BM)^\eta\psi(B)\)\\efficiency improvement};
 
@@ -903,7 +903,7 @@ As $B$ approaches $\overline B$, the developer can conduct more research with th
 %Following thisinterpretation, \citet{davidsonetal2026} use their estimates to discipline diminishing returns in idea production.
 %instead produce a finite-time singularity: one or more endogenous quantities---such as AI efficiency, output, capital, or research compute---become unbounded at a finite date, so the trajectory cannot be continued as a path of finite allocations. %Section~\ref{subsec:rewrite-uncapped} explains why the uncapped economy requires a separate equilibrium analysis. %AI efficiency may approach the upper bound asymptotically but cannot cross it in finite time. %Appendix~\ref{app:rewrite-cap-invariance} gives the derivation.
 
-\subsubsection{Supply of AI production services}
+\subsubsection{Supply of AI services}
 \label{subsubsec:rewrite-market-structure}
 
 The AI developer has exclusive control over the technology underlying $B$.

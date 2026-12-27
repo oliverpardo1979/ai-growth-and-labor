@@ -692,6 +692,21 @@ def transform_ast(document: dict[str, Any], labels: dict[str, dict[str, str]],
             theorem = re.match(r"(Proposition|Corollary|Lemma|Definition|Assumption|Remark) S?\d+", heading)
             if theorem:
                 return {"t": "Div", "c": [["", ["theorem", theorem.group(1).lower()], []], visit(content)]}
+        elif kind == "Image":
+            diagram_alt = {
+                "fig-rewrite-model-flow.svg": (
+                    "Labor L and technology A yield effective labor AL. Inference compute U and "
+                    "AI efficiency B yield effective inference compute BU, the supply of AI services X. "
+                    "Firms combine AL and X into Z, then Z and capital K into final output Y."
+                ),
+                "fig-rewrite-capability-flow.svg": (
+                    "Research compute M and AI efficiency B yield effective research compute BM. "
+                    "Further improvements in B increase BM for a given M and reduce the scope for improvement."
+                ),
+            }
+            alt = diagram_alt.get(Path(content[2][0]).name)
+            if alt:
+                content[1] = [{"t": "Str", "c": alt}]
         elif kind == "Figure":
             attrs, caption, _ = content
             key = attrs[0]
