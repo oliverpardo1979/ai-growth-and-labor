@@ -506,10 +506,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
             "subsec:rewrite-rsi-dynamics": "5.2",
             "subsec:rewrite-sensitivity": "5.3",
             "subsec:rewrite-welfare": "5.4",
-            "app:rewrite-rsi-paths": "S6",
             "app:rewrite-grant-pairs": "S3",
-            "subsec:rewrite-rsi-half-decline": "S6.1",
-            "subsec:rewrite-rsi-research-share": "S6.2",
             "app:rewrite-ces-sensitivity": "S4.4",
             "sec:rewrite-discussion": "6",
             "subsec:rewrite-monopoly-growth-reversal": "S5",
@@ -524,12 +521,13 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertEqual(headings["app:rewrite-ces-sensitivity"]["title"],
                          "Sensitivity of long-run growth rates")
         figure_ids = {item["id"] for item in self.meta["figures"]}
-        self.assertIn('id="tab:rewrite-first-decade"', self.content)
+        self.assertNotIn('id="tab:rewrite-first-decade"', self.content)
+        self.assertNotIn("app:rewrite-rsi-paths", headings)
+        self.assertNotIn("fig:rewrite-monopoly-growth-reversal-technology", figure_ids)
         self.assertNotIn('id="eq:rewrite-normalized-ces"', self.content)
         self.assertNotIn('href="#eq:rewrite-normalized-ces"', self.content)
         for key in ("fig:rewrite-growth-sensitivity", "fig:rewrite-ces-sensitivity",
-                    "fig:rewrite-monopoly-growth-reversal-growth",
-                    "fig:rewrite-monopoly-growth-reversal-technology"):
+                    "fig:rewrite-monopoly-growth-reversal-growth"):
             self.assertIn(key, figure_ids)
         self.assertEqual({key for key in figure_ids if key.startswith("fig:rewrite-competitive-")},
                          {"fig:rewrite-competitive-thresholds"})
@@ -777,18 +775,19 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for name in ("08_rsi_design", "12_rsi_high_productivity", "13_rsi_low_productivity",
                      "14_competitive_to_monopoly", "16_welfare"):
             self.assertNotIn(f"sections_rewrite/{name}.tex", main)
-        supplement = self.content.index('id="app:rewrite-rsi-paths"')
-        old = self.content[supplement:]
-        self.assertIn('id="tab:rewrite-first-decade"', old)
+        notes = web.flatten(ROOT / "replication_experiments.tex", ROOT, [])
+        old = notes.split(r"\label{app:rewrite-rsi-paths}", 1)[1]
+        self.assertIn(r"\label{tab:rewrite-first-decade}", old)
         for suffix in ("complements", "comparison"):
-            self.assertIn(f'id="fig:rewrite-rsi-growth-{suffix}"', old)
+            self.assertIn(r"\label{fig:rewrite-rsi-growth-" + suffix + "}", old)
         for number in ("13.89", "56", "44", "4.97", "2.74", "6.74", "1.61", "4.42"):
             self.assertIn(number, old)
         for regime in ("half", "research"):
             for variable in ("accumulation", "prices", "distribution"):
-                key = f'id="fig:rewrite-rsi-{regime}-{variable}"'
-                self.assertGreater(self.content.index(key), supplement)
-                self.assertEqual(self.content.count(key), 1)
+                key = r"\label{fig:rewrite-rsi-" + regime + "-" + variable + "}"
+                self.assertEqual(old.count(key), 1)
+        self.assertIn(r"\label{fig:rewrite-monopoly-growth-reversal-technology}", notes)
+        self.assertTrue((ROOT / "replication/experiments.pdf").read_bytes().startswith(b"%PDF-"))
 
     def test_elasticity_is_discussed_with_the_transition_figures_and_table(self):
         body = self.content.split('id="subsec:rewrite-rsi-dynamics"', 1)[1].split(
@@ -932,7 +931,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn("monopoly pricing restricts its use immediately", conclusion)
         self.assertIn("consumption may come too late to justify granting monopoly rights", conclusion)
         supplement = self.content.index('id="subsec:rewrite-monopoly-growth-reversal"')
-        end = self.content.index('id="app:rewrite-growth-reversal-numerics"')
+        end = len(self.content)
         for number in ("60.7", "65.0"):
             self.assertIn(number, self.content[supplement:end])
             self.assertNotIn(number, self.content.split('id="subsec:rewrite-welfare"')[1]
@@ -989,7 +988,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn("7.41137", appendix)
         self.assertIn("1.49898", appendix)
         self.assertIn('href="#subsec:rewrite-sensitivity">5.3</a>', appendix)
-        for detail in ("91 times", "100 times", "48.65", "17 months", "1.48", "1.52",
+        for detail in ("first-decade growth", "4.22", "4.53", "48.65", "17 months", "1.48", "1.52",
                        "7.73", "8.39", "factor prices are identical across elasticities",
                        'href="#ref-klumpmcadamwillman2012"'):
             self.assertIn(detail, appendix)
@@ -1162,7 +1161,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('id="additional-results"', self.content)
         self.assertIn('href="paper/online-appendix.pdf"', self.content)
         self.assertNotIn('href="#paper-', self.content)
-        self.assertEqual(len([f for f in self.meta["figures"] if str(f["number"]).startswith("S")]), 16)
+        self.assertEqual(len([f for f in self.meta["figures"] if str(f["number"]).startswith("S")]), 7)
         self.assertNotIn('id="fig:rewrite-competitive-sigma15-revenue"', self.content)
 
     def test_relocated_proofs_and_numerical_details_are_supplementary(self):
@@ -1226,17 +1225,20 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for detail in ("32", "log1p", "expm1", "1,001", "801", "Gauss-Legendre"):
             self.assertIn(detail, implementation)
 
-    def test_growth_reversal_method_accompanies_the_supplementary_experiment(self):
+    def test_growth_reversal_method_is_linked_from_the_illustration(self):
         main = web.flatten(ROOT / "main_rewrite.tex", ROOT, [])
         supplement = web.flatten(ROOT / "online_appendix.tex", ROOT, [])
+        notes = web.flatten(ROOT / "replication_experiments.tex", ROOT, [])
         label = r"\label{app:rewrite-growth-reversal-numerics}"
         self.assertNotIn(label, main)
-        self.assertIn(label, supplement)
-        self.assertNotIn(r"\ref{paper-app:rewrite-growth-reversal-numerics}", supplement)
+        self.assertNotIn(label, supplement)
+        self.assertIn(label, notes)
+        self.assertLess(notes.index(r"\label{subsec:rewrite-monopoly-growth-reversal}"),
+                        notes.index(label))
         experiment = self.content.index('id="subsec:rewrite-monopoly-growth-reversal"')
-        method = self.content.index('id="app:rewrite-growth-reversal-numerics"')
-        self.assertGreater(method, experiment)
-        self.assertIn('href="#app:rewrite-growth-reversal-numerics"', self.content)
+        self.assertIn('href="#subsec:rewrite-monopoly-growth-reversal"', self.content[:experiment])
+        pin = re.search(r"/archive/([0-9a-f]{40})\.zip", main).group(1)
+        self.assertIn(f'/blob/{pin}/replication/experiments.pdf', self.content[experiment:])
 
     def test_accuracy_table_retains_eight_cases_without_mesh_column(self):
         table = (ROOT / "sections_rewrite/rsi_illustrative_accuracy.tex").read_text(encoding="utf-8")

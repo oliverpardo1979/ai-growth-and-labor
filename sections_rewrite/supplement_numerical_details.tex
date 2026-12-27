@@ -21,138 +21,23 @@ I impose the limiting consumption--capital and shadow price--capital ratios at t
 In pairs A and B, sales remain zero until the marginal willingness to pay for the first unit exceeds its marginal cost.
 I extend the horizon and tighten the solver tolerance to check the paths and the date of adoption.
 
-The remaining numerical details in this subsection and the accuracy checks that follow concern the two constant-elasticity experiments.
-For the loss of AI-dominated growth in Section~\ref{subsec:rewrite-monopoly-growth-reversal}, I take the initial stocks from the competitive transition described in Section~\ref{app:rewrite-growth-reversal-numerics}.
-For the introduction of RSI under an existing monopoly in Section~\ref{app:rewrite-rsi-paths}, I determine $K_0$ on the initial balanced growth path under monopoly pricing.
-A scalar root search in $\log K_0$ solves equation~\eqref{eq:rewrite-rsi-initial-ratio} using the production and monopoly equations.
-The resource constraint with $M=0$ and $\dot K=(n+\gamma)K$ then gives consumption immediately before RSI becomes available.
-In both experiments, the post-event monopoly BVP inherits the stocks but determines consumption, research, and the shadow price anew.
-
-In the normalized coordinates of the \hyperref[proof:rewrite-equilibrium-regimes]{proof of Proposition~\ref*{prop:rewrite-equilibrium-regimes}},
-I require the terminal deviation from the limiting point to lie in the
-stable subspace of the linearized dynamics. The resulting two terminal
-restrictions, together with the initial stocks, select initial consumption
-and the shadow price without requiring the economy to reach its long-run
-limit at a finite date.
-
-I solve this BVP with \texttt{scipy.integrate.solve\_bvp} from the
-open-source Python library SciPy \citep{virtanenetal2020}. The solver
-implements fourth-order collocation with residual control similar to that
-of \citet{kierzenkashampine2001}. At each trial state, I solve the static
-monopoly problem and recover research expenditure from its first-order
-condition.
-
-\paragraph{Computational coordinates and initial guesses.}
-To represent positive variables and keep AI efficiency below its upper
-bound, I use the computational coordinates
-\[
- \left(\log K,\ \log\frac{B}{\overline B-B},\ \log C,\ \log q\right).
-\]
-The second coordinate expresses AI efficiency relative to the remaining
-gap below its upper bound; it can grow without bound while AI efficiency
-remains bounded. I subtract the long-run growth rate of aggregate capital
-times $t$ from each coordinate: $n+\gamma$ in the labor-bottleneck regime
-and $n+\mathcal R(\overline B)-\rho$ in the AI-dominated regime.
-The efficiency coordinate has the same asymptotic slope because the
-remaining gap $\overline B-B$ shrinks at that proportional rate.
-Removing these trends makes the numerical coordinates converge to finite
-limits without changing the economic variables or calendar time.
-
-For each of the eight parameter configurations in Section~\ref{app:rewrite-rsi-paths}, I start near its
-analytical limiting point and move the initial stocks to their prescribed
-values through a sequence of auxiliary boundary-value problems, using
-each solution as the initial guess for the next. This procedure changes
-the initial conditions of the numerical problem, not the dates on the
-economic trajectory.
+For the experiment in Section~\ref{subsec:rewrite-monopoly-growth-reversal}, I first solve for the competitive transition.
+I take $K_0$, $A_0$ and $N_0$ from the first whole year in which the growth rates of output per worker and wages and the interest rate all lie within 0.1 percentage point of their long-run limits.
+Starting from these stocks, I solve for the two monopoly paths and for continued competition.
+I use the collocation solver in SciPy \citep{virtanenetal2020}, which controls residuals following \citet{kierzenkashampine2001}.
 
 \subsection{Accuracy and equilibrium checks}
 \label{app:rewrite-accuracy-checks}
 
-I apply the same checks to the growth reversal in Section~\ref{subsec:rewrite-monopoly-growth-reversal} and the introduction of RSI in Section~\ref{app:rewrite-rsi-paths}.
-To check whether the computed transition depends on the terminal date or
-solver accuracy, I extend each computational horizon twice by 500 years and tighten the
-collocation tolerance from $2\times10^{-6}$ to $10^{-8}$ and $10^{-9}$.
-The final boundary tolerance is $10^{-11}$. All plotted values lie within
-the solved interval; none is extrapolated beyond it.
+For each monopoly path in Section~\ref{subsec:rewrite-monopoly-growth-reversal}, I extend the horizon twice by 500 years and tighten the collocation tolerance from $2\times10^{-6}$ to $10^{-8}$ and then $10^{-9}$.
+I compare five-point finite differences with the four differential equations and separately check the first-order conditions for sales and research.
+I require dynamic residuals below $10^{-6}$ per year and both first-order residuals below $10^{-9}$.
 
-I check the four dynamic equations independently of the solver's residual
-report. Five-point finite differences approximate the time derivatives of
-the four logarithmic coordinates above; I compare these derivatives with
-the equations' right-hand sides expressed in the same coordinates.
-The dynamic residual is the largest absolute discrepancy across
-coordinates and checked dates, measured per year, with denser checks over
-the first ten years. For the monopoly and research first-order conditions, I report the
-absolute logarithmic deviations of $Bp_X(1-e_X)$ and
-$q\chi\eta B^\eta M^{\eta-1}\psi(B)$ from one.
-Acceptance requires dynamic residuals below $10^{-6}$ and both
-first-order residuals below $10^{-9}$.
-
-I also require the last horizon extension to change the four detrended
-coordinates by less than $2\times10^{-5}$ over years 0--500, with the same
-tolerance for changes in $\log C_0$ and $\log q_0$.
-At the terminal date, the largest coordinate deviation from the
-analytical limiting point must be below $10^{-4}$. This last check uses
-the regime-specific normalized coordinates of
-the \hyperref[proof:rewrite-equilibrium-regimes]{proof of Proposition~\ref*{prop:rewrite-equilibrium-regimes}}, with logarithms for coordinates
-having positive limits and with $\tau=(AN)^{-1}$ scaled by
-$\overline d/\overline B$. Here $\overline d$ is the limiting value of the
-normalized efficiency gap $d$ in the corresponding regime. Unlike the
-horizon comparison, this check measures proximity to the limiting
-equilibrium, not agreement between two numerical solutions.
-I check the initial equilibrium and continuity of capital and AI efficiency in both exercises. Output and the price of AI services are continuous when RSI becomes available under an existing monopoly. They jump when the developer receives monopoly rights.
-
-Beyond the terminal date, I use the asymptotic decay of both transversality expressions at rate $n-\rho<0$.
-
-\paragraph{Optimality of research.}
 \phantomsection\label{app:rewrite-numerical-support-checks}
-Small equation residuals do not establish global developer optimality.
-The following check applies to the constant-elasticity experiments in Sections~\ref{subsec:rewrite-monopoly-growth-reversal} and~\ref{app:rewrite-rsi-paths}, where $\xi=0$ and sales are positive.
-In this case $e_X=(1-s_X)/\sigma+\alpha s_X\geq m$, where $m=\min\{\alpha,1/\sigma\}$.
-Differentiating $R'(X_t^*(b))=1/b$ and using equation~\eqref{eq:rewrite-monopoly-proof-curvature} with $\theta=1/\sigma$ gives
-\[
- \frac{\partial\log X_t^*(b)}{\partial\log b}
- =\frac{1-e_X}{-XR''(X)/P(X)}\leq\frac1m.
-\]
-Since $1+v=1/\eta$, the elasticity of $\psi(b)X_t^*(b)/b^{1+v}$ with respect to $b$ is at most $1/m-1/\eta-b/(\overline B-b)$.
-The other term in $\Phi_t(b)$ is nonincreasing.
-Thus $\eta(1-B_0/\overline B)\leq m$ suffices for the monotonicity condition in Lemma~\ref{lem:rewrite-developer-verification}.
-For the task technology with $\xi>0$, sales can start at zero and this bound on the elasticity of sales need not hold.
-
-All eight economies in Section~\ref{app:rewrite-rsi-paths} have $\alpha=0.33$, $\eta=0.20$,
-and $B_0/\overline B=0.01$. For each of the four elasticities
-$\sigma\in\{0.90,1.00,1.10,1.50\}$,
-condition~\eqref{eq:rewrite-research-optimality-condition} holds because
-\[
- \eta\left(1-\frac{B_0}{\overline B}\right)
- =0.20(1-0.01)=0.198<0.33
- =\min\left\{\alpha,\frac1\sigma\right\}.
-\]
-This condition does not depend on the dated values of capital and
-effective labor or on research productivity $\chi$.
-% The welfare grid and the supplementary RSI experiment use the same parameters and initial efficiency ratio, so the same
-% calculation applies.
-The growth reversal in Section~\ref{subsec:rewrite-monopoly-growth-reversal} has
-$B_0/\overline B=0.90$, giving $0.20(1-0.90)=0.02<0.33$.
-
-The long-run limits used to construct the terminal conditions imply a
-finite present value of net profit for any feasible trajectory attaining
-those limits. Let $D_t=\exp(-\int_0^t r_s\,\dd s)$.
-Discounted output $D_tY_t$ has limiting logarithmic growth $n-\rho<0$,
-and operating profit is bounded above by output. Research expenditure
-converges to a finite level, while the interest rate converges to a
-positive limit. Both discounted operating profit and discounted research
-expenditure are therefore integrable.
-
-Together with the parameter restriction verified above, these properties
-allow Lemma~\ref{lem:rewrite-developer-verification} to establish global
-developer optimality for a feasible trajectory satisfying the research
-condition, costate equation, and transversality condition.
-The numerical checks assess how closely the computed paths satisfy these
-conditions over the solved horizon and approach the required long-run
-limits. They do not prove equilibrium existence from arbitrary initial
-stocks.
-
-Table~\ref{tab:rewrite-rsi-illustrative-accuracy} reports the checks for the eight trajectories under an existing monopoly in Section~\ref{app:rewrite-rsi-paths}.
-\input{sections_rewrite/rsi_illustrative_accuracy}
+For this experiment, $\xi=0$ and sales are positive.
+The sufficient condition for the developer's optimality in Lemma~\ref{lem:rewrite-developer-verification} holds because
+$\eta(1-B_0/\overline B)=0.02<\min\{\alpha,1/\sigma\}=0.33$.
+Section R3 of the \href{https://github.com/oliverpardo1979/ai-growth-and-labor/blob/8b0481bf01d4301abdec3f6900a843785e569957/replication/experiments.pdf}{replication notes} derives this bound.
+It need not hold for the task technology in Section~\ref{sec:rewrite-quantitative}, where $\xi>0$ and sales can start at zero.
 
 \input{sections_rewrite/appendix_rsi_illustrative}
