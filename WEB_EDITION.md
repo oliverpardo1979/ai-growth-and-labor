@@ -26,7 +26,7 @@ appendix after the main paper and its references.
   Propositions 2–8 and Corollaries 1 and 2.
 - [S2](https://oliverpardo1979.github.io/ai-growth-and-labor/#proof:rewrite-essential-good)
   proves Proposition 9 on growth with multiple intermediate goods and
-  [Proposition 10](https://oliverpardo1979.github.io/ai-growth-and-labor/#proof:rewrite-sectoral-wage-growth) on wage growth with immobile labor.
+  [Proposition 10](https://oliverpardo1979.github.io/ai-growth-and-labor/#proof:rewrite-sectoral-wage-growth) on wage growth with immobile labor. [S2.3](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-wage-verification) verifies research optimality for the transition in Section 6.3.
 - [S3](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-grant-pairs)
   compares monopoly grants before and after AI adoption.
 - [S4](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-numerical-details)

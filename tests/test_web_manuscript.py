@@ -1080,6 +1080,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
             ("sec:rewrite-discussion", "6", "Extensions"),
             ("subsec:rewrite-goods-growth", "6.1", "Multiple intermediate goods"),
             ("subsec:rewrite-labor-mobility", "6.2", "Labor mobility frictions"),
+            ("subsec:rewrite-wage-transition", "6.3", "Wages during the transition"),
+            ("app:rewrite-wage-verification", "S2.3", "Research optimality during the wage transition"),
             ("app:rewrite-mobile-labor", "S2.1", "Aggregate growth with mobile labor"),
             ("app:rewrite-fixed-labor", "S2.2", "Wage growth with immobile labor"),
             ("app:rewrite-intermediate-goods", "S2", "Multiple intermediate goods"),
@@ -1088,7 +1090,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
                 self.assertEqual(headings[key]["number"], number)
                 self.assertEqual(headings[key]["title"], title)
         self.assertEqual({h["number"] for h in headings.values()
-                          if h["number"].startswith(("6.", "S2."))}, {"6.1", "6.2", "S2.1", "S2.2"})
+                          if h["number"].startswith(("6.", "S2."))}, {"6.1", "6.2", "6.3", "S2.1", "S2.2", "S2.3"})
         goods = self.content.split('id="sec:rewrite-discussion"', 1)[1].split(
             'id="sec:rewrite-conclusion"', 1)[0]
         self.assertEqual(goods.count('class="theorem proposition"'), 2)
@@ -1123,6 +1125,17 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('href="#proof:rewrite-essential-good">online appendix</a>', goods)
         for old in ("17_discussion.tex", "07_labor_heterogeneity.tex", "intermediate_growth_frontier.tex"):
             self.assertNotIn("sections_rewrite/" + old, self.meta["source_files"])
+
+    def test_wage_transition_and_verification(self):
+        section = self.content.split('id="subsec:rewrite-wage-transition"', 1)[1].split(
+            'id="sec:rewrite-conclusion"', 1)[0]
+        for detail in ('id="fig:rewrite-wage-transition"', 'Figure 10:',
+                       'href="#app:rewrite-wage-verification"', '4.9', '13.7'):
+            self.assertIn(detail, section)
+        app = self.content.split('id="app:rewrite-wage-verification"', 1)[1].split(
+            'id="app:rewrite-grant-pairs"', 1)[0]
+        self.assertIn('replication/immobile_labor', app)
+        self.assertIn('href="#subsec:rewrite-wage-transition"', app)
 
     def test_propositions_nine_and_ten_in_section_s2(self):
         proof = self.content.split('id="app:rewrite-intermediate-goods"', 1)[1].split(
