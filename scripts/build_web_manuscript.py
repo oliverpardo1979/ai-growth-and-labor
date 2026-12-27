@@ -719,7 +719,24 @@ def transform_ast(document: dict[str, Any], labels: dict[str, dict[str, str]],
     return sections
 
 
+APPENDIX_LINK = re.compile(r"\\AppendixLink\{([^{}]+)\}\{([0-9]+)\}\{([^{}]+)\}")
+
+
+def appendix_links_for_reader(source, labels):
+    def convert(match):
+        key, page, title = match.groups()
+        if key not in labels or labels[key]["page"] != page:
+            raise ConversionError(f"Stale appendix page for {key}. Run scripts/sync_appendix_pages.py --write.")
+        return r"\href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#" + key + "}{" + title + "}"
+
+    source = APPENDIX_LINK.sub(convert, source)
+    if r"\AppendixLink" in source:
+        raise ConversionError("Malformed appendix link")
+    return source
+
+
 def clean_layout(source: str) -> str:
+    source = source.replace(r"\enspace\textbar\enspace", r"\quad\textbar\quad")
     # Layout has no counterpart in a reflowable article. Explicitly consume
     # known arguments so a generic parser cannot swallow following prose.
     for command in ("Needspace", "setstretch", "setcounter", "setlength", "addcontentsline", "vspace"):
@@ -934,6 +951,8 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
     meta["abstract"] = pandoc.plain(abstract)
     source = source[:abstract_match.start()] + source[abstract_end:]
     source = source.split(r"\begin{document}", 1)[1].rsplit(r"\end{document}", 1)[0]
+    appendix_labels, _ = read_aux(build_dir / "online_appendix.aux", require_citations=False)
+    source = appendix_links_for_reader(source, appendix_labels)
     source, figures = extract_figures(source, root, build_dir / "main_rewrite.pdf", out_dir / "assets", labels, args.asset_prefix.rstrip("/"))
     numbering = EquationNumbering(labels)
     source = numbering.apply(source)

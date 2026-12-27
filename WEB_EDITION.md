@@ -155,3 +155,14 @@ without changing any HTML.
 Presentation lives in `docs/index.html`, `docs/web.css`, and `docs/web.js`.
 Edits here affect only the web interface, not the model, numerical code, data,
 manuscript, or Overleaf project.
+
+## Links from the article to the online appendix
+
+Keep each contextual reference in the form `\AppendixLink{label}{page}{text}`.
+After compiling both PDFs run `python scripts/sync_appendix_pages.py` in the
+project root. If pagination changes, run the same command with `--write`,
+then recompile and check again. Use `--build-dir` if the AUX files live elsewhere.
+The reader build checks the page against the appendix AUX file and uses
+the label as the HTML anchor. General download links on the title pages
+continue to open the full files. Update both replication ZIP links together
+when publishing new numerical inputs.

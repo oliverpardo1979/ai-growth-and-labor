@@ -632,7 +632,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
             'id="subsec:rewrite-rsi-dynamics"', 1)[0]
         self.assertIn('href="#eq:rewrite-critical-frontier">(33)</a>', design)
         self.assertIn('href="#eq:rewrite-adoption-threshold">(31)</a>', design)
-        self.assertIn('online-appendix.pdf">online appendix</a>', design)
+        self.assertIn('href="#app:rewrite-algorithm">online appendix</a>', design)
+        self.assertIn('href="#app:rewrite-grant-pairs">four additional economies</a>', design)
         self.assertIn("four economies", design)
         self.assertIn("The first is the limiting elasticity of substitution between labor and AI", design)
         self.assertIn("The second parameter is research productivity", design)
@@ -1176,6 +1177,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
     def test_main_paper_links_to_the_supplement_by_section_and_proof(self):
         main, supplement = self.content.split('id="additional-results"', 1)
         self.assertIn('href="https://oliverpardo1979.github.io/ai-growth-and-labor/paper/online-appendix.pdf"', main)
+        self.assertIn("Replication package (ZIP)", main)
         self.assertEqual([h["number"] for h in self.meta["sections"]
                           if h["level"] == 1 and re.fullmatch("[A-Z]", h["number"])], ["A"])
         for key, number in {
@@ -1200,7 +1202,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
                     self.assertIn(number, text.split())
         design = main.split('id="subsec:rewrite-rsi-activation"', 1)[1].split(
             'id="subsec:rewrite-rsi-dynamics"', 1)[0]
-        self.assertIn('online-appendix.pdf">online appendix</a>', design)
+        self.assertIn('href="#app:rewrite-algorithm">online appendix</a>', design)
+        self.assertIn('href="#app:rewrite-grant-pairs">four additional economies</a>', design)
         self.assertIn('id="app:rewrite-algorithm"', supplement)
         self.assertNotIn('id="app:rewrite-ces-sensitivity"', main)
         self.assertIn('id="app:rewrite-ces-sensitivity"', supplement)

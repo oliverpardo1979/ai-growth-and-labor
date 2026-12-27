@@ -23,6 +23,10 @@
 \usepackage[round,authoryear]{natbib}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
 
+% Label for the HTML reader, physical page for PDF viewers, link text.
+% Refresh pages from online_appendix.aux with scripts/sync_appendix_pages.py.
+\newcommand{\AppendixLink}[3]{\href{https://oliverpardo1979.github.io/ai-growth-and-labor/paper/online-appendix.pdf\#page=#2}{#3}}
+
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
 \newtheorem{lemma}{Lemma}
@@ -312,11 +316,13 @@ By contrast, if some tasks require human labor and AI is already sufficiently ef
 
 \begin{center}
 \small
-\href{https://oliverpardo1979.github.io/ai-growth-and-labor/}{Digital edition and simulations}
-\quad\textbar\quad
-\href{https://oliverpardo1979.github.io/ai-growth-and-labor/paper/the-future-of-growth-and-human-labor-under-recursive-ai-self-improvement.pdf}{Latest PDF version}
-\quad\textbar\quad
-\href{https://oliverpardo1979.github.io/ai-growth-and-labor/paper/online-appendix.pdf}{Online appendix}
+\href{https://oliverpardo1979.github.io/ai-growth-and-labor/}{Digital edition}
+\enspace\textbar\enspace
+\href{https://oliverpardo1979.github.io/ai-growth-and-labor/paper/the-future-of-growth-and-human-labor-under-recursive-ai-self-improvement.pdf}{Latest PDF}
+\enspace\textbar\enspace
+\href{https://oliverpardo1979.github.io/ai-growth-and-labor/paper/online-appendix.pdf}{Online appendix (PDF)}
+\enspace\textbar\enspace
+\href{https://github.com/oliverpardo1979/ai-growth-and-labor/archive/4444a6ab27204430fa496c5d682d132de99e33ac.zip}{Replication package (ZIP)}
 \end{center}
 
 \clearpage
