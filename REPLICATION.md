@@ -7,7 +7,7 @@ Companion code for Oliver Pardo's [working paper](https://oliverpardo1979.github
 
 For **Section 5 and S3**, start with [the current task model](replication/README.md).
 After installation, `python replication/replicate.py --figures` computes the statistics
-and redraws Figures 6–10. The additional options `--solve` and `--welfare` run the solvers.
+and redraws Figures 6–9 plus the archived consumption and interest rate example. The additional options `--solve` and `--welfare` run the solvers.
 
 The commands in Section 2 below and the related historical manifests cover the
 constant-elasticity experiments and the interactive explorer.
@@ -222,7 +222,7 @@ reports the results for these economies alongside four with prior adoption.
 The main welfare grid, indifference curves and horizon checks are in
 [numerical_rewrite/welfare_initial_efficiency/](numerical_rewrite/welfare_initial_efficiency/).
 The [welfare calculation](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-welfare-numerics)
-describes the numerical checks for Figure 9. To reproduce Figure 10 from its
+describes the numerical checks for Figure 9. To reproduce the archived example (former Figure 10) from its
 stored consumption and interest rate series, run
 
 ```sh

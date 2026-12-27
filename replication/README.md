@@ -11,7 +11,7 @@ python -m pip install -r requirements-rewrite.txt
 python replication/replicate.py --figures
 ```
 
-This command checks the input hashes, computes statistics from saved paths, verifies the two ways of calculating consumption-equivalent variation (CEV), and plots Figures 6–10. Results go to `replication/output/`. Use `--output <directory>` to choose another location. Omit `--figures` for CSVs only. Published figures remain in `figures_rewrite/`. The replication plots reproduce the numerical series and may differ in typography and annotations.
+This command checks the input hashes, computes statistics from saved paths, verifies the two ways of calculating consumption-equivalent variation (CEV), and plots Figures 6–9 plus the archived consumption and interest rate example. Results go to `replication/output/`. Use `--output <directory>` to choose another location. Omit `--figures` for CSVs only. Published figures remain in `figures_rewrite/`. The replication plots reproduce the numerical series and may differ in typography and annotations.
 
 ## Recompute equilibria
 
@@ -34,7 +34,7 @@ The solver uses saved paths or nearby solutions as initial guesses. Only `Model.
 | Figure 8 | `data/figure8.csv` contains 1,000 annual observations for each upper bound. The sensitivity solver checks the series against these observations. |
 | Table S4 | `data/matches.csv` records three pairs of matched economies. The routine checks agreement of the two ten-year growth rates in each pair and exports the calibrated values. It does not repeat the parameter search. |
 | Figure 9 | `CEV.csv` contains the welfare grid. `indifference.csv` records the indifference curves and `horizon_check.csv` contains 126 horizon comparisons. The chart interpolates in the limiting elasticity and log initial efficiency. |
-| Figure 10 | `consumption_and_interest.csv` and the accompanying plotting script reproduce the 65-year example with initial efficiency 100. |
+| Archived example (former Figure 10) | `consumption_and_interest.csv` and the accompanying plotting script reproduce the 65-year example with initial efficiency 100. |
 
 The last two rows use [the welfare directory](../numerical_rewrite/welfare_initial_efficiency/). The solver is in `model.py`. `replicate.py` reconstructs paths, computes statistics and runs checks. `plots.py` produces the figures. The input manifest is `data/checksums.json`.
 

@@ -762,8 +762,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(number, archived)
         self.assertNotIn("fig:rewrite-welfare-consumption", self.content)
         closing = self.content[welfare:discussion].split("<p>")[-1]
-        for detail in ("prefers continued competition", "-1.82", "3.13", "9.83",
-                       "discounted losses", "long-run growth rate"):
+        for detail in ("prefers competition in the first case", "-2.40", "+2.07"):
             self.assertIn(detail, closing)
         self.assertIn('id="fig:rewrite-welfare-grid"', self.content[welfare:discussion])
         self.assertNotIn('id="fig:rewrite-growth-sensitivity"', self.content[start:discussion])
@@ -879,16 +878,12 @@ class GeneratedManuscriptTests(unittest.TestCase):
                        "competition above it", "already use AI above the dashed curve",
                        "25 values", "29 values", "vertical axis is logarithmic"):
             self.assertIn(detail, figure)
-        self.assertEqual(welfare.count("<figure "), 2)
-        before, after = interpretation.split('id="fig:rewrite-grant-consumption-interest"', 1)
-        figure10, mechanism = after.split("</figure>", 1)
-        self.assertIn('href="#fig:rewrite-grant-consumption-interest">10</a>', before)
-        self.assertIn("Figure 10:", figure10)
-        self.assertIn("fig-rewrite-grant-consumption-interest.svg", figure10)
-        for detail in ("annual net real interest rate", "relative to continued competition",
-                       "Open circles", "B_0=100"):
-            self.assertIn(detail, figure10)
-        gains, regions, slope, timing, example, impact = re.findall(r"<p>(.*?)</p>", before, re.S)
+        self.assertEqual(welfare.count("<figure "), 1)
+        self.assertNotIn("fig:rewrite-grant-consumption-interest", self.content)
+        self.assertNotIn("fig-rewrite-grant-consumption-interest.svg", self.content)
+        for detail in ("B_0=100", "9.83", "9.4 years", "20.8 years", "approximately 45 years", "-1.82"):
+            self.assertNotIn(detail, interpretation)
+        gains, regions, slope, timing = re.findall(r"<p>(.*?)</p>", interpretation, re.S)
         self.assertIn('href="#fig:rewrite-grant-delayed-growth">7</a>', gains)
         for detail in ("welfare gains", "labor remains a bottleneck", "permanent acceleration",
                        "same in both economies"):
@@ -903,17 +898,13 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for detail in ("indifference curve upward", "initial markup unchanged", "10.33",
                        "72 years", "six and a half years", "4.2", "0.2", "-2.40", "+2.07"):
             self.assertIn(detail, timing)
-        self.assertIn('href="#fig:rewrite-grant-delayed-growth">7</a>', example)
-        for detail in ("B_0=100", "0.428", "intensive use"):
+        archived = (ROOT / "sections_rewrite/numerical_simulations.tex").read_text(encoding="utf-8")
+        example = archived.split("% Figure 10 and the B0=100 example, retained for review.", 1)[1].split(
+            "% End of the Figure 10 example.", 1)[0].strip()
+        self.assertTrue(all(line.startswith("%") for line in example.splitlines()))
+        for detail in ("consumption_and_interest.pdf", "B_0=100", "9.83", "9.4 years",
+                       "20.8 years", "approximately 45 years", "-1.82", "3.13"):
             self.assertIn(detail, example)
-        for detail in ("79", "26", "2.4", "depreciation", "inference compute", "9.83"):
-            self.assertIn(detail, impact)
-        recovery, closing = re.findall(r"<p>(.*?)</p>", mechanism, re.S)
-        for detail in ('href="#eq:rewrite-euler">(5)</a>', "9.4 years", "20.8 years",
-                       r"\rho+\gamma", "marginal product of capital"):
-            self.assertIn(detail, recovery)
-        for detail in ("approximately 45 years", "9.83", "-1.82", "3.13", "long-run growth rate"):
-            self.assertIn(detail, closing)
         self.assertNotIn("seven elasticities and five levels", welfare)
         grant_table = self.content.split('id="tab:rewrite-grant-all-design"', 1)[1].split("</table>", 1)[0]
         self.assertNotIn("130.35", grant_table)
