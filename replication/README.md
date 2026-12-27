@@ -2,6 +2,8 @@
 
 The main experiment starts from a competitive balanced growth path. At time zero the developer receives monopoly rights. The counterfactual keeps competition in place. The task technology has a positive shift (ξ = 0.10). The [replication notes](experiments.pdf) report the constant-elasticity illustration in S5 and the eight paths in the interactive explorer. See the [replication guide](../REPLICATION.md) for the corresponding code.
 
+For **Figure 10 and Section 6.3**, use the [two-activity solver and continuous-time verification](immobile_labor/README.md). The interval check in S2.3 requires python-flint in addition to the dependencies for Section 5.
+
 ## Run from the top-level folder
 
 Use Python 3.12 in a clean virtual environment. On Windows, extract the archive to a short path.

@@ -9,6 +9,8 @@ For **Section 5 and S3**, start with [the current task model](replication/README
 After installation, `python replication/replicate.py --figures` computes the statistics
 and redraws Figures 6–9 plus the archived consumption and interest rate example. The additional options `--solve` and `--welfare` run the solvers.
 
+For **Figure 10 and Section 6.3**, use the [two-activity solver and continuous-time verification](replication/immobile_labor/README.md). The interval check in S2.3 requires python-flint in addition to the dependencies for Section 5.
+
 The commands in Section 2 below and the related historical manifests cover the
 constant-elasticity experiments and the interactive explorer.
 
