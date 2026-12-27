@@ -1,0 +1,123 @@
+\Needspace{10\baselineskip}
+\par\medskip\noindent\textit{Research before the first sale.}
+In Sections~\ref{subsec:rewrite-rsi-dynamics} and~\ref{subsec:rewrite-wage-transition}, the developer starts investing in research before firms adopt AI.
+An increase in efficiency near adoption can raise the marginal return to research. In the two-activity economy, optimal sales even jump when the second activity adopts AI.
+The following alternative to Lemma~\ref{lem:rewrite-developer-verification} compares the cost of changing research before a date $T$ with the resulting change in operating profits and the value of reaching $T$ with a different level of efficiency.
+
+Fix the paths facing the developer, with $r_t\ge0$ and $D_t=\exp(-\int_0^t r_s\dd s)$.
+Suppose $0<B_0<\overline B<\infty$. Measure research progress by
+\[
+ u(b)=\int_{B_0}^b\frac{\dd z}{f(z)},\qquad
+ f(b)=\chi b^\eta(1-b/\overline B),\qquad \kappa=1/\eta .
+\]
+The map $u$ takes $[B_0,\overline B)$ onto $[0,\infty)$. Write $b(y)$ for its inverse and $R_t(y)=\pi_t(b(y))$ for operating profit at progress $y$ after optimizing sales.
+Since $\dot B=f(B)M^\eta$, achieving speed $v_t=\dot u_t$ costs $M_t=v_t^\kappa$.
+The developer chooses a locally absolutely continuous path with $u_0=0$, $v_t\ge0$ and locally integrable expenditure to maximize
+\[
+ \mathcal P(u)=\int_0^\infty D_t[R_t(u_t)-v_t^\kappa]\dd t.
+\]
+Assume that $R_t$ is measurable in $t$, nonnegative, nondecreasing and locally absolutely continuous in $y$, with $\int_0^\infty D_t\sup_{y\ge0}R_t(y)\dd t<\infty$.
+
+\Needspace{12\baselineskip}
+\begin{lemma}[Global optimality of research with delayed adoption]
+\label{lem:rewrite-global-research}
+Suppose $0<\eta\le1/2$, so $\kappa\ge2$. Let $u^*$ be a feasible path with finite discounted expenditure, $u_t^*\to\infty$, and continuous speed $V_t=\dot u_t^*>0$. Suppose $p_t=\kappa V_t^{\kappa-1}$ is locally absolutely continuous and $\dot p_t=r_tp_t-R'_t(u_t^*)$ almost everywhere. For some $T>0$, let $0<\underline V\le V_t\le\overline V$ on $[0,T]$. Suppose the following conditions hold.
+
+\emph{(i) Continuation.} There is a positive solution to $\dot m_t=1-r_tm_t/(\kappa-1)$ on $[T,\infty)$ with $m_T\underline V>T\overline V$. For $t\ge T$, $R_t$ is continuously differentiable on $[u_T^*,\infty)$ and, at each fixed $y\ge u_T^*$, $m_t^\kappa R'_t(y)$ is nondecreasing in $t$.
+
+\emph{(ii) Initial research.} For every feasible deviation $e=u-u^*$ on $[0,T]$,
+\[
+ \mathcal A_T(e)\equiv\int_0^T D_t[R_t(u_t^*+e_t)-R_t(u_t^*)-R'_t(u_t^*)e_t]\dd t
+ \le a\int_0^T\dot e_t^2\dd t
+\]
+for some common $a$ satisfying
+\[
+ 0\le a<\Gamma\equiv(\kappa-1)D_T
+ \left[\underline V^{\kappa-2}-\frac{\kappa T}{2m_T}\overline V^{\kappa-2}\right].
+\]
+Then $u^*$ is the unique global maximizer. Research expenditure is unique almost everywhere.
+\end{lemma}
+
+\Needspace{7\baselineskip}
+\begin{proof}[Proof of Lemma~\ref{lem:rewrite-global-research}]
+\emph{1. The value of a change in efficiency at $T$.}
+Since $u^*$ is strictly increasing and unbounded, define
+\[
+ L(u_s^*)=m_sV_s\quad(s\ge T),\qquad
+ L(y)=m_TV_T+y-u_T^*\quad(0\le y<u_T^*).
+\]
+The inequality $m_T\underline V>T\overline V$ ensures $L(0)>0$. The equations for $p$ and $m$ imply
+\[
+ L'(u_s^*)=1-\frac{m_sR'_s(u_s^*)}{\kappa(\kappa-1)V_s^{\kappa-1}}\le1
+ \quad\text{a.e.}
+\]
+The inverse of $u^*$ is locally Lipschitz because $V$ is continuous and positive. Thus $L$ is locally absolutely continuous. For $t\ge T$, set
+\[
+ F(t,y)=\frac{\kappa D_t}{m_t^{\kappa-1}}\int_0^y L(z)^{\kappa-1}\dd z .
+\]
+Then $F_t=-(\kappa-1)F/m_t$. Maximizing $-D_tv^\kappa+F_yv$ over $v\ge0$ gives $v=L(y)/m_t$. Thus, along any feasible path with $\dot y=v$,
+\[
+ D_t[R_t(y)-v^\kappa]+\frac{\dd F(t,y)}{\dd t}
+ \le J(t,y)\equiv D_tR_t(y)+(\kappa-1)D_t\left(\frac{L(y)}{m_t}\right)^\kappa
+       -\frac{\kappa-1}{m_t}F(t,y).
+\]
+Equality holds along $u^*$. Below $u_T^*$, $J_y=D_tR'_t(y)\ge0$ almost everywhere. At $y=u_s^*$ with $s\ge T$, differentiation gives
+\[
+ J_y(t,y)=\frac{D_t}{m_t^\kappa}
+ \left[m_t^\kappa R'_t(y)-m_s^\kappa R'_s(y)\right].
+\]
+By (i) this derivative is nonnegative for $s<t$ and nonpositive for $s>t$. Local absolute continuity in $y$ therefore implies $J(t,y)\le J(t,u_t^*)$ for all $y$.
+
+\emph{2. The infinite horizon.}
+To bound the terminal term along $u^*$, note that $0<L(y)\le L(0)+y$ and
+\[
+ I_t=m_tD_t^{-1/(\kappa-1)}
+     =I_T+\int_T^t D_s^{-1/(\kappa-1)}\dd s\longrightarrow\infty.
+\]
+Hence
+\[
+ 0\le F(t,u_t^*)\le\frac{[L(0)+u_t^*]^\kappa}{I_t^{\kappa-1}}.
+\]
+For fixed $S\ge T$, Hölder's inequality gives
+\[
+ u_t^*-u_S^*\le
+ \left(\int_S^\infty D_sV_s^\kappa\dd s\right)^{1/\kappa}
+ I_t^{1-1/\kappa}\quad(t\ge S).
+\]
+Letting $t\to\infty$ and then $S\to\infty$ gives $F(t,u_t^*)\to0$. Since $F(t,u_t)\ge0$, the gain from any alternative after $T$ is at most $F(T,u_T^*+e_T)-F(T,u_T^*)$. This bound places no restriction on the alternative's terminal efficiency.
+
+\Needspace{6\baselineskip}
+\emph{3. The cost of early research and its future value.}
+Write $\mathcal C(v,d)=(v+d)^\kappa-v^\kappa-\kappa v^{\kappa-1}d$ for $d\ge-v$. Below $u_T^*$, $L$ is linear with slope one. Above $u_T^*$ its slope is at most one. Integrating $F_y$ therefore bounds the continuation gain by
+\[
+ D_Tp_Te_T+D_Tm_T\mathcal C(V_T,e_T/m_T).
+\]
+On $[0,T]$, integration by parts using $\frac{\dd}{\dd t}(D_tp_t)=-D_tR'_t(u_t^*)$ and $e_0=0$ gives the exact gain
+\[
+ \mathcal A_T(e)-\int_0^T D_t\mathcal C(V_t,\dot e_t)\dd t-D_Tp_Te_T.
+\]
+The linear terms cancel. Set $\tau=T/m_T$. Since $\tau\overline V<\underline V$, $V_T+\tau\dot e_t>0$ almost everywhere. Jensen's inequality gives
+\[
+ m_T\mathcal C(V_T,e_T/m_T)\le
+ \frac1{\tau}\int_0^T\mathcal C(V_T,\tau\dot e_t)\dd t.
+\]
+For $d\ge-v$, Taylor's formula yields
+\[
+ \mathcal C(v,d)=\kappa(\kappa-1)d^2\int_0^1(1-z)(v+zd)^{\kappa-2}\dd z
+ \ \ge\ (\kappa-1)v^{\kappa-2}d^2 .
+\]
+The lower bound uses $v+zd\ge v(1-z)$. For $-V_t\le d<0$, the same formula bounds $\mathcal C(V_T,\tau d)$ above by $\kappa(\kappa-1)\overline V^{\kappa-2}\tau^2d^2/2$. For $d\ge0$ use $V_T+z\tau d\le(\overline V/\underline V)(V_t+zd)$. These bounds imply, in both cases,
+\[
+ \frac{\mathcal C(V_T,\tau d)}{\tau}
+ \le\frac{\kappa\tau}{2}\left(\frac{\overline V}{\underline V}\right)^{\kappa-2}\mathcal C(V_t,d).
+\]
+The coefficient on the right is below one because $\Gamma>0$. Since $D_t\ge D_T$ before $T$, subtracting the continuation remainder from the cost leaves at least $\Gamma\int_0^T\dot e_t^2\dd t$. By (ii),
+\[
+ \mathcal P(u)-\mathcal P(u^*)\le-(\Gamma-a)\int_0^T\dot e_t^2\dd t.
+\]
+Any change in research on a set of positive measure before $T$ strictly lowers profits. If the paths coincide through $T$, equality requires $\dot u_t=L(u_t)/m_t$ almost everywhere thereafter by the strict maximization in step 1. Since $L>0$,
+\[
+ \int_{u_T^*}^{u_t}\frac{\dd z}{L(z)}=\int_T^t\frac{\dd s}{m_s}
+\]
+uniquely determines $u_t=u_t^*$.
+\end{proof}

@@ -1137,6 +1137,17 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('replication/immobile_labor', app)
         self.assertIn('href="#subsec:rewrite-wage-transition"', app)
 
+    def test_global_research_lemma_and_both_applications(self):
+        lemma = "lem:rewrite-global-research"
+        self.assertEqual(self.content.count(f'id="{lemma}"'), 1)
+        for start, stop, folder in (
+                ("app:rewrite-wage-verification", "app:rewrite-grant-pairs", "immobile_labor"),
+                ("app:rewrite-accuracy-checks", "app:rewrite-welfare-numerics", "research_optimality")):
+            with self.subTest(application=start):
+                app = self.content.split(f'id="{start}"', 1)[1].split(f'id="{stop}"', 1)[0]
+                self.assertIn(f'href="#{lemma}">S3</a>', app)
+                self.assertIn("replication/" + folder, app)
+
     def test_propositions_nine_and_ten_in_section_s2(self):
         proof = self.content.split('id="app:rewrite-intermediate-goods"', 1)[1].split(
             'id="app:rewrite-grant-pairs"', 1)[0]

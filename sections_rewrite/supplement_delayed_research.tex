@@ -1,0 +1,79 @@
+\Needspace{9\baselineskip}
+\par\medskip\noindent\textit{Global optimality of research in Section~\ref{subsec:rewrite-rsi-dynamics}.}
+In each of the four economies $A_1,A_2,B_1,B_2$, the developer initially earns no revenue. A different research plan could bring forward the first sale, delay it or prevent adoption altogether.
+I apply Lemma~\ref{lem:rewrite-global-research} to compare all such plans, holding fixed the paths of capital and the net interest rate. For each environment defined below, the developer has a unique globally optimal research plan. A separate calculation bounds the difference in value between this optimum and the simulated plan.
+
+\par\medskip\noindent\textit{Environment.}
+Let $H=AN=e^{ht}$, $h=0.013$, $k=K/H$ and $x=X/H$. I use the unrounded parameters in Table~\ref{tab:rewrite-rsi-parameters}, including $\overline B=1.1\mathcal B(1.50)$ and $\eta=1/5$.
+The \href{https://github.com/oliverpardo1979/ai-growth-and-labor/tree/9e04f470c320e12b48b8c29875f7409ffaf6f210/replication/research_optimality}{replication files} give the interval calculations.
+I use the stored cubic polynomials for $\log k$, $\log[B/(\overline B-B)]$ and the log shadow price per unit of effective labor, imposing the exact initial stocks and continuity at each knot by corrections below $10^{-12}$ in these coordinates.
+The net rental rate is $r=\alpha(z/k)^{1-\alpha}-\delta$ at the sales implied by the stored efficiency path. The developer takes this rate as given when varying research and reoptimizes sales at the resulting efficiency.
+Beyond the last knot (year 7,800 in A and 5,200 in B), I set $r=r_\infty$ and $\dot k/k=r_\infty-0.05$, using the limiting rate in Proposition~\ref{prop:rewrite-equilibrium-regimes}.
+Throughout, $0.045<r<0.11$ and $r-\dot K/K>0.031$.
+
+\par\medskip\noindent\textit{Sales and research.}
+Set $\theta=\log b+\alpha\log k_t$ and let $x^*(\theta)$ maximize $[P(x)-e^{-\theta}]x$, where $P(x)=(1-\alpha)z'(x)z(x)^{-\alpha}$ is the inverse demand at $k=1$.
+By Lemma~\ref{lem:rewrite-monopoly-choice}, sales are unique and continuous at adoption. In the notation of Lemma~\ref{lem:rewrite-global-research}, at $b=b(y)$,
+\[
+ R'_t(y)=H_t\chi b^{-1.8}(1-b/\overline B)x^*(\theta).
+\]
+For positive sales let $\ell=\log(1+x/\xi)$ and $\Theta(\ell)=-\log[P(x)+xP'(x)]$.
+Then $\theta=\Theta(\ell)$ and $\partial_\theta x^*=(x+\xi)/\Theta'(\ell)$.
+The following bounds use a date $T$ after adoption, a lower bound $b_*$ on $b(u_T^*)$ and an interval for the initial speed $V_0$. Here $T$ is measured in years. The last column is a lower bound on the margin in Lemma~\ref{lem:rewrite-global-research}, rounded down.
+\[
+\begin{array}{c|cccccclc}
+ &T&m_T&\underline V&\overline V&b_*&C_R&\quad V_0&\Gamma-a\\ \hline
+ A_1&1.20&42&.400&.435&1.08&.180&[.4165,.4178]&.1489\\
+ A_2&.30&42&.430&.470&1.30&4.500&[.4540,.4552]&.2029\\
+ B_1&3.20&42&.400&.440&2.40&.031&[.4112,.4124]&.0733\\
+ B_2&.65&25&.540&.570&3.15&.760&[.5535,.5575]&.4755
+\end{array}
+\]
+
+\par\medskip\noindent\textit{Verifying the two inequalities.}
+For $t\ge T$ and $b\ge b_*$, sales are positive even at the lowest admissible $k$. Inverting $\Theta$ gives $0<\partial_\theta\log x^*\le8$. At fixed progress $y\ge u_T^*$, the interval calculation therefore gives
+\[
+ \frac{\dd}{\dd t}\log[m_t^5 R'_t(y)]
+ \ge h+\frac5{m_t}-\frac{5r_t}4+8\alpha\min\{0,\dot k_t/k_t\}>0.004 .
+\]
+This verifies (i) even when capital per unit of effective labor continues to fall after $T$.
+
+On $[0,T]$, $D_tH_t\le1$. Differentiating the marginal operating profit on the positive-sales branch gives
+\[
+ D_tR''_t(y)\le\chi^2 b^{-2.6}
+ \left[\frac{x+\xi}{\Theta'(\ell)}-1.8x\right]_+\le C_R.
+\]
+The upper bounds use $b=e^{\Theta(\ell)}k^{-\alpha}$ with $k\le4.6$ in A and $k\le5.05$ in B. Below adoption $R'_t$ vanishes and at adoption it is continuous. Hence the same quadratic bound applies even to deviations that change the date of adoption. Since $e_0=0$, Cauchy--Schwarz gives
+\[
+ \mathcal A_T(e)\le\frac{C_R}{2}\int_0^T e_t^2\dd t
+ \le\frac{C_R T^2}{4}\int_0^T\dot e_t^2\dd t.
+\]
+Taking $a=C_RT^2/4$ and using $D_T\ge e^{-0.07T}$ yields the positive margins above.
+
+\par\medskip\noindent\textit{Constructing the candidate.}
+I vary $V_0$ over the indicated interval and integrate
+\[
+ \frac{\dd}{\dd t} b^{4/5}=\frac45\chi(1-b/\overline B)V,\qquad
+ \dot p=rp-R'_t(u_t^*),\qquad p_0=5V_0^4,\qquad V=(\max\{p,0\}/5)^{1/4}.
+\]
+Here $b=b(u_t^*)$. Over each time step, dropping the nonnegative marginal profit gives an upper bound on $p$ and hence on progress. I bound $R'_t$ over that range and use variation of constants to enclose $p$.
+For all these initial speeds, these calculations verify $\underline V\le V\le\overline V$ through $T$ and $b(u_T^*)>b_*$. Sales stay positive thereafter.
+
+At the lower endpoint $p$ reaches zero. At the upper endpoint there is a date $t$ at which
+\[
+ p_t>\frac{K_t c_x\chi b_t^{-1.8}(1-b_t/\overline B)}{0.031},\qquad
+ c_x=2.5/4.5\ \text{in A},\quad c_x=10^4\ \text{in B}.
+\]
+The right-hand side bounds $\int_t^\infty(D_s/D_t)R'_s(u_s^*)\dd s$ because $x^*/k<c_x$, efficiency is nondecreasing and $r-\dot K/K>0.031$.
+In A, marginal revenue turns negative before $x=2.5$ and $k>4.5$. In B, $x\ge10^4 k$ implies $z\ge0.001x$ and $k^\alpha P(x)<1/\overline B$ even at $k=4.85$, the lower bound on capital per unit of effective labor.
+
+The initial speeds for which $p$ reaches zero form an open set because $\dot p<0$ at the crossing. Those for which $D_tp_t$ has a positive limit also form an open set by continuous dependence on initial conditions and the uniform discounted tail bound. These sets are disjoint. Connectedness therefore gives a positive solution with $D_tp_t\to0$.
+Integration gives $p_t=O(K_t)$. If progress were bounded, both $x^*$ and $f(b)/b^2$ would be bounded away from zero after $T$. Integrating the costate equation over one year would give $p_t\ge cH_t$ for some $c>0$, contradicting bounded progress. Thus $u_t^*\to\infty$. Since $5(h+r_\infty-0.05)/4<r_\infty$ and operating profit is uniformly $O(K_t)$, discounted expenditure and the discounted upper bound on profit are finite. Lemma~\ref{lem:rewrite-global-research} applies.
+
+\Needspace{9\baselineskip}
+\par\medskip\noindent\textit{Accuracy of the simulated plan.}
+The initial speed interval alone does not measure how closely the simulated plan approximates optimal profits.
+I reconstruct expenditure from the simulated shadow price $q_t$ and efficiency $\widehat B_t$ as $[q_t f(\widehat B_t)/5]^{5/4}$ and integrate the research law under this expenditure.
+The \href{https://github.com/oliverpardo1979/ai-growth-and-labor/blob/9e04f470c320e12b48b8c29875f7409ffaf6f210/replication/research_optimality/VALUE_BOUND.md}{error calculation} retains the residuals in the proof of Lemma~\ref{lem:rewrite-global-research} and bounds the discounted tail.
+In each economy, changing the entire research plan could increase discounted profit by less than $2.4\times10^{-8}$ of its value under the reconstructed plan.
+This bound concerns the developer's response to the specified paths. It does not establish existence of an exact general equilibrium from the initial stocks or cover the sensitivity and welfare grids.

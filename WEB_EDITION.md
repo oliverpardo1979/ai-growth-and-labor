@@ -22,7 +22,7 @@ which proves Proposition 1 on task aggregation. The reader places the online
 appendix after the main paper and its references.
 
 - [S1](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-proofs) covers
-  developer optimization (Lemmas S1 and S2), the limiting return (Lemma 1),
+  developer optimization (Lemmas S1–S3), the limiting return (Lemma 1),
   Propositions 2–8 and Corollaries 1 and 2.
 - [S2](https://oliverpardo1979.github.io/ai-growth-and-labor/#proof:rewrite-essential-good)
   proves Proposition 9 on growth with multiple intermediate goods and
@@ -31,6 +31,7 @@ appendix after the main paper and its references.
   compares monopoly grants before and after AI adoption.
 - [S4](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-numerical-details)
   covers numerical methods, accuracy checks, welfare and sensitivity analysis.
+  [S4.2](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-accuracy-checks) applies Lemma S3 to the four Section 5.2 economies. The [replication files](replication/research_optimality/README.md) verify the response and bound the possible gain from changing the simulated research plan.
 - [S5](https://oliverpardo1979.github.io/ai-growth-and-labor/#subsec:rewrite-monopoly-growth-reversal)
   illustrates the loss of AI-dominated growth following a monopoly grant.
 

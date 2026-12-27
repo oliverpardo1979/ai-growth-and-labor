@@ -514,7 +514,7 @@ This establishes existence for an open set of initial stocks.
 \subsection{Research optimality during the wage transition}
 \label{app:rewrite-wage-verification}
 
-I compute the transition in Section~\ref{subsec:rewrite-wage-transition} as a numerical equilibrium. This subsection verifies a separate claim. Given the paths of capital and interest rates facing the developer, no feasible change in the timing or amount of research increases its discounted profit. The comparison is in continuous time, extends to infinity and leaves terminal efficiency free. The verification uses interval bounds on the inputs to the developer's problem. It does not prove existence or uniqueness of a general equilibrium at the initial stocks in the simulation.
+For the transition in Section~\ref{subsec:rewrite-wage-transition}, I use Lemma~\ref{lem:rewrite-global-research} to verify the developer's best response to the paths of capital and interest rates. The verification allows research to change the timing of the jump in sales when the second activity adopts AI. The equilibrium paths are numerical approximations.
 
 \par\medskip\noindent\textit{Initial stocks and sales.}
 Let $H=AN$, $h=n+\gamma$, $k=K/H$ and $x=X/H$. With perfect substitutes, capital mobility gives $Y=K^\alpha(Hz)^{1-\alpha}$, where $z=[z_C(x_C)+z_S(x_S)]/2$ and $x=(x_C+x_S)/2$.
@@ -525,7 +525,7 @@ The initial stock of capital is
  \frac{z_C(0)+z_S(0)}{2}.
 \]
 I use the unrounded values of $B_0$ and $\overline B$ in Table~\ref{tab:rewrite-rsi-parameters}. In particular $\overline B=1.1\mathcal B(1.50)\simeq 1{,}361$ and $\psi(b)=1-b/\overline B$.
-I solve for the two adoption dates together with the boundary conditions in Section~\ref{app:rewrite-algorithm}. I increase the terminal date from 2,350 to 3,300 years and tighten the collocation tolerance from $10^{-7}$ to $2\cdot10^{-9}$. Both crossing dates are unchanged to one decimal place.
+I solve jointly for the adoption dates and the boundary conditions in Section~\ref{app:rewrite-algorithm}. Extending the horizon from 2,350 to 3,300 years and tightening the tolerance from $10^{-7}$ to $2\cdot10^{-9}$ leaves both wage crossing dates unchanged to one decimal place.
 
 At efficiency $b$ the developer chooses $x$ to maximize
 \[
@@ -534,70 +534,23 @@ At efficiency $b$ the developer chooses $x$ to maximize
 \]
 Denote the maximized profit by $\pi_t(b)$ and optimal sales per unit of effective labor by $x^*(\theta)$. They are nondecreasing in $\theta$ for fixed $k,H$. The first branch serves only $C$, the second serves both activities. On each branch marginal revenue decreases strictly. Where the two interior optima coexist, the profit difference in favor of the larger volume rises strictly with $\theta$ by the envelope theorem. The marginal revenue at the join jumps up. The two optima tie once, at $\theta\simeq1.83814$. Comparing both profits is essential because sales jump there.
 
-\par\medskip\noindent\textit{The research problem.}
-Define $D_t=\exp(-\int_0^t r_s\dd s)$ and
-\[
- f(b)=\chi b^{1/5}\psi(b),\qquad u(b)=\int_{B_0}^b\frac{\dd z}{f(z)},
- \qquad v=\dot u=M^{1/5}.
-\]
-Equation~\eqref{eq:rewrite-cap-gap} keeps $b$ below $\overline B$ at all finite dates. The map $u$ takes $[B_0,\overline B)$ onto $[0,\infty)$. Write $b(y)$ for its inverse and $R_t(y)=\pi_t(b(y))$. Except at the tie,
+\par\medskip\noindent\textit{Applying the lemma.}
+Use the notation of Lemma~\ref{lem:rewrite-global-research} with $\kappa=5$.
+Except at the tie, the envelope theorem gives
 \[
  R'_t(y)=H_t\,\frac{f(b(y))}{b(y)^2}x^*(\log b(y)+\alpha\log k_t).
 \]
-The developer maximizes $\int_0^\infty D_t[R_t(u_t)-v_t^5]\dd t$ over nondecreasing, locally absolutely continuous paths from zero. Within this verification, write $U_t$ for candidate research progress, $V_t=\dot U_t>0$ and $p_t=5V_t^4$. Its research conditions reduce to
-\[
- \dot p_t=r_t p_t-R'_t(U_t),\qquad \lim_{t\to\infty}D_t p_t=0 .
-\]
-These equations hold almost everywhere, with continuous $U,p$ at the switch. The jump in $R'_t$ prevents a direct appeal to Lemma~\ref{lem:rewrite-developer-verification}. The proof first bounds the value of entering the continuation with a different efficiency, then compares that bound with the cost of getting there.
+The candidate constructed below crosses the tie once, with continuous $u^*$ and $p=5V^4$.
+Set $T=2.2$ years and $m_T=30$. From $T$ on, $k$ is nondecreasing and $H_tm_t^5$ increases.
+For $y\ge u_T^*$ both activities buy AI services and the optimum lies strictly above the tie. Thus $R_t$ is continuously differentiable there and $m_t^5R'_t(y)$ is nondecreasing at fixed $y$, as required by (i).
 
-\par\medskip\noindent\textit{Continuation.}
-Set $T=2.2$ years. From $T$ on, $k$ is nondecreasing and
-\[
- \dot m=1-rm/4,\qquad m_T=30,\qquad H_t m_t^5\ \text{is increasing}.
-\]
-Below I verify these inequalities and construct a candidate with $U_t\to\infty$. Define a function $L$ of research progress by
-\[
- L(U_t)=m_t V_t\quad(t\ge T),\qquad
- L(y)=m_T V_T+y-U_T\quad(0\le y<U_T).
-\]
-It is positive since $m_TV_T>U_T$. Differentiating along the candidate gives
-\[
- L'(U_t)=1-\frac{m_t R'_t(U_t)}{20 V_t^4}\le1.
-\]
-For any alternative define
-\[
- F(t,y)=\frac{5D_t}{m_t^4}\int_0^y L(z)^4\dd z .
-\]
-Then $F_t=-4F/m_t$. Maximizing $-D_t v^5+F_yv$ over $v\ge0$ gives $v=L(y)/m_t$. Thus
-\[
- D_t[R_t(y)-v^5]+\frac{\dd}{\dd t}F(t,y)
- \le J(t,y)\equiv D_t R_t(y)+4D_t[L(y)/m_t]^5-4F(t,y)/m_t
-\]
-along $\dot y=v$, with equality on the candidate. For $y<U_T$, $J_y=D_t R'_t(y)\ge0$. For $y=U_s$, $s\ge T$,
-\[
- J_y(t,y)=\frac{D_t}{m_t^5}
- \left[m_t^5 R'_t(y)-m_s^5 R'_s(y)\right].
-\]
-At fixed $y$, $m_t^5R'_t(y)$ is nondecreasing because both $H_t m_t^5$ and $k_t$ are nondecreasing. Hence $J(t,\cdot)$ is maximized at $U_t$. Absolute continuity in $y$ suffices at a tie. The maximum is strict away from $U_t$ since sales along the continuation are positive and $H m^5$ increases strictly.
+On $[0,T]$, $0.48<V<0.55$, $D>0.85$, $DH\le1$, $4.6<k<4.9$ and $|\dot k/k|<0.03$.
+These bounds imply $m_T\underline V>T\overline V$ and $\Gamma>0.2723$.
+To verify (ii), put $E^2=\int_0^T\dot e_t^2\dd t$ and $A=\mathcal A_T(e)$.
+It suffices to bound deviations on one side of $u^*$. For a crossing path, $\max(u,u^*)$ and $\min(u,u^*)$ are feasible and their values of $A$ and $E^2$ add to those of the original deviation.
 
-Integrate this inequality along the two paths. Since $F\ge0$ and $F(t,U_t)\to0$, the gain after $T$ is at most $F(T,U_T+e_T)-F(T,U_T)$, where $e_t=u_t-U_t$.
-Let $B(v,d)=(v+d)^5-v^5-5v^4d$ for $d\ge-v$. Since $L'\le1$ above $U_T$ and $L'=1$ below it, the gain is bounded by
-\[
- D_T p_T e_T+D_T m_T B(V_T,e_T/m_T).
-\]
-This bound allows the alternative to stop research altogether.
-
-\par\medskip\noindent\textit{The first $2.2$ years.}
-Put $d=\dot e$, $E^2=\int_0^T d_t^2\dd t$ and
-\[
- C=\int_0^T D_t B(V_t,d_t)\dd t,\qquad
- A=\int_0^T D_t [R_t(U_t+e_t)-R_t(U_t)-R'_t(U_t)e_t]\dd t .
-\]
-Integrating the linear terms by parts yields $A-C-D_Tp_Te_T$ for the gain through $T$. The linear term cancels the one in the continuation bound. It suffices to compare paths that stay on one side of $U$. Indeed, the maximum and minimum of any two feasible paths are feasible and the sum of their payoffs is unchanged.
-
-On $[0,T]$, $0.48<V<0.55$, $D>0.85$, $DH\le1$, $4.6<k<4.9$ and $|\dot k/k|<0.03$. Since $B(v,d)\ge4v^3 d^2$, $C\ge0.376 E^2$. For $e_T\le0$ the continuation remainder is at most $10 V_T^3 T E^2/m_T<0.123E^2$ when $E>0$. For $e_T>0$, it is at most $0.12C$. To see this, replace $e_T$ by $\int_0^T\max(d_t,0)\dd t$ and apply Jensen's inequality to each power of degree two through five. Relative to the corresponding term of $C$ on $d_t>0$, the largest coefficient ratio is at most $(T/m_T)(0.55/0.48)^3$.
-
-It remains to show that $A\le0.228E^2$. Write
+\par\medskip\noindent\textit{Bounding the return to early research.}
+Write
 \[
  q(\theta)=\chi\,4.9^{1.8\alpha}e^{-1.8\theta}x^*(\theta),\qquad
  R'_t(y)/H_t=(k_t/4.9)^{1.8\alpha}\psi(b(y))q(\theta).
@@ -605,31 +558,31 @@ It remains to show that $A\le0.228E^2$. Write
 For $k\le4.9$ and $b\le\overline B$, $0\le q<0.075$. If $E\ge1$, $|e_t|\le\sqrt t E$ gives $A\le0.075(2/3)T^{3/2}E<0.164E^2$.
 If $E<1$, all relevant states satisfy $y\le0.55T+\sqrt T$, hence $b<37$ and $\theta<4.2$. Let $\nu$ be the positive variation measure of $q$ up to $4.2$, including its upward jump. Its mass is less than $0.093$. The other factors in $R'_t/H_t$ are bounded by one and nonincreasing in $y$.
 
-For a point $z$ in this measure, put $y_z(t)=u(e^z k_t^{-\alpha})$. Its contribution per unit of mass to the integrand of $A$ is at most
+For each $z$ in the support of this measure, put $y_z(t)=u(e^z k_t^{-\alpha})$, extending the integral defining $u$ to positive arguments below $B_0$ if necessary. Its contribution per unit of mass to the integrand of $A$ is at most
 \[
- \big[\sqrt T E-|U_t-y_z(t)|\big]_+
+ \big[\sqrt T E-|u_t^*-y_z(t)|\big]_+
 \]
-and only on the side of $U_t=y_z(t)$ where the deviation moves toward $y_z(t)$. This follows by integrating the increase in the marginal profit over the part of the deviation beyond $y_z(t)$. Now $|\dot y_z|=\alpha|\dot k/k|\,b/f(b)<0.03$ at $b=e^z k_t^{-\alpha}$. Thus $U_t-y_z(t)$ increases at a rate above $0.45$. Changing variables to this difference and integrating over one side of zero gives at most $TE^2/(2\cdot0.45)$ per unit of mass. It follows that
+and only on the side of $u_t^*=y_z(t)$ where the deviation moves toward $y_z(t)$. This follows by integrating the increase in the marginal profit over the part of the deviation beyond $y_z(t)$. Now $|\dot y_z|=\alpha|\dot k/k|\,b/f(b)<0.03$ at $b=e^z k_t^{-\alpha}$. Thus $u_t^*-y_z(t)$ increases at a rate above $0.45$. Changing variables to this difference and integrating over one side of zero gives at most $TE^2/(2\cdot0.45)$ per unit of mass. It follows that
 \[
  A\le\frac{0.093\,T}{2\cdot0.45}E^2<0.228 E^2\quad(E>0).
 \]
-Since $0.228+0.123<0.376$ and $0.228<0.88(0.376)$, any change in early research on a set of positive measure strictly reduces the payoff. With the same early path, the continuation inequality alone proves the claim.
+This gives (ii) with $a=0.228<\Gamma$, including the gain from a change in the date of the sales jump.
 
 \par\medskip\noindent\textit{Verification for the simulation.}
-The \href{https://github.com/oliverpardo1979/ai-growth-and-labor/tree/4fb583f27d52149459acebfe9c4da14d8b3a3307/replication/immobile_labor}{replication files} include the inputs, an interval calculation using Arb and the code for the figure. The following details specify what the calculation certifies.
+The \href{https://github.com/oliverpardo1979/ai-growth-and-labor/tree/9e04f470c320e12b48b8c29875f7409ffaf6f210/replication/immobile_labor}{replication files} provide the inputs, interval calculations in Arb and figure code.
 
 \smallskip\noindent\emph{Sales.}
-Use $\ell=\log(1+x_j/\xi)$ with $j=C$ on the first branch and $j=S$ on the second. Recover the other activity's input from its marginal product when active. Write $e=-xP'(x)/P(x)$. On each branch the argument supporting the volume is $\theta=-\log[P(x)(1-e)]$. The files also give the formulas for both branches and the interval bounds between nodes. Interval differentiation verifies $e<1$ and $\dd\theta/\dd\ell>0$, using $e^{-\ell/3}$ near infinity. Comparing profits brackets the switch between $1.838136464030$ and $1.838136464033$. Summing upper bounds on $\max(\dd q/\dd\ell,0)$ times interval lengths and adding the full jump gives positive variation below $0.084$ up to $4.2$. The upper bound on $q$ over the full early range is $0.063$.
+Use $\ell=\log(1+x_j/\xi)$ with $j=C$ on the first branch and $j=S$ on the second. Recover the other activity's input from its marginal product when active. Write $e=-xP'(x)/P(x)$. On each branch the argument supporting the volume is $\theta=-\log[P(x)(1-e)]$. Interval differentiation verifies $e<1$ and $\dd\theta/\dd\ell>0$, using $e^{-\ell/3}$ near infinity. Comparing profits brackets the switch between $1.838136464030$ and $1.838136464033$. Summing upper bounds on $\max(\dd q/\dd\ell,0)$ times interval lengths and adding the full jump gives positive variation below $0.084$ up to $4.2$. The upper bound on $q$ over the full early range is $0.063$.
 
 \smallskip\noindent\emph{Capital and discounting.}
-The calculation takes the simulated paths as inputs. Through year 150 it uses intervals spanning successive observations of $\log k$ and $r$, widened by $10^{-5}$ and $5\cdot10^{-6}$, respectively, with a separate enclosure at the sales jump. The piecewise linear interpolants belong to these intervals. I impose the stated slope bounds through $T$ and monotonicity of $k$ thereafter. Beyond year 150, $0.018\le \dot k/k\le0.052$, with an upper bound of $0.030$ from year 300. The code gives rate bounds on successive intervals, with $0.070\le r\le0.079$ from year 300 onward. Comparing $\dot m$ with the equation at each lower rate verifies $5/m+h-5r/4>0$ through year 300. Thereafter $m\le4/0.070$ is invariant and gives the same sign.
+Through year 150 I use intervals spanning successive observations of $\log k$ and $r$, widened by $10^{-5}$ and $5\cdot10^{-6}$, respectively, with a separate enclosure at the sales jump. The piecewise linear interpolants belong to these intervals. I impose the stated slope bounds through $T$ and monotonicity of $k$ thereafter. Beyond year 150, $0.018\le \dot k/k\le0.052$, with an upper bound of $0.030$ from year 300. The code gives rate bounds on successive intervals, with $0.070\le r\le0.079$ from year 300 onward. Comparing $\dot m$ with the equation at each lower rate verifies $5/m+h-5r/4>0$ through year 300. Thereafter $m\le4/0.070$ is invariant and gives the same sign.
 
 \smallskip\noindent\emph{Existence of an optimal response.}
-Shoot on $V_0\in[0.518,0.5205]$, integrating $\dd(b^{4/5})/\dd t=6\psi(b)V$ and the equation for $p$ with $V=(\max(p,0)/5)^{1/4}$. Interval bounds on each time step enclose the entire flow using scalar comparison for $b^{4/5}$ and variation of constants for $p$. They give $0.48<V<0.55$ through $T$ for this whole bracket. Hence $\dot\theta>0$ through the switch and $B_T>10$, beyond the tie. The solution depends continuously on the initial speed until $p$ reaches zero. Crossing the sales discontinuity is transversal and both smooth branches have the same switching surface. A zero of $p$ after $T$ is also transversal, since sales are positive.
+Shoot on $V_0\in[0.518,0.5205]$, integrating $\dd(b^{4/5})/\dd t=6\psi(b)V$ and $\dot p_t=r_tp_t-R_t^{\prime}(u_t^*)$ with $V=(\max(p,0)/5)^{1/4}$. Interval bounds on each time step enclose the entire flow using scalar comparison for $b^{4/5}$ and variation of constants for $p$. They give $0.48<V<0.55$ through $T$ for this whole bracket. Hence $\dot\theta>0$ through the switch and $B_T>10$, beyond the tie. The solution depends continuously on the initial speed until $p$ reaches zero. Crossing the sales discontinuity is transversal and both smooth branches have the same switching surface. A zero of $p$ after $T$ is also transversal, since sales are positive.
 
 At the lower endpoint $p$ reaches zero before year 102. At the upper endpoint $b>1343$ and $p>1600$ at year 150. For $t\ge150$, $k>1700$ and $x^*<2000 k$. Indeed, $x\ge2000k$ implies $\mu<0.0013$ and $z\ge0.001 x$, so the price would be below $1/\overline B$. Thus, for $b\ge1343$, $R'_t(u(b))/K_t<0.0005$. Since $r-\dot K/K\ge0.005$, the entire future marginal benefit discounted to year 150 is below $0.1K_{150}<1600$. The upper shot therefore retains strictly positive discounted marginal value at infinity.
 
-Two disjoint sets are open in the shooting interval. In the first, $p$ hits zero. In the second, $Dp$ has a strictly positive limit. For the second set, $R'_t/K_t$ is uniformly bounded on the full feasible range after year 150, so the discounted tail is uniformly small. Connectedness of the shooting interval therefore gives a speed in neither set. The resulting positive solution satisfies $D_tp_t\to0$. For this solution $p_t=O(K_t)$ by integration. If efficiency stayed bounded away from the cap, optimal sales per unit of capital would be bounded away from zero by the limiting sales argument in Section~\ref{app:rewrite-fixed-labor}. This would give $p_t$ at least proportional to $K_t$, contradicting bounded $U_t$. Thus $B_t\to\overline B$ and $U_t\to\infty$. From year 300, $K_t=O(e^{0.043t})$. Hence $V_t=O(e^{0.043t/4})$ and $D_t=O(e^{-0.070t})$. These bounds imply finite discounted costs, revenues and $F(t,U_t)\to0$, since $0<L(y)\le L(0)+y$ and $m$ stays bounded away from zero. This completes the comparison on the infinite horizon.
+The initial speeds at which $p$ hits zero or $Dp$ has a positive limit form two disjoint open sets. Openness follows from transversality at zero and the uniform bound on $R'_t/K_t$ after year 150, respectively. Connectedness gives a positive solution with $D_tp_t\to0$. Integrating gives $p_t=O(K_t)$. If efficiency stayed bounded away from the cap, optimal sales per unit of capital would be bounded away from zero by the limiting sales argument in Section~\ref{app:rewrite-fixed-labor}. This would give $p_t$ at least proportional to $K_t$, contradicting bounded $u_t^*$. Thus $B_t\to\overline B$ and $u_t^*\to\infty$. From year 300, $K_t=O(e^{0.043t})$. Since $V_t=O(e^{0.043t/4})$, $D_t=O(e^{-0.070t})$ and optimal sales are bounded by $2{,}000K_t$ on the tail, discounted expenditure and the uniform upper bound on discounted operating profit are integrable. Lemma~\ref{lem:rewrite-global-research} now establishes global optimality and uniqueness of the research plan.
 
 \smallskip\noindent\emph{Wage comparisons.}
 In this example $w_j=AQ\max_x\{z_j(x)-\mu x\}$, where $Q=(1-\alpha)(k/z)^\alpha$. The envelope theorem gives
