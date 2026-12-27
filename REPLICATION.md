@@ -12,6 +12,20 @@ and redraws Figures 6–10. The additional options `--solve` and `--welfare` run
 The commands in Section 2 below and the related historical manifests cover the
 constant-elasticity experiments and the interactive explorer.
 
+## Reading the constant-elasticity experiments
+
+[Replication notes (PDF)](replication/experiments.pdf) collects two experiments with zero shift. R1 expands the illustration in Section S5 of the online appendix. [R2](replication/experiments.pdf#page=7) documents the eight paths in the [interactive explorer](https://oliverpardo1979.github.io/ai-growth-and-labor/#explore), previously in S6. R3 gives the numerical methods, equilibrium checks and the calculation of welfare for R1.
+
+The source files are in `replication/constant_elasticity/` and `sections_rewrite/supplement_rsi_paths.tex`. To rebuild the notes from the saved results, run the following commands from the root, keeping the auxiliary files for cross-references.
+
+```sh
+tectonic -X compile --keep-intermediates main_rewrite.tex
+tectonic -X compile --keep-intermediates online_appendix.tex
+tectonic -X compile --keep-intermediates replication_experiments.tex
+```
+
+The last command writes `replication_experiments.pdf` in the root. Its distributed copy is `replication/experiments.pdf`.
+
 ## 1. Install
 
 Clone or download this repository. From its root, using Python 3.12:
@@ -104,7 +118,7 @@ python scripts/report_rewrite_growth_sensitivity.py
 python -m unittest discover -s tests -p "test_growth_sensitivity.py"
 ```
 
-The first-decade table in [online Appendix S6](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-rsi-paths) uses the log change between the stored observations
+The first-decade table in [Section R2 of the replication notes](replication/experiments.pdf#page=7) uses the log change between the stored observations
 at years 0 and 10, divided by ten. For each series measured per unit of
 effective labor, the script adds the growth rate of labor efficiency to recover
 growth in output per worker and in the real wage. For each of the eight paths,
@@ -219,8 +233,6 @@ python numerical_rewrite/welfare_initial_efficiency/plot_consumption_and_interes
 
 The eight paths below belong to the archived [Experiment A](sections_rewrite/appendix_competitive_transition.tex)
 with zero shift. Its source, data, and checks remain in the replication package.
-The package linked in the paper predates the removal of that experiment from the online appendix.
-It calls the growth reversal S6 and RSI under an existing monopoly S7. Those sections are now S5 and S6.
 The table and figure numbers below refer to the earlier constant-elasticity version of the paper. Run
 
 ```sh
@@ -277,8 +289,8 @@ The script also checks the initial AI efficiency threshold and the welfare
 bound under complementarity at sigma=0.90 (Sections S1.3 and S4.3 of the online appendix).
 
 Run `python scripts/report_section5_comparisons.py` for the two original
-RSI figures in [online Appendix S6](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-rsi-paths) and the archived consumption comparison
-from Section 5.3. The S6 paths start at a monopoly balanced growth path. Their
+RSI figures in [Section R2 of the replication notes](replication/experiments.pdf#page=7) and the archived consumption comparison
+from Section 5.3. The R2 paths start at a monopoly balanced growth path. Their
 initial stocks come from `pre_rsi_reference.json`, so output and the
 price of AI services are continuous at the introduction of RSI.
 
@@ -323,7 +335,7 @@ The solver does not mechanically continue from zero AI weight or zero research
 productivity. It starts near each analytical long-run regime and moves the
 initial stocks to the prescribed pre-RSI BGP. The jump variables are solved,
 not fixed at their pre-event levels. See
-[Section S4.1 of the online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-algorithm).
+[Section R3.1 of the replication notes](replication/experiments.pdf#page=17).
 
 ## 4. Data, audits, and figures
 
@@ -350,7 +362,7 @@ Numerical admission is not an interval-arithmetic proof of existence.
 ### Numerical implementation and tolerances
 
 These implementation details complement the numerical solution and checks in
-[Sections S4.1 and S4.2 of the online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-algorithm).
+[Sections R3.1 and R3.2 of the replication notes](replication/experiments.pdf#page=17).
 [Section S4.3](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-welfare-numerics) explains how the CEV is computed.
 
 For each RSI-activation configuration, the solver starts near the analytical

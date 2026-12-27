@@ -191,13 +191,13 @@ def sensitivity(out, refit):
     base=[v for v in computed if round(v['Bbar'])==1361]
     save(out/'table_5.csv',[v for v in base if v['sigma_inf'] in (.9,1.5) and v['chi'] in (1.5,3.5,7.5)])
     save(out/'table_6.csv',[v for v in base if v['chi'] in (1.5,7.5)])
-    save(out/'table_S4.csv',[v for v in computed if v['chi'] in (1.5,7.5)
+    save(out/'table_S3.csv',[v for v in computed if v['chi'] in (1.5,7.5)
           and v['sigma_inf'] in (.9,1.5) and round(v['Bbar']) in (1175,1361,1485)])
     pairs=read(DATA / 'matches.csv')
     for i in range(0,6,2):
         for k in ('gY_10','gw_10'):
             np.testing.assert_allclose(pairs[i][k],pairs[i+1][k],atol=1e-6)
-    save(out/'table_S5.csv',pairs)
+    save(out/'table_S4.csv',pairs)
     print('Sensitivity grid checked (70 cases). Re-solved:', refit)
 
 

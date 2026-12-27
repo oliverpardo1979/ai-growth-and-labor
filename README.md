@@ -24,15 +24,15 @@ python replication/replicate.py --figures
 
 Add `--solve` to recompute the eight transitions and the sensitivity grid.
 Use `--welfare` to solve the 1,450 welfare cases. To verify the separate
-constant-elasticity exercises in S5 and S6 and the archived grant experiment, run `python scripts/reproduce_rewrite_results.py --check`.
+[constant-elasticity experiments](replication/experiments.pdf) and the archived grant experiment, run `python scripts/reproduce_rewrite_results.py --check`.
 See the [replication guide](REPLICATION.md) for those experiments.
 
 Section 5 compares research productivities **7.5** and **1.5** and limiting
 elasticities **0.90** and **1.50**. The [online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-grant-pairs)
 adds four economies with prior AI adoption. [Section S4](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-numerical-details)
 explains the algorithm and the numerical checks. The eight paths in the
-interactive explorer correspond to the separate [constant-elasticity experiments
-under an existing monopoly](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-rsi-paths).
+[interactive explorer](https://oliverpardo1979.github.io/ai-growth-and-labor/#explore) illustrate the
+[introduction of RSI under an existing monopoly](replication/experiments.pdf#page=7).
 
 ## Files
 

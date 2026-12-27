@@ -1,10 +1,10 @@
 # From competitive AI to monopoly
 
-[Experiment A in Section S5](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-competitive-transition)
+[Archived Experiment A](sections_rewrite/appendix_competitive_transition.tex)
 uses a constant elasticity of substitution. In all eight economies firms use
-AI under competition before the grant. Table S8 reports the gaps in output
+AI under competition before the grant. The archived Table S8 reports the gaps in output
 per worker and wages at year 10 and the time each takes to catch up with
-continued competition. Sections S6 and S7 report the growth reversal
+continued competition. [Sections R1 and R2 of the replication notes](replication/experiments.pdf) report the growth reversal
 (Experiment B) and the introduction of RSI under an existing monopoly.
 
 [Section 5 of the main paper](https://oliverpardo1979.github.io/ai-growth-and-labor/#sec:rewrite-quantitative)

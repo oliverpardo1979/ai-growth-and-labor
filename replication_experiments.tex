@@ -1,0 +1,83 @@
+% From the repository root, compile main_rewrite.tex and online_appendix.tex first and keep their AUX files.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,graphicx,float,setspace,microtype}
+\usepackage{needspace,enumitem}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\IfFileExists{main_rewrite.aux}{%
+  \externaldocument[][nocite]{main_rewrite}[https://oliverpardo1979.github.io/ai-growth-and-labor/paper/the-future-of-growth-and-human-labor-under-recursive-ai-self-improvement.pdf]%
+  \externaldocument[paper-][nocite]{main_rewrite}[https://oliverpardo1979.github.io/ai-growth-and-labor/paper/the-future-of-growth-and-human-labor-under-recursive-ai-self-improvement.pdf]%
+}{%
+  \externaldocument[][nocite]{output/pdf/main_rewrite}[https://oliverpardo1979.github.io/ai-growth-and-labor/paper/the-future-of-growth-and-human-labor-under-recursive-ai-self-improvement.pdf]%
+  \externaldocument[paper-][nocite]{output/pdf/main_rewrite}[https://oliverpardo1979.github.io/ai-growth-and-labor/paper/the-future-of-growth-and-human-labor-under-recursive-ai-self-improvement.pdf]%
+}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\renewcommand{\theproposition}{R\arabic{proposition}}
+\renewcommand{\thecorollary}{R\arabic{corollary}}
+\renewcommand{\thelemma}{R\arabic{lemma}}
+\renewcommand{\thedefinition}{R\arabic{definition}}
+\renewcommand{\theassumption}{R\arabic{assumption}}
+\renewcommand{\theremark}{R\arabic{remark}}
+\newcommand{\dd}{\,\mathrm{d}}
+\renewcommand{\thesection}{R\arabic{section}}
+\numberwithin{equation}{section}
+\renewcommand{\thetable}{R\arabic{table}}
+\renewcommand{\thefigure}{R\arabic{figure}}
+
+\usepackage{etoolbox}
+\externaldocument[oa-][nocite]{online_appendix}[https://oliverpardo1979.github.io/ai-growth-and-labor/paper/online-appendix.pdf]
+% Import only the cross-references to the proofs in S1. All experiment references are local.
+\makeatletter
+\@for\repkey:=eq:rewrite-monopoly-proof-curvature,lem:rewrite-developer-verification,eq:rewrite-research-optimality-condition,proof:rewrite-equilibrium-regimes,eq:rewrite-competitive-normalized,eq:rewrite-competitive-capital-growth\do{%
+ \csletcs{r@\repkey}{r@oa-\repkey}}
+\makeatother
+\title{Two experiments with a constant elasticity of substitution\\[0.6em]\large Replication notes for The Upside of Being Replaceable:\\AI, Market Structure, and Growth}
+\author{Oliver Pardo}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\small
+\href{https://oliverpardo1979.github.io/ai-growth-and-labor/paper/the-future-of-growth-and-human-labor-under-recursive-ai-self-improvement.pdf}{Main paper}
+\quad\textbar\quad
+\href{https://oliverpardo1979.github.io/ai-growth-and-labor/paper/online-appendix.pdf}{Online appendix}
+\quad\textbar\quad
+\href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#explore}{Interactive simulations}
+\end{center}
+\noindent Both experiments set $\xi=0$, so the elasticity of substitution between labor and AI is constant.
+In the first, a developer receives monopoly rights in an economy already approaching AI-dominated growth under competition.
+In the second, an existing monopolist gains access to recursive AI self-improvement (RSI).
+The eight paths from the second experiment are available in the interactive simulations.
+
+\medskip
+\noindent Section~\ref{subsec:rewrite-monopoly-growth-reversal} gives the full results for the illustration in Section~S5 of the online appendix.
+Section~\ref{app:rewrite-rsi-paths} reproduces the experiment previously reported in Section~S6.
+Equation and proposition numbers without a prefix refer to the article. Numbers prefixed by S refer to the online appendix.
+\begingroup
+\singlespacing
+\small
+\setcounter{tocdepth}{2}
+\renewcommand{\numberline}[1]{\makebox[3.2em][l]{#1}}
+\tableofcontents
+\endgroup
+\clearpage
+\onehalfspacing
+\input{replication/constant_elasticity/growth_reversal}
+\clearpage
+\input{sections_rewrite/supplement_rsi_paths}
+\clearpage
+\input{replication/constant_elasticity/methods}
+\bibliographystyle{apalike}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliography{references}
+\end{document}
