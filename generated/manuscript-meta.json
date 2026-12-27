@@ -49,7 +49,7 @@
     },
     {
       "id": "subsubsec:rewrite-ai-services",
-      "title": "AI production and research services",
+      "title": "Inference and research compute",
       "level": 3,
       "number": "2.5.1"
     },
@@ -61,7 +61,7 @@
     },
     {
       "id": "subsubsec:rewrite-market-structure",
-      "title": "Supply of AI production services",
+      "title": "Supply of AI services",
       "level": 3,
       "number": "2.5.3"
     },
@@ -378,10 +378,10 @@
       "number": "S7.2"
     }
   ],
-  "source_sha256": "6c148fc001a5905500c006fc5814cb8e36600c0e5f840d42df077b59bbea04fe",
+  "source_sha256": "c30199391269a318e531cbd43118770cf4ba9ec58e5809111646fb7551c4117c",
   "supplement": {
     "source": "online_appendix.tex",
-    "source_sha256": "fa57b02fdb4596e64aa5089efea583bbef0fc96a428ccebc02d272da0ece05ba",
+    "source_sha256": "cf0a678dba56dc4e8c39039eeeb70dd6a8e15fb8a3834aab41e5fbcff5c9dca0",
     "source_files": [
       "online_appendix.tex",
       "sections_rewrite/appendix.tex",
@@ -403,9 +403,9 @@
       "sections_rewrite/first_decade_growth.tex"
     ],
     "build_inputs": {
-      "aux": "b01b11ddc513aeb8ef10328775d93f869062e31561c5a3534056801f5b2b3c99",
+      "aux": "d543e76c186ffa9a3e0ae0d74887ed957d6e0b7d7fb3c15141f7a649267003e0",
       "bbl": "99117c2cf8e62a9977a63e3d24d241b48cfde510e17f638f11afa72d83717063",
-      "pdf": "731b33ffc43dbc19f8abe6a6746d03913e3702aa2665ad83f5a7f74d3aae133f"
+      "pdf": "5350e7901f3148a6d818a7fbf965f1cb9b20eb2365918a617fd165dd8c6019e2"
     }
   },
   "source_files": [
@@ -441,10 +441,10 @@
       "kind": "tikz-pdf-crop",
       "pdf_page": 12,
       "crop": [
-        104.12882995605469,
-        66.69200897216797,
-        507.8712158203125,
-        223.73477172851562
+        104.10615539550781,
+        66.67852020263672,
+        507.8898620605469,
+        212.40692138671875
       ]
     },
     {
@@ -455,9 +455,9 @@
       "pdf_page": 12,
       "crop": [
         132.209716796875,
-        482.5380554199219,
+        471.1953430175781,
         479.688720703125,
-        596.6390380859375
+        585.2963256835938
       ]
     },
     {
@@ -719,13 +719,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 29573,
+    "visible_text_tokens_verified": 29598,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "2dbf3222e4ee4766e07790a85e85bfbce062bc0c5a3f3d55ca5ddc958ebe4590",
+    "aux": "23df1f582fb9f695d11cb6b344aa3cddd68a9e8050976874969d370addfafba7",
     "bbl": "c7eb6a62459879c4fc3a5473f06779d7a2adb57bedbf40c3ca570cdecee3c6f2",
-    "pdf": "50a5f7f94939ac1eb2f8f85edde5e97e0e01b45052479e19f4e385bfd1175a55"
+    "pdf": "42db8694d5502f36d1d4b1b2182c047eb0aac3dd6d806c508e13bd7946b0ac72"
   }
 }
