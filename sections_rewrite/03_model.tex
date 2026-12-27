@@ -2,15 +2,13 @@
 \label{sec:rewrite-model}
 
 Time is continuous.
-The economy consists of a representative household, competitive final-good firms, and a monopolist that conducts AI research and sells AI services to those firms.
-The firms combine AI services with physical capital and effective labor to produce the final good.
-Labor-augmenting technology $A$ grows exogenously.
-AI efficiency $B$ measures the quantity of AI services produced per unit of compute.
-The monopolist divides the compute it purchases between supplying AI services to firms and improving its models.
-It uses each generation of models to develop the next, a process known as recursive AI self-improvement (RSI).
-For a given allocation of compute, an increase in $B$ allows the monopolist to supply more AI services to firms and conduct more research.
-As in \citet{trammellkorinek2023}, I distinguish between the automation of research and the automation of production.
-AI research is fully automated, whereas human labor remains an input in final-good production.
+The economy consists of a representative household, competitive final-good firms, and a monopolistic AI developer.
+The firms combine physical capital with a continuum of tasks to produce the final good.
+Workers can perform every task, whereas AI can perform some or all of them.
+
+The developer divides the compute it purchases between supplying AI services to firms and conducting research to improve its models.
+Research raises AI efficiency, measured by the quantity of AI services supplied per unit of compute.
+I assume that each generation of AI models can develop a more efficient successor without human intervention, a capability known as recursive AI self-improvement (RSI).
 
 %I derive the model in the order in which its agents solve their problems. I first present the household and final-good firms. I then state the developer's intertemporal problem before deriving its within-date service choice and its dynamic research conditions. Only after every agent has been characterized do I combine their conditions in the definition of equilibrium.
 
@@ -801,8 +799,9 @@ I classify compute according to its economic use \citep[see also][]{korinekmckel
 The developer uses inference compute $U$ to supply AI services to final-good firms and research compute $M$ to improve its models.
 
 %The distinction between $U$ and $M$ therefore concerns their economic use, not a strict separation between inference and training.
-Each new generation of AI models can contribute to the development of the next.
-For instance, the same model that drafts contracts for the law firm can also help the developer write the code needed to train and test its successor.
+As in \citet{trammellkorinek2023}, I distinguish between the automation of research and the automation of production.
+AI research is fully automated, whereas human labor remains an input in final-good production.
+For instance, an AI model can write the code needed to train and test its successor even if a lawyer must still review every contract it drafts.
 Research compute includes the resources used to write that code as well as those used to train and test the new model.
 
 As the developer improves its models, each unit of inference compute allows it to supply more AI services to firms.
