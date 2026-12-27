@@ -831,7 +831,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
         welfare = self.content.split('id="subsec:rewrite-welfare"', 1)[1].split(
             'id="sec:rewrite-discussion"', 1)[0]
         opening = welfare.split("</p>", 1)[0]
-        for detail in ("creates a market for AI services", "household benefits from the grant in all four cases",
+        for detail in ("creates a market for AI services", "household strictly prefers monopoly to continued competition",
+                       "whenever a monopoly equilibrium exists",
                        "quantify these welfare gains", "firms already use AI", "consumption gains from research"):
             self.assertIn(detail, opening)
         self.assertIn('href="#subsec:rewrite-rsi-dynamics">5.2</a>', opening)
