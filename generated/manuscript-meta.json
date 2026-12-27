@@ -163,9 +163,21 @@
     },
     {
       "id": "sec:rewrite-discussion",
-      "title": "Multiple intermediate goods",
+      "title": "Extensions",
       "level": 1,
       "number": "6"
+    },
+    {
+      "id": "subsec:rewrite-goods-growth",
+      "title": "Multiple intermediate goods",
+      "level": 2,
+      "number": "6.1"
+    },
+    {
+      "id": "subsec:rewrite-labor-mobility",
+      "title": "Labor mobility frictions",
+      "level": 2,
+      "number": "6.2"
     },
     {
       "id": "sec:rewrite-conclusion",
@@ -220,6 +232,18 @@
       "title": "Multiple intermediate goods",
       "level": 1,
       "number": "S2"
+    },
+    {
+      "id": "app:rewrite-mobile-labor",
+      "title": "Aggregate growth with mobile labor",
+      "level": 2,
+      "number": "S2.1"
+    },
+    {
+      "id": "app:rewrite-fixed-labor",
+      "title": "Wage growth with immobile labor",
+      "level": 2,
+      "number": "S2.2"
     },
     {
       "id": "app:rewrite-grant-pairs",
@@ -300,10 +324,10 @@
       "number": "S5"
     }
   ],
-  "source_sha256": "e3e63e82a41159de8784f4108bc60b80a4b70af6f3357b8d45ebfd5ee6d1f310",
+  "source_sha256": "de4d494ee682c263dbb3263126e50cf512c0d1b8f5a574343c4384f63e9b2556",
   "supplement": {
     "source": "online_appendix.tex",
-    "source_sha256": "c9829efde5658e11cc190dc427935a26ecdf139862414cfbfc502fcd3fe05351",
+    "source_sha256": "ffa98002e485d107fa5342903e741404ebc22dc1c9a3b301f9764adf1342eb4e",
     "source_files": [
       "online_appendix.tex",
       "sections_rewrite/appendix.tex",
@@ -319,9 +343,9 @@
       "sections_rewrite/15_monopoly_growth_reversal.tex"
     ],
     "build_inputs": {
-      "aux": "82043d27e8d59c972bd1b83404488a4ddade1b59ff2f6e5163d30f5f2c338383",
+      "aux": "2227198c6dcac9b59e1ae270c3839c7c1f8c2a57cd9b88ce77ee72e754d4424a",
       "bbl": "99117c2cf8e62a9977a63e3d24d241b48cfde510e17f638f11afa72d83717063",
-      "pdf": "0fcaa3f0938fc46b9a93494b7a6f7356cc76f2625bf36f0ed3f49b2b02a02a9f"
+      "pdf": "145481c0eb49e4c770d16923f7a584642a684e36992a5649c9e28d18147a84e6"
     }
   },
   "source_files": [
@@ -488,9 +512,9 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 209,
-    "numbered_equation_rows": 97,
-    "display_math": 206,
+    "labels": 216,
+    "numbered_equation_rows": 98,
+    "display_math": 217,
     "figures": 16,
     "tables": 11,
     "bibliography_entries": 33,
@@ -502,13 +526,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 24229,
+    "visible_text_tokens_verified": 25028,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "e4417c2a6f4193e2168dbda07dabda64a7b4f58516434ba1556a2038115c100e",
+    "aux": "9b9931ff6308889e10e9e59ccfa0f577007f0b9b7b4f8ada0bede0769a83c129",
     "bbl": "c7eb6a62459879c4fc3a5473f06779d7a2adb57bedbf40c3ca570cdecee3c6f2",
-    "pdf": "9c685e3390dd7223f610077ec3d2e821540fd5cdb0053984f49ca70c35540616"
+    "pdf": "02437c60e4eb1c8e2d5186640f4d4791eb8353261996ea7f7d8bec7cce01ee6a"
   }
 }
