@@ -25,7 +25,8 @@ appendix after the main paper and its references.
   developer optimization (Lemmas S1 and S2), the limiting return (Lemma 1),
   Propositions 2–8 and Corollaries 1 and 2.
 - [S2](https://oliverpardo1979.github.io/ai-growth-and-labor/#proof:rewrite-essential-good)
-  proves Proposition 9 on growth with multiple intermediate goods.
+  proves Proposition 9 on growth with multiple intermediate goods and
+  [Proposition 10](https://oliverpardo1979.github.io/ai-growth-and-labor/#proof:rewrite-sectoral-wage-growth) on wage growth with immobile labor.
 - [S3](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-grant-pairs)
   compares monopoly grants before and after AI adoption.
 - [S4](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-numerical-details)

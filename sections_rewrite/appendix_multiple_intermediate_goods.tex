@@ -1,6 +1,9 @@
 \section{Multiple intermediate goods}
 \label{app:rewrite-intermediate-goods}
 
+\subsection{Aggregate growth with mobile labor}
+\label{app:rewrite-mobile-labor}
+
 \begin{proof}[Proof of Proposition~\ref{prop:rewrite-essential-good}]
 \phantomsection
 \label{proof:rewrite-essential-good}
@@ -384,4 +387,125 @@ Since $H/X\to0$, the expenditure limits in Step 2 apply.
 Moreover, $wN/Y=(1-\alpha)\ell\to0$.
 The existence proof is local in the initial stocks.
 Research optimality holds against every admissible deviation.
+\end{proof}
+
+\subsection{Wage growth with immobile labor}
+\label{app:rewrite-fixed-labor}
+
+\begin{proof}[Proof of Proposition~\ref{prop:rewrite-sectoral-wage-growth}]
+\phantomsection
+\label{proof:rewrite-sectoral-wage-growth}
+Write $H=AN$, $H_j=\ell_j H$, $x_j=X_j/H_j$, $Z_j=H_jz_j(x_j)$ and $s_j=\sigma_{\infty,j}$, where $\ell_C,\ell_S>0$ and $\ell_C+\ell_S=1$.
+Set $\phi=[1+(1-\alpha)(\varepsilon-1)]^{-1}$ for finite $\varepsilon>1$ and $\phi=0$ for perfect substitutes.
+Define $b_S=\omega_{XS}^{s_S/(s_S-1)}$.
+The two limits that distinguish the activities are
+\[
+ z_C(x)\to\omega_{LC}^{s_C/(s_C-1)}>0,\qquad
+ z_S(x)/x\to b_S>0
+ \qquad (x\to\infty).
+\]
+
+\par\medskip\noindent\textit{Step 1. Factor prices.}
+As in Step 2 of the proof of Proposition~\ref{prop:rewrite-essential-good}, equalizing returns on capital gives
+\[
+ Y=K^\alpha\mathcal Z^{1-\alpha},\qquad
+ \mathcal Z=\max_{X_C+X_S=X}
+ \left(\sum_{j=C,S}\lambda_j^\phi Z_j^{1-\phi}\right)^{1/(1-\phi)},\qquad
+ \frac{p_jY_j}{Y}=\frac{K_j}{K}
+ =\lambda_j^\phi(Z_j/\mathcal Z)^{1-\phi}.
+\]
+Only AI services and capital can be reallocated.
+Let $Q=(1-\alpha)(K/\mathcal Z)^\alpha$ and $R_j=\lambda_j^\phi(\mathcal Z/Z_j)^\phi$.
+Competitive input demand implies
+\[
+ p_X\geq Q R_j z'_j(x_j),\qquad
+ \frac{w_j}{A}=Q R_j[z_j(x_j)-x_jz'_j(x_j)],
+\]
+with equality in the first condition whenever $x_j>0$.
+
+\par\medskip\noindent\textit{Step 2. The limiting allocation.}
+Since $Y/H\to\infty$, $X\leq\overline B Y$ and $\mathcal Z\leq D_0(H+X)$ for some $D_0<\infty$, we have $K/H\to\infty$.
+Write $t_K=H/K$, $a=X/K$ and $a_j=X_j/K$.
+At $H=0$ only $S$ produces, so $\mathcal Z(0,X)=b_\varepsilon X$ with $b_\varepsilon=\lambda_S^{\phi/(1-\phi)}b_S$.
+For $a$ in any compact subinterval of $(0,\infty)$, the unique limiting allocation is $a_S=a$, $a_C=0$.
+Continuity and homogeneity give $\mathcal Z/K\to b_\varepsilon a$ uniformly there, and $x_S\to\infty$.
+The marginal product in $S$ then gives $p_X\to(1-\alpha)b_\varepsilon^{1-\alpha}a^{-\alpha}$.
+
+The limiting operating profit per unit of capital at efficiency $b$ and its unique maximizer are
+\[
+ P(0,a,b)=(1-\alpha)(b_\varepsilon a)^{1-\alpha}-a/b,\qquad
+ a_*(b)=[(1-\alpha)^2 b\, b_\varepsilon^{1-\alpha}]^{1/\alpha}.
+\]
+The bound in Step 4 of the preceding proof excludes both arbitrarily small and arbitrarily large sales per unit of capital.
+The research deviation in that step leaves labor allocations unchanged, so $B\to\overline B$ and $a\to a_*(\overline B)$.
+In particular $p_X$, $Q$ and $Y/K$ converge to positive constants.
+
+\par\medskip\noindent\textit{Step 3. Convergence of growth rates.}
+First fix $0<\phi<1$.
+For positive $a$ near its limit, $x_C\to\infty$, since bounded $x_C$ would give an unbounded marginal product of AI in $C$.
+Write $x_C=t_K^{-\phi s_C}u$ and $a_S=a-\ell_C t_K^{1-\phi s_C}u$.
+Equating the two marginal products gives
+\[
+ \left(\frac{\lambda_C}{\ell_C z_C(x_C)}\right)^\phi
+ t_K^{-\phi} z'_C(x_C)
+ =
+ \left(\frac{\lambda_S}{Z_S/K}\right)^\phi z'_S(x_S).
+\]
+Since $z'_j(x)=\omega_{Xj}[z_j(x)/(x+\xi_j)]^{1/s_j}$, the left side tends to a positive constant times $u^{-1/s_C}$ and the right side to a positive function of $a$.
+Thus $u$ has a strictly positive limit and the limiting equation has a nonzero derivative in $u$.
+
+After substitution the equation, $\mathcal Z/K$ and $p_X$ are smooth functions of $u$, $a$ and positive powers of $t_K$ near the limit.
+Indeed, the powers needed are $\phi s_C$, $\phi(1-s_C)$, $1-\phi s_C$, $1-\phi$, $1$ and $1-1/s_S$.
+Choose $\nu>0$ smaller than all these exponents and put $h=t_K^\nu$.
+The implicit function theorem gives a $C^1$ allocation in $(h,a)$, with the same regularity for its first two derivatives in $a$.
+For $\phi=0$, $z'_S(x_S)\to b_S$.
+If $z'_C(0)\leq b_S$, then $x_C=0$ eventually since $z'_S(x_S)>b_S$ at every finite $x_S$.
+Otherwise $x_C$ converges to the positive solution of $z'_C(x_C)=b_S$.
+The same argument uses $u=x_C$ and only the powers $1$ and $1-1/s_S$.
+
+Strict negative curvature at the limiting sales optimum now gives a unique $C^1$ sales rule $a(h,B)$ for all sufficiently late dates.
+Write $Y/K=y(h,B)$.
+The research conditions~\eqref{eq:rewrite-research-foc} and~\eqref{eq:rewrite-costate} yield
+\[
+ \frac{\dd}{\dd t}M^{1-\eta}
+ =rM^{1-\eta}-\chi\eta B^{\eta-2}\psi(B)X .
+\]
+Choose $\bar r>0$ above all sufficiently late interest rates.
+For $t-1\leq s\leq t$, $M_t^{1-\eta}\leq e^{\bar r}M_s^{1-\eta}$.
+Since $B_0\leq B\leq\overline B$ and $\psi$ is decreasing, the research technology implies $\dot B_t\leq c_0\dot B_s$ for a constant $c_0$.
+Integrating over $s$ gives $\dot B_t\leq c_0(B_t-B_{t-1})\to0$.
+Writing $G=\dot K/K$ gives
+\[
+ g_{Y/N}+n=G+\frac{y_h}{y}\nu h(n+\gamma-G)+\frac{y_B}{y}\dot B .
+\]
+It follows that $G\to n+g$ and $\dot h\to0$.
+Consequently $a_S$, $\mathcal Z/K$, $Q$ and $p_X$ have vanishing growth rates.
+
+\par\medskip\noindent\textit{Step 4. Wages.}
+In $S$, $x_S=a_S/(\ell_S t_K)$ grows at a rate converging to $g-\gamma$.
+Dividing the wage condition by the AI demand condition gives
+\[
+ \frac{w_S}{A p_X}=\xi_S+
+ \frac{\omega_{LS}}{\omega_{XS}}(x_S+\xi_S)^{1/s_S}.
+\]
+Hence $g_{w_S}\to\gamma+(g-\gamma)/s_S$.
+In $C$, the wage condition gives
+\[
+ \frac{w_C}{A}=t_K^{-\phi} Q
+ \left(\frac{\lambda_C\,\mathcal Z/K}{\ell_C z_C(x_C)}\right)^\phi
+ [z_C(x_C)-x_Cz'_C(x_C)] .
+\]
+All factors following $t_K^{-\phi}$ converge to positive constants and have vanishing growth rates by Step 3.
+Thus $g_{w_C}\to\gamma+\phi(g-\gamma)$, including $\gamma$ for perfect substitutes.
+Comparing the two limits gives the stated inequality.
+
+\par\medskip\noindent\textit{Existence near the limit.}
+For completeness, the construction in Steps 5 and 6 of the preceding proof carries over whenever $\alpha[(1-\alpha)^2\overline B b_\varepsilon]^{(1-\alpha)/\alpha}>\rho+\gamma+\delta$.
+Use $\nu$ in place of $\varphi$ in the state variable $h$.
+Step 3 gives the required $C^1$ sales and output functions and the same limiting values as before.
+Hence the stationary point, the signs of the eigenvalues and the projection onto the three state coordinates are unchanged.
+The sales rule is positive and $C^1$ for all feasible deviations when $B_0$ is sufficiently close to $\overline B$, so the research verification in Step 6 still applies.
+The household receives $\sum_j w_jL_j$ in place of $wN$.
+The factor prices in Step 1 exhaust revenue together with capital rentals and payments for AI, leaving the household budget and transversality argument unchanged.
+This establishes existence for an open set of initial stocks.
 \end{proof}

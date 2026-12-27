@@ -1077,16 +1077,28 @@ class GeneratedManuscriptTests(unittest.TestCase):
             ("subsec:rewrite-developer", "2.5", "The AI developer"),
             ("subsec:rewrite-equilibrium", "2.6", "Equilibrium"),
             ("sec:rewrite-regimes", "3", "Equilibrium characterization"),
-            ("sec:rewrite-discussion", "6", "Multiple intermediate goods"),
+            ("sec:rewrite-discussion", "6", "Extensions"),
+            ("subsec:rewrite-goods-growth", "6.1", "Multiple intermediate goods"),
+            ("subsec:rewrite-labor-mobility", "6.2", "Labor mobility frictions"),
+            ("app:rewrite-mobile-labor", "S2.1", "Aggregate growth with mobile labor"),
+            ("app:rewrite-fixed-labor", "S2.2", "Wage growth with immobile labor"),
             ("app:rewrite-intermediate-goods", "S2", "Multiple intermediate goods"),
         ):
             with self.subTest(key=key):
                 self.assertEqual(headings[key]["number"], number)
                 self.assertEqual(headings[key]["title"], title)
-        self.assertFalse(any(h["number"].startswith(("6.", "S2.")) for h in headings.values()))
+        self.assertEqual({h["number"] for h in headings.values()
+                          if h["number"].startswith(("6.", "S2."))}, {"6.1", "6.2", "S2.1", "S2.2"})
         goods = self.content.split('id="sec:rewrite-discussion"', 1)[1].split(
             'id="sec:rewrite-conclusion"', 1)[0]
-        self.assertEqual(goods.count('class="theorem proposition"'), 1)
+        self.assertEqual(goods.count('class="theorem proposition"'), 2)
+        wages = html.unescape(goods.split('id="subsec:rewrite-labor-mobility"', 1)[1])
+        for phrase in ('Proposition 10 (Wage growth across activities)',
+                       'id="eq:rewrite-sectoral-wages"', r'\tag{50}',
+                       r'g_{w_C}\to\gamma+', r'g_{w_S}\to\gamma+',
+                       r'1+(1-\alpha)(\varepsilon-1)', r'\sigma_{\infty,S}-1',
+                       'href="#proof:rewrite-sectoral-wage-growth">online appendix</a>'):
+            self.assertIn(phrase, wages)
         self.assertNotIn('class="theorem corollary"', goods)
         self.assertIn("Proposition 9 (Labor bottlenecks and aggregate growth)", goods)
         for key, number in (("ces", 7), ("output", 9), ("critical-frontier", 33),
@@ -1112,11 +1124,13 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for old in ("17_discussion.tex", "07_labor_heterogeneity.tex", "intermediate_growth_frontier.tex"):
             self.assertNotIn("sections_rewrite/" + old, self.meta["source_files"])
 
-    def test_proposition_nine_proof_in_section_s2(self):
+    def test_propositions_nine_and_ten_in_section_s2(self):
         proof = self.content.split('id="app:rewrite-intermediate-goods"', 1)[1].split(
             'id="app:rewrite-grant-pairs"', 1)[0]
-        self.assertEqual(proof.count('class="proof"'), 1)
+        self.assertEqual(proof.count('class="proof"'), 2)
         self.assertIn('id="proof:rewrite-essential-good"', proof)
+        self.assertIn('id="proof:rewrite-sectoral-wage-growth"', proof)
+        self.assertIn('href="#prop:rewrite-sectoral-wage-growth">10</a>', proof)
         for key, number in (("prop:rewrite-essential-good", "9"),
                             ("prop:rewrite-bounded-bottleneck", "9(i)"),
                             ("prop:rewrite-capped-substitutes-existence", "2(iii)"),
@@ -1126,7 +1140,10 @@ class GeneratedManuscriptTests(unittest.TestCase):
                             ("prop:rewrite-human-tasks", "1(i)"),
                             ("lem:rewrite-developer-verification", "S2")):
             self.assertIn(f'href="#{key}">{number}</a>', proof)
-        self.assertEqual(re.findall(r"<em>Step (\d+)\.", proof), list("123456"))
+        mobile, fixed = proof.split('id="proof:rewrite-sectoral-wage-growth"', 1)
+        self.assertEqual(re.findall(r"<em>Step (\d+)\.", mobile), list("123456"))
+        self.assertEqual(re.findall(r"<em>Step (\d+)\.", fixed), list("1234"))
+        self.assertIn("Existence near the limit", fixed)
         self.assertNotIn('id="proof:rewrite-essential-good"', self.content.split(
             'id="additional-results"', 1)[0])
 
@@ -1180,7 +1197,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
                 "limiting-return", "equilibrium-regimes", "adoption-wages", "wage-growth-maximizer",
                 "competitive-equilibrium", "monopoly-threshold", "monopoly-bottleneck",
                 "competitive-monopoly-growth", "delayed-adoption", "complements-welfare",
-                "essential-good")},
+                "essential-good", "sectoral-wage-growth")},
             "lem:rewrite-monopoly-choice": "online appendix",
             "lem:rewrite-developer-verification": "online appendix",
             "app:rewrite-welfare-numerics": "S4.3",

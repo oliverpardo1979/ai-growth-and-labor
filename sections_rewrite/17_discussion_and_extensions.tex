@@ -1,9 +1,14 @@
-\section{Multiple intermediate goods}
+\section{Extensions}
 \label{sec:rewrite-discussion}
+
+I first examine whether AI can sustain permanently faster growth when some goods still require human labor.
+I then ask whose wages grow faster when workers cannot move between activities.
+
+\subsection{Multiple intermediate goods}
+\label{subsec:rewrite-goods-growth}
 
 In the single-good economy, labor remains a bottleneck for growth if a positive measure of tasks can only be performed by workers.
 With several goods, firms can reduce their reliance on human labor by using less of the goods that require these tasks.
-I examine when this allows the economy to escape the labor bottleneck.
 
 I return to the monopoly economy.
 Competitive firms combine $J\geq 2$ intermediate goods to produce the final good,
@@ -64,6 +69,44 @@ Condition~\eqref{eq:rewrite-goods-growth-test} reduces to
  \overline B>\mathcal B_s\,\lambda_s^{-1/[(1-\alpha)(\varepsilon-1)]}.
 \]
 The smaller $\lambda_s$ or the lower $\varepsilon$, the more efficient AI must become for capital accumulation in activity $s$ to sustain faster aggregate growth.
+
+\subsection{Labor mobility frictions}
+\label{subsec:rewrite-labor-mobility}
+
+With free labor mobility, workers earn the same wage in every activity.
+Suppose instead that workers cannot move between the two activities that produce goods $C$ and $S$.
+Some tasks in activity $C$ require human labor, whereas AI can perform every task in activity $S$.
+Let $\sigma_{\infty,C}<1<\sigma_{\infty,S}$.
+The representative household supplies a fixed positive fraction of its labor to each activity and pools both groups' earnings.
+Capital remains mobile, and the developer charges both activities the same price for AI services.
+
+\Needspace{12\baselineskip}
+\begin{proposition}[Wage growth across activities]\label{prop:rewrite-sectoral-wage-growth}
+Suppose $\varepsilon>1$ and $\overline B<\infty$.
+In any monopoly equilibrium in which $g_{Y/N}\to g>\gamma$, wages in the two activities satisfy
+\begin{equation}
+ g_{w_C}\to\gamma+\frac{g-\gamma}{1+(1-\alpha)(\varepsilon-1)},
+ \qquad
+ g_{w_S}\to\gamma+\frac{g-\gamma}{\sigma_{\infty,S}}.
+ \label{eq:rewrite-sectoral-wages}
+\end{equation}
+Hence wages grow faster in $S$ than in $C$ in the long run if and only if
+\[
+ \varepsilon>1+\frac{\sigma_{\infty,S}-1}{1-\alpha}.
+\]
+\end{proposition}
+\begin{proof}
+See the \AppendixLink{proof:rewrite-sectoral-wage-growth}{29}{online appendix}.
+\end{proof}
+
+In activity $S$, capital accumulates faster than effective labor, sustaining wage growth above $\gamma$.
+When the two goods are imperfect substitutes, workers in $C$ also benefit from the expansion of $S$.
+As good $S$ becomes more abundant, the relative price of good $C$ rises.
+Even though the share of expenditure on good $C$ falls, revenue per worker in $C$ grows faster than labor-augmenting technology.
+
+The more readily buyers switch to good $S$, the smaller the increase in the relative price of good $C$ for a given increase in the relative supply of good $S$.
+With perfect substitutes, the relative price is fixed.
+Wages in $C$ then grow at rate $\gamma$ in the long run, while wages in $S$ grow permanently faster.
 
 % === Previous version of Section 6 (Extensions), retained for comparison ===
 % % Previous Section 6 (Discussion and extensions), including its earlier commented drafts, 2026-12-17.
