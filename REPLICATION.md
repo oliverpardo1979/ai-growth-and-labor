@@ -3,6 +3,15 @@
 Companion code for Oliver Pardo's [working paper](https://oliverpardo1979.github.io/ai-growth-and-labor/paper/the-future-of-growth-and-human-labor-under-recursive-ai-self-improvement.pdf),
 *The Upside of Being Replaceable: AI, Market Structure, and Growth*.
 
+## Which replication files should I use?
+
+For **Section 5 and S3**, start with [the current task model](replication/README.md).
+After installation, `python replication/replicate.py --figures` computes the statistics
+and redraws Figures 6–10. The additional options `--solve` and `--welfare` run the solvers.
+
+The commands in Section 2 below and the related historical manifests cover the
+constant-elasticity experiments and the interactive explorer.
+
 ## 1. Install
 
 Clone or download this repository. From its root, using Python 3.12:

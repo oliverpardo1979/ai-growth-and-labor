@@ -23,3 +23,6 @@ numerical_rewrite/welfare_grid/*.json -text whitespace=cr-at-eol
 numerical_rewrite/welfare_grid/**/*.csv -text whitespace=cr-at-eol
 numerical_rewrite/welfare_grid/*.csv -text whitespace=cr-at-eol
 *.png binary
+replication/data/*.npz binary
+replication/data/*.csv -text whitespace=cr-at-eol
+numerical_rewrite/welfare_initial_efficiency/*.csv -text whitespace=cr-at-eol

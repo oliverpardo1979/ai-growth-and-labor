@@ -1,0 +1,12 @@
+{
+  "numerical_rewrite/welfare_initial_efficiency/CEV.csv": "a8c944b1d963dd69220f690546e6d04df248f17349c4c1221ffc3b9fb8ae3a01",
+  "numerical_rewrite/welfare_initial_efficiency/consumption_and_interest.csv": "06c19e3c21df734a79d05854bebfcb9e78e00ba46d99e121d18cd27760f0b637",
+  "numerical_rewrite/welfare_initial_efficiency/horizon_check.csv": "33f002e68c0656f940b16335b35d2bb1534bcc11183dfddbb7172889baf062a9",
+  "numerical_rewrite/welfare_initial_efficiency/indifference.csv": "97ff695543270d085d8d0508dbcd80fa5883e8caeb664abe692199b607de6634",
+  "replication/data/figure8.csv": "f2980bf758e65bd2e2305d1695419c2b3fd72a1e3bf3a4d594f200d4f2a8fc98",
+  "replication/data/matches.csv": "489ffad850052c29502bf116df13ac77cf046bf8c442e63ea326c402591fa0fe",
+  "replication/data/paths_0.90.npz": "ad922e503f354bf2432a86be4bfa647332b333fc5e13cf9fdf40661d889fcbbf",
+  "replication/data/paths_1.50.npz": "dde030bbe38d21877cb408347f48648c3a80bd994df3c3303a6a59774ab547bf",
+  "replication/data/sensitivity.csv": "5bfa616148036591842ae2ee604bfdfd17cc6eb70f40fc037ef15466e8a3e792",
+  "replication/data/starts.npz": "7c429843027e1f7c61da970ebcc631974424e520d18899cbeb3b5b8761030ac3"
+}
