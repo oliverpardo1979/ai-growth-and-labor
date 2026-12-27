@@ -61,6 +61,7 @@ In both cases $Y/N=Ay$ implies
 This proves Proposition~\ref{prop:rewrite-bounded-bottleneck} without assuming that the growth rate converges.
 
 \Needspace{6\baselineskip}
+\phantomsection\label{app:rewrite-substitution-across-activities}
 \par\medskip\noindent\textit{Step 2. Reallocation across activities when goods are substitutes.}
 Throughout the remaining proof let $\varepsilon>1$ and $\overline B<\infty$.
 Define
@@ -83,6 +84,15 @@ Substitution gives
  Z_j^{\theta/(1+\theta)}\right]^{(1+\theta)/\theta},
 \]
 where all allocations are nonnegative.
+
+To see why the two levels of aggregation matter, fix $K$ and allocate it optimally for given task outputs.
+The CES over the $Z_j$ above applies before labor and AI services are allocated across tasks.
+Starting from positive task outputs, multiply the outputs in two disjoint groups of tasks by $u>0$ and $v>0$, respectively.
+If the groups partition activity $j$ and both have positive measure, the ratio of the marginal products of $u$ and $v$ is proportional to $(v/u)^{1/\tau}$, since the marginal product of $Z_j$ cancels.
+If each group instead comprises all the tasks in a different activity, the two composite inputs scale proportionally with $u$ and $v$.
+The same ratio is then proportional to $(v/u)^{1/(1+\theta)}$.
+A single CES over the same tasks would imply the same exponent in both comparisons, whereas $\tau<1<1+\theta$.
+
 At $H=0$, the technology gives $Z_j(0,X_j)=b_jX_j$ by continuity.
 Maximizing over AI allocations yields $\mathcal Z(0,X)=b_{\varepsilon} X$ and, if $b_{\varepsilon}>0$, shares $X_j/X=\lambda_j b_j^\theta/b_{\varepsilon}^\theta$.
 The shift $\xi_jH_j$ affects adoption at finite input ratios but drops out when $H=0$.
