@@ -30,11 +30,14 @@ appendix after the main paper and its references.
   compares monopoly grants before and after AI adoption.
 - [S4](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-numerical-details)
   covers numerical methods, accuracy checks, welfare and sensitivity analysis.
-- Sections [S5](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-competitive-transition),
-  [S6](https://oliverpardo1979.github.io/ai-growth-and-labor/#subsec:rewrite-monopoly-growth-reversal)
-  and [S7](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-rsi-paths)
-  study the constant-elasticity specification. They cover the monopoly grant,
-  the reversal of AI-dominated growth and RSI under an existing monopoly.
+- [S5](https://oliverpardo1979.github.io/ai-growth-and-labor/#subsec:rewrite-monopoly-growth-reversal)
+  illustrates the loss of AI-dominated growth following a monopoly grant.
+- [S6](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-rsi-paths)
+  examines the introduction of RSI under an existing monopoly. The explorer displays these eight paths.
+
+The earlier constant-elasticity grant experiment is preserved in the
+[replication files](REPLICATION.md#constant-elasticity-experiment-and-archived-comparisons).
+The versioned ZIP uses the earlier numbering for S5 and S6, respectively S6 and S7.
 
 The main paper links to the relevant HTML sections and proofs. Its title page
 also links to the downloadable supplementary PDF.

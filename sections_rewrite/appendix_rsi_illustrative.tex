@@ -42,13 +42,14 @@ Equation~\eqref{eq:rewrite-welfare-equivalent} includes the initial change in co
 
 For Figure~\ref{fig:rewrite-welfare-grid}, I solve each of the 1,450 transitions over 1,440 years. Computing the CEV from initial consumption and interest rates via the household's Euler equation yields values within $0.00002$ percentage point of those obtained directly from consumption paths. Doubling the horizon and tightening the solver tolerance at 80 grid points and 46 points on the indifference curves changes the CEV by less than $0.00003$ percentage point in every case.
 
-For the eight constant-elasticity economies in Section~\ref{app:rewrite-competitive-transition}, I integrate the discounted log consumption ratio over each interval of the numerical solution. At the terminal date $T>3{,}000$, I extrapolate the log ratio $\ell_T$ at the difference $\Delta g$ between limiting consumption growth under monopoly and competition. The remaining utility difference per initial person is approximately
+For the growth reversal in Section~\ref{subsec:rewrite-monopoly-growth-reversal}, I integrate the discounted log consumption ratio over the numerical solution.
+At the terminal date $T$, I extrapolate the log ratio $\ell_T$ at the difference $\Delta g$ between limiting consumption growth under monopoly and competition. The remaining utility difference per initial person is approximately
 \[
  e^{-(\rho-n)T}
  \left[\frac{\ell_T}{\rho-n}
  +\frac{\Delta g}{(\rho-n)^2}\right].
 \]
-I compare quadrature with 8 and 16 nodes per interval and check the result by adaptive integration. Both the last numerical refinement and extrapolating from year 500 change the CEV by less than $10^{-6}$ percentage point in each economy. The replication files retain the consumption splines, source hashes, and comparisons.
+% I compare quadrature with 8 and 16 nodes per interval and check the result by adaptive integration. Both the last numerical refinement and extrapolating from year 500 change the CEV by less than $10^{-6}$ percentage point in each economy. The replication files retain the consumption splines, source hashes, and comparisons.
 
 % BEGIN PRESERVED ORIGINAL CALCULATION OF THE WELFARE BOUND (2026-12-17)
 % \paragraph{Welfare bound under complementarity.}
@@ -83,7 +84,8 @@ I compare quadrature with 8 and 16 nodes per interval and check the result by ad
 % END PRESERVED ORIGINAL CALCULATION OF THE WELFARE BOUND
 
 \paragraph{Welfare bound under complementarity.}
-I apply the argument in the \hyperref[proof:rewrite-complements-welfare]{proof of Proposition~\ref*{prop:rewrite-complements-welfare}} to the constant-elasticity exercise in Section~\ref{app:rewrite-competitive-transition}, where $\xi=0$.
+To illustrate the bound in the \hyperref[proof:rewrite-complements-welfare]{proof of Proposition~\ref*{prop:rewrite-complements-welfare}}, consider a competitive balanced growth path with $\xi=0$ and $\sigma=0.90$.
+The household compares continued competition with an unexpected grant of perpetual monopoly rights.
 At $\sigma=0.90$, the competitive ratio $x^C$ solves $vz'(x^C)=1/B_0$.
 The revenue-maximizing ratio $x^R$ solves $e_X=1$, or equivalently $s(x^R)=(1-\sigma)/(1-\alpha\sigma)$.
 Since $\sigma<1$ and $\xi=0$, $s(x)$ decreases from one to zero as $x$ rises from zero to infinity.
@@ -111,8 +113,8 @@ at the same rate, equation~\eqref{eq:rewrite-welfare-equivalent} implies
  \frac{(\rho-n)K_0+v z(x^R)H_0}
       {(\rho-n)K_0+v[1-s(x^C)]z(x^C) H_0}.
 \]
-In the constant-elasticity exercise of Section~\ref{app:rewrite-competitive-transition} at $\sigma=0.90$, initial AI efficiency
-($B_0\simeq13.61$) exceeds the threshold
+For illustration, take $B_0=0.01\overline B\simeq13.61$ and the other parameters in Table~\ref{paper-tab:rewrite-rsi-parameters} of the main paper, with $\xi=0$ and $\sigma=0.90$.
+Initial AI efficiency exceeds the threshold
 $\mathcal B^W\simeq0.65$. The right-hand side is approximately
 $0.7363$. Normalizing competitive consumption per person to 100 at
 each date gives an upper bound of approximately 73.6 on the constant

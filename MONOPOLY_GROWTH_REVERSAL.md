@@ -1,8 +1,6 @@
 # Monopoly and the loss of AI-dominated growth
 
-This illustrative experiment accompanies *Monopoly slows growth* in the
-[supplementary simulations in the digital edition](https://oliverpardo1979.github.io/ai-growth-and-labor/#subsec:rewrite-monopoly-growth-reversal).
-It leaves every earlier simulation intact.
+This experiment accompanies [Section S5, *The loss of AI-dominated growth*](https://oliverpardo1979.github.io/ai-growth-and-labor/#subsec:rewrite-monopoly-growth-reversal).
 
 ## Design
 

@@ -104,7 +104,7 @@ python scripts/report_rewrite_growth_sensitivity.py
 python -m unittest discover -s tests -p "test_growth_sensitivity.py"
 ```
 
-The first-decade table in [online Appendix S7](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-rsi-paths) uses the log change between the stored observations
+The first-decade table in [online Appendix S6](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-rsi-paths) uses the log change between the stored observations
 at years 0 and 10, divided by ten. For each series measured per unit of
 effective labor, the script adds the growth rate of labor efficiency to recover
 growth in output per worker and in the real wage. For each of the eight paths,
@@ -217,17 +217,19 @@ python numerical_rewrite/welfare_initial_efficiency/plot_consumption_and_interes
 
 ### Constant-elasticity experiment and archived comparisons
 
-The eight paths below are for [Experiment A](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-competitive-transition)
-with zero shift. Table and figure numbers without an S prefix in this subsection
-refer to the earlier constant-elasticity version of the paper. Run
+The eight paths below belong to the archived [Experiment A](sections_rewrite/appendix_competitive_transition.tex)
+with zero shift. Its source, data, and checks remain in the replication package.
+The package linked in the paper predates the removal of that experiment from the online appendix.
+It calls the growth reversal S6 and RSI under an existing monopoly S7. Those sections are now S5 and S6.
+The table and figure numbers below refer to the earlier constant-elasticity version of the paper. Run
 
 ```sh
 python scripts/report_grant_transition.py
 python scripts/report_grant_transition.py --check
 ```
 
-The first command writes Table 3 and Figure 5 in Section 5.2, Table S8 in the
-[online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-competitive-transition), and the archived impact and welfare tables.
+The first command writes the archived Table 3, Figure 5, [Table S8](sections_rewrite/grant_recovery.tex),
+and the impact and welfare tables.
 The second command checks the stored paths and the generated tables.
 Figure 5 uses four of the eight economies. The short dashes, dash-dot
 line, long dashes, and solid line denote (sigma, chi) pairs (0.90, 1.5),
@@ -275,8 +277,8 @@ The script also checks the initial AI efficiency threshold and the welfare
 bound under complementarity at sigma=0.90 (Sections S1.3 and S4.3 of the online appendix).
 
 Run `python scripts/report_section5_comparisons.py` for the two original
-RSI figures in [online Appendix S7](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-rsi-paths) and the archived consumption comparison
-from Section 5.3. The S7 paths start at a monopoly balanced growth path. Their
+RSI figures in [online Appendix S6](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-rsi-paths) and the archived consumption comparison
+from Section 5.3. The S6 paths start at a monopoly balanced growth path. Their
 initial stocks come from `pre_rsi_reference.json`, so output and the
 price of AI services are continuous at the introduction of RSI.
 
@@ -459,7 +461,7 @@ the AI-dominated growth formula. No new equilibrium is solved for this extension
 The archived constant-elasticity welfare figure (formerly Figure 6) includes the eight baseline consumption-equivalent variations (CEVs)
 from `welfare_results.json`. The source of the former Table 4, `sections_rewrite/grant_consumption_welfare.tex`,
 is regenerated for comparison with the eight matching cells in the archived figure.
-The two growth-reversal cases appear in [online Appendix S6](https://oliverpardo1979.github.io/ai-growth-and-labor/#subsec:rewrite-monopoly-growth-reversal).
+The two growth-reversal cases appear in [online Appendix S5](https://oliverpardo1979.github.io/ai-growth-and-labor/#subsec:rewrite-monopoly-growth-reversal).
 
 The archived heatmap extends Experiment A to the approved grid
 sigma={0.9,1.0,1.1,1.2,1.3,1.4,1.5} and chi={1.5,3.0,4.5,6.0,7.5}.

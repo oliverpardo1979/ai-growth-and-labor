@@ -1,6 +1,6 @@
 # Replicating Section 5 and the additional economies in S3
 
-The main experiment starts from a competitive balanced growth path. At time zero the developer receives monopoly rights. The counterfactual keeps competition in place. The task technology has a positive shift (ξ = 0.10). The constant-elasticity comparisons in S5–S7 have a separate [replication guide](../REPLICATION.md).
+The main experiment starts from a competitive balanced growth path. At time zero the developer receives monopoly rights. The counterfactual keeps competition in place. The task technology has a positive shift (ξ = 0.10). The constant-elasticity comparisons in S5 and S6 have a separate [replication guide](../REPLICATION.md).
 
 ## Run from the top-level folder
 

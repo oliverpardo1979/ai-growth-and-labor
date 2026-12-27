@@ -697,7 +697,7 @@ def transform_ast(document: dict[str, Any], labels: dict[str, dict[str, str]],
                 "fig-rewrite-model-flow.svg": (
                     "Labor L and technology A yield effective labor AL. Inference compute U and "
                     "AI efficiency B yield effective inference compute BU, the supply of AI services X. "
-                    "Firms combine AL and X into Z, then Z and capital K into final output Y."
+                    "Firms combine AL and X into the composite input Z, then Z and capital K into final output Y."
                 ),
                 "fig-rewrite-capability-flow.svg": (
                     "Research compute M and AI efficiency B yield effective research compute BM. "

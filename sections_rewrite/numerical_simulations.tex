@@ -2343,30 +2343,44 @@
 
 % Even several years after adoption, the elasticity of substitution between labor and AI can be higher in an economy in which some tasks require human labor than in one in which AI can perform every task.
 
-I use numerical simulations to examine how granting monopoly rights to an AI developer affects economic growth and household welfare.
-I begin with four economies in which workers initially perform every task.
-Although AI can perform some or all of these tasks, the cost of supplying the first unit of AI services exceeds the value of the labor it would save.
-Under continued competition, no supplier invests in research and firms never adopt AI.
-When a single developer receives monopoly rights, the prospect of future profits induces it to invest in research.
-As AI efficiency improves, the marginal cost of supplying AI services falls.
-Once it falls below what firms are willing to pay for the first unit, firms begin to assign some tasks to AI.
+% Previous opening of Section 5
+% I use numerical simulations to examine how granting monopoly rights to an AI developer affects economic growth and household welfare.
+% I begin with four economies in which workers initially perform every task.
+% Although AI can perform some or all of these tasks, the cost of supplying the first unit of AI services exceeds the value of the labor it would save.
+% Under continued competition, no supplier invests in research and firms never adopt AI.
+% When a single developer receives monopoly rights, the prospect of future profits induces it to invest in research.
+% As AI efficiency improves, the marginal cost of supplying AI services falls.
+% Once it falls below what firms are willing to pay for the first unit, firms begin to assign some tasks to AI.
+%
+% In these four economies, the experiment captures the economic effects of introducing AI into production under monopoly.
+% Both the timing of adoption and the pace at which firms subsequently reassign tasks to AI are determined in equilibrium.
+% A simple comparison of outcomes before and after adoption would be misleading for two reasons.
+% First, even without AI, output per worker and wages would have continued to grow at the exogenous rate of labor-augmenting technological progress.
+% Second, the economy begins to adjust before firms adopt AI.
+% The developer devotes resources to research as soon as it receives monopoly rights, and the household may adjust its saving in anticipation of future income gains.
+%
+% Section~\ref{subsec:rewrite-rsi-activation} describes the experiment and explains the choice of parameter values and initial conditions.
+% In Section~\ref{subsec:rewrite-rsi-dynamics}, I compare the paths of output per worker, wages, and consumption per person under monopoly with their paths under continued competition.
+% For each economy, the comparison begins on the date of the grant.
+% Section~\ref{subsec:rewrite-sensitivity} examines how sensitive productivity and wage growth are to the choice of parameter values, both during the first decade after the grant and in the long run.
+%
+% In Section~\ref{subsec:rewrite-welfare}, I use the consumption paths under monopoly and continued competition to measure the household's welfare gain or loss.
+% I extend this comparison to economies in which firms already use AI at the time of the grant.
+% In these economies, monopoly pricing immediately restricts AI use.
+% I examine whether the gains from research compensate the household for the losses from this restriction.
 
-In these four economies, the experiment captures the economic effects of introducing AI into production under monopoly.
-Both the timing of adoption and the pace at which firms subsequently reassign tasks to AI are determined in equilibrium.
-A simple comparison of outcomes before and after adoption would be misleading for two reasons.
-First, even without AI, output per worker and wages would have continued to grow at the exogenous rate of labor-augmenting technological progress.
-Second, the economy begins to adjust before firms adopt AI.
-The developer devotes resources to research as soon as it receives monopoly rights, and the household may adjust its saving in anticipation of future income gains.
+I use numerical simulations to study how granting monopoly rights to an AI developer affects growth, wages, and household welfare.
+I begin with four economies in which firms would never adopt AI under continued competition.
+Each economy starts on a competitive balanced growth path.
+At date zero, a single developer unexpectedly receives perpetual monopoly rights over the existing technology and all subsequent improvements.
+Research begins immediately, but firms adopt AI only when the cost of supplying the first unit falls below the value of the labor it saves.
 
-Section~\ref{subsec:rewrite-rsi-activation} describes the experiment and explains the choice of parameter values and initial conditions.
-In Section~\ref{subsec:rewrite-rsi-dynamics}, I compare the paths of output per worker, wages, and consumption per person under monopoly with their paths under continued competition.
-For each economy, the comparison begins on the date of the grant.
-Section~\ref{subsec:rewrite-sensitivity} examines how sensitive productivity and wage growth are to the choice of parameter values, both during the first decade after the grant and in the long run.
-
-In Section~\ref{subsec:rewrite-welfare}, I use the consumption paths under monopoly and continued competition to measure the household's welfare gain or loss.
-I extend this comparison to economies in which firms already use AI at the time of the grant.
-In these economies, monopoly pricing immediately restricts AI use.
-I examine whether the gains from research compensate the household for the losses from this restriction.
+I compare each economy with its path under continued competition from the date of the grant.
+This comparison captures the adjustments that precede adoption and accounts for the growth in output per worker and wages that would have occurred even without AI.
+Section~\ref{subsec:rewrite-rsi-activation} describes the experiment and the choice of parameters.
+Section~\ref{subsec:rewrite-rsi-dynamics} traces the paths of output per worker, wages, and consumption.
+Section~\ref{subsec:rewrite-sensitivity} examines the sensitivity of productivity and wage growth to the parameter values.
+Section~\ref{subsec:rewrite-welfare} evaluates household welfare and extends the comparison to economies in which firms already use AI when the monopoly is granted.
 
 % BEGIN PRESERVED SECTION 5.1 BEFORE REVISING THE ECONOMIC INTERPRETATION
 % \subsection{Parameters and initial conditions}
@@ -2512,7 +2526,7 @@ Both are lower when $\sigma_\infty=0.90$.
 \endgroup
 
 \begingroup
-\setstretch{1.05}
+\setstretch{1.0}
 I choose initial AI efficiency, $B_0$, to ensure that firms would never adopt AI under continued competition in any of the four economies.
 As shown in Section~\ref{subsec:rewrite-final-production}, firms adopt AI only if its price falls below the value of the labor saved by the first unit of AI services, $P(0)=(w/A)p_0$.
 Under competition, this price is $1/B_0$.
@@ -2528,8 +2542,9 @@ When $\sigma_\infty=0.90$, labor remains a bottleneck regardless of how high thi
 When $\sigma_\infty=1.50$, equation~\eqref{eq:rewrite-critical-frontier} yields a growth threshold of $1{,}237$.
 I set $\overline B=1{,}361$ in all four economies, $10\%$ above this threshold.
 Section~\ref{subsec:rewrite-sensitivity} examines the sensitivity of the results to this choice.
-
+\Needspace{3\baselineskip}
 The \AppendixLink{app:rewrite-algorithm}{33}{online appendix} describes the numerical method and extends the analysis to \AppendixLink{app:rewrite-grant-pairs}{30}{four additional economies} in which firms already use AI when monopoly rights are granted.
+The \href{https://github.com/oliverpardo1979/ai-growth-and-labor/archive/4444a6ab27204430fa496c5d682d132de99e33ac.zip}{replication package} contains the code and data for the simulations.
 \par\endgroup
 
 % BEGIN PRESERVED SECTION 5.2 WITH TWO SUBSUBSECTIONS
@@ -3190,6 +3205,7 @@ When some tasks require human labor, the percentage gains in output per worker, 
 When AI can perform every task and its efficiency eventually exceeds the growth threshold, all three variables grow permanently faster than under competition.
 The ratios of their levels under monopoly to those under competition therefore grow without bound.
 
+\Needspace{28\baselineskip}
 Figure~\ref{fig:rewrite-grant-late} shows the transition from a competitive equilibrium without AI use to the labor-bottleneck regime of Proposition~\ref{prop:rewrite-capped-active-labor}.
 In both economies, some tasks require human labor ($\sigma_\infty=0.90$).
 When research productivity is high ($\chi=7.5$), consumption per person rises by $4.6\%$ on impact and firms adopt AI less than two months after the grant.

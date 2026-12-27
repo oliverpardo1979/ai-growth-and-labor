@@ -24,7 +24,7 @@ python replication/replicate.py --figures
 
 Add `--solve` to recompute the eight transitions and the sensitivity grid.
 Use `--welfare` to solve the 1,450 welfare cases. To verify the separate
-constant-elasticity exercises in S5–S7, run `python scripts/reproduce_rewrite_results.py --check`.
+constant-elasticity exercises in S5 and S6 and the archived grant experiment, run `python scripts/reproduce_rewrite_results.py --check`.
 See the [replication guide](REPLICATION.md) for those experiments.
 
 Section 5 compares research productivities **7.5** and **1.5** and limiting

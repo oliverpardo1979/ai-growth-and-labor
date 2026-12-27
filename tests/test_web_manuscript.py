@@ -506,18 +506,18 @@ class GeneratedManuscriptTests(unittest.TestCase):
             "subsec:rewrite-rsi-dynamics": "5.2",
             "subsec:rewrite-sensitivity": "5.3",
             "subsec:rewrite-welfare": "5.4",
-            "app:rewrite-rsi-paths": "S7",
+            "app:rewrite-rsi-paths": "S6",
             "app:rewrite-grant-pairs": "S3",
-            "subsec:rewrite-rsi-half-decline": "S7.1",
-            "subsec:rewrite-rsi-research-share": "S7.2",
+            "subsec:rewrite-rsi-half-decline": "S6.1",
+            "subsec:rewrite-rsi-research-share": "S6.2",
             "app:rewrite-ces-sensitivity": "S4.4",
             "sec:rewrite-discussion": "6",
-            "subsec:rewrite-monopoly-growth-reversal": "S6",
+            "subsec:rewrite-monopoly-growth-reversal": "S5",
             "sec:rewrite-conclusion": "7",
-            "app:rewrite-competitive-transition": "S5",
         }.items():
             with self.subTest(key=key):
                 self.assertEqual(headings[key]["number"], number)
+        self.assertNotIn("app:rewrite-competitive-transition", headings)
         self.assertNotIn("subsec:rewrite-long-run-growth", headings)
         self.assertEqual(headings["subsec:rewrite-sensitivity"]["title"], "Sensitivity analysis")
         self.assertFalse(any(h["number"] == "5.6" for h in headings.values()))
@@ -529,10 +529,10 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertNotIn('href="#eq:rewrite-normalized-ces"', self.content)
         for key in ("fig:rewrite-growth-sensitivity", "fig:rewrite-ces-sensitivity",
                     "fig:rewrite-monopoly-growth-reversal-growth",
-                    "fig:rewrite-monopoly-growth-reversal-technology",
-                    "fig:rewrite-competitive-high-levels",
-                    "fig:rewrite-competitive-low-distribution"):
+                    "fig:rewrite-monopoly-growth-reversal-technology"):
             self.assertIn(key, figure_ids)
+        self.assertEqual({key for key in figure_ids if key.startswith("fig:rewrite-competitive-")},
+                         {"fig:rewrite-competitive-thresholds"})
         self.assertEqual(self.content.count('class="theorem corollary"'), 2)
 
     def test_transition_and_welfare_figures_are_in_the_right_experiments(self):
@@ -665,11 +665,9 @@ class GeneratedManuscriptTests(unittest.TestCase):
                                                ("4.587", "5.037")), strict=True):
             self.assertEqual(cells(row)[1:], expected)
         self.assertNotIn('id="tab:rewrite-first-decade"', transition)
-        for suffix, groups, cases in (("grant-complete-levels", [3, 3, 3, 3], 8),
-                                      ("market-growth", [2, 2], 8)):
-            body = self.content.split(f'id="tab:rewrite-{suffix}"', 1)[1].split("</table>", 1)[0]
-            self.assertEqual(body.count("<tr"), 2 + cases)
-            self.assertEqual([int(n) for n in re.findall(r'colspan="(\d+)"', body)], groups)
+        body = self.content.split('id="tab:rewrite-grant-complete-levels"', 1)[1].split("</table>", 1)[0]
+        self.assertEqual(body.count("<tr"), 10)
+        self.assertEqual([int(n) for n in re.findall(r'colspan="(\d+)"', body)], [3] * 4)
         # Table S1 preserves the four delayed-adoption paths alongside the four other cases.
         supplement = self.content.split('id="app:rewrite-grant-pairs"', 1)[1]
         table = supplement.split('id="tab:rewrite-grant-complete-levels"', 1)[1].split("</table>", 1)[0]
@@ -751,16 +749,19 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(f'id="fig:rewrite-grant-paths-{group}"', supplement)
         self.assertIn("unbounded ratio of levels", supplement)
         self.assertNotIn("Experiment B", self.content[start:discussion])
-        s1 = self.content.index('id="app:rewrite-competitive-transition"')
-        s2 = self.content.index('id="subsec:rewrite-monopoly-growth-reversal"')
-        recovery = 'id="tab:rewrite-market-growth"'
-        self.assertEqual(self.content.count(recovery), 1)
-        self.assertIn(recovery, self.content[s1:s2])
+        self.assertNotIn('id="app:rewrite-competitive-transition"', self.content)
+        self.assertNotIn('href="#app:rewrite-competitive-transition"', self.content)
+        self.assertNotIn('id="tab:rewrite-market-growth"', self.content)
+        for name in ("appendix_competitive_transition", "grant_recovery"):
+            source = f"sections_rewrite/{name}.tex"
+            self.assertNotIn(source, self.meta["source_files"])
+            self.assertNotIn(source, self.meta["supplement"]["source_files"])
+        archived = (ROOT / "sections_rewrite/grant_recovery.tex").read_text(encoding="utf-8")
+        self.assertIn(r"\label{tab:rewrite-market-growth}", archived)
+        self.assertEqual(archived.count(r"\multicolumn{2}"), 2)
+        self.assertEqual(len(re.findall(r"^\d\.\d\d & ", archived, re.M)), 8)
         for number in ("18.2", "87.3", "212.3"):
-            self.assertIn(number, self.content[s1:s2])
-        source = "sections_rewrite/grant_recovery.tex"
-        self.assertNotIn(source, self.meta["source_files"])
-        self.assertIn(source, self.meta["supplement"]["source_files"])
+            self.assertIn(number, archived)
         self.assertNotIn("fig:rewrite-welfare-consumption", self.content)
         closing = self.content[welfare:discussion].split("<p>")[-1]
         for detail in ("prefers continued competition", "-1.82", "3.13", "9.83",
@@ -976,7 +977,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
 
     def test_sensitivity_figures_and_previous_links_in_online_appendix_s44(self):
         appendix = self.content.split('id="app:rewrite-ces-sensitivity"', 1)[1].split(
-            'id="app:rewrite-competitive-transition"', 1)[0]
+            'id="subsec:rewrite-monopoly-growth-reversal"', 1)[0]
         for anchor in ("subsec:rewrite-long-run-growth", "subsec:rewrite-interpreting-simulations",
                        "fig:rewrite-growth-sensitivity", "fig:rewrite-ces-sensitivity"):
             self.assertEqual(appendix.count(f'id="{anchor}"'), 1)
@@ -1047,23 +1048,27 @@ class GeneratedManuscriptTests(unittest.TestCase):
         closing = policy.split('id="prop:rewrite-complements-welfare"', 1)[1]
         opening = self.content.split('id="sec:rewrite-quantitative"', 1)[1].split(
             'id="subsec:rewrite-rsi-activation"', 1)[0]
-        self.assertEqual(opening.count("<p>"), 4)
+        self.assertEqual(opening.count("<p>"), 2)
         for section, number in (("rsi-activation", "5.1"), ("rsi-dynamics", "5.2"),
                                 ("sensitivity", "5.3"), ("welfare", "5.4")):
             self.assertIn(f'href="#subsec:rewrite-{section}">{number}</a>', opening)
-        self.assertIn("workers initially perform every task", opening)
-        self.assertIn("no supplier invests in research and firms never adopt AI", opening)
-        self.assertIn("economic effects of introducing AI into production under monopoly", opening)
-        self.assertIn("the economy begins to adjust before firms adopt AI", opening)
-        self.assertIn("the comparison begins on the date of the grant", opening)
-        self.assertIn("describes the experiment and explains the choice of parameter values and initial conditions", opening)
-        self.assertIn("paths of output per worker, wages, and consumption per person", opening)
-        self.assertIn("with their paths under continued competition", opening)
-        self.assertIn("how sensitive productivity and wage growth are to the choice of parameter values", opening)
-        self.assertIn("during the first decade after the grant and in the long run", opening)
-        self.assertIn("consumption paths under monopoly and continued competition", opening)
-        self.assertIn("welfare gain or loss", opening)
-        self.assertIn("firms already use AI at the time of the grant", opening)
+        for phrase in ("four economies in which firms would never adopt AI under continued competition",
+                       "Each economy starts on a competitive balanced growth path",
+                       "unexpectedly receives perpetual monopoly rights",
+                       "Research begins immediately",
+                       "the value of the labor it saves",
+                       "under continued competition from the date of the grant",
+                       "the adjustments that precede adoption",
+                       "describes the experiment and the choice of parameters",
+                       "the paths of output per worker, wages, and consumption",
+                       "the sensitivity of productivity and wage growth",
+                       "evaluates household welfare",
+                       "firms already use AI when the monopoly is granted"):
+            self.assertIn(phrase, opening)
+        design = self.content.split('id="subsec:rewrite-rsi-activation"', 1)[1].split(
+            'id="subsec:rewrite-rsi-dynamics"', 1)[0]
+        self.assertRegex(design, r'href="https://github\.com/oliverpardo1979/ai-growth-and-labor/archive/[a-f0-9]{40}\.zip"[^>]*>replication package</a>')
+        self.assertIn("contains the code and data for the simulations", design)
         transition = self.content.split('id="subsec:rewrite-rsi-dynamics"', 1)[1].split(
             'id="subsec:rewrite-sensitivity"', 1)[0]
         self.assertIn("The developer begins investing in research immediately", transition)
@@ -1157,8 +1162,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('id="additional-results"', self.content)
         self.assertIn('href="paper/online-appendix.pdf"', self.content)
         self.assertNotIn('href="#paper-', self.content)
-        self.assertEqual(len([f for f in self.meta["figures"] if str(f["number"]).startswith("S")]), 25)
-        self.assertIn('id="fig:rewrite-competitive-sigma15-revenue"', self.content)
+        self.assertEqual(len([f for f in self.meta["figures"] if str(f["number"]).startswith("S")]), 16)
+        self.assertNotIn('id="fig:rewrite-competitive-sigma15-revenue"', self.content)
 
     def test_relocated_proofs_and_numerical_details_are_supplementary(self):
         main = web.flatten(ROOT / "main_rewrite.tex", ROOT, [])

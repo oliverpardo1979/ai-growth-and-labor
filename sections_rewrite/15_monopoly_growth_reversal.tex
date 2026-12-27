@@ -1,21 +1,20 @@
-\section{The loss of AI-dominated growth (Experiment B)}
+\section{The loss of AI-dominated growth}
 \label{subsec:rewrite-monopoly-growth-reversal}
 
-In Experiment B, monopoly eliminates AI-dominated growth even as research
-makes AI more efficient. This reverses the ranking for $\sigma=1.50$ in Experiment A (Section~\ref{app:rewrite-competitive-transition}). The efficiency gains fail to compensate for the restriction on AI use caused by monopoly pricing.
+Granting monopoly rights can move the economy from AI-dominated growth to a labor bottleneck even as research makes AI more efficient.
+To illustrate this result, I set $\xi=0$ in equation~\eqref{eq:rewrite-ces}, so the elasticity of substitution between labor and AI is constant.
 Following Corollary~\ref{paper-cor:rewrite-monopoly-bottleneck} of the main paper, I choose
 $\sigma=1.5$ and
 $\mathcal B^{\mathrm{mc}}(1.5)<B_0<\overline B<\mathcal B(1.5)$.
 Initial efficiency is high enough for AI-dominated growth under
 competition, but even the upper bound is insufficient under monopoly.
-As in Experiment A, the unexpected grant covers existing technology and future improvements. RSI is
-available throughout; the grant changes pricing and research incentives.
-The two experiments differ in their initial states and efficiency bounds.
+At date zero, a single developer unexpectedly receives perpetual monopoly rights over the existing AI technology and all subsequent improvements.
+RSI is available throughout. The grant changes both pricing and the incentives to invest in research.
 
-Table~\ref{tab:rewrite-monopoly-growth-reversal} reports the new design.
-I retain the other technology and preference parameters of Experiment A
-and compare continued competition with monopoly under $\chi=7.5$ and
-$\chi=1.5$, all from the same initial stocks. Before granting monopoly
+Table~\ref{tab:rewrite-monopoly-growth-reversal} reports the parameters and initial stocks for this exercise.
+I retain the remaining technology and preference parameters from Table~\ref{paper-tab:rewrite-rsi-parameters} of the main paper.
+I compare continued competition with monopoly under $\chi=7.5$ and $\chi=1.5$, starting from the same stocks.
+Before granting monopoly
 rights, I let the competitive economy approach its AI-dominated
 growth path. I select the first whole year when output-per-worker growth,
 wage growth, and the interest rate are each within 0.1 percentage point
@@ -38,7 +37,7 @@ competitive-transition solver and numerical checks.
  Object & Value & Choice\\
  \midrule
  $\sigma$ & 1.5 & Substitution\\
- $\chi$ & 7.5; 1.5 & Same illustrative research productivities\\
+ $\chi$ & 7.5; 1.5 & Research productivity\\
  $\overline B$ & 1,113.5 & $0.90\mathcal B(1.5)$\\
  $B_0$ & 1,002.2 & $0.90\overline B$\\
  $A_0,N_0$ & 6.6859; 1.7683 & From the simulated competitive path\\
@@ -120,11 +119,8 @@ wage growth. At year 500, the labor share is still only $2.1\%$ and
 $2.2\%$ under high and low research productivity, respectively,
 confirming that neither path has reached its labor-bottleneck limit.
 
-In Experiment A at $\sigma=1.5$, research allows the monopoly economy to
-escape the labor bottleneck from a low initial efficiency. In Experiment B, initial efficiency
-already sustains AI-dominated growth under competition, and further
-efficiency gains do not compensate for the restriction on AI use caused by monopoly pricing.
-More efficient AI is therefore compatible with slower long-run growth.
+Even at $\overline B$, the gains in AI efficiency are too small to offset the effect of monopoly pricing on the use of AI services.
+Output per worker therefore grows more slowly in the long run under monopoly than under continued competition.
 
 \paragraph{Welfare.}
 The abrupt withdrawal of access to existing technology reduces both investment and inference expenditure, freeing resources for consumption.
