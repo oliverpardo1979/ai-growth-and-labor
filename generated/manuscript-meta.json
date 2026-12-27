@@ -300,7 +300,7 @@
       "number": "S5"
     }
   ],
-  "source_sha256": "76ed9870b0689dd8209e7629db282ccec9d2eccc29693995f5576ad5aaa651af",
+  "source_sha256": "e3e63e82a41159de8784f4108bc60b80a4b70af6f3357b8d45ebfd5ee6d1f310",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "c9829efde5658e11cc190dc427935a26ecdf139862414cfbfc502fcd3fe05351",
@@ -321,7 +321,7 @@
     "build_inputs": {
       "aux": "82043d27e8d59c972bd1b83404488a4ddade1b59ff2f6e5163d30f5f2c338383",
       "bbl": "99117c2cf8e62a9977a63e3d24d241b48cfde510e17f638f11afa72d83717063",
-      "pdf": "345f4a97b5e211d1245fd0b1e810f6e6f58d368cc937e4c23785e002c462ade2"
+      "pdf": "0fcaa3f0938fc46b9a93494b7a6f7356cc76f2625bf36f0ed3f49b2b02a02a9f"
     }
   },
   "source_files": [
@@ -431,13 +431,6 @@
       "source": "figures_rewrite/welfare_grid/welfare_initial_efficiency.pdf"
     },
     {
-      "id": "fig:rewrite-grant-consumption-interest",
-      "number": "10",
-      "asset": "generated/assets/fig-rewrite-grant-consumption-interest.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/welfare_grid/consumption_and_interest.pdf"
-    },
-    {
       "id": "fig:rewrite-grant-paths-a",
       "number": "S1",
       "asset": "generated/assets/fig-rewrite-grant-paths-a.svg",
@@ -495,10 +488,10 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 210,
+    "labels": 209,
     "numbered_equation_rows": 97,
     "display_math": 206,
-    "figures": 17,
+    "figures": 16,
     "tables": 11,
     "bibliography_entries": 33,
     "citation_keys": 33
@@ -509,13 +502,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 24584,
+    "visible_text_tokens_verified": 24229,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "7828791dfb9c52eb9b3b1d6615f4312668b4d4b1355adf2780320d3fa283579e",
+    "aux": "e4417c2a6f4193e2168dbda07dabda64a7b4f58516434ba1556a2038115c100e",
     "bbl": "c7eb6a62459879c4fc3a5473f06779d7a2adb57bedbf40c3ca570cdecee3c6f2",
-    "pdf": "2162bbbd474f583770be54f908b24baa10d3423c661e052ec356e4a193f5a336"
+    "pdf": "9c685e3390dd7223f610077ec3d2e821540fd5cdb0053984f49ca70c35540616"
   }
 }
