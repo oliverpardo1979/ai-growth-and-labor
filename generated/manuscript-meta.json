@@ -336,13 +336,14 @@
       "number": "S5"
     }
   ],
-  "source_sha256": "4c83033073875ff25cbd8659569bab367387095145b5c2b66d80b9e500550a2c",
+  "source_sha256": "269cb8e3ba92cdbc5da2671d2c645571983453782cb96b8f05452dc76e57924e",
   "supplement": {
     "source": "online_appendix.tex",
-    "source_sha256": "5b9f7ecff1c5feebf299811e46f746422ecda14198dadeedf05d897b9c558808",
+    "source_sha256": "076d587c9420675a957653e5f31a337339895c5eae22e91b27303a2ae3658d4b",
     "source_files": [
       "online_appendix.tex",
       "sections_rewrite/appendix.tex",
+      "sections_rewrite/appendix_global_research.tex",
       "sections_rewrite/appendix_finite_frontier.tex",
       "sections_rewrite/appendix_competitive_equilibrium.tex",
       "sections_rewrite/appendix_delayed_adoption.tex",
@@ -350,14 +351,15 @@
       "sections_rewrite/supplement_grant_pairs.tex",
       "sections_rewrite/grant_all_levels.tex",
       "sections_rewrite/supplement_numerical_details.tex",
+      "sections_rewrite/supplement_delayed_research.tex",
       "sections_rewrite/appendix_rsi_illustrative.tex",
       "sections_rewrite/appendix_ces_sensitivity.tex",
       "sections_rewrite/15_monopoly_growth_reversal.tex"
     ],
     "build_inputs": {
-      "aux": "0d60bfa0e793cb70cb72cf38b276b922abfd59fb9098a18df02fc05162585d17",
+      "aux": "61ed968455d457a45715a6f2867d9160ddd1c40922d4e16db0164886e0db1796",
       "bbl": "99117c2cf8e62a9977a63e3d24d241b48cfde510e17f638f11afa72d83717063",
-      "pdf": "6c7d3aeb5cc1c0543e89103a285d02e075e33cd91a39ed383772290774943457"
+      "pdf": "991a0a84030f74dd865ed377f81ca9bf751b67e03e4a8eec7058caac094dd983"
     }
   },
   "source_files": [
@@ -531,9 +533,9 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 219,
+    "labels": 220,
     "numbered_equation_rows": 98,
-    "display_math": 234,
+    "display_math": 250,
     "figures": 17,
     "tables": 11,
     "bibliography_entries": 33,
@@ -545,13 +547,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 26852,
+    "visible_text_tokens_verified": 27719,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
     "aux": "448a730a536a9a3eeebf66b5d978d3d198b90ea76032c00fa2cfcdbed88ed979",
     "bbl": "c7eb6a62459879c4fc3a5473f06779d7a2adb57bedbf40c3ca570cdecee3c6f2",
-    "pdf": "d92189c3cdc8f9b851a43dbee78ebeaeb3a81c111fa9924581aee4e4f87b160a"
+    "pdf": "1845c0bd1b335b6e3b07583cb96ee963017c70f9f326fe9f8ff846feb6057d42"
   }
 }
