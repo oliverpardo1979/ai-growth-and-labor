@@ -150,28 +150,16 @@
       "number": "5.2"
     },
     {
-      "id": "subsubsec:rewrite-grant-delayed-adoption",
-      "title": "AI adoption with a labor bottleneck",
-      "level": 3,
-      "number": "5.2.1"
-    },
-    {
-      "id": "subsubsec:rewrite-grant-delayed-growth",
-      "title": "AI-dominated growth",
-      "level": 3,
-      "number": "5.2.2"
-    },
-    {
-      "id": "subsubsec:rewrite-grant-comparison",
-      "title": "Comparing the transitions",
-      "level": 3,
-      "number": "5.2.3"
+      "id": "subsec:rewrite-sensitivity",
+      "title": "Sensitivity analysis",
+      "level": 2,
+      "number": "5.3"
     },
     {
       "id": "subsec:rewrite-welfare",
       "title": "Welfare comparison",
       "level": 2,
-      "number": "5.3"
+      "number": "5.4"
     },
     {
       "id": "sec:rewrite-discussion",
@@ -186,34 +174,10 @@
       "number": "7"
     },
     {
-      "id": "app:rewrite-proofs",
-      "title": "Proofs",
-      "level": 1,
-      "number": "A"
-    },
-    {
       "id": "app:rewrite-task-aggregation",
       "title": "Aggregation across tasks",
-      "level": 2,
-      "number": "A.1"
-    },
-    {
-      "id": "app:rewrite-developer-proofs",
-      "title": "Developer optimization",
-      "level": 2,
-      "number": "A.2"
-    },
-    {
-      "id": "app:rewrite-bounded-proofs",
-      "title": "Equilibria with bounded AI efficiency",
-      "level": 2,
-      "number": "A.3"
-    },
-    {
-      "id": "app:rewrite-competitive-proofs",
-      "title": "Competitive equilibrium and comparison with monopoly",
-      "level": 2,
-      "number": "A.4"
+      "level": 1,
+      "number": "A"
     },
     {
       "id": "declaration-of-ai-use",
@@ -223,67 +187,43 @@
     },
     {
       "id": "additional-results",
-      "title": "Additional proofs and simulations",
+      "title": "Online appendix",
       "level": 1,
       "number": ""
     },
     {
-      "id": "app:rewrite-competitive-transition",
-      "title": "Additional competitive-to-monopoly simulation results",
+      "id": "app:rewrite-proofs",
+      "title": "Proofs for the main model",
       "level": 1,
       "number": "S1"
     },
     {
-      "id": "level-comparisons-across-elasticities.",
-      "title": "Level comparisons across elasticities.",
-      "level": 4,
-      "number": ""
-    },
-    {
-      "id": "higher-research-productivity.",
-      "title": "Higher research productivity.",
-      "level": 4,
-      "number": ""
-    },
-    {
-      "id": "lower-research-productivity.",
-      "title": "Lower research productivity.",
-      "level": 4,
-      "number": ""
-    },
-    {
-      "id": "replication.",
-      "title": "Replication.",
-      "level": 4,
-      "number": ""
-    },
-    {
-      "id": "ai-industry-revenue-at-sigma1.5.",
-      "title": "AI-industry revenue at \\sigma=1.5.",
-      "level": 4,
-      "number": ""
-    },
-    {
-      "id": "subsec:rewrite-monopoly-growth-reversal",
-      "title": "The loss of AI-dominated growth (Experiment B)",
-      "level": 1,
-      "number": "S2"
-    },
-    {
-      "id": "welfare.",
-      "title": "Welfare.",
-      "level": 4,
-      "number": ""
-    },
-    {
-      "id": "app:rewrite-growth-reversal-numerics",
-      "title": "Numerical construction and checks",
+      "id": "app:rewrite-developer-proofs",
+      "title": "Developer optimization",
       "level": 2,
-      "number": "S2.1"
+      "number": "S1.1"
+    },
+    {
+      "id": "app:rewrite-bounded-proofs",
+      "title": "Equilibria with bounded AI efficiency",
+      "level": 2,
+      "number": "S1.2"
+    },
+    {
+      "id": "app:rewrite-competitive-proofs",
+      "title": "Competitive equilibrium and comparison with monopoly",
+      "level": 2,
+      "number": "S1.3"
     },
     {
       "id": "app:rewrite-intermediate-goods",
       "title": "Multiple intermediate goods",
+      "level": 1,
+      "number": "S2"
+    },
+    {
+      "id": "app:rewrite-grant-pairs",
+      "title": "Monopoly grants before and after AI adoption",
       "level": 1,
       "number": "S3"
     },
@@ -342,60 +282,130 @@
       "number": "S4.4"
     },
     {
+      "id": "the-upper-bound-on-ai-efficiency.",
+      "title": "The upper bound on AI efficiency.",
+      "level": 4,
+      "number": ""
+    },
+    {
+      "id": "matching-both-growth-rates.",
+      "title": "Matching both growth rates.",
+      "level": 4,
+      "number": ""
+    },
+    {
+      "id": "additional-simulations.",
+      "title": "Additional simulations.",
+      "level": 4,
+      "number": ""
+    },
+    {
       "id": "sensitivity-to-the-ces-specification.",
       "title": "Sensitivity to the CES specification.",
       "level": 4,
       "number": ""
     },
     {
+      "id": "app:rewrite-competitive-transition",
+      "title": "Monopoly grants with a constant elasticity of substitution",
+      "level": 1,
+      "number": "S5"
+    },
+    {
+      "id": "level-comparisons-across-elasticities.",
+      "title": "Level comparisons across elasticities.",
+      "level": 4,
+      "number": ""
+    },
+    {
+      "id": "higher-research-productivity.",
+      "title": "Higher research productivity.",
+      "level": 4,
+      "number": ""
+    },
+    {
+      "id": "lower-research-productivity.",
+      "title": "Lower research productivity.",
+      "level": 4,
+      "number": ""
+    },
+    {
+      "id": "replication.",
+      "title": "Replication.",
+      "level": 4,
+      "number": ""
+    },
+    {
+      "id": "ai-industry-revenue-at-sigma1.5.",
+      "title": "AI-industry revenue at \\sigma=1.5.",
+      "level": 4,
+      "number": ""
+    },
+    {
+      "id": "subsec:rewrite-monopoly-growth-reversal",
+      "title": "The loss of AI-dominated growth (Experiment B)",
+      "level": 1,
+      "number": "S6"
+    },
+    {
+      "id": "welfare.",
+      "title": "Welfare.",
+      "level": 4,
+      "number": ""
+    },
+    {
+      "id": "app:rewrite-growth-reversal-numerics",
+      "title": "Numerical construction and checks",
+      "level": 2,
+      "number": "S6.1"
+    },
+    {
       "id": "app:rewrite-rsi-paths",
       "title": "RSI under an existing monopoly",
       "level": 1,
-      "number": "S5"
+      "number": "S7"
     },
     {
       "id": "subsec:rewrite-rsi-half-decline",
       "title": "Higher research productivity",
       "level": 2,
-      "number": "S5.1"
+      "number": "S7.1"
     },
     {
       "id": "subsec:rewrite-rsi-research-share",
       "title": "Lower research productivity",
       "level": 2,
-      "number": "S5.2"
-    },
-    {
-      "id": "app:rewrite-grant-pairs",
-      "title": "Monopoly grants before and after AI adoption",
-      "level": 1,
-      "number": "S6"
+      "number": "S7.2"
     }
   ],
-  "source_sha256": "29db4775d6df1f2a1e16bbf35d7a1b96f9212c1c1fd0fa6ad9f03b80e2d9610a",
+  "source_sha256": "498e561680bc3b1821c78347510863ea83da85dde87414875a8b31e116650db7",
   "supplement": {
     "source": "online_appendix.tex",
-    "source_sha256": "861b4d4a2ab3906ee66066db4ef78f204dbcec2e7ab574b55c9bdbb394b0b41c",
+    "source_sha256": "8abf0b642b2cddd638cbaf175b3cf96eb7940d62c742e7ca36703438d7fe928e",
     "source_files": [
       "online_appendix.tex",
-      "sections_rewrite/appendix_competitive_transition.tex",
-      "sections_rewrite/grant_recovery.tex",
-      "sections_rewrite/15_monopoly_growth_reversal.tex",
-      "sections_rewrite/growth_reversal_numerics.tex",
+      "sections_rewrite/appendix.tex",
+      "sections_rewrite/appendix_finite_frontier.tex",
+      "sections_rewrite/appendix_competitive_equilibrium.tex",
+      "sections_rewrite/appendix_delayed_adoption.tex",
       "sections_rewrite/appendix_multiple_intermediate_goods.tex",
+      "sections_rewrite/supplement_grant_pairs.tex",
+      "sections_rewrite/grant_all_levels.tex",
       "sections_rewrite/supplement_numerical_details.tex",
       "sections_rewrite/rsi_illustrative_accuracy.tex",
       "sections_rewrite/appendix_rsi_illustrative.tex",
       "sections_rewrite/appendix_ces_sensitivity.tex",
+      "sections_rewrite/appendix_competitive_transition.tex",
+      "sections_rewrite/grant_recovery.tex",
+      "sections_rewrite/15_monopoly_growth_reversal.tex",
+      "sections_rewrite/growth_reversal_numerics.tex",
       "sections_rewrite/supplement_rsi_paths.tex",
-      "sections_rewrite/first_decade_growth.tex",
-      "sections_rewrite/supplement_grant_pairs.tex",
-      "sections_rewrite/grant_all_levels.tex"
+      "sections_rewrite/first_decade_growth.tex"
     ],
     "build_inputs": {
-      "aux": "0287a4cb912b55b60b642af50babb3e2bc0ee57a9570031cc71a5f4aa84acbff",
-      "bbl": "dbd23634dcb7734deac5460c92d772c6a34e2bb4304ec8cda7972aa8190b2af5",
-      "pdf": "9be882362e69bb852d2723ed1b669059eb60c125e8ca79d652f0d8dab7b683cc"
+      "aux": "b01b11ddc513aeb8ef10328775d93f869062e31561c5a3534056801f5b2b3c99",
+      "bbl": "99117c2cf8e62a9977a63e3d24d241b48cfde510e17f638f11afa72d83717063",
+      "pdf": "8ac4bc568c10304512b1576b38979a12c45a05301f0718d0793938da3125a9f8"
     }
   },
   "source_files": [
@@ -409,13 +419,11 @@
     "sections_rewrite/grant_delayed_parameters.tex",
     "sections_rewrite/grant_transition_levels.tex",
     "sections_rewrite/grant_transition_comparison.tex",
+    "sections_rewrite/grant_growth_sensitivity.tex",
+    "sections_rewrite/grant_elasticity_sensitivity.tex",
     "sections_rewrite/17_discussion_and_extensions.tex",
     "sections_rewrite/06_conclusion.tex",
-    "sections_rewrite/appendix.tex",
-    "sections_rewrite/appendix_task_aggregation.tex",
-    "sections_rewrite/appendix_finite_frontier.tex",
-    "sections_rewrite/appendix_competitive_equilibrium.tex",
-    "sections_rewrite/appendix_delayed_adoption.tex"
+    "sections_rewrite/appendix_task_aggregation.tex"
   ],
   "source": "main_rewrite.tex",
   "figures": [
@@ -431,12 +439,12 @@
       "number": "2",
       "asset": "generated/assets/fig-rewrite-model-flow.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 11,
+      "pdf_page": 12,
       "crop": [
         104.12882995605469,
-        109.28473663330078,
+        66.69200897216797,
         507.8712158203125,
-        266.3275146484375
+        223.73477172851562
       ]
     },
     {
@@ -444,12 +452,12 @@
       "number": "3",
       "asset": "generated/assets/fig-rewrite-capability-flow.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 11,
+      "pdf_page": 12,
       "crop": [
         132.209716796875,
-        525.1307983398438,
+        482.5380554199219,
         479.688720703125,
-        639.2318115234375
+        596.6390380859375
       ]
     },
     {
@@ -457,7 +465,7 @@
       "number": "4",
       "asset": "generated/assets/fig-rewrite-frontier-regimes.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 19,
+      "pdf_page": 20,
       "crop": [
         94.49835205078125,
         71.6711196899414,
@@ -470,7 +478,7 @@
       "number": "5",
       "asset": "generated/assets/fig-rewrite-competitive-thresholds.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 24,
+      "pdf_page": 25,
       "crop": [
         88.76856994628906,
         67.16532897949219,
@@ -493,186 +501,200 @@
       "source": "figures_rewrite/grant_ai_dominated_growth.pdf"
     },
     {
-      "id": "fig:rewrite-welfare-grid",
+      "id": "fig:rewrite-bound-paths",
       "number": "8",
+      "asset": "generated/assets/fig-rewrite-bound-paths.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/grant_bound_sensitivity.pdf"
+    },
+    {
+      "id": "fig:rewrite-welfare-grid",
+      "number": "9",
       "asset": "generated/assets/fig-rewrite-welfare-grid.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/welfare_grid/welfare_initial_efficiency.pdf"
     },
     {
-      "id": "fig:rewrite-competitive-sigma15-revenue",
-      "number": "S1",
-      "asset": "generated/assets/fig-rewrite-competitive-sigma15-revenue.svg",
+      "id": "fig:rewrite-grant-consumption-interest",
+      "number": "10",
+      "asset": "generated/assets/fig-rewrite-grant-consumption-interest.svg",
       "kind": "pdf-figure",
-      "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_sigma_1_5_revenue.pdf"
-    },
-    {
-      "id": "fig:rewrite-competitive-high-levels",
-      "number": "S2",
-      "asset": "generated/assets/fig-rewrite-competitive-high-levels.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_chi_7_5_levels.pdf"
-    },
-    {
-      "id": "fig:rewrite-competitive-low-levels",
-      "number": "S3",
-      "asset": "generated/assets/fig-rewrite-competitive-low-levels.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_chi_1_5_levels.pdf"
-    },
-    {
-      "id": "fig:rewrite-competitive-high-growth",
-      "number": "S4",
-      "asset": "generated/assets/fig-rewrite-competitive-high-growth.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_chi_7_5_accumulation_growth.pdf"
-    },
-    {
-      "id": "fig:rewrite-competitive-high-prices",
-      "number": "S5",
-      "asset": "generated/assets/fig-rewrite-competitive-high-prices.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_chi_7_5_growth_returns.pdf"
-    },
-    {
-      "id": "fig:rewrite-competitive-high-distribution",
-      "number": "S6",
-      "asset": "generated/assets/fig-rewrite-competitive-high-distribution.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_chi_7_5_distribution.pdf"
-    },
-    {
-      "id": "fig:rewrite-competitive-low-growth",
-      "number": "S7",
-      "asset": "generated/assets/fig-rewrite-competitive-low-growth.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_chi_1_5_accumulation_growth.pdf"
-    },
-    {
-      "id": "fig:rewrite-competitive-low-prices",
-      "number": "S8",
-      "asset": "generated/assets/fig-rewrite-competitive-low-prices.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_chi_1_5_growth_returns.pdf"
-    },
-    {
-      "id": "fig:rewrite-competitive-low-distribution",
-      "number": "S9",
-      "asset": "generated/assets/fig-rewrite-competitive-low-distribution.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_chi_1_5_distribution.pdf"
-    },
-    {
-      "id": "fig:rewrite-monopoly-growth-reversal-growth",
-      "number": "S10",
-      "asset": "generated/assets/fig-rewrite-monopoly-growth-reversal-growth.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/monopoly_growth_reversal_burnin/monopoly_growth_reversal_growth.pdf"
-    },
-    {
-      "id": "fig:rewrite-monopoly-growth-reversal-technology",
-      "number": "S11",
-      "asset": "generated/assets/fig-rewrite-monopoly-growth-reversal-technology.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/monopoly_growth_reversal_burnin/monopoly_growth_reversal_technology.pdf"
-    },
-    {
-      "id": "fig:rewrite-growth-sensitivity",
-      "number": "S12",
-      "asset": "generated/assets/fig-rewrite-growth-sensitivity.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/growth_sensitivity.pdf"
-    },
-    {
-      "id": "fig:rewrite-ces-sensitivity",
-      "number": "S13",
-      "asset": "generated/assets/fig-rewrite-ces-sensitivity.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/ces_sensitivity.pdf"
-    },
-    {
-      "id": "fig:rewrite-rsi-growth-complements",
-      "number": "S14",
-      "asset": "generated/assets/fig-rewrite-rsi-growth-complements.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/rsi_growth_complements.pdf"
-    },
-    {
-      "id": "fig:rewrite-rsi-growth-comparison",
-      "number": "S15",
-      "asset": "generated/assets/fig-rewrite-rsi-growth-comparison.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/rsi_growth_comparison.pdf"
-    },
-    {
-      "id": "fig:rewrite-rsi-half-accumulation",
-      "number": "S16",
-      "asset": "generated/assets/fig-rewrite-rsi-half-accumulation.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/equilibrium_rsi_chi_7_5_accumulation_growth_windows.pdf"
-    },
-    {
-      "id": "fig:rewrite-rsi-half-prices",
-      "number": "S17",
-      "asset": "generated/assets/fig-rewrite-rsi-half-prices.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/equilibrium_rsi_chi_7_5_growth_returns_windows.pdf"
-    },
-    {
-      "id": "fig:rewrite-rsi-half-distribution",
-      "number": "S18",
-      "asset": "generated/assets/fig-rewrite-rsi-half-distribution.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/equilibrium_rsi_chi_7_5_ai_distribution_windows.pdf"
-    },
-    {
-      "id": "fig:rewrite-rsi-research-accumulation",
-      "number": "S19",
-      "asset": "generated/assets/fig-rewrite-rsi-research-accumulation.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/equilibrium_rsi_chi_1_5_accumulation_growth_windows.pdf"
-    },
-    {
-      "id": "fig:rewrite-rsi-research-prices",
-      "number": "S20",
-      "asset": "generated/assets/fig-rewrite-rsi-research-prices.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/equilibrium_rsi_chi_1_5_growth_returns_windows.pdf"
-    },
-    {
-      "id": "fig:rewrite-rsi-research-distribution",
-      "number": "S21",
-      "asset": "generated/assets/fig-rewrite-rsi-research-distribution.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/equilibrium_rsi_chi_1_5_ai_distribution_windows.pdf"
+      "source": "figures_rewrite/welfare_grid/consumption_and_interest.pdf"
     },
     {
       "id": "fig:rewrite-grant-paths-a",
-      "number": "S22",
+      "number": "S1",
       "asset": "generated/assets/fig-rewrite-grant-paths-a.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/grant_delayed.pdf"
     },
     {
       "id": "fig:rewrite-grant-paths-b",
-      "number": "S23",
+      "number": "S2",
       "asset": "generated/assets/fig-rewrite-grant-paths-b.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/grant_delayed_ai_dominated_B.pdf"
     },
     {
       "id": "fig:rewrite-grant-paths-c",
-      "number": "S24",
+      "number": "S3",
       "asset": "generated/assets/fig-rewrite-grant-paths-c.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/grant_bottleneck_C.pdf"
     },
     {
       "id": "fig:rewrite-grant-paths-d",
-      "number": "S25",
+      "number": "S4",
       "asset": "generated/assets/fig-rewrite-grant-paths-d.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/grant_ai_dominated_D.pdf"
+    },
+    {
+      "id": "fig:rewrite-growth-sensitivity",
+      "number": "S5",
+      "asset": "generated/assets/fig-rewrite-growth-sensitivity.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/growth_sensitivity.pdf"
+    },
+    {
+      "id": "fig:rewrite-ces-sensitivity",
+      "number": "S6",
+      "asset": "generated/assets/fig-rewrite-ces-sensitivity.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/ces_sensitivity.pdf"
+    },
+    {
+      "id": "fig:rewrite-competitive-sigma15-revenue",
+      "number": "S7",
+      "asset": "generated/assets/fig-rewrite-competitive-sigma15-revenue.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_sigma_1_5_revenue.pdf"
+    },
+    {
+      "id": "fig:rewrite-competitive-high-levels",
+      "number": "S8",
+      "asset": "generated/assets/fig-rewrite-competitive-high-levels.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_chi_7_5_levels.pdf"
+    },
+    {
+      "id": "fig:rewrite-competitive-low-levels",
+      "number": "S9",
+      "asset": "generated/assets/fig-rewrite-competitive-low-levels.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_chi_1_5_levels.pdf"
+    },
+    {
+      "id": "fig:rewrite-competitive-high-growth",
+      "number": "S10",
+      "asset": "generated/assets/fig-rewrite-competitive-high-growth.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_chi_7_5_accumulation_growth.pdf"
+    },
+    {
+      "id": "fig:rewrite-competitive-high-prices",
+      "number": "S11",
+      "asset": "generated/assets/fig-rewrite-competitive-high-prices.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_chi_7_5_growth_returns.pdf"
+    },
+    {
+      "id": "fig:rewrite-competitive-high-distribution",
+      "number": "S12",
+      "asset": "generated/assets/fig-rewrite-competitive-high-distribution.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_chi_7_5_distribution.pdf"
+    },
+    {
+      "id": "fig:rewrite-competitive-low-growth",
+      "number": "S13",
+      "asset": "generated/assets/fig-rewrite-competitive-low-growth.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_chi_1_5_accumulation_growth.pdf"
+    },
+    {
+      "id": "fig:rewrite-competitive-low-prices",
+      "number": "S14",
+      "asset": "generated/assets/fig-rewrite-competitive-low-prices.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_chi_1_5_growth_returns.pdf"
+    },
+    {
+      "id": "fig:rewrite-competitive-low-distribution",
+      "number": "S15",
+      "asset": "generated/assets/fig-rewrite-competitive-low-distribution.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/competitive_to_monopoly/competitive_to_monopoly_chi_1_5_distribution.pdf"
+    },
+    {
+      "id": "fig:rewrite-monopoly-growth-reversal-growth",
+      "number": "S16",
+      "asset": "generated/assets/fig-rewrite-monopoly-growth-reversal-growth.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/monopoly_growth_reversal_burnin/monopoly_growth_reversal_growth.pdf"
+    },
+    {
+      "id": "fig:rewrite-monopoly-growth-reversal-technology",
+      "number": "S17",
+      "asset": "generated/assets/fig-rewrite-monopoly-growth-reversal-technology.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/monopoly_growth_reversal_burnin/monopoly_growth_reversal_technology.pdf"
+    },
+    {
+      "id": "fig:rewrite-rsi-growth-complements",
+      "number": "S18",
+      "asset": "generated/assets/fig-rewrite-rsi-growth-complements.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/rsi_growth_complements.pdf"
+    },
+    {
+      "id": "fig:rewrite-rsi-growth-comparison",
+      "number": "S19",
+      "asset": "generated/assets/fig-rewrite-rsi-growth-comparison.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/rsi_growth_comparison.pdf"
+    },
+    {
+      "id": "fig:rewrite-rsi-half-accumulation",
+      "number": "S20",
+      "asset": "generated/assets/fig-rewrite-rsi-half-accumulation.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/equilibrium_rsi_chi_7_5_accumulation_growth_windows.pdf"
+    },
+    {
+      "id": "fig:rewrite-rsi-half-prices",
+      "number": "S21",
+      "asset": "generated/assets/fig-rewrite-rsi-half-prices.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/equilibrium_rsi_chi_7_5_growth_returns_windows.pdf"
+    },
+    {
+      "id": "fig:rewrite-rsi-half-distribution",
+      "number": "S22",
+      "asset": "generated/assets/fig-rewrite-rsi-half-distribution.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/equilibrium_rsi_chi_7_5_ai_distribution_windows.pdf"
+    },
+    {
+      "id": "fig:rewrite-rsi-research-accumulation",
+      "number": "S23",
+      "asset": "generated/assets/fig-rewrite-rsi-research-accumulation.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/equilibrium_rsi_chi_1_5_accumulation_growth_windows.pdf"
+    },
+    {
+      "id": "fig:rewrite-rsi-research-prices",
+      "number": "S24",
+      "asset": "generated/assets/fig-rewrite-rsi-research-prices.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/equilibrium_rsi_chi_1_5_growth_returns_windows.pdf"
+    },
+    {
+      "id": "fig:rewrite-rsi-research-distribution",
+      "number": "S25",
+      "asset": "generated/assets/fig-rewrite-rsi-research-distribution.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/equilibrium_rsi_chi_1_5_ai_distribution_windows.pdf"
     }
   ],
   "mathjax": {
@@ -683,13 +705,13 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 231,
+    "labels": 237,
     "numbered_equation_rows": 97,
-    "display_math": 206,
-    "figures": 33,
-    "tables": 11,
-    "bibliography_entries": 32,
-    "citation_keys": 32
+    "display_math": 210,
+    "figures": 35,
+    "tables": 16,
+    "bibliography_entries": 33,
+    "citation_keys": 33
   },
   "validation": {
     "all_active_labels_present": true,
@@ -697,13 +719,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 25549,
+    "visible_text_tokens_verified": 29628,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "730626c121ffcb182622370bf60446eb9dfb3965ec42139686f03f40223356f9",
-    "bbl": "1480bab71a58ce364dc460a152daf457faba67fd74ffeffcb6de55485d2a39fe",
-    "pdf": "2cf7d9855c6e35c5ff5048589f96b409a1eb87c1449dbd429f7ee856654e158d"
+    "aux": "8660da5c459e524644db054229fa26eb4f7b629f7817b1f4a9fd55a48b354d4a",
+    "bbl": "c7eb6a62459879c4fc3a5473f06779d7a2adb57bedbf40c3ca570cdecee3c6f2",
+    "pdf": "6ac2b65bc4779797f8cc07807b5ce9b9e93f3008f52c26a55810e52e4552597a"
   }
 }
