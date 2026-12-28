@@ -1,8 +1,10 @@
 \section{Extensions}
 \label{sec:rewrite-discussion}
 
-I first examine whether AI can sustain permanently faster growth when some goods still require human labor.
-I then ask whose wages grow faster when workers cannot move between activities.
+AI may be able to perform every task needed to produce one good while human labor remains essential to the production of another.
+Section~\ref{subsec:rewrite-goods-growth} examines when substitution across intermediate goods allows the economy as a whole to sustain AI-dominated growth.
+Section~\ref{subsec:rewrite-labor-mobility} compares long-run wage growth in two such activities when workers cannot move between them.
+Section~\ref{subsec:rewrite-wage-transition} then simulates the transition to see whether the group with faster long-run wage growth also benefits more from AI adoption in the short run.
 
 \subsection{Multiple intermediate goods}
 \label{subsec:rewrite-goods-growth}
@@ -26,8 +28,9 @@ The capital share $\alpha$ is common to all activities, but the distribution of 
 Capital and labor move freely across activities, and the developer charges a common price for AI services.
 
 In general, raising the elasticity of substitution across tasks in the single-good model cannot replicate the effects of substitution across goods (see the \AppendixLink{app:rewrite-substitution-across-activities}{27}{online appendix}).
-Tasks remain complements within each activity ($\tau<1$).
-When intermediate goods are substitutes ($\varepsilon>1$), a task that only workers can perform may be indispensable for producing a particular good without limiting the growth of the economy as a whole.
+In that model, the same elasticity governs substitution between any two groups of tasks.
+Here, the tasks needed to produce each good remain complements regardless of how readily firms can substitute one good for another.
+Proposition~\ref{prop:rewrite-essential-good} shows that when intermediate goods are substitutes ($\varepsilon>1$), human labor may be indispensable for producing a particular good without constraining aggregate growth.
 
 Let $\sigma_{\infty,j}$ denote the limiting elasticity of substitution between labor and AI in activity $j$.
 Let $\mathcal B_j$ denote the growth threshold in equation~\eqref{eq:rewrite-critical-frontier}, evaluated as if activity $j$ alone produced the final good.
@@ -125,6 +128,10 @@ The \AppendixLink{app:rewrite-wage-verification}{35}{online appendix} describes 
 
 In the first year, wages rise by $3.4\%$ in $C$ and fall by $1.7\%$ in $S$ (Figure~\ref{fig:rewrite-wage-transition}, panel A).
 Firms in $C$ adopt AI first because the initial marginal product of AI services is higher in $C$ than in $S$.
+Firms begin by automating the tasks in which AI saves the most labor per unit of service.
+In this example, AI's comparative advantage in those tasks is greater in $C$ than in $S$.
+
+Yet some tasks in $C$ always require human labor, whereas AI can perform every task in $S$.
 As AI services become cheaper, firms in $S$ eventually use more AI per worker than firms in $C$.
 A further decline in the price of AI services relative to the price of the composite input then saves more per dollar of payroll in $S$ than in $C$.
 The instantaneous rates of wage growth are equal after $4.9$ years. The sixth year is the first in which annual wage growth is higher in $S$.
