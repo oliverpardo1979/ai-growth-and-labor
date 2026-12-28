@@ -2,7 +2,7 @@
   "title": "The Upside of Being Replaceable:\nAI, Market Structure, and Growth",
   "author": "Oliver Pardo\nDepartamento de Administración\nPontificia Universidad Javeriana",
   "date": "December 2026",
-  "abstract": "I develop an endogenous-growth model in which a monopolistic AI developer supplies AI services to firms and invests in recursive AI self-improvement. Firms combine physical capital with a continuum of tasks to produce a single good. Workers can perform every task, whereas AI can perform some or all of them. I characterize two long-run growth regimes. The labor-bottleneck regime arises when some tasks require human labor. In this regime, AI adoption raises the long-run level of wages and lowers labor’s income share without affecting long-run wage growth. The AI-dominated regime becomes possible when AI can perform every task and attain a sufficiently high level of efficiency. In this regime, capital accumulates faster than effective labor, sustaining permanently faster wage growth. Output per worker grows even faster, so labor’s income share converges to zero. Market structure can determine which regime prevails. The monopolist may develop more efficient AI yet charge more for its services than competitive suppliers would. The same economy can therefore sustain AI-dominated growth under competition while labor remains a bottleneck under monopoly. Which market structure the household prefers depends in part on initial AI efficiency. If firms would never adopt AI under competition, the household may prefer monopoly because it encourages research that makes adoption profitable. By contrast, if some tasks require human labor and AI is already sufficiently efficient, the household prefers competition, however productive AI research may be.",
+  "abstract": "I develop an endogenous-growth model in which a monopolistic AI developer supplies AI services to firms and invests in recursive AI self-improvement. Firms combine physical capital with a continuum of tasks to produce a single good. Workers can perform every task, whereas AI can perform some or all of them. I characterize two long-run growth regimes. The labor-bottleneck regime arises when some tasks require human labor. In this regime, AI adoption raises the long-run level of wages and lowers labor’s income share without affecting long-run wage growth. The AI-dominated regime becomes possible when AI can perform every task and attain a sufficiently high level of efficiency. In this regime, wages grow permanently faster than labor-augmenting technology even as the fraction of tasks performed by workers approaches zero. Output per worker grows even faster, so labor’s income share converges to zero. Market structure can determine which regime prevails. The monopolist may develop more efficient AI yet charge more for its services than competitive suppliers would. The same economy can therefore sustain AI-dominated growth under competition while labor remains a bottleneck under monopoly. Which market structure the household prefers depends in part on initial AI efficiency. If firms would never adopt AI under competition, the household may prefer monopoly because it encourages research that makes adoption profitable. By contrast, if some tasks require human labor and AI is already sufficiently efficient, the household prefers competition, however productive AI research may be.",
   "schema_version": 2,
   "sections": [
     {
@@ -336,7 +336,7 @@
       "number": "S5"
     }
   ],
-  "source_sha256": "6a62aec807b82f333d8be692319434a8ff3011bef6fb8c8cbc910e1e7d3387db",
+  "source_sha256": "5a51059ac9d50fb1396a021c83704a90c2a25978b28648b32abd54fb0f2e7e21",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "076d587c9420675a957653e5f31a337339895c5eae22e91b27303a2ae3658d4b",
@@ -359,7 +359,7 @@
     "build_inputs": {
       "aux": "61ed968455d457a45715a6f2867d9160ddd1c40922d4e16db0164886e0db1796",
       "bbl": "99117c2cf8e62a9977a63e3d24d241b48cfde510e17f638f11afa72d83717063",
-      "pdf": "1df68aa3a36c5b44ea4e41bfc07efee05ba2866b00ecf81e6abe74eacb770842"
+      "pdf": "2358573ed54e4a8eac349a517ea0552092f4f6f0dec4091240c52d912a404f3b"
     }
   },
   "source_files": [
@@ -547,13 +547,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 28497,
+    "visible_text_tokens_verified": 28523,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "c73922a648127edba0061064fe27997e4f1090812bb26221e95d6ed6efeae946",
+    "aux": "5d8024bdd2ec4a167b84c4638957f5ee5193c7bd06c047298e2826d65316c378",
     "bbl": "c7eb6a62459879c4fc3a5473f06779d7a2adb57bedbf40c3ca570cdecee3c6f2",
-    "pdf": "d7458955028f6e7c88f5e70b9128add91164db8b871dc2d31d8e9611cdefd767"
+    "pdf": "6c0154cc0fb6b8f51ff11e02d27921c914d63b30e11650aea2448737b1e48698"
   }
 }
