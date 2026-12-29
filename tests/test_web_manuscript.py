@@ -33,6 +33,10 @@ class SourceParsingTests(unittest.TestCase):
         value = r"Impact\\\cmidrule(lr){3-4}\cmidrule(lr){5-7}Output & Wage"
         self.assertEqual(web.clean_layout(value), r"Impact\\Output & Wage")
 
+    def test_transition_table_multiline_labels_ignore_printer_spacing(self):
+        value = r"\shortstack{\vphantom{Ag}Real wage\\\vphantom{Ag}(\%)}"
+        self.assertEqual(web.clean_layout(value), r"Real wage (\%)")
+
     def test_nested_groups(self):
         value, end = web.group(r"{A {nested} \{literal\}} tail", 0)
         self.assertEqual(value, r"A {nested} \{literal\}")
@@ -533,6 +537,15 @@ class GeneratedManuscriptTests(unittest.TestCase):
                          {"fig:rewrite-competitive-thresholds"})
         self.assertEqual(self.content.count('class="theorem corollary"'), 2)
 
+    def test_wage_growth_decomposition_in_remark(self):
+        title = self.content.index("Wage growth decomposition")
+        text = self.content[title:].split('<div class="proof">', 1)[0]
+        self.assertIn('id="rem:rewrite-ai-marginal-product"', text)
+        self.assertEqual(text.count(r"\underbrace"), 2)
+        for term in (r"\frac{K}{AL}", r"\text{Capital intensity}", r"\text{AI intensity}",
+                     r"\sigma(x)&lt;1/\alpha"):
+            self.assertIn(term, text)
+
     def test_transition_and_welfare_figures_are_in_the_right_experiments(self):
         start = self.content.index('id="subsec:rewrite-rsi-dynamics"')
         self.assertNotIn('id="subsec:rewrite-competitive-transition"', self.content)
@@ -547,17 +560,23 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('sections_rewrite/grant_transition_levels.tex', self.meta['source_files'])
         self.assertEqual(re.findall(r'<(?:figure|table) id="([^"]+)"', transition), [
             "tab:rewrite-grant-qualitative", "fig:rewrite-grant-late",
-            "fig:rewrite-grant-delayed-growth", "tab:rewrite-transition-horizons",
+            "fig:rewrite-grant-delayed-growth",
         ])
         self.assertEqual(transition.count("<figure "), 2)
-        self.assertEqual(transition.count("<table "), 2)
+        self.assertEqual(transition.count("<table "), 1)
         self.assertNotIn("tab:rewrite-grant-decade", self.content)
         self.assertNotIn("fig:rewrite-grant-selected", transition)
         self.assertNotIn("gross investment", transition)
         self.assertNotIn("eight economies", transition)
         self.assertNotIn("first 24 months", transition.lower())
         levels = transition.index('id="tab:rewrite-grant-qualitative"')
-        horizons = transition.index('id="tab:rewrite-transition-horizons"')
+        self.assertNotIn('id="tab:rewrite-transition-horizons"', transition)
+        supplement = self.content.split('id="app:rewrite-grant-pairs"', 1)[1].split(
+            'id="app:rewrite-numerical-details"', 1)[0]
+        horizons = supplement.split('id="tab:rewrite-transition-horizons"', 1)[1]
+        horizons = horizons.split("<figure ", 1)[0]
+        self.assertIn("Table S3:", horizons)
+        self.assertIn('href="#tab:rewrite-transition-horizons">S3</a>', supplement)
         setup = transition[:levels]
         for phrase in ("transition from perfect competition to monopoly", "firms never adopt AI",
                        "output per worker, real wages, and consumption per person",
@@ -568,44 +587,42 @@ class GeneratedManuscriptTests(unittest.TestCase):
         second = transition.index('href="#fig:rewrite-grant-delayed-growth">7</a>')
         self.assertLess(levels, first)
         self.assertLess(first, second)
-        self.assertLess(second, horizons)
         overview = transition[levels:first]
         bottleneck = transition[first:second]
-        ai_dominated = transition[second:horizons]
+        ai_dominated = transition[second:]
         self.assertIn("Table 3:", overview)
         self.assertIn('href="#tab:rewrite-grant-qualitative">3</a>', overview)
         self.assertIn("the price competitive suppliers would charge", overview)
         self.assertIn("the growth threshold", overview)
         self.assertIn('href="#prop:rewrite-capped-active-labor"', bottleneck)
         self.assertIn('href="#prop:rewrite-capped-substitutes-existence"', ai_dominated)
-        self.assertIn("reaches its maximum precisely when wage growth reaches its minimum", bottleneck)
+        self.assertIn("peaks at the onset of AI adoption, precisely when wages fall most rapidly", bottleneck)
         self.assertIn("nine months", bottleneck)
         self.assertIn("less than two months", bottleneck)
         self.assertIn("1.4 years", bottleneck)
         self.assertIn("5.9 years", bottleneck)
-        self.assertIn("38.8", bottleneck)
-        self.assertIn("26.5", bottleneck)
+        self.assertIn("38.8", overview)
+        self.assertIn("26.5", overview)
+        self.assertIn("38.6", bottleneck)
         self.assertIn("remains below its competitive path for almost six years", ai_dominated)
-        self.assertIn("29 months", ai_dominated)
-        self.assertIn("just over four months", ai_dominated)
+        self.assertIn("firms adopt AI later than their counterparts", ai_dominated)
+        self.assertIn("the first unit saves less labor", ai_dominated)
         self.assertIn("2.7 years after the grant", ai_dominated)
-        self.assertIn("more than 400 years after the grant", ai_dominated)
-        self.assertIn("after productivity growth has peaked for the second time", ai_dominated)
-        self.assertIn("second peak", ai_dominated)
+        self.assertIn("within the first decade after the grant", ai_dominated)
+        self.assertIn("Capital per worker catches up more than three years later", ai_dominated)
+        self.assertNotIn("second peak", transition)
+        self.assertNotIn("more than 400 years", transition)
         self.assertIn('href="#fig:rewrite-grant-late">6</a>', ai_dominated)
-        # Both annual comparisons now appear together in the discussion of Table 4.
-        comparison = transition[horizons:].split("</table>", 1)[1]
+        self.assertIn("the initial decline in physical investment covers only part", ai_dominated)
+        # Keep the two different clocks in the closing paragraph, after Figure 7.
+        comparison = transition.rsplit("</figure>", 1)[1]
         paragraphs = re.findall(r"<p>(.*?)</p>", comparison, re.S)
-        first_year = next(p for p in paragraphs if "first year after the grant" in p)
-        self.assertIn("twelve months following adoption", first_year)
-        self.assertLess(first_year.index("first year after the grant"),
-                        first_year.index("twelve months following adoption"))
-        for value in ("6.93", "3.53", "1.54", "0.97", "7.48", "5.09", "3.17", "1.82"):
-            self.assertIn(value, first_year)
-        self.assertIn('href="#tab:rewrite-transition-horizons">4</a>', ai_dominated)
-        self.assertIn("Table 4:", transition[horizons:])
-        self.assertIn("the first year after the grant", ai_dominated)
-        self.assertIn("first decade", paragraphs[-1])
+        self.assertEqual(len(paragraphs), 2)
+        last = paragraphs[-1]
+        self.assertLess(last.index("first year after the grant"),
+                        last.index("twelve months following AI adoption in each economy"))
+        self.assertIn("greater when it is temporary", last)
+        self.assertIn("which economy grows faster depends on research productivity", last)
         for block, suffix, n, elasticity in ((bottleneck, "late", 6, "0.90"),
                                              (ai_dominated, "delayed-growth", 7, "1.50")):
             caption = block.split(f'id="fig:rewrite-grant-{suffix}"', 1)[1].split("</figure>", 1)[0]
@@ -623,7 +640,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(r"\operatorname{asinh}(d)", caption)
             self.assertNotIn("Panel D shows the AI service price", caption)
         # The table notes should remain in the reader after their respective tables.
-        for table in (overview, transition[horizons:]):
+        for table in (overview, horizons):
             self.assertEqual(table.split("</table>", 1)[1].count("<p><em>Note.</em>"), 1)
         self.assertNotIn("unit cost", transition.lower())
         design = self.content.split('id="subsec:rewrite-rsi-activation"', 1)[1].split(
@@ -645,7 +662,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for value in ("1.255", "0.490", "0.856", "1.994"):
             self.assertIn(value, design)
         for value in ("4.37", "2.75", "1.96", "1.54"):
-            self.assertIn(value, paragraphs[-1])
+            self.assertIn(value, horizons)
         self.assertNotRegex(design + transition, r"\b[A-D]_[12]\b|pair [A-D]\b")
 
         def cells(row):
@@ -666,7 +683,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         body = self.content.split('id="tab:rewrite-grant-complete-levels"', 1)[1].split("</table>", 1)[0]
         self.assertEqual(body.count("<tr"), 10)
         self.assertEqual([int(n) for n in re.findall(r'colspan="(\d+)"', body)], [3] * 4)
-        # Table S1 preserves the four delayed-adoption paths alongside the four other cases.
+        # Table S2 preserves the four delayed-adoption paths alongside the four other cases.
         supplement = self.content.split('id="app:rewrite-grant-pairs"', 1)[1]
         table = supplement.split('id="tab:rewrite-grant-complete-levels"', 1)[1].split("</table>", 1)[0]
         headings = ("AI service price ratio", "Real wage (%)", "Output per worker (%)",
@@ -678,12 +695,18 @@ class GeneratedManuscriptTests(unittest.TestCase):
         more = [cells(row) for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", table, re.S)[2:]]
         self.assertEqual([r[0] for r in more[:4]], ["A_1", "A_2", "B_1", "B_2"])
         rows = [r[1:] for r in more[:4]]
-        main_table = transition[levels:horizons].split("</table>", 1)[0]
+        main_table = overview.split("</table>", 1)[0]
         self.assertEqual([int(n) for n in re.findall(r'colspan="(\d+)"', main_table)], [3] * 4)
         main_rows = [cells(row) for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", main_table, re.S)[2:]]
         self.assertEqual([r[:2] for r in main_rows], [("0.90", "1.5"), ("0.90", "7.5"),
                                                      ("1.50", "1.5"), ("1.50", "7.5")])
-        self.assertEqual([r[2:] for r in main_rows], rows)
+        # Table 3 records the month and price at adoption. S2 retains the price at the grant.
+        self.assertIn("Months to adoption", main_table)
+        self.assertIn("At adoption", main_table)
+        self.assertEqual([len(row) for row in main_rows], [15] * 4)
+        self.assertEqual([r[2:4] for r in main_rows],
+                         [("9.0", "0.499"), ("1.7", "0.500"), ("29.5", "0.214"), ("4.4", "0.214")])
+        self.assertEqual([r[4:] for r in main_rows], [r[1:] for r in rows])
         for row in rows:
             self.assertEqual(len(row), 12)
         for i in (0, 2):
@@ -696,7 +719,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertEqual([row[5] for row in rows[:2]], ["+26.5", "+26.5"])
         self.assertEqual([row[9:11] for row in rows[-2:]], [("-0.6", "+1.7"), ("+3.1", "+22.6")])
         self.assertEqual(sum(row.count(r"\infty") for row in rows), 6)
-        growth = transition[horizons:].split("</table>", 1)[0]
+        growth = horizons.split("</table>", 1)[0]
         rates = [cells(row) for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", growth, re.S)]
         self.assertEqual(rates[0][1:], ("First year", "First decade", "Long run"))
         self.assertEqual(rates[1][1:], ("0.90", "1.50") * 3)
@@ -793,14 +816,15 @@ class GeneratedManuscriptTests(unittest.TestCase):
             'id="subsec:rewrite-sensitivity"', 1)[0]
         self.assertNotIn('id="subsec:rewrite-elasticity-transition"', self.content)
         self.assertNotIn('id="fig:rewrite-elasticity-paths"', self.content)
-        discussion = body.split('id="tab:rewrite-transition-horizons"', 1)[1].split("</table>", 1)[1]
+        discussion = body.rsplit("</figure>", 1)[1]
         for target, number in (("fig:rewrite-grant-late", "6"),
-                               ("fig:rewrite-grant-delayed-growth", "7"),
-                               ("eq:rewrite-task-elasticity", "(8)")):
+                               ("fig:rewrite-grant-delayed-growth", "7")):
             self.assertIn(f'href="#{target}">{number}</a>', discussion)
         for phrase in ("still substitutes in all four economies", "eventually become complements",
-                       "The long-run elasticity equals", "the elasticity of substitution falls as"):
+                       "only in the two economies where some tasks require human labor"):
             self.assertIn(phrase, discussion)
+        appendix = self.content.split('id="tab:rewrite-transition-horizons"', 1)[1].split("<figure ", 1)[0]
+        self.assertIn("The long-run elasticity equals", appendix)
 
     def test_sensitivity_reports_growth_in_output_per_worker_and_wages(self):
         body = self.content.split('id="subsec:rewrite-sensitivity"', 1)[1].split(
@@ -809,8 +833,10 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertEqual(body.count("<figure "), 1)
         self.assertIn('href="#app:rewrite-ces-sensitivity">online appendix</a>', body)
         self.assertIn('href="#fig:rewrite-bound-paths">8</a>', body)
-        self.assertIn('href="#tab:rewrite-growth-sensitivity">5</a>', body)
-        self.assertIn('href="#tab:rewrite-elasticity-sensitivity">6</a>', body)
+        self.assertIn('href="#tab:rewrite-growth-sensitivity">4</a>', body)
+        self.assertIn('href="#tab:rewrite-elasticity-sensitivity">5</a>', body)
+        self.assertIn('href="#tab:rewrite-transition-horizons">Table S3 in the online appendix</a>', body)
+        self.assertIn('0.263', body)
         self.assertLess(body.index('id="tab:rewrite-growth-sensitivity"'), body.index('id="fig:rewrite-bound-paths"'))
         self.assertLess(body.index('id="fig:rewrite-bound-paths"'), body.index('id="tab:rewrite-elasticity-sensitivity"'))
         for key, pairs in (("growth", 2), ("elasticity", 3)):
@@ -1062,9 +1088,9 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn("contains the code and data for the simulations", design)
         transition = self.content.split('id="subsec:rewrite-rsi-dynamics"', 1)[1].split(
             'id="subsec:rewrite-sensitivity"', 1)[0]
-        self.assertIn("The developer begins investing in research immediately", transition)
-        self.assertIn("market for AI services that would never have emerged under continued competition",
-                      transition)
+        self.assertIn("Without the grant, firms never adopt AI", transition)
+        self.assertIn("immediately after the grant, firms purchase no AI services", transition)
+        self.assertIn("Ten years after the grant, firms in all four economies buy AI services", transition)
         self.assertIn('href="#prop:rewrite-delayed-adoption">7</a>', closing)
         self.assertIn('href="#prop:rewrite-complements-welfare">8</a>', closing)
         self.assertLess(closing.index('href="#ref-kydlandprescott1977"'),

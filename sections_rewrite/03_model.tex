@@ -751,31 +751,26 @@ Recall from Proposition~\ref{prop:rewrite-task-aggregation} that the elasticity 
 Whether labor and AI are substitutes or complements depends on whether this elasticity exceeds one.
 The effect of AI use on the marginal product of labor depends on a different threshold, $1/\alpha$.
 
-\begin{remark}[AI services and the marginal product of labor]
+\Needspace{12\baselineskip}
+\begin{remark}[Wage growth decomposition]
 \label{rem:rewrite-ai-marginal-product}
-Fix $K,A,L>0$.
-Let $w(x)$ denote the marginal product of labor when firms use $x$ units of AI services per unit of effective labor.
-\begin{enumerate}[label=(\roman*),ref=\theremark(\roman*),leftmargin=*,itemsep=0.35em]
- \item If $\sigma_\infty<1/\alpha$, there exists a unique $x^*>0$ satisfying
- \[
-  \sigma(x^*)=\frac{1}{\alpha}.
- \]
- The wage is strictly decreasing in $x$ for $x<x^*$ and strictly increasing for $x>x^*$.
- \item If $\sigma_\infty\geq 1/\alpha$, the wage is strictly decreasing in $x$ for all $x\geq 0$.
-\end{enumerate}
+For $x>0$, changes in the wage per unit of effective labor can be decomposed as
+\[
+ \mathrm{d}\ln\frac{w}{A}
+ =
+ \underbrace{\alpha\,\mathrm{d}\ln\frac{K}{AL}}_{\text{Capital intensity}}
+ +
+ \underbrace{s_X\left(\frac{1}{\sigma(x)}-\alpha\right)\mathrm{d}\ln x}_{\text{AI intensity}}.
+\]
+An increase in AI intensity contributes positively to wage growth if and only if $\sigma(x)<1/\alpha$.
 \end{remark}
 \begin{proof}
-For $x>0$, holding $K,A,$ and $L$ constant, equation~\eqref{eq:rewrite-task-elasticity} implies
+Since $Z=ALz(x)$, the wage equation implies that, for any given $x$, the wage per unit of effective labor is proportional to $[K/(AL)]^\alpha$.
+For $x>0$, holding $K,A,L$ constant, equation~\eqref{eq:rewrite-task-elasticity} implies
 \[
- \frac{1}{\sigma(x)}
- =e_X+\frac{\mathrm{d}\ln w}{\mathrm{d}\ln x}.
+ \frac{1}{\sigma(x)}=e_X+\frac{\mathrm{d}\ln w}{\mathrm{d}\ln x}.
 \]
-Substituting equation~\eqref{eq:rewrite-inverse-demand-elasticity} gives
-\[
- \frac{\mathrm{d}\ln w}{\mathrm{d}\ln x}
- =s_X\left(\frac{1}{\sigma(x)}-\alpha\right).
-\]
-Both results follow from Proposition~\ref{prop:rewrite-task-aggregation} and the fact that $s_X>0$ for $x>0$.
+Substituting the expression for $e_X$ yields the decomposition.
 \end{proof}
 
 Greater use of AI can therefore raise wages even when labor and AI are substitutes.

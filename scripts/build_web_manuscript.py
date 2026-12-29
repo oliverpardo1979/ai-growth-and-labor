@@ -767,7 +767,11 @@ def clean_layout(source: str) -> str:
     # Ignore the booktabs spacing between groups of table rows.
     source = re.sub(r"\\addlinespace\b(?:\[[^]]*\])?", "", source)
     # Join the short two-line column labels in the transition table for the reader.
-    source = command_rewrite(source, "shortstack", lambda value: value.replace(r"\\", " "))
+    def stack_label(value: str) -> str:
+        # A phantom only equalizes the heights of the printed header lines.
+        return command_rewrite(value, "vphantom", lambda _: "").replace(r"\\", " ")
+
+    source = command_rewrite(source, "shortstack", stack_label)
     # Drop only the booktabs rules between groups of column headings.
     source = re.sub(r"\\cmidrule\(lr\)\{\d+-\d+\}", "", source)
     # minipage is layout only; keep all its contents.

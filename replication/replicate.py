@@ -125,8 +125,11 @@ def tables(out, refit):
             np.testing.assert_allclose([cv, eu], expected['CEV_percent'], atol=2e-4, rtol=0)
             np.testing.assert_allclose(m.bc(f(0.), f(f.x[-1])), 0, atol=1e-6)
             case = 'ABCD'[idx] + str(n)
+            # At delayed adoption the first unit sells at marginal cost, 1/B(t).
+            onset = np.nan if prior else adoption(m, f)
+            ratio = np.nan if prior else m.b/point(m, f, onset)['b']
             row = dict(case=case, sigma_inf=s, chi=chi, B0=m.b, K0=m.ref['k'],
-                       adoption_month=np.nan if prior else 12*adoption(m, f),
+                       adoption_month=12*onset, price_ratio_at_adoption=ratio,
                        CEV_percent=cv, Euler_CEV_percent=eu)
             for year in [0, 1, 10, np.inf]:
                 v = point(m, f, year)
@@ -142,7 +145,7 @@ def tables(out, refit):
                         gY=v['gY'], gw=v['gw'], gC=v['gC']))
             rows.append(row)
     save(out / 'tables_2_3_S1_S2.csv', rows)
-    save(out / 'table_4.csv', growth)
+    save(out / 'table_S3.csv', growth)
     print('Eight transitions verified. CEV (%)', [round(float(v['CEV_percent']), 2) for v in rows])
 
 
@@ -189,15 +192,15 @@ def sensitivity(out, refit):
         save(out / 'figure8.csv',paths)
     save(out / 'sensitivity_70.csv',computed)
     base=[v for v in computed if round(v['Bbar'])==1361]
-    save(out/'table_5.csv',[v for v in base if v['sigma_inf'] in (.9,1.5) and v['chi'] in (1.5,3.5,7.5)])
-    save(out/'table_6.csv',[v for v in base if v['chi'] in (1.5,7.5)])
-    save(out/'table_S3.csv',[v for v in computed if v['chi'] in (1.5,7.5)
+    save(out/'table_4.csv',[v for v in base if v['sigma_inf'] in (.9,1.5) and v['chi'] in (1.5,3.5,7.5)])
+    save(out/'table_5.csv',[v for v in base if v['chi'] in (1.5,7.5)])
+    save(out/'table_S4.csv',[v for v in computed if v['chi'] in (1.5,7.5)
           and v['sigma_inf'] in (.9,1.5) and round(v['Bbar']) in (1175,1361,1485)])
     pairs=read(DATA / 'matches.csv')
     for i in range(0,6,2):
         for k in ('gY_10','gw_10'):
             np.testing.assert_allclose(pairs[i][k],pairs[i+1][k],atol=1e-6)
-    save(out/'table_S4.csv',pairs)
+    save(out/'table_S5.csv',pairs)
     print('Sensitivity grid checked (70 cases). Re-solved:', refit)
 
 

@@ -2539,7 +2539,7 @@ When $\sigma_\infty=1.50$, equation~\eqref{eq:rewrite-critical-frontier} yields 
 I set $\overline B=1{,}361$ in all four economies, $10\%$ above this threshold.
 Section~\ref{subsec:rewrite-sensitivity} examines the sensitivity of the results to this choice.
 \Needspace{3\baselineskip}
-The \AppendixLink{app:rewrite-algorithm}{41}{online appendix} describes the numerical method and extends the analysis to \AppendixLink{app:rewrite-grant-pairs}{38}{four additional economies} in which firms already use AI when monopoly rights are granted.
+The \AppendixLink{app:rewrite-algorithm}{42}{online appendix} describes the numerical method and extends the analysis to \AppendixLink{app:rewrite-grant-pairs}{38}{four additional economies} in which firms already use AI when monopoly rights are granted.
 The \href{https://github.com/oliverpardo1979/ai-growth-and-labor/archive/9e04f470c320e12b48b8c29875f7409ffaf6f210.zip}{replication package} contains the code and data for the simulations.
 \par\endgroup
 
@@ -3189,12 +3189,11 @@ I use this competitive balanced growth path as the benchmark for each economy.
 
 \input{sections_rewrite/grant_transition_levels}
 
-Table~\ref{tab:rewrite-grant-qualitative} illustrates how the grant creates a market for AI services that would never have emerged under continued competition.
-The developer begins investing in research immediately, but supplying the first unit of AI services still costs more than firms are willing to pay.
-Since workers still perform every task and the capital stock is unchanged, neither output per worker nor wages change on impact.
-Consumption per person, however, rises in three of the four economies.
+Table~\ref{tab:rewrite-grant-qualitative} shows that immediately after the grant, firms purchase no AI services in any of the four economies.
+Output per worker and wages remain at their competitive levels, while consumption per person rises in three economies and falls in the fourth ($\sigma_\infty=1.50$, $\chi=1.5$).
 Ten years after the grant, firms in all four economies buy AI services at prices ranging from $1.3\%$ to $17\%$ of the price competitive suppliers would charge.
-Output per worker and consumption per person exceed their competitive levels in all four economies, but wages do so in only three.
+Output per worker and consumption per person exceed their competitive levels in all four economies.
+Wages are above their competitive level in three economies and just $0.02\%$ below it in the economy where consumption initially fell.
 
 In the long run, wages exceed their competitive levels in all four economies, although the percentage gain is smaller for wages than for output per worker.
 When some tasks require human labor, the percentage gains in output per worker, wages, and consumption per person converge to positive constants.
@@ -3204,30 +3203,36 @@ The ratios of their levels under monopoly to those under competition therefore g
 \Needspace{28\baselineskip}
 Figure~\ref{fig:rewrite-grant-late} shows the transition from a competitive equilibrium without AI use to the labor-bottleneck regime of Proposition~\ref{prop:rewrite-capped-active-labor}.
 In both economies, some tasks require human labor ($\sigma_\infty=0.90$).
-When research productivity is high ($\chi=7.5$), consumption per person rises by $4.6\%$ on impact and firms adopt AI less than two months after the grant.
-When research productivity is low ($\chi=1.5$), consumption rises by $0.7\%$ and firms adopt AI after nine months.
-In both economies, the price of AI services at adoption is about half the initial marginal cost of supplying them.
+Firms adopt AI at nearly the same price in both economies, about half the price competitive suppliers would charge.
+How long it takes the developer to reach this price depends on research productivity.
+When research productivity is high ($\chi=7.5$), firms adopt AI less than two months after the grant.
+When it is low ($\chi=1.5$), adoption takes about nine months.
 
-Growth in output per worker reaches its maximum precisely when wage growth reaches its minimum (panels A and B).
-With $\chi=7.5$, output per worker grows at an annualized rate of $16.5\%$ at adoption, while real wages fall at an annualized rate of $7.4\%$.
-With $\chi=1.5$, the corresponding rates are $3.8\%$ and $-0.6\%$.
-One year after the grant, output per worker exceeds its competitive level by $6.1\%$ when $\chi=7.5$ and $0.5\%$ when $\chi=1.5$.
-Yet wages in both economies are about $0.5\%$ below their competitive levels (panels E and F).
+In both economies, growth in output per worker peaks at the onset of AI adoption, precisely when wages fall most rapidly (panels A and B).
+When research productivity is high, the annualized growth rates of output per worker and wages are $16.5\%$ and $-7.4\%$, respectively.
+When research productivity is low, they are $3.8\%$ and $-0.6\%$.
+Yet one year after the grant, wages in both economies are about $0.5\%$ below their competitive levels (panel F).
 
-Real wages begin to rise again about four months after the grant when $\chi=7.5$ and thirteen months after the grant when $\chi=1.5$ (panel B).
-The percentage shortfall in panel F continues to widen until wage growth exceeds the competitive rate of $1\%$ per year.
-The shortfall reaches about $1\%$ in both economies.
-Wages regain their competitive level 1.4 years after the grant when $\chi=7.5$ and 5.9 years after the grant when $\chi=1.5$.
+By then, however, the wage gap is narrowing in one economy and widening in the other (panel F).
+When research productivity is high, wages are already growing faster than the competitive rate of $1\%$ per year.
+When research productivity is low, wages are still falling (panel B).
+The decline is modest, however.
+From the onset of AI adoption to their lowest point, wages fall by less than $0.1\%$ when research productivity is low and by $0.6\%$ when it is high.
+The maximum wage shortfall relative to competition is about $1\%$ in both economies.
+Despite the smaller initial decline, wages take considerably longer to regain their competitive level when research productivity is low (5.9 years after the grant) than when it is high (1.4 years).
 
-Consumption per person stays above its competitive path in both economies.
-The real interest rate and consumption growth peak about four years after the grant when $\chi=7.5$ and eight years after the grant when $\chi=1.5$.
-Annual growth in output per worker, wages, and consumption per person eventually returns to $1\%$, and the real interest rate returns to $5\%$.
-At either value of $\chi$, the permanent gains relative to competition are $38.8\%$ for output per worker, $26.5\%$ for wages, and $38.6\%$ for consumption per person.
+Consumption per person rises immediately after the grant, even before firms adopt AI (panel G).
+The initial increase is $4.6\%$ when research productivity is high and $0.7\%$ when it is low.
+Anticipating higher future income from AI adoption, the household increases current consumption.
+Since output is unchanged on impact, the decline in investment in physical capital finances both the increase in consumption and the developer's research expenditure, as implied by equation~\eqref{eq:rewrite-resource}.
+Consumption per person remains above its competitive path in both economies.
+Higher research productivity allows the household to enjoy the gains from AI adoption sooner, but the long-run increase in consumption relative to competition is the same in both economies ($38.6\%$).
+Since labor remains a bottleneck, output per worker, wages, and consumption per person eventually resume growing at $1\%$ per year, and the real interest rate returns to $5\%$.
 
 \begin{figure}[p]
 \small\setstretch{1.0}
 \centering
-\includegraphics[width=0.90\textwidth]{figures_rewrite/grant_labor_bottleneck.pdf}
+\includegraphics[width=0.858\textwidth]{figures_rewrite/grant_labor_bottleneck.pdf}
 \caption{Delayed adoption with a labor bottleneck ($\sigma_\infty=0.90$). Open circles mark adoption and dotted lines show the competitive benchmark. Rates are annual. Panel C shows the real interest rate (left) and consumption growth (right). Panel D plots the elasticity of substitution between labor and AI on a logarithmic vertical axis. Arrows indicate values above four. Shading denotes complementarity. Panels E--H show percentage differences from competitive levels on an inverse hyperbolic sine scale. A gap of $d\%$ is plotted at $\operatorname{asinh}(d)$. The horizontal scale is logarithmic in $1+t$, where $t$ denotes years since the grant.}
 \label{fig:rewrite-grant-late}
 \end{figure}
@@ -3235,73 +3240,47 @@ At either value of $\chi$, the permanent gains relative to competition are $38.8
 
 Figure~\ref{fig:rewrite-grant-delayed-growth} shows the transition from a competitive equilibrium without AI use to the AI-dominated regime of Proposition~\ref{prop:rewrite-capped-substitutes-existence}.
 In both economies, AI can perform every task ($\sigma_\infty=1.50$) and the upper bound on AI efficiency exceeds the growth threshold.
+For either value of research productivity, firms adopt AI later than their counterparts in Figure~\ref{fig:rewrite-grant-late} (Table~\ref{tab:rewrite-grant-qualitative}).
+As discussed in Section~\ref{subsec:rewrite-rsi-activation}, firms in these economies are initially willing to pay less for AI services because the first unit saves less labor.
+
+When research productivity is high, growth in output per worker jumps to an annualized rate of $6.4\%$ at adoption, while wages fall at an annualized rate of $2.6\%$ (panels A and B).
+Wages fall as much as $1.1\%$ below their competitive level but regain it 2.7 years after the grant (panel F).
+When research productivity is low, growth in output per worker rises to $1.9\%$ at adoption.
+Wages continue to rise, but at only $0.5\%$ per year, half the rate under competition.
+The wage shortfall reaches just $0.7\%$ but persists for slightly more than ten years after the grant.
+Of the four economies, the only one in which wages never fall is also the one in which they take the longest to regain their competitive level.
+
+In both economies, growth in output per worker slows after the initial jump at adoption (panel A).
+The slowdown lasts longer when research productivity is low, but growth accelerates again in both economies within the first decade after the grant.
+Despite these differences in the transition, both economies converge to the same long-run growth rates.
+Output per worker and consumption per person grow at $3.13\%$ per year, wages grow at $2.42\%$, and the real interest rate converges to $7.13\%$.
+
+When research productivity is high, wages return to their competitive path while capital per worker is still nearly $3\%$ below its competitive level (panels F and H).
+Capital per worker catches up more than three years later.
+When research productivity is low, the order is reversed.
+Capital per worker returns to its competitive path about two years before wages do.
+
 With $\chi=7.5$, consumption per person rises by $3.1\%$ on impact.
-With $\chi=1.5$, it falls by $0.6\%$ and remains below its competitive path for almost six years (panel G).
-Firms adopt AI just over four months after the grant when $\chi=7.5$ and after about 29 months when $\chi=1.5$.
-In both economies, the price of AI services at adoption is about one fifth of the initial marginal cost of supplying them.
-
-With $\chi=7.5$, growth in output per worker jumps to an annualized rate of $6.4\%$ at adoption, while real wages fall at an annualized rate of $2.6\%$.
-Wages fall as much as $1.1\%$ below their competitive level but regain it 2.7 years after the grant, when capital per worker is still nearly $3\%$ below its competitive level (panels F and H).
-With $\chi=1.5$, growth in output per worker rises to $1.9\%$ at adoption and wage growth slows to $0.5\%$.
-The shortfall relative to the competitive wage reaches $0.7\%$ and closes just over ten years after the grant.
-The only economy in which real wages never fall is also the one in which they take the longest to catch up.
-
-In both economies, growth in output per worker slows after the initial surge at adoption and then accelerates again.
-With $\chi=7.5$, it falls from $6.4\%$ to $4.3\%$ within three years of the grant, then rises to a second peak of $6.6\%$ about 100 years after the grant.
-With $\chi=1.5$, it falls from $1.9\%$ to $1.7\%$ and reaches a second peak of $4.4\%$ more than 400 years after the grant.
-Wage growth, consumption growth, and the real interest rate all reach their maxima after productivity growth has peaked for the second time.
-In the long run, output per worker and consumption per person grow at $3.13\%$ per year in both economies, wages grow at $2.42\%$, and the real interest rate converges to $7.13\%$.
-
-At either level of research productivity, firms take longer to adopt AI and wages take longer to regain their competitive level in the AI-dominated economy than in the labor-bottleneck economy.
-Panels F and H of Figures~\ref{fig:rewrite-grant-late} and~\ref{fig:rewrite-grant-delayed-growth} reveal a pattern common to both regimes.
-When $\chi=7.5$, wages return to their competitive path before capital per worker does.
-When $\chi=1.5$, capital per worker catches up first.
-
-Growth in output per worker jumps at adoption in all four economies.
-At either level of research productivity, the jump is larger in the labor-bottleneck economy.
-With $\chi=7.5$, even the second peak in Figure~\ref{fig:rewrite-grant-delayed-growth}, a century after the grant, is less than half the peak at adoption in Figure~\ref{fig:rewrite-grant-late} ($6.6\%$ versus $16.5\%$).
-With $\chi=1.5$, productivity growth in the AI-dominated economy eventually exceeds the peak in the labor-bottleneck economy ($4.4\%$ versus $3.8\%$).
+With $\chi=1.5$, the initial decline in physical investment covers only part of the developer's research expenditure.
+Consumption per person falls by $0.6\%$ on impact and remains below its competitive path for almost six years (panel G).
 
 \begin{figure}[p]
 \small\setstretch{1.0}
 \centering
-\includegraphics[width=0.90\textwidth]{figures_rewrite/grant_ai_dominated_growth.pdf}
+\includegraphics[width=0.858\textwidth]{figures_rewrite/grant_ai_dominated_growth.pdf}
 \caption{Delayed adoption and AI-dominated growth ($\sigma_\infty=1.50$). Open circles mark adoption and dotted lines show the competitive benchmark. Rates are annual. Panel C shows the real interest rate (left) and consumption growth (right). Panel D plots the elasticity of substitution between labor and AI on a logarithmic vertical axis. Arrows indicate values above four. Shading denotes complementarity. Panels E--H show percentage differences from competitive levels on an inverse hyperbolic sine scale. A gap of $d\%$ is plotted at $\operatorname{asinh}(d)$. The horizontal scale is logarithmic in $1+t$, where $t$ denotes years since the grant.}
 \label{fig:rewrite-grant-delayed-growth}
 \end{figure}
 \clearpage
 
-Table~\ref{tab:rewrite-transition-horizons} compares the first year after the grant, the first decade, and the long run.
-In both regimes, higher research productivity raises average growth in output per worker and consumption per person over the first year and the first decade.
-For wages, it lowers growth over the first year but raises it over the decade.
+Ten years after the grant, labor and AI are still substitutes in all four economies (panel D of Figures~\ref{fig:rewrite-grant-late} and~\ref{fig:rewrite-grant-delayed-growth}).
+They eventually become complements only in the two economies where some tasks require human labor.
 
-\input{sections_rewrite/grant_transition_comparison}
-
-% Previous comparison of AI intensity in Table 4 (D118, paragraph 20).
-% By year ten, firms in the AI-dominated economy use nearly fifteen times as many AI services per unit of effective labor as firms in the labor-bottleneck economy when $\chi=7.5$.
-% With $\chi=1.5$, they use $37\%$ more.
-% At that date, the elasticity of substitution still exceeds one in all four economies.
-Ten years after the grant, firms in each regime pay less for AI services and use more of them per unit of effective labor when research productivity is high.
-As equation~\eqref{eq:rewrite-task-elasticity} implies, the elasticity of substitution falls as $x$ rises (panel D of Figures~\ref{fig:rewrite-grant-late} and~\ref{fig:rewrite-grant-delayed-growth}).
-Labor and AI are still substitutes in all four economies at year ten.
-They eventually become complements only where some tasks require human labor.
-
-In the long run, the marginal cost of supplying AI services is the same in all four economies.
-The long-run price, however, is $80.20$ times marginal cost in the labor-bottleneck economy and $1.49$ times marginal cost in the AI-dominated economy.
-
-During the first year after the grant, output per worker grows faster in the labor-bottleneck economy than in the AI-dominated economy.
-With $\chi=7.5$, the growth rates are $6.93\%$ and $3.53\%$, respectively, even though firms in the labor-bottleneck economy pay more for AI services and use less AI per unit of effective labor at year-end.
-With $\chi=1.5$, they are $1.54\%$ and $0.97\%$, but firms in the AI-dominated economy have yet to adopt AI by year-end.
-The ranking is unchanged over the twelve months following adoption in each economy ($7.48\%$ versus $5.09\%$ for $\chi=7.5$ and $3.17\%$ versus $1.82\%$ for $\chi=1.5$).
-
+At both levels of research productivity, output per worker grows faster in the labor-bottleneck economy than in the AI-dominated economy during the first year after the grant.
+The same holds over the twelve months following AI adoption in each economy.
 The initial acceleration in productivity growth is thus greater when it is temporary.
-Over the first decade, however, the ranking depends on research productivity.
-With $\chi=7.5$, annual growth in output per worker averages $4.37\%$ in the AI-dominated economy and $2.75\%$ in the labor-bottleneck economy.
-With $\chi=1.5$, the corresponding rates are $1.54\%$ and $1.96\%$.
-Over the same decade, wages and consumption per person also grow faster on average in the AI-dominated economy when research productivity is high and in the labor-bottleneck economy when it is low.
-
+Over the first decade after the grant, however, which economy grows faster depends on research productivity.
 \par\endgroup
-\clearpage
 
 % BEGIN PRESERVED STANDALONE ELASTICITY SUBSECTION (formerly 5.3)
 % \subsection{The elasticity of substitution along the transition}
@@ -3398,7 +3377,7 @@ Over the same decade, wages and consumption per person also grow faster on avera
 Section~\ref{subsec:rewrite-rsi-dynamics} shows that the economy with faster productivity growth during the first decade need not be the one that sustains faster growth in the long run.
 I now examine whether observing wage growth as well helps distinguish between the two regimes.
 I repeat the experiment for alternative values of research productivity, $\chi$, the upper bound on AI efficiency, $\overline B$, and the limiting elasticity of substitution between labor and AI, $\sigma_\infty$.
-The \AppendixLink{app:rewrite-ces-sensitivity}{46}{online appendix} reports the full set of simulations.
+The \AppendixLink{app:rewrite-ces-sensitivity}{47}{online appendix} reports the full set of simulations.
 
 At both values of research productivity considered in Section~\ref{subsec:rewrite-rsi-dynamics}, the economy with faster productivity growth during the first decade also exhibits faster wage growth.
 Table~\ref{tab:rewrite-growth-sensitivity} shows that this need not be the case.
@@ -3437,7 +3416,7 @@ Yet when research productivity is low ($\chi=1.5$), the same increase in $\sigma
 \input{sections_rewrite/grant_elasticity_sensitivity}
 
 To see why growth becomes so sensitive to $\sigma_\infty$ in the long run, consider the benchmark economy with $\sigma_\infty=1.50$ and $\chi=1.5$.
-Ten years after the grant, firms use $0.263$ units of AI services per unit of effective labor (Table~\ref{tab:rewrite-transition-horizons}).
+Ten years after the grant, firms use $0.263$ units of AI services per unit of effective labor (\AppendixLink{tab:rewrite-transition-horizons}{39}{Table S3 in the online appendix}).
 At this level of AI use, increasing $\sigma_\infty$ from $1.48$ to $1.52$ raises the amount of the composite input $Z$ produced per unit of AI services by only $0.07\%$.
 The same increase in $\sigma_\infty$, however, raises the limiting value of $Z/X$ as $x\to\infty$ by $44.6\%$.
 By equations~\eqref{eq:rewrite-ai-terminal-ratio} and~\eqref{eq:rewrite-critical-frontier}, this raises the limiting return on capital and lowers the growth threshold from $1{,}499$ to $1{,}036$.
@@ -3551,7 +3530,7 @@ I then consider economies in which firms already use AI when monopoly rights are
 In these economies, monopoly pricing immediately restricts AI use.
 I examine under what conditions the consumption gains from research compensate for the resulting losses.
 
-Let $c_t^{\mathrm{mon}}$ and $c_t^{\mathrm{comp}}$ denote consumption per person under monopoly and continued competition, respectively. The \AppendixLink{app:rewrite-welfare-numerics}{44}{consumption-equivalent variation} (CEV) is the proportional change in consumption at every date under continued competition that would make the household as well off as under monopoly. With logarithmic utility,
+Let $c_t^{\mathrm{mon}}$ and $c_t^{\mathrm{comp}}$ denote consumption per person under monopoly and continued competition, respectively. The \AppendixLink{app:rewrite-welfare-numerics}{45}{consumption-equivalent variation} (CEV) is the proportional change in consumption at every date under continued competition that would make the household as well off as under monopoly. With logarithmic utility,
 \begin{equation}
  \mathrm{CEV}=\exp\!\left[(\rho-n)\int_0^\infty e^{-(\rho-n)t}
  \log\!\left(\frac{c_t^{\mathrm{mon}}}{c_t^{\mathrm{comp}}}\right)\dd t\right]-1.

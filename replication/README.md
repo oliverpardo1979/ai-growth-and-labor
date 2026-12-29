@@ -32,11 +32,11 @@ The solver uses saved paths or nearby solutions as initial guesses. Only `Model.
 
 | Exhibit | Data and method |
 | --- | --- |
-| Tables 2–3 and S1–S2 | `tables_2_3_S1_S2.csv` reports initial conditions, adoption dates, relative prices, level gaps and CEVs. A and B start without AI. C and D have prior adoption. The suffixes 1 and 2 denote χ = 1.5 and 7.5. |
-| Table 4 and Figures 6–7 | `table_4.csv` reports the first year, first decade and long run. `data/paths_*.npz` contains the time knots and polynomial coefficients of the eight saved solutions. |
-| Tables 5–6, S3 and S5 | `data/sensitivity.csv` contains the full 70-case grid. `data/starts.npz` supplies starting values in the same row order. `--solve` recomputes rates, adoption dates and selected levels. |
+| Tables 2–3 and S1–S2 | `tables_2_3_S1_S2.csv` reports initial conditions, adoption dates, relative prices at adoption and other horizons, level gaps and CEVs. A and B start without AI. C and D have prior adoption. The suffixes 1 and 2 denote χ = 1.5 and 7.5. |
+| Table S3 and Figures 6–7 | `table_S3.csv` reports the first year, first decade and long run. `data/paths_*.npz` contains the time knots and polynomial coefficients of the eight saved solutions. |
+| Tables 4–5, S4 and S6 | `data/sensitivity.csv` contains the full 70-case grid. `data/starts.npz` supplies starting values in the same row order. `--solve` recomputes rates, adoption dates and selected levels. |
 | Figure 8 | `data/figure8.csv` contains 1,000 annual observations for each upper bound. The sensitivity solver checks the series against these observations. |
-| Table S4 | `data/matches.csv` records three pairs of matched economies. The routine checks agreement of the two ten-year growth rates in each pair and exports the calibrated values. It does not repeat the parameter search. |
+| Table S5 | `data/matches.csv` records three pairs of matched economies. The routine checks agreement of the two ten-year growth rates in each pair and exports the calibrated values. It does not repeat the parameter search. |
 | Figure 9 | `CEV.csv` contains the welfare grid. `indifference.csv` records the indifference curves and `horizon_check.csv` contains 126 horizon comparisons. The chart interpolates in the limiting elasticity and log initial efficiency. |
 | Archived example (former Figure 10) | `consumption_and_interest.csv` and the accompanying plotting script reproduce the 65-year example with initial efficiency 100. |
 
