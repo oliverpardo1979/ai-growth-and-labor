@@ -336,10 +336,10 @@
       "number": "S5"
     }
   ],
-  "source_sha256": "e792c3f3c5c0c26d7ca5d6e49ee7ebb654bebfb1e65b9894b62eca65a6f585e0",
+  "source_sha256": "11e90d6a1dcc7d3b83ca5cb5dabca439e2fa65a304121a2c403f298cca5944db",
   "supplement": {
     "source": "online_appendix.tex",
-    "source_sha256": "076d587c9420675a957653e5f31a337339895c5eae22e91b27303a2ae3658d4b",
+    "source_sha256": "250b94ce6489dba5f626207091be7fbbc51379072400dc04f5e52ed81ebb7f35",
     "source_files": [
       "online_appendix.tex",
       "sections_rewrite/appendix.tex",
@@ -350,6 +350,7 @@
       "sections_rewrite/appendix_multiple_intermediate_goods.tex",
       "sections_rewrite/supplement_grant_pairs.tex",
       "sections_rewrite/grant_all_levels.tex",
+      "sections_rewrite/grant_transition_comparison.tex",
       "sections_rewrite/supplement_numerical_details.tex",
       "sections_rewrite/supplement_delayed_research.tex",
       "sections_rewrite/appendix_rsi_illustrative.tex",
@@ -357,9 +358,9 @@
       "sections_rewrite/15_monopoly_growth_reversal.tex"
     ],
     "build_inputs": {
-      "aux": "61ed968455d457a45715a6f2867d9160ddd1c40922d4e16db0164886e0db1796",
+      "aux": "832a3b2b45a5d9e2323ed6d62d262a177e9d53bfea7aaa31bc9b7f3d2ff1613d",
       "bbl": "99117c2cf8e62a9977a63e3d24d241b48cfde510e17f638f11afa72d83717063",
-      "pdf": "30e4044b4bc6cf36a85ce88ddf00b79b3bd7020c00949c48faa48eedb7a39cdb"
+      "pdf": "cca3268deb9e8500462d69449e885f07445ff3a4cf5a93852222a37ed3480a3e"
     }
   },
   "source_files": [
@@ -372,7 +373,6 @@
     "sections_rewrite/numerical_simulations.tex",
     "sections_rewrite/grant_delayed_parameters.tex",
     "sections_rewrite/grant_transition_levels.tex",
-    "sections_rewrite/grant_transition_comparison.tex",
     "sections_rewrite/grant_growth_sensitivity.tex",
     "sections_rewrite/grant_elasticity_sensitivity.tex",
     "sections_rewrite/17_discussion_and_extensions.tex",
@@ -396,9 +396,9 @@
       "pdf_page": 12,
       "crop": [
         104.10615539550781,
-        234.46829223632812,
+        267.3385314941406,
         507.8898620605469,
-        380.19671630859375
+        413.06695556640625
       ]
     },
     {
@@ -535,7 +535,7 @@
   "counts": {
     "labels": 220,
     "numbered_equation_rows": 98,
-    "display_math": 250,
+    "display_math": 249,
     "figures": 17,
     "tables": 11,
     "bibliography_entries": 33,
@@ -547,13 +547,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 28521,
+    "visible_text_tokens_verified": 28312,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "5d8024bdd2ec4a167b84c4638957f5ee5193c7bd06c047298e2826d65316c378",
+    "aux": "a6331fdc0bfd032a473f9f9672fc323bb4bcb4f29c7a380c54529a745fdf9671",
     "bbl": "c7eb6a62459879c4fc3a5473f06779d7a2adb57bedbf40c3ca570cdecee3c6f2",
-    "pdf": "d3e1e8f0aca12ae97d461d263f7a11c690b0b397c7565a90f632dd0a2a00627d"
+    "pdf": "7aabdfc73ff5eefd0bb6c57cd0b894585d08321544ab8229775dbaec331542f5"
   }
 }
