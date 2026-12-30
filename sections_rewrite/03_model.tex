@@ -557,19 +557,27 @@ See Appendix~\ref{app:rewrite-task-aggregation}.
 Let $z(x)\equiv Z(1,x)$ denote the quantity of the composite input per unit of effective labor.
 Since the technology in equation~\eqref{eq:rewrite-ces} exhibits constant returns to scale, $Z(AL,X)=AL\,z(x)$.
 
-The parameter $\xi$ has a direct interpretation in terms of labor savings at adoption.
-To see this, consider a firm that uses only labor.
-At $X=0$, the marginal products of effective labor and AI services are $z(0)$ and $z'(0)$, respectively.
-To keep $Z$ constant, the firm can therefore reduce effective labor by $z'(0)/z(0)$ per unit of AI services at the margin.
-Differentiating $z(x)$ gives
+Consider a firm that initially uses no AI.
+Each unit of effective labor produces $z(0)$ units of $Z$.
+The marginal product of AI services at $X=0$ is $z'(0)$.
+The marginal rate of technical substitution between AI services and effective labor at adoption is therefore
 \[
  p_0\equiv\frac{z'(0)}{z(0)}
  =\frac{1}{\xi+(\omega_L/\omega_X)\xi^{1/\sigma_\infty}}.
 \]
-Since the firm first assigns AI to the tasks on which it saves the most labor, $p_0$ is also the upper bound on $b_i/a_i$ in the distribution constructed in Appendix~\ref{app:rewrite-task-aggregation}.
-For given weights and $\sigma_\infty$, specifying this bound determines $\xi$ uniquely.
-A higher $\xi$ raises $z(0)$ and reduces the labor savings from the first use of AI.
-The firm then requires a lower relative price to adopt AI.
+
+Thus, $p_0$ measures how much effective labor the firm can save per unit of AI services as it begins to use AI, holding $Z$ constant.
+Since a unit of effective labor costs $w/A$, the firm is willing to pay at most $(w/A)p_0$ for the first unit of AI services.
+The firm therefore adopts AI if and only if
+\[
+ \boxed{\frac{p_X}{w/A}<p_0.}
+\]
+
+Since firms first automate the tasks in which AI has the greatest comparative advantage over workers, $p_0$ is also the upper bound on $b_i/a_i$ in the distribution constructed in Appendix~\ref{app:rewrite-task-aggregation}.
+
+A higher $\xi$ allows firms to produce more $Z$ with the same workforce in the absence of AI.
+It also reduces the amount of labor AI can replace even in the tasks in which it has the greatest comparative advantage.
+Consequently, a higher $\xi$ lowers the relative price threshold for AI adoption.
 
 To see why a positive $\xi$ matters, suppose instead that $\xi=0$.
 Equation~\eqref{eq:rewrite-ces} would then reduce to a standard CES production function in effective labor and AI services.
