@@ -336,7 +336,7 @@
       "number": "S5"
     }
   ],
-  "source_sha256": "2b2314653755922a6b16791bdf47e9c2d58ec3f51a9df9d8dc7df5d5e200eb41",
+  "source_sha256": "2de1607cd165debae00df1ede6a0b8b7cd0cdd35e28e797a40d5d49b13996f92",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "250b94ce6489dba5f626207091be7fbbc51379072400dc04f5e52ed81ebb7f35",
@@ -360,7 +360,7 @@
     "build_inputs": {
       "aux": "832a3b2b45a5d9e2323ed6d62d262a177e9d53bfea7aaa31bc9b7f3d2ff1613d",
       "bbl": "99117c2cf8e62a9977a63e3d24d241b48cfde510e17f638f11afa72d83717063",
-      "pdf": "4b5a30d075dff151e083bcd71db630383c22d59cb8e74183681ba4a225a5a9f2"
+      "pdf": "30d0a32516b9898c94d89db51c8b1a1dc0018dbb6fa65ca6264446e537162458"
     }
   },
   "source_files": [
@@ -535,7 +535,7 @@
   "counts": {
     "labels": 220,
     "numbered_equation_rows": 98,
-    "display_math": 249,
+    "display_math": 250,
     "figures": 17,
     "tables": 11,
     "bibliography_entries": 39,
@@ -547,13 +547,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 28378,
+    "visible_text_tokens_verified": 28729,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
     "aux": "2e8aaae347c34e8d401968f78544c116f6398dc5716ed64e0ec4e441463bf9b2",
     "bbl": "e891dc9b8308afc1f77e81afde71205882a153b83d94b479df37aaee8c3b7fea",
-    "pdf": "815dcf6d308c0cf24bc78d5ed853e8ba1d4c697656358db6695f0a642ca42116"
+    "pdf": "0350bde601ee522f21afe1844099db6dac4421f50e07e77214b63a4770ad5418"
   }
 }
