@@ -1310,7 +1310,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         byline = self.content.index('id="author-byline">Oliver Pardo<sup>')
         self.assertIn('href="#author-note"', self.content)
         note = self.content.index('id="author-note" role="doc-footnote"')
-        intro = self.content.index('Advances in artificial intelligence')
+        intro = self.content.index('id="sec:rewrite-introduction"')
         self.assertLess(byline, note)
         self.assertLess(note, intro)
         self.assertEqual(self.content.count('href="mailto:pardoo@javeriana.edu.co"'), 1)
@@ -1325,7 +1325,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(text, self.content[declaration:references])
 
     def test_textual_endpoints_and_replication_are_retained(self):
-        for text in ("Advances in artificial intelligence", "Declaration of AI use",
+        for text in ("Much of the concern about artificial intelligence", "Declaration of AI use",
                      "Accuracy and equilibrium checks", "Replication files", "Step 6. Optimal research, market clearing and growth."):
             self.assertIn(text, self.content)
         self.assertIn("ref-romer1990", self.content)

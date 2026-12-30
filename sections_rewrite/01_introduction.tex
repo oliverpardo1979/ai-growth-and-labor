@@ -1,23 +1,28 @@
 \section{Introduction}
 \label{sec:rewrite-introduction}
 
-Advances in artificial intelligence raise both hopes and fears \citep{brynjolfsson2022}.
-One hope is that increasingly capable AI could generate unprecedented economic prosperity, with workers benefiting from higher wages.
-One fear is that the AI industry could capture a growing share of that prosperity while workers who depend on labor income receive a declining share.
-In this paper, I show how both outcomes can coexist.
-The very possibility of replacing workers with AI can sustain permanently faster wage growth.
-When it does, output per worker grows even faster than wages, while AI-industry revenue grows faster than total labor income.
-Labor’s income share therefore converges to zero.
+Much of the concern about artificial intelligence stems from its ability to replace workers in an increasing range of tasks \citep{brynjolfsson2022}.
+As \citet{acemoglurestrepo2019} emphasize, automation displaces workers from some tasks but can increase the demand for their labor in the remaining ones.
+The demand for human labor therefore depends both on the range of tasks workers perform and on the scale at which they perform them.
+In this paper, I show that the very existence of tasks that require human labor can rule out a permanent acceleration in wage growth.
+Such an acceleration becomes possible when AI can perform every task.
+
+Whether this possibility materializes depends in part on the structure of the market for AI services.
+The prospect of monopoly profits can encourage investment in research \citep{romer1990}, while the pricing decisions of an AI developer with market power can shape the diffusion of AI \citep{popperschult2026}.
+In my model, the prospect of monopoly profits can induce a developer to invest in improving a technology that firms initially find too costly to use.
+Yet the same market power that encourages innovation can keep the price of AI services too high to sustain a permanent acceleration in wage growth.
+I develop a dynamic general equilibrium model to study this trade-off and its implications for economic growth, factor prices, the distribution of income, and household welfare.
+The model is sufficiently tractable to characterize analytically the long-run equilibria under both monopoly and perfect competition, even though the aggregate elasticity of substitution between labor and AI is endogenous.
+As firms use AI more intensively, labor and AI can go from being substitutes to being complements, but only if some tasks always require human labor.
 
 I extend the Ramsey--Cass--Koopmans model to include AI services as an additional production input (Section~\ref{sec:rewrite-model}).
-Competitive firms combine physical capital with the output of a continuum of tasks.
+Competitive firms combine physical capital with the output of a continuum of complementary tasks.
 Workers can perform every task, whereas AI can perform some or all of them.
-A monopolistic AI developer supplies AI services to firms and invests in recursive AI self-improvement (RSI).
-The developer allocates the compute it purchases between supplying AI services to firms and improving its models.
-Research raises AI efficiency, measured by the quantity of AI services supplied per unit of compute.
-Because the developer uses each generation of AI models to help develop the next, improvements in AI efficiency also allow it to conduct more research with the same amount of compute.
-As AI services become cheaper relative to labor, firms assign more tasks to AI, starting with those on which AI saves the most labor.
-I show that the elasticity of substitution between labor and AI declines as firms use more AI services per unit of effective labor.
+Building on the task model of \citet{jonestonetti2026}, I derive the aggregate elasticity of substitution between labor and AI from firms' decisions about which tasks to automate.
+The extent of automation depends on the price of AI services set by a monopolistic AI developer.
+The developer allocates compute between supplying AI services and improving its own models.
+I assume that the developer has already achieved recursive self-improvement (RSI), meaning that only compute and no human labor are needed to improve its models.
+Model performance is measured by AI efficiency, the quantity of AI services supplied per unit of compute.
 
 When AI efficiency is bounded, three long-run outcomes are possible (Section~\ref{sec:rewrite-regimes}).
 In the first, firms never adopt AI.
@@ -41,54 +46,28 @@ I then compare household welfare under continued competition with welfare follow
 If AI is initially too costly for firms to adopt but research can make adoption profitable, the household benefits from the grant whenever a monopoly equilibrium exists.
 Conversely, if some tasks require human labor and AI is already sufficiently efficient, the household prefers competition, however productive research may be and even if AI efficiency can increase without bound.
 
-I use numerical simulations to examine the transition from competition to monopoly (Section~\ref{sec:rewrite-quantitative}).
-I first consider economies in which firms would never adopt AI under continued competition.
-For a given level of research productivity, output per worker initially grows faster following AI adoption in the labor-bottleneck economy than in the AI-dominated economy.
-The first units of AI services save more labor in the former.
-As AI services become cheaper, however, the scope for further substitution becomes increasingly important.
-In the long run, the ranking reverses.
-Growth in output per worker returns to the exogenous rate of labor-augmenting technological progress in the labor-bottleneck economy and remains permanently above it in the AI-dominated economy.
+I first simulate the effects of granting monopoly rights in economies where firms would otherwise never adopt AI (Section~\ref{sec:rewrite-quantitative}).
+This allows me to trace how the rest of the economy adjusts as a market for AI services emerges and expands.
+The simulations illustrate how misleading the initial productivity gains from AI adoption can be.
+Output per worker initially grows faster in the labor-bottleneck economy than in the AI-dominated economy.
+The initial acceleration in productivity growth is thus greater when it is temporary.
 
 I also consider economies in which firms already use AI when the developer receives monopoly rights.
 In two economies that differ only in research productivity, monopoly raises long-run consumption per person by the same proportion.
-Yet the household prefers monopoly in the economy where research is more productive and competition in the other.
-When research is less productive, the permanent increase in consumption comes too late to compensate for the losses incurred during the transition.
+Yet the household prefers monopoly in one economy and competition in the other.
+When research is less productive, the long-run consumption gains from monopoly come too late to offset the losses incurred during the transition.
 
-Finally, I examine whether AI must be capable of performing every task in the economy to sustain permanently faster growth (Section~\ref{sec:rewrite-discussion}).
-I allow firms to combine several intermediate goods to produce the final good.
-The distribution of task-specific productivities may differ across activities.
+In the single-good economy, AI-dominated growth is impossible if even a small fraction of tasks requires human labor.
+I examine whether this result survives when firms combine several intermediate goods to produce the final good (Section~\ref{subsec:rewrite-goods-growth}).
 When intermediate goods are complements, a labor bottleneck in a single activity constrains aggregate growth even if AI efficiency can increase without bound.
 When intermediate goods are substitutes, however, AI-dominated growth becomes possible even if AI can perform every task in only one activity.
-For this to happen, the limiting elasticity of substitution between labor and AI in that activity must exceed one, and the upper bound on AI efficiency must be sufficiently high.
-Along such a growth path, the good produced in that activity becomes cheaper relative to the others.
-Final-good producers devote a growing share of their expenditure to this good, allowing aggregate output per worker to grow permanently faster than labor-augmenting technology.
 
-I then consider two activities and assume that workers cannot move between them (Section~\ref{subsec:rewrite-labor-mobility}).
-Under AI-dominated growth, if the two goods are sufficiently close substitutes, wages grow faster in the long run in the activity where AI can perform every task.
-Yet the short-run effects of AI adoption can be quite different.
-In the numerical simulation, wages initially fall in this activity and rise in the activity where some tasks require human labor (Section~\ref{subsec:rewrite-wage-transition}).
-
-I study how the ease of substituting AI for labor affects long-run wage growth when AI can perform every task.
-Building on the task model of \citet{jonestonetti2026}, I let firms decide which tasks to automate as AI services become cheaper relative to labor.
-As in \citet{lashkaripour2026}, wages can grow without bound as workers specialize in an increasingly narrow range of tasks.
-Yet wages need not grow fastest when workers are easiest to replace.
-I show that long-run wage growth in the AI-dominated regime peaks at a unique finite value of the limiting elasticity of substitution.
-This result echoes that of \citet{korineksuh2024}, who identify a pace of automation that maximizes long-run wage growth.
-In my model, by contrast, the set of tasks AI can perform is fixed, but the pace at which firms automate them is endogenous.
-
-The same market power that encourages AI research can prevent a permanent acceleration in growth.
-As in \citet{romer1990}, the prospect of monopoly profits provides the incentive to innovate.
-As in \citet{popperschult2026}, the developer’s pricing decisions affect the diffusion of AI.
-I show that monopoly pricing can make labor a bottleneck to growth in an economy that would otherwise sustain AI-dominated growth under perfect competition, even if the monopolist develops more efficient AI.
-\citet{atheyscottmorton2025} show how market power in the AI industry can reduce welfare in an economy that imports AI services.
-In my model, the household may prefer perfect competition even though it receives all the monopolist’s profits.
-
-I also examine how the distribution of wage gains from AI adoption changes over time when workers cannot move between activities.
-\citet{imasetal2026} illustrate how advances in AI can reverse the wage ranking of specialists and coordinators.
-\citet{bara2026} obtains a similar result in a model of automation.
-I follow two groups of workers throughout the transition from an economy without AI to an AI-dominated regime.
-Although their wage levels never cross, the relative gains from AI adoption reverse over time.
-In the transition I simulate, the workers whose wages initially fall eventually enjoy larger percentage wage gains than those whose wages initially rise.
+Finally, I consider two activities and assume that workers cannot move between them (Section~\ref{subsec:rewrite-labor-mobility}).
+In one activity, some tasks require human labor.
+In the other, AI can perform every task.
+Under AI-dominated growth, wages grow faster in the long run in this second activity, provided the two goods are sufficiently close substitutes.
+Wages may initially rise where some tasks require human labor and fall where AI can perform every task (Section~\ref{subsec:rewrite-wage-transition}).
+Yet the larger percentage wage gains eventually go to the very workers whose tasks AI can perform in their entirety.
 
 % Previous introduction before aligning the five middle paragraphs with Sections 2--6.
 % \section{Introduction}
