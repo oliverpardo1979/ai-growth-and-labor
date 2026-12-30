@@ -1296,8 +1296,14 @@ class GeneratedManuscriptTests(unittest.TestCase):
                         notes.index(label))
         experiment = self.content.index('id="subsec:rewrite-monopoly-growth-reversal"')
         self.assertIn('href="#subsec:rewrite-monopoly-growth-reversal"', self.content[:experiment])
-        pin = re.search(r"/archive/([0-9a-f]{40})\.zip", main).group(1)
-        self.assertIn(f'/blob/{pin}/replication/experiments.pdf', self.content[experiment:])
+        extra = 'paper/additional-numerical-experiments.pdf'
+        self.assertIn(f'href="{extra}"', self.content[:experiment])
+        self.assertIn(f'/{extra}#page=2"', self.content[experiment:])
+        self.assertIn(extra, supplement)
+        self.assertIn('paper/online-appendix.pdf', notes)
+        self.assertNotIn('Section R3 of the', supplement)
+        self.assertIn(r'\eta=0.20<m=0.33', supplement)
+        self.assertIn(f'href="{extra}#page=7"', (ROOT / 'docs/index.html').read_text(encoding='utf-8'))
 
     def test_accuracy_table_retains_eight_cases_without_mesh_column(self):
         table = (ROOT / "sections_rewrite/rsi_illustrative_accuracy.tex").read_text(encoding="utf-8")

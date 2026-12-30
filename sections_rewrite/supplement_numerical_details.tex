@@ -34,11 +34,17 @@ I compare five-point finite differences with the four differential equations and
 I require dynamic residuals below $10^{-6}$ per year and both first-order residuals below $10^{-9}$.
 
 \phantomsection\label{app:rewrite-numerical-support-checks}
-For this experiment, $\xi=0$ and sales are positive.
-The sufficient condition for the developer's optimality in Lemma~\ref{lem:rewrite-developer-verification} holds because
-$\eta(1-B_0/\overline B)=0.02<\min\{\alpha,1/\sigma\}=0.33$.
-Section R3 of the \href{https://github.com/oliverpardo1979/ai-growth-and-labor/blob/52d5f37c1eac685aa0b872cab831026d0c7e2a75/replication/experiments.pdf}{replication notes} derives this bound.
-It need not hold for the task technology in Section~\ref{sec:rewrite-quantitative}, where $\xi>0$ and sales can start at zero.
+To check the monotonicity condition in Lemma~\ref{lem:rewrite-developer-verification}, recall that $\xi=0$ and sales are positive in this experiment.
+Let $m=\min\{\alpha,1/\sigma\}$. Then $e_X=(1-s_X)/\sigma+\alpha s_X\geq m$.
+With $\theta(x)=1/\sigma$, equation~\eqref{eq:rewrite-monopoly-proof-curvature} implies $-XR''(X)/P(X)\geq m(1-e_X)$ at the optimum.
+Differentiating $R'(X_t^*(b))=1/b$ therefore gives
+\[
+ \frac{\partial\ln X_t^*(b)}{\partial\ln b}
+ =\frac{1-e_X}{-XR''(X)/P(X)}\leq\frac{1}{m}.
+\]
+Since $1+v=1/\eta$ and $\eta=0.20<m=0.33$, the ratio $X_t^*(b)/b^{1+v}$ decreases with $b$.
+The other term in brackets in equation~\eqref{eq:rewrite-research-optimality-condition} is nonnegative and independent of $b$. As $\psi(b)=1-b/\overline B$ also decreases, $\Phi_t(b)$ is decreasing on $[B_0,\overline B)$.
+This sales elasticity bound need not hold in Section~\ref{sec:rewrite-quantitative}, where $\xi>0$ and sales can start at zero.
 
 \input{sections_rewrite/supplement_delayed_research}
 

@@ -7,6 +7,7 @@ and [supplementary PDF](https://oliverpardo1979.github.io/ai-growth-and-labor/pa
 are published together. Additional proofs, supplementary simulations, and
 numerical implementation details can also be read directly
 in the [digital edition](https://oliverpardo1979.github.io/ai-growth-and-labor/#additional-results).
+The [additional numerical experiments](https://oliverpardo1979.github.io/ai-growth-and-labor/paper/additional-numerical-experiments.pdf) are available separately from the appendix cover and reader.
 The [replication guide](REPLICATION.md) describes how to solve the model and reproduce its figures.
 
 ## One manuscript, two reading formats
@@ -154,6 +155,7 @@ If the PDF/AUX/BBL files are under `output/pdf`, use
 `--build-dir output/pdf` instead. For the local PDF link, copy the compiled PDF
 to `docs/paper/the-future-of-growth-and-human-labor-under-recursive-ai-self-improvement.pdf`.
 Also copy `online_appendix.pdf` to `docs/paper/online-appendix.pdf`.
+Compile `replication_experiments.tex` after the appendix, retaining both AUX files. Copy its PDF to `replication/experiments.pdf` and `docs/paper/additional-numerical-experiments.pdf`. Check the links to R1 and R2 if pagination changes. This third PDF travels with the approved snapshot.
 The CI build instead overlays both new PDFs on the pinned site snapshot,
 without changing any HTML.
 

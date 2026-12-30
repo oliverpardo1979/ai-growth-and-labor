@@ -93,26 +93,14 @@ Differentiating $R'(X_t^*(b))=1/b$ and using equation~\eqref{eq:rewrite-monopoly
  \frac{\partial\log X_t^*(b)}{\partial\log b}
  =\frac{1-e_X}{-XR''(X)/P(X)}\leq\frac1m.
 \]
-Since $1+v=1/\eta$, the elasticity of $\psi(b)X_t^*(b)/b^{1+v}$ with respect to $b$ is at most $1/m-1/\eta-b/(\overline B-b)$.
-The other term in $\Phi_t(b)$ is nonincreasing.
-Thus $\eta(1-B_0/\overline B)\leq m$ suffices for the monotonicity condition in Lemma~\ref{lem:rewrite-developer-verification}.
-For the task technology with $\xi>0$, sales can start at zero and this bound on the elasticity of sales need not hold.
+Since $1+v=1/\eta$, the condition $\eta\leq m$ makes $X_t^*(b)/b^{1+v}$ nonincreasing in $b$.
+The second term in brackets in equation~\eqref{eq:rewrite-research-optimality-condition} is nonnegative and independent of $b$, and $\psi(b)=1-b/\overline B$ is decreasing. Thus $\Phi_t(b)$ satisfies the monotonicity condition in Lemma~\ref{lem:rewrite-developer-verification}.
 
-All eight economies in Section~\ref{app:rewrite-rsi-paths} have $\alpha=0.33$, $\eta=0.20$,
-and $B_0/\overline B=0.01$. For each of the four elasticities
-$\sigma\in\{0.90,1.00,1.10,1.50\}$,
-condition~\eqref{eq:rewrite-research-optimality-condition} holds because
-\[
- \eta\left(1-\frac{B_0}{\overline B}\right)
- =0.20(1-0.01)=0.198<0.33
- =\min\left\{\alpha,\frac1\sigma\right\}.
-\]
-This condition does not depend on the dated values of capital and
-effective labor or on research productivity $\chi$.
-% The welfare grid and the supplementary RSI experiment use the same parameters and initial efficiency ratio, so the same
-% calculation applies.
-The growth reversal in Section~\ref{subsec:rewrite-monopoly-growth-reversal} has
-$B_0/\overline B=0.90$, giving $0.20(1-0.90)=0.02<0.33$.
+Both experiments use $\eta=0.20$ and $\alpha=0.33$.
+The first sets $\sigma=1.50$ and the second uses $\sigma\in\{0.90,1.00,1.10,1.50\}$.
+In every case $\eta=0.20<\min\{\alpha,1/\sigma\}=0.33$.
+The check is independent of the initial efficiency ratio, capital, effective labor and research productivity $\chi$.
+For the task technology with $\xi>0$, sales can start at zero and the bound on the elasticity of sales need not hold.
 
 The long-run limits used to construct the terminal conditions imply a
 finite present value of net profit for any feasible trajectory attaining
