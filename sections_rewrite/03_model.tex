@@ -591,10 +591,11 @@ This is true even when AI can perform every task.
 The key assumption is that AI productivity can be arbitrarily low relative to human productivity on some tasks.
 For any given task, a sufficiently low relative price of AI services makes automation profitable.
 Yet, no matter how inexpensive AI services become, there are always tasks that workers can perform at a lower cost.
-As the relative price approaches zero, the fraction of tasks performed by workers vanishes, as under asymptotic automation in \citet{jonestonetti2026}.
+As in \citet{jonestonetti2026}, automation is asymptotic.
+The fraction of tasks performed by workers vanishes as the relative price of AI services approaches zero.
 
-To determine how much AI firms use per unit of effective labor, differentiate $Z=AL\,z(x)$ with respect to $X$ and $AL$.
-Since $x=X/(AL)$, the marginal products are $z'(x)$ and $z(x)-xz'(x)$, respectively.
+The relative price of AI services determines both which tasks firms automate and how much AI they use per unit of effective labor.
+Differentiating $Z=AL\,z(x)$ with respect to $X$ and $AL$ gives the marginal products $z'(x)$ and $z(x)-xz'(x)$, respectively.
 For $x>0$, cost minimization equates the relative price of AI services to the marginal rate of technical substitution between AI services and effective labor,
 \[
  \frac{p_X}{w/A}=\frac{z'(x)}{z(x)-xz'(x)}
@@ -622,14 +623,9 @@ Logarithmic differentiation gives the elasticity of substitution $\sigma(x)$ at 
 \end{figure}
 
 The aggregate elasticity of substitution is endogenous.
-At low levels of AI use per unit of effective labor, labor and AI are substitutes in all three economies in Figure~\ref{fig:rewrite-task-elasticity}.
-As $x$ rises, they become complements only in the economy in which some tasks require human labor ($\sigma_\infty=0.90$).
-An elasticity above one therefore does not establish that AI can perform every task.
-
-This shift from substitution to complementarity can occur even if the set of tasks AI can perform remains unchanged.
-Suppose AI can draft contracts but only lawyers can review them.
-When lawyers do most of the drafting, a small decline in the relative price of AI services can induce a large percentage increase in their use as lawyers shift from drafting to review.
-Once AI drafts most contracts, further price declines free up little additional time for review.
+For sufficiently small values of $x$, labor and AI are substitutes.
+As Figure~\ref{fig:rewrite-task-elasticity} illustrates, the elasticity of substitution declines as firms use more AI services per unit of effective labor.
+However, labor and AI eventually become complements only if some tasks require human labor ($\sigma_\infty<1$).
 
 % BEGIN PRESERVED CONSTANT-ELASTICITY TECHNOLOGY BEFORE TASK AGGREGATION
 % \subsection{Final-good production}
@@ -785,7 +781,7 @@ Compute use is a flow that can be measured in floating-point operations per unit
 I assume that each unit of compute requires one unit of the final good, which could otherwise be consumed or invested in physical capital.
 
 I use $B$ to denote an index of algorithmic efficiency.
-Consider again the law firm. Suppose that all contracts are equally complex and that each draft must meet the same quality standards.
+Consider a law firm. Suppose that all contracts are equally complex and that each draft must meet the same quality standards.
 If a new algorithm halves the amount of compute required per draft, the developer can draft twice as many contracts with the same amount of compute.
 In this example, $B$ doubles.
 This interpretation of $B$ parallels measures of algorithmic efficiency based on the compute required to achieve a given level of performance \citep{hernandezbrown2020,erdilbesiroglu2022}.
