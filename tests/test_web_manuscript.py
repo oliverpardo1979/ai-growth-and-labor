@@ -1186,14 +1186,20 @@ class GeneratedManuscriptTests(unittest.TestCase):
             'id="sec:rewrite-conclusion"', 1)[0]
         for detail in ("Proposition 11 (Growth and wages under bounded comparative advantage)",
                        'id="prop:rewrite-productivity-floor"', 'id="eq:rewrite-floor-threshold"',
-                       r"\tag{51}", 'href="#proof:rewrite-productivity-floor">online appendix</a>'):
+                       r"\tag{51}", 'href="#proof:rewrite-productivity-floor">Section\xa0S6 of the online appendix</a>'):
             self.assertIn(detail, section)
+        self.assertIn("Suppose that both equilibria exist.", section)
+        self.assertIn("lowers the long-run wage per unit of effective labor", section)
+        self.assertIn('href="#subsec:rewrite-rsi-dynamics">5.2</a>', section)
         self.assertNotIn("6.4.1", section)
+        self.assertNotIn(r"\frac{w_t^M}{w_t^C}", section)
         self.assertNotIn(r"\frac{w_t^m}{w_t^0}", section)
         proof = self.content.split('id="app:rewrite-productivity-floor"', 1)[1]
         self.assertIn('href="#prop:rewrite-productivity-floor">11</a>', proof)
         self.assertIn('href="#eq:rewrite-floor-threshold">(51)</a>', proof)
-        self.assertIn(r"\frac{w_t^m}{w_t^0}", proof)
+        self.assertIn(r"\frac{w_t^M}{w_t^C}", proof)
+        self.assertIn(r"\frac{m^*}{m}", proof)
+        self.assertNotIn(r"\frac{w_t^m}{w_t^0}", proof)
 
     def test_global_research_lemma_and_both_applications(self):
         lemma = "lem:rewrite-global-research"
@@ -1294,7 +1300,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
                 "limiting-return", "equilibrium-regimes", "adoption-wages", "wage-growth-maximizer",
                 "competitive-equilibrium", "monopoly-threshold", "monopoly-bottleneck",
                 "competitive-monopoly-growth", "delayed-adoption", "complements-welfare",
-                "essential-good", "sectoral-wage-growth", "productivity-floor")},
+                "essential-good", "sectoral-wage-growth")},
+            "proof:rewrite-productivity-floor": "Section\xa0S6 of the online appendix",
             "lem:rewrite-monopoly-choice": "Lemma S1",
             "app:rewrite-welfare-numerics": "S4.2",
         }.items():
@@ -1302,7 +1309,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
                 self.assertNotIn(f'id="{key}"', main)
                 self.assertIn(f'id="{key}"', supplement)
                 text = main.split(f'href="#{key}">', 1)[1].split("</a>", 1)[0]
-                if number in ("online appendix", "Lemma S1"):
+                if number in ("online appendix", "Lemma S1", "Section\xa0S6 of the online appendix"):
                     self.assertEqual(text, number)
                 elif number == "S4.2":
                     self.assertEqual(text, "consumption-equivalent variation")

@@ -160,7 +160,7 @@ A comparison at the end of the first decade would therefore favor the workers wh
 \label{subsec:rewrite-productivity-floor}
 
 In the AI-dominated regime of Section~\ref{subsec:rewrite-substitution-wage-growth}, wages grow permanently faster than labor-augmenting technology even though AI can perform every task.
-There is no upper bound on workers' comparative advantage over AI.
+This result relies on the assumption that workers' comparative advantage over AI is unbounded.
 Consequently, no matter how high wages rise relative to the price of AI services, there are always tasks that firms find cheaper to assign to workers than to AI.
 
 I now place an upper bound on workers' comparative advantage over AI.
@@ -168,32 +168,29 @@ Recall from Section~\ref{subsec:rewrite-task-aggregation} that $a_i$ and $b_i$ d
 In the original economy, $b_i/a_i$ can be arbitrarily close to zero.
 I now assume that $b_i/a_i\geq m>0$ for every task, with equality for a positive measure of tasks.
 
-I examine how this bound affects the long-run growth rates of output per worker and wages.
+I repeat the experiment of Section~\ref{subsec:rewrite-rsi-dynamics} to examine how granting monopoly rights affects the long-run growth rates of output per worker and wages.
 I also revisit the prediction of Proposition~\ref{prop:rewrite-adoption-wages} that workers ultimately earn more with AI than they would without it.
 
-Let $\mathcal E^0$ denote the single-good economy described in Section~\ref{sec:rewrite-model}, and suppose that $\sigma_\infty>1$.
-Recall that $\sigma_\infty$ is the limiting elasticity of substitution between labor and AI.
-AI can perform every task, but its productivity relative to workers can be arbitrarily close to zero.
-The upper bound on AI's relative productivity, $p_0$, determines how much effective labor firms can save per unit of AI services when they first adopt AI.
-Suppose that the upper bound on AI efficiency satisfies $\overline B\leq\mathcal B^{\mathrm{ad}}$.
-As in case~(i) of Proposition~\ref{prop:rewrite-equilibrium-regimes}, firms never adopt AI.
-Let $w_t^0$ denote the wage at date $t$ along the corresponding balanced growth path.
+Suppose that $0<m<p_0$ and that the economy is initially on a competitive balanced growth path without AI adoption, with
+\[
+ B_0<\mathcal B^{\mathrm{ad}}<\mathcal B(\sigma_\infty)<\overline B<\infty.
+\]
+Under continued competition, AI efficiency remains at $B_0$, and firms never adopt AI.
+At date zero, a single developer unexpectedly receives perpetual monopoly rights over the existing AI technology and all subsequent improvements.
+I compare the resulting equilibrium with continued competition.
 
-Let $\mathcal E^m$ denote a variant of the economy described in Section~\ref{sec:rewrite-model} in which AI's productivity relative to workers is bounded below by $m\in(0,p_0)$.
-Consequently, firms can replace one unit of effective labor in \emph{any} task with at most $1/m$ units of AI services.
-I retain all other assumptions of Section~\ref{sec:rewrite-model}.
-Suppose that the upper bound on AI efficiency satisfies $\mathcal B(\sigma_\infty)<\overline B<\infty$.
-Let $w_t^m$ denote the wage at date $t$ along an equilibrium path with AI-dominated growth.
+A higher $m$ makes AI more productive precisely in the tasks in which workers have the greatest comparative advantage.
+In these tasks, firms can replace one unit of effective labor at a cost of $p_X/m$.
+The wage per unit of effective labor cannot exceed this amount, since firms would otherwise find it cheaper to automate every task.
 
-\Needspace{16\baselineskip}
+\Needspace{18\baselineskip}
 \begin{proposition}[Growth and wages under bounded comparative advantage]
 \label{prop:rewrite-productivity-floor}
-Suppose that labor-augmenting technology follows the same path in both economies.
-For each $m\in(0,p_0)$, there is a nonempty open set of initial conditions for which $\mathcal E^m$ admits an equilibrium with AI-dominated growth and the following properties.
+Suppose that both equilibria exist.
 \begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=0.35em]
-\item Output per worker grows permanently faster in $\mathcal E^m$ than in $\mathcal E^0$.
-Long-run wage growth, however, is the same in both economies.
-\item Workers in $\mathcal E^m$ ultimately earn more than those in $\mathcal E^0$ if $m<m^*$ and less if $m>m^*$, where
+\item Granting monopoly rights permanently accelerates growth in output per worker but leaves the long-run growth rate of wages unchanged at $\gamma$.
+\item Under monopoly, an increase in $m$ raises the long-run growth rate of output per worker and lowers the long-run wage per unit of effective labor.
+\item Workers ultimately earn more under monopoly than under continued competition if $m<m^*$ and less if $m>m^*$, where
 \begin{equation}
  m^*\equiv\frac{p_0\,\mathcal B^{\mathrm{ad}}}{(1-\alpha)\overline B}\in(0,p_0).
  \label{eq:rewrite-floor-threshold}
@@ -201,7 +198,7 @@ Long-run wage growth, however, is the same in both economies.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-See the \AppendixLink{proof:rewrite-productivity-floor}{45}{online appendix}.
+See \AppendixLink{proof:rewrite-productivity-floor}{45}{Section~S6 of the online appendix}.
 \end{proof}
 
 % === Previous version of Section 6 (Extensions), retained for comparison ===
