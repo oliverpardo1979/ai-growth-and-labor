@@ -850,13 +850,12 @@ As Figure~\ref{fig:rewrite-model-flow} illustrates, the flow of AI services supp
 % Even if the law firm uses a standard template, the AI system must process the terms of each transaction.
 % If doing so requires a strictly positive minimum amount of compute per contract, there is a limit to the number of contracts the system can draft per unit of compute.
 
-I assume that the rate at which AI efficiency improves depends on effective research compute $BM$ and on the scope for further reductions in the amount of compute required per unit of AI services.
-
-By equation~\eqref{eq:rewrite-ai-service}, the developer needs $1/B$ units of inference compute to supply one unit of AI services.
-If no algorithm can reduce this requirement below a strictly positive minimum while maintaining the same quality of service, AI efficiency has a finite upper bound $\overline B$.
+Each generation of AI models helps develop the next.
+Research therefore improves the very models that the developer uses to conduct further research.
+This feedback lies at the heart of recursive AI self-improvement \citep{davidsonetal2026}.
 
 Given initial AI efficiency \(B_0>0\) and an upper bound
-\(\overline B\in(B_0,\infty]\), AI efficiency evolves according to the RSI technology
+\(\overline B\in(B_0,\infty]\), I assume that AI efficiency evolves according to
 \begin{equation}
  \dot B=\chi(BM)^\eta\psi(B),
  \qquad
@@ -865,7 +864,9 @@ Given initial AI efficiency \(B_0>0\) and an upper bound
  \qquad \chi>0,\quad0<\eta<1.
  \label{eq:rewrite-capability-law}
 \end{equation}
-Figure~\ref{fig:rewrite-capability-flow} summarizes the RSI mechanism.
+
+The parameter $\chi$ measures research productivity, and $\eta$ is the elasticity of $\dot B$ with respect to $M$ at a given $B$.
+Figure~\ref{fig:rewrite-capability-flow} illustrates the RSI mechanism.
 \begin{figure}[H]
  \centering
  \resizebox{0.72\textwidth}{!}{%
@@ -891,10 +892,12 @@ Figure~\ref{fig:rewrite-capability-flow} summarizes the RSI mechanism.
  \caption{Recursive AI self-improvement. Effective research compute $BM$ and the remaining scope for improvement $\psi(B)$ determine the rate at which AI efficiency increases.}
  \label{fig:rewrite-capability-flow}
 \end{figure}
-The parameter $\chi$ shifts research productivity, and $\eta$ is the elasticity of $\dot B$ with respect to $M$ at a given $B$.
-As Figure~\ref{fig:rewrite-capability-flow} illustrates, an increase in AI efficiency has two opposing effects on the pace of further improvements.
-For a given $M$, a higher $B$ raises effective research compute $BM$, reinforcing the process of recursive self-improvement studied by \citet{davidsonetal2026}.
-When AI efficiency has a finite upper bound, however, a higher $B$ also leaves less scope for further improvement \citep[see also][]{erdiletal2025gate}.
+
+For a given amount of research compute $M$, an increase in AI efficiency $B$ raises effective research compute $BM$.
+However, further improvements in AI efficiency may become increasingly difficult.
+By equation~\eqref{eq:rewrite-ai-service}, the developer needs $1/B$ units of inference compute to supply one unit of AI services.
+If this requirement has a strictly positive lower bound at a given level of quality, AI efficiency has a finite upper bound $\overline B$.
+\citet{erdiletal2025gate} impose a similar upper bound on algorithmic efficiency.
 As $B$ approaches $\overline B$, the developer can conduct more research with the same amount of compute but achieves progressively smaller gains in AI efficiency.
 %Following thisinterpretation, \citet{davidsonetal2026} use their estimates to discipline diminishing returns in idea production.
 %instead produce a finite-time singularity: one or more endogenous quantities---such as AI efficiency, output, capital, or research compute---become unbounded at a finite date, so the trajectory cannot be continued as a path of finite allocations. %Section~\ref{subsec:rewrite-uncapped} explains why the uncapped economy requires a separate equilibrium analysis. %AI efficiency may approach the upper bound asymptotically but cannot cross it in finite time. %Appendix~\ref{app:rewrite-cap-invariance} gives the derivation.
