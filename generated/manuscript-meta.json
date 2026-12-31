@@ -336,7 +336,7 @@
       "number": "S5"
     }
   ],
-  "source_sha256": "39ee51a705bc8f0693669b11e43a1538399342031a868c25850e695e10a6cb0d",
+  "source_sha256": "59fc95584a23f252c5701b83fcc4e2111bf40789404b396cad22d09ef8535a04",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "1b3b44cd7b87c196a887403396c6058e43c5d2d480306f9c4ae80fc9ca6757e8",
@@ -360,7 +360,7 @@
     "build_inputs": {
       "aux": "832a3b2b45a5d9e2323ed6d62d262a177e9d53bfea7aaa31bc9b7f3d2ff1613d",
       "bbl": "99117c2cf8e62a9977a63e3d24d241b48cfde510e17f638f11afa72d83717063",
-      "pdf": "d1226c4da4bfe518ed60344fd44caec623872a55ceae6cdadb35dcc09037dedb"
+      "pdf": "6b16a320fa37388979dbde9538ab8a1c6fadffbd13b6a679a3323cc4160ba59b"
     }
   },
   "source_files": [
@@ -396,9 +396,9 @@
       "pdf_page": 12,
       "crop": [
         104.10615539550781,
-        267.3385314941406,
+        415.2547302246094,
         507.8898620605469,
-        413.06695556640625
+        560.983154296875
       ]
     },
     {
@@ -409,9 +409,9 @@
       "pdf_page": 13,
       "crop": [
         132.209716796875,
-        66.70048522949219,
+        170.39271545410156,
         479.688720703125,
-        180.80148315429688
+        284.49371337890625
       ]
     },
     {
@@ -535,7 +535,7 @@
   "counts": {
     "labels": 220,
     "numbered_equation_rows": 98,
-    "display_math": 251,
+    "display_math": 252,
     "figures": 17,
     "tables": 11,
     "bibliography_entries": 37,
@@ -547,13 +547,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 28635,
+    "visible_text_tokens_verified": 28677,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "2d2738ffb40973c96c7bc701076018e0a0906a6b04bf60a6b45ae68ab2654ec5",
+    "aux": "08a7acc46748362353ac001079ba50f0c05e631f9387e35645839e5abc2387f8",
     "bbl": "d2fc2ba6b6cad94e9d1b1922e71c99bb8791408f7b088a2c6e6856ddd0877937",
-    "pdf": "f55b6f5c429386f08585cd0e71f29f8c1c4714e5c9bbf65ea2da53d4f1b7d0e0"
+    "pdf": "ababa4f97ac4c244335f4bf760b7184ef232464b4fb6b1aafc93ede8f21e6e63"
   }
 }
