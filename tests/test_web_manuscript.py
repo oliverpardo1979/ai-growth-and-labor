@@ -1251,7 +1251,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
                 "competitive-equilibrium", "monopoly-threshold", "monopoly-bottleneck",
                 "competitive-monopoly-growth", "delayed-adoption", "complements-welfare",
                 "essential-good", "sectoral-wage-growth")},
-            "lem:rewrite-monopoly-choice": "online appendix",
+            "lem:rewrite-monopoly-choice": "Lemma S1",
             "lem:rewrite-developer-verification": "online appendix",
             "app:rewrite-welfare-numerics": "S4.3",
         }.items():
@@ -1259,7 +1259,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
                 self.assertNotIn(f'id="{key}"', main)
                 self.assertIn(f'id="{key}"', supplement)
                 text = main.split(f'href="#{key}">', 1)[1].split("</a>", 1)[0]
-                if number == "online appendix":
+                if number in ("online appendix", "Lemma S1"):
                     self.assertEqual(text, number)
                 elif number == "S4.3":
                     self.assertEqual(text, "consumption-equivalent variation")

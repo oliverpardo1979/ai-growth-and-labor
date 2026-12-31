@@ -907,8 +907,8 @@ As $B$ approaches $\overline B$, the developer can conduct more research with th
 
 As in \citet{popperschult2026}, a monopolist supplies AI services to final-good firms.
 The developer has exclusive control over the technology underlying $B$ and faces the inverse demand curve $P(X)$ derived in Section~\ref{subsec:rewrite-final-production}.
-To supply $X$ units of AI services, the developer purchases $U=X/B$ units of inference compute.
-Since each unit of compute costs one unit of the final good, the marginal cost of supplying AI services is $1/B$.
+Each unit of inference compute costs one unit of the final good and yields $B$ units of AI services.
+The cost of supplying $X$ units is therefore $X/B$, and the marginal cost is $1/B$.
 
 For any given level of AI efficiency $B$, the developer chooses $X$ at each date to maximize operating profit,
 \begin{equation}
@@ -916,26 +916,17 @@ For any given level of AI efficiency $B$, the developer chooses $X$ at each date
  \left\{P(X)X-\frac{X}{B}\right\}.
  \label{eq:rewrite-service-choice}
 \end{equation}
-The notation \(\pi(B)\) leaves its dependence on current \(K,A,\) and \(L\) implicit.
+Operating profit also depends on $K$, $A$, and $L$ through the inverse demand curve $P(X)$.
 
-If $P(0)\leq1/B$, supplying any positive quantity of AI services entails an operating loss.
-Otherwise, the developer supplies a strictly positive quantity that equates marginal revenue to marginal cost,
+If $P(0)\leq 1/B$, the developer chooses $X=0$ because any positive level of sales would entail an operating loss.
+Otherwise, it chooses $X>0$ such that marginal revenue equals marginal cost,
 \begin{equation}
  P(X)(1-e_X)=\frac{1}{B}.
  \label{eq:rewrite-monopoly-foc}
 \end{equation}
 
-Lemma~S1 in the \AppendixLink{lem:rewrite-monopoly-choice}{2}{online appendix} establishes that the profit-maximizing supply is unique.
 Whenever the developer sells AI services, it charges the marginal cost $1/B$ multiplied by the monopoly markup $1/(1-e_X)$.
 
-Suppose competitive suppliers had free access to the nonrival technology underlying $B$.
-Free entry would drive the price of AI services down to marginal cost, $1/B$.
-Final-good firms would therefore adopt AI if and only if $P(0)>1/B$.
-Whenever this inequality holds, the monopolist can charge a price above marginal cost and still sell a positive quantity of AI services.
-Thus, for given levels of capital, effective labor, and AI efficiency, the adoption threshold is the same under monopoly and competition.
-Once firms adopt AI, however, the monopoly markup reduces the quantity they purchase.
-
-Exclusive ownership allows the developer to appropriate part of the gains from innovation, as in \citet{romer1990}.
 %At \(\sigma=1\), define
 %\(\beta=(1-\alpha)\omega_X\). The solution is explicit:
 %\begin{equation}
@@ -949,9 +940,9 @@ Applying the envelope theorem to equation~\eqref{eq:rewrite-service-choice} give
  \label{eq:rewrite-profit-envelope}
 \end{equation}
 %The $B^2$ term does not represent quadratic returns to AI efficiency. It results from differentiating the inference cost $X/B$:
-The marginal gain in operating profit from higher AI efficiency equals the reduction in the cost of supplying the current volume of AI services.
-When sales are zero, a marginal improvement in AI efficiency has no first-order effect on current operating profit.
-The prospect of profitable sales in the future may nevertheless give the developer an incentive to invest in research today.
+The marginal gain in operating profit from higher AI efficiency equals the savings on inference compute at the current level of sales.
+When sales are zero, so are these savings.
+The developer may nevertheless invest in research today to make future sales profitable.
 %The problem is therefor one of research incentives, not the physical availability of compute.
 %I therefore assign exclusive ownership of $B$ to an integrated developer that conducts research and sells effective AI production services.
 
