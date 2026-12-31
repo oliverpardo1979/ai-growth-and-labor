@@ -4,10 +4,14 @@
 \begin{proof}[Proof of Proposition~\ref{prop:rewrite-productivity-floor}]
 \phantomsection
 \label{proof:rewrite-productivity-floor}
-I compare two monopoly economies with the same initial stocks.
-In the original economy the distribution of task productivities is the one constructed in Appendix~\ref{app:rewrite-task-aggregation}, with $a_i=1$.
-In the modified economy I replace $b_i$ by $\max\{b_i,m\}$.
-The balanced growth path without AI serves only as a benchmark for wages.
+In $\mathcal E^0$, $w_t^0$ is the wage on the balanced growth path without AI in case~(i) of Proposition~\ref{prop:rewrite-equilibrium-regimes}.
+Throughout the proof, $\overline B$ denotes the upper bound on AI efficiency in $\mathcal E^m$, and $\sigma_\infty$ is the limiting elasticity for the technology of Section~\ref{sec:rewrite-model} before imposing the productivity floor.
+I use the distribution of task productivities constructed in Appendix~\ref{app:rewrite-task-aggregation}, with $a_i=1$.
+Starting from the productivities $b_i$ in that construction, I set AI productivity in task $i$ in $\mathcal E^m$ to $\max\{b_i,m\}$.
+
+To isolate the effect of the floor, I also construct an auxiliary equilibrium with the unmodified task technology and the same high efficiency ceiling and initial stocks as in $\mathcal E^m$.
+Both of these equilibria feature AI-dominated growth.
+The wage comparison in the proposition uses the no-adoption benchmark $\mathcal E^0$.
 
 \par\medskip\noindent\textit{Step 1. Aggregation across tasks.}
 Let $H=AL$, $x=X/H$ and $Z_0(H,X)=Hz(x)$ as in equation~\eqref{eq:rewrite-ces}.
@@ -79,12 +83,12 @@ Since $XP(X)\leq(1-\alpha)Y$, for $b\leq\overline B$,
 As $(h,b)\to(0,\overline B)$, this bound excludes maximizing sequences with $j\to0$ or $j\to\infty$, since the profit at $j_*(\overline B)$ has a strictly positive limit.
 On compact subintervals of $j>0$ profit converges uniformly to the limiting objective.
 Every maximizer must therefore converge to $j_*(\overline B)$ and coincide locally with $j(h,b)$.
-For some $h_1,\zeta>0$, this holds throughout $0\leq h\leq h_1$, $\overline B-\zeta\leq b\leq\overline B$ in both economies.
-In the modified economy $j(h,b)>x_m\ell$ throughout this rectangle.
+For some $h_1,\zeta>0$, this holds throughout $0\leq h\leq h_1$, $\overline B-\zeta\leq b\leq\overline B$ in $\mathcal E^m$ and the auxiliary economy.
+In $\mathcal E^m$, $j(h,b)>x_m\ell$ throughout this rectangle.
 
 \Needspace{7\baselineskip}
 \par\medskip\noindent\textit{Step 3. Equilibrium paths near the limiting allocations.}
-For either economy, write $j_*=j_*(\overline B)$, $y_*=f(0,j_*)$ and $r_*=\alpha y_*-\delta$.
+For either of these two technologies, write $j_*=j_*(\overline B)$, $y_*=f(0,j_*)$ and $r_*=\alpha y_*-\delta$.
 Then
 \[
  j_*=(1-\alpha)^2\overline B y_*,
@@ -172,7 +176,7 @@ The dynamics preserve positivity, imply $\dot H/H=g_H$ and give $B_t\uparrow\ove
 
 \Needspace{6\baselineskip}
 \par\medskip\noindent\textit{Step 5. Optimal research and market clearing.}
-Fix the constructed paths of $K,H,r$ in either economy.
+Fix the constructed paths of $K,H,r$ for either technology.
 Choose $B_0>\overline B-\zeta$.
 By~\eqref{eq:rewrite-cap-gap}, any alternative research plan keeps efficiency in $[B_0,\overline B)$ at every finite date.
 Step~2 therefore gives $X_t^*(b)=K_tj(h_t,b)$ and, by the envelope theorem, $\pi_t'(b)=X_t^*(b)/b^2$ for all such $b$.
@@ -202,25 +206,35 @@ The Euler equation and the concavity argument in Step~5 of the proof of Proposit
 \Needspace{6\baselineskip}
 \par\medskip\noindent\textit{Step 6. Growth rates and wages relative to the economy without AI.}
 The normalized variables converge to a stationary point of a $C^1$ system, so their derivatives tend to zero.
-In each economy $g_{Y/N}=G-n+\dot y/y$ converges to
+For either technology, $g_{Y/N}=G-n+\dot y/y$ converges to
 \[
  g(d)=\alpha\big[(1-\alpha)^2\overline B d\big]^{(1-\alpha)/\alpha}-\delta-\rho .
 \]
 Thus $g(d_m)>g(d_0)=\mathcal R(\overline B)-\rho>\gamma$.
-In the original economy, equation~\eqref{eq:rewrite-wage-growth-premium} gives limiting wage growth $\gamma+[g(d_0)-\gamma]/\sigma_\infty$.
+In the auxiliary economy, equation~\eqref{eq:rewrite-wage-growth-premium} gives limiting wage growth $\gamma+[g(d_0)-\gamma]/\sigma_\infty$.
 
-In the modified economy the path lies on the linear branch of~\eqref{eq:rewrite-floor-technology}.
-The marginal product of a unit of effective labor is $1/m$ times that of a unit of AI services.
+In $\mathcal E^m$ the path lies on the linear branch of~\eqref{eq:rewrite-floor-technology}.
+In tasks where AI's relative productivity is $m$, replacing a unit of effective labor costs $p_X/m$.
+At a higher wage per unit of effective labor, firms would automate every task.
+At a lower wage, workers alone would have to perform all tasks in this group.
+On the linear branch, firms use both inputs in this group and must be indifferent between them.
 Since $p_X=f_j(h,j(h,B))$ is $C^1$ near the limiting allocation, $\dot p_X\to0$.
 The limiting sales condition gives $p_X\to1/[(1-\alpha)\overline B]$.
 Consequently,
 \[
- \frac{w}{A}=\frac{p_X}{m}\longrightarrow\frac{1}{m(1-\alpha)\overline B},
- \qquad g_w=\gamma+\frac{\dot p_X}{p_X}\longrightarrow\gamma .
+ \frac{w_t^m}{A_t}=\frac{p_{X,t}}{m}\longrightarrow\frac{1}{m(1-\alpha)\overline B},
+ \qquad g_w^m=\gamma+\frac{\dot p_X}{p_X}\longrightarrow\gamma .
 \]
 
-On the balanced growth path without AI, $p_0w_t^{\mathrm{no\,AI}}/A_t=P(0)=1/\mathcal B^{\mathrm{ad}}$ by Section~\ref{subsec:rewrite-adoption-threshold}.
-Dividing the wage limit above by $1/(p_0\mathcal B^{\mathrm{ad}})$ gives~\eqref{eq:rewrite-floor-wage-ratio}.
+On the balanced growth path in $\mathcal E^0$, $p_0w_t^0/A_t=P(0)=1/\mathcal B^{\mathrm{ad}}$ by Section~\ref{subsec:rewrite-adoption-threshold}.
+Output per worker and wages therefore grow at rate $\gamma$ in $\mathcal E^0$.
+Since $A_t$ follows the same path in both economies, equation~\eqref{eq:rewrite-floor-threshold} gives
+\[
+ \lim_{t\to\infty}\frac{w_t^m}{w_t^0}
+ =\frac{p_0\,\mathcal B^{\mathrm{ad}}}{m(1-\alpha)\overline B}
+ =\frac{m^*}{m}.
+\]
 By~\eqref{eq:rewrite-marginal-cost-threshold}, $0<\mathcal B^{\mathrm{ad}}<(1-\alpha)\mathcal B(\sigma_\infty)<(1-\alpha)\overline B$.
-Thus $0<m^*<p_0$, so both wage rankings are possible.
+Thus $0<m^*<p_0$.
+The limiting wage ratio exceeds one if $m<m^*$, equals one if $m=m^*$, and falls short of one if $m>m^*$.
 \end{proof}

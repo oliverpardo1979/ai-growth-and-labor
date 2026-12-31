@@ -159,51 +159,52 @@ A comparison at the end of the first decade would therefore favor the workers wh
 \subsection{AI productivity and long-run wages}
 \label{subsec:rewrite-productivity-floor}
 
-In the single-good economy of Section~\ref{sec:rewrite-regimes}, AI adoption raises wages in the long run (Proposition~\ref{prop:rewrite-adoption-wages}).
-Recall from Section~\ref{subsec:rewrite-substitution-wage-growth} that even when AI can perform every task, its productivity relative to workers can be arbitrarily low on some of them.
-I now let AI improve precisely at the tasks in which workers have the greatest comparative advantage.
+In the AI-dominated regime of Section~\ref{subsec:rewrite-substitution-wage-growth}, wages grow permanently faster than labor-augmenting technology even though AI can perform every task.
+There is no upper bound on workers' comparative advantage over AI.
+Consequently, no matter how high wages rise relative to the price of AI services, there are always tasks that firms find cheaper to assign to workers than to AI.
 
-One unit of AI services can replace $b_i/a_i$ units of effective labor in task $i$.
-I raise this ratio to $m$ wherever it falls below $m$ and leave it unchanged elsewhere.
-Firms can now replace one unit of effective labor in \emph{any} task with at most $1/m$ units of AI services.
+I now place an upper bound on workers' comparative advantage over AI.
+Recall from Section~\ref{subsec:rewrite-task-aggregation} that $a_i$ and $b_i$ denote the productivity of effective labor and AI services, respectively, in task $i$.
+In the original economy, $b_i/a_i$ can be arbitrarily close to zero.
+I now assume that $b_i/a_i\geq m>0$ for every task, with equality for a positive measure of tasks.
 
-Let $p_0$ and $\sigma_\infty$ denote the upper bound on $b_i/a_i$ and the limiting elasticity of substitution in the original economy.
-Let $w_t^{\mathrm{no\,AI}}$ denote the wage on the balanced growth path without AI in Section~\ref{subsec:rewrite-adoption-threshold}, evaluated at the same $A_t$.
+I examine how this bound affects the long-run growth rates of output per worker and wages.
+I also revisit the prediction of Proposition~\ref{prop:rewrite-adoption-wages} that workers ultimately earn more with AI than they would without it.
 
-\Needspace{13\baselineskip}
-\begin{proposition}[AI adoption and the cost of replacing workers]
+Let $\mathcal E^0$ denote the single-good economy described in Section~\ref{sec:rewrite-model}, and suppose that $\sigma_\infty>1$.
+Recall that $\sigma_\infty$ is the limiting elasticity of substitution between labor and AI.
+AI can perform every task, but its productivity relative to workers can be arbitrarily close to zero.
+The upper bound on AI's relative productivity, $p_0$, determines how much effective labor firms can save per unit of AI services when they first adopt AI.
+
+Suppose that the upper bound on AI efficiency satisfies $\overline B\leq\mathcal B^{\mathrm{ad}}$.
+As in case~(i) of Proposition~\ref{prop:rewrite-equilibrium-regimes}, firms never adopt AI.
+Let $w_t^0$ denote the wage at date $t$ along the corresponding balanced growth path.
+
+Let $\mathcal E^m$ denote a variant of the economy described in Section~\ref{sec:rewrite-model} in which AI's productivity relative to workers is bounded below by $m\in(0,p_0)$.
+Consequently, firms can replace one unit of effective labor in \emph{any} task with at most $1/m$ units of AI services.
+I retain all other assumptions of Section~\ref{sec:rewrite-model}.
+
+Suppose that the upper bound on AI efficiency satisfies $\mathcal B(\sigma_\infty)<\overline B<\infty$.
+Let $w_t^m$ denote the wage at date $t$ along an equilibrium path with AI-dominated growth.
+
+\Needspace{16\baselineskip}
+\begin{proposition}[Growth and wages under bounded comparative advantage]
 \label{prop:rewrite-productivity-floor}
-Suppose $\sigma_\infty>1$ and $\mathcal B(\sigma_\infty)<\overline B<\infty$.
-For each $m\in(0,p_0)$, there is a nonempty open set of initial conditions $(A_0,N_0,K_0,B_0)$ from which the original and modified economies both admit monopoly equilibria with AI-dominated growth.
-In these equilibria, the long-run growth rate of output per worker is higher in the modified economy.
-Wages in the modified economy satisfy
+Suppose that labor-augmenting technology follows the same path in both economies.
+For each $m\in(0,p_0)$, there is a nonempty open set of initial conditions for which $\mathcal E^m$ admits an equilibrium with AI-dominated growth and the following properties.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=0.35em]
+\item Output per worker grows permanently faster in $\mathcal E^m$ than in $\mathcal E^0$.
+Long-run wage growth, however, is the same in both economies.
+\item Workers in $\mathcal E^m$ ultimately earn more than those in $\mathcal E^0$ if $m<m^*$ and less if $m>m^*$, where
 \begin{equation}
- g_w\to\gamma,\qquad
- \frac{w_t}{w_t^{\mathrm{no\,AI}}}\to\frac{m^*}{m},
- \qquad
  m^*\equiv\frac{p_0\,\mathcal B^{\mathrm{ad}}}{(1-\alpha)\overline B}\in(0,p_0).
- \label{eq:rewrite-floor-wage-ratio}
+ \label{eq:rewrite-floor-threshold}
 \end{equation}
+\end{enumerate}
 \end{proposition}
 \begin{proof}
 See the \AppendixLink{proof:rewrite-productivity-floor}{45}{online appendix}.
 \end{proof}
-
-As AI services become abundant relative to labor, firms obtain more of the composite input per unit of AI services in the modified economy.
-This raises the limiting return on capital through the $Z/X$ term in Section~\ref{subsec:rewrite-return-threshold} and sustains faster growth in output per worker.
-
-In the tasks in which AI's relative productivity is $m$, replacing a unit of effective labor costs $p_X/m$.
-If $w/A>p_X/m$, firms would use AI for every task.
-If $w/A<p_X/m$, they would rely entirely on workers for all the tasks in this group.
-Since these tasks have positive measure and are essential to production, workers alone cannot perform them on the scale required to sustain AI-dominated growth.
-Eventually, firms must be indifferent between labor and AI on these tasks.
-Hence $w/A=p_X/m$, and wages grow at rate $\gamma$ in the long run as the price of AI services stabilizes.
-
-Whether workers earn more than they would without AI depends on how productive AI is in these tasks.
-For $m<m^*$, AI adoption raises wages in the long run, as in Proposition~\ref{prop:rewrite-adoption-wages}.
-At $m=m^*$, the wage ratio converges to one.
-For $m>m^*$, AI eventually costs less than labor in every task at the benchmark wage $w_t^{\mathrm{no\,AI}}$.
-The labor market then clears at a lower wage, even though output per worker grows permanently faster than it would without AI.
 
 % === Previous version of Section 6 (Extensions), retained for comparison ===
 % % Previous Section 6 (Discussion and extensions), including its earlier commented drafts, 2026-12-17.

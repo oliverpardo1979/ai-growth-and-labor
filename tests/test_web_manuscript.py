@@ -1184,13 +1184,16 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn("still leave workers earning less than they would without AI", intro)
         section = self.content.split('id="subsec:rewrite-productivity-floor"', 1)[1].split(
             'id="sec:rewrite-conclusion"', 1)[0]
-        for detail in ("Proposition 11 (AI adoption and the cost of replacing workers)",
-                       'id="prop:rewrite-productivity-floor"', 'id="eq:rewrite-floor-wage-ratio"',
+        for detail in ("Proposition 11 (Growth and wages under bounded comparative advantage)",
+                       'id="prop:rewrite-productivity-floor"', 'id="eq:rewrite-floor-threshold"',
                        r"\tag{51}", 'href="#proof:rewrite-productivity-floor">online appendix</a>'):
             self.assertIn(detail, section)
+        self.assertNotIn("6.4.1", section)
+        self.assertNotIn(r"\frac{w_t^m}{w_t^0}", section)
         proof = self.content.split('id="app:rewrite-productivity-floor"', 1)[1]
         self.assertIn('href="#prop:rewrite-productivity-floor">11</a>', proof)
-        self.assertIn('href="#eq:rewrite-floor-wage-ratio">(51)</a>', proof)
+        self.assertIn('href="#eq:rewrite-floor-threshold">(51)</a>', proof)
+        self.assertIn(r"\frac{w_t^m}{w_t^0}", proof)
 
     def test_global_research_lemma_and_both_applications(self):
         lemma = "lem:rewrite-global-research"
