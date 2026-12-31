@@ -178,20 +178,6 @@
 % \parbox{\textwidth}{\footnotesize\emph{Note.} All rates are in percent per year. The first five pairs of columns report average annual log changes in output per worker and wages over the first ten years after the grant. The bounds equal $95\%$, $105\%$, $110\%$, $115\%$, and $120\%$ of $\mathcal B(1.50)$ and are rounded to the nearest unit. Long-run rates follow from Proposition~\ref{prop:rewrite-equilibrium-regimes} and equation~\eqref{eq:rewrite-wage-growth-premium}.}
 % \end{table}
 %
-% With the benchmark bound of $1{,}361$, I choose two values of $\chi$ to match first-decade growth across the economies with $\sigma_\infty=0.90$ and $\sigma_\infty=1.50$.
-% At $\chi\simeq3.1586$, output per worker grows at $2.33\%$ per year in both economies.
-% At $\chi\simeq4.4197$, wages grow at $1.59\%$ per year in both.
-% These comparisons match decade averages, although the annual growth paths differ.
-%
-% For $\sigma_\infty=1.50$ and $\chi=1.5$, I also compare the two extreme bounds year by year.
-% The largest absolute differences in annual growth over the first decade are $0.00284$ percentage points for output per worker and $0.00129$ for wages.
-%
-% With $\sigma_\infty=1.50$ and $\chi=7.5$, raising $\overline B$ from $5\%$ below the growth threshold to $20\%$ above it raises first-decade growth from $4.34\%$ to $4.39\%$ and long-run growth from $1\%$ to $5.48\%$.
-% The factor $1-B/\overline B$ in equation~\eqref{eq:rewrite-capability-law} is still close to one in year ten ($0.934$ and $0.947$, respectively).
-% The developer uses $8.0\%$ more research compute in year ten under the higher bound.
-% With $\eta=0.20$, that increase alone would raise $\dot B$ by just $1.55\%$ at given $B$ and $\overline B$.
-% By year ten, AI efficiency is only $2.2\%$ higher.
-%
 % With $\overline B$ at its benchmark value and $\chi=7.5$, raising $\sigma_\infty$ from $1.48$ to $1.52$ increases first-decade growth from $4.22\%$ to $4.53\%$ and long-run growth from $1\%$ to $8.39\%$.
 % At the benchmark value of $x$ in year ten ($8.26$), this change raises $z(x)$ by only $0.52\%$.
 % In equilibrium, firms use $24.8\%$ more AI per unit of effective labor in year ten.
@@ -239,41 +225,6 @@ With $\chi=7.5$, the factor $1-B/\overline B$ in equation~\eqref{eq:rewrite-capa
 The developer uses $8.0\%$ more research compute in year ten under the higher bound.
 With $\eta=0.20$, that increase alone would raise $\dot B$ by just $1.55\%$ at given $B$ and $\overline B$.
 By year ten, AI efficiency is only $2.2\%$ higher.
-
-\paragraph{Matching both growth rates.}
-In Table~\ref{tab:rewrite-matched-growth}, I fix the two bounds at the extremes of panel B of Table~\ref{tab:rewrite-bound-sensitivity}.
-For each economy with the lower bound, I choose $\chi$ and $\sigma_\infty$ in the economy with the higher bound to match average growth in both output per worker and wages over the first decade.
-In each pair, only the economy with the higher bound exhibits AI-dominated growth.
-
-\begin{table}[H]
-\centering
-\caption{Matching first-decade growth in output per worker and wages}
-\label{tab:rewrite-matched-growth}
-\small\setstretch{1.0}
-\renewcommand{\arraystretch}{1.06}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
-\toprule
-& & & \multicolumn{2}{c}{First decade} & \multicolumn{2}{c}{Long run}\\
-\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-$\overline B$ & $\chi$ & $\sigma_\infty$ & $g_{Y/N}$ & $g_w$ & $g_{Y/N}$ & $g_w$\\
-\midrule
-1,175 & 7.50000 & 1.50000 & 4.340 & 2.349 & 1.00 & 1.00\\
-1,485 & 7.41137 & 1.49898 & 4.340 & 2.349 & 5.21 & 3.81\\
-\addlinespace[3pt]
-1,175 & 3.50000 & 1.50000 & 2.484 & 1.375 & 1.00 & 1.00\\
-1,485 & 3.48451 & 1.49934 & 2.484 & 1.375 & 5.30 & 3.87\\
-\addlinespace[3pt]
-1,175 & 1.50000 & 1.50000 & 1.544 & 0.998 & 1.00 & 1.00\\
-1,485 & 1.49755 & 1.49893 & 1.544 & 0.998 & 5.19 & 3.80\\
-\bottomrule
-\end{tabular*}
-\par\vspace{3pt}
-\parbox{\textwidth}{\footnotesize\emph{Note.} Each pair matches the two average annual log changes over the ten years following the monopoly grant. All rates are in percent per year. The parameters are rounded for display.}
-\end{table}
-
-The matching procedure imposes no restrictions on individual years.
-In the first pair, annual growth rates differ by at most $0.022$ percentage points for output per worker and $0.011$ percentage points for wages over the first ten years.
-Annual growth in consumption per person differs by less than $0.01$ percentage points throughout the decade.
 
 \paragraph{Additional simulations.}
 Table~\ref{tab:rewrite-growth-horizons} reports the full grid of 70 simulations at five common values of $\chi$.
@@ -329,67 +280,3 @@ As $x\to\infty$, the same change in $\sigma_\infty$ raises the limiting value of
 The growth threshold in equation~\eqref{eq:rewrite-critical-frontier} falls from $1{,}499$ to $1{,}036$, crossing the common upper bound of $1{,}361$.
 
 \par\endgroup
-\medskip
-\phantomsection
-\label{subsec:rewrite-long-run-growth}
-\noindent\textbf{Comparison with the constant-elasticity specification.}
-I now set $\xi=0$ and write $\sigma=\sigma_\infty$.
-For $\sigma>1$, the limit of $Z/X$ as $x\to\infty$ is independent of $\xi$.
-The long-run growth formulas in Proposition~\ref{prop:rewrite-equilibrium-regimes} therefore yield the same growth rates in the AI-dominated regime under both specifications.
-Figure~\ref{fig:rewrite-growth-sensitivity} shows how these rates vary with the elasticity of substitution between labor and AI, $\sigma$, and the upper bound on AI efficiency, $\overline B$.
-Other parameters are as in Table~\ref{paper-tab:rewrite-rsi-parameters} of the main paper.
-
-\begin{figure}[H]
- \centering
- \includegraphics[width=\textwidth]{figures_rewrite/growth_sensitivity.pdf}
- \caption{Long-run growth of output per worker and wages under monopoly.
- Each curve corresponds to a fixed upper bound on AI efficiency. The dots
- mark the case $\sigma=1.50$ and $\overline B=1.10\mathcal B(1.50)\simeq 1{,}361$.
- Both vertical axes show annual growth rates in percent on a logarithmic scale.}
- \label{fig:rewrite-growth-sensitivity}
-\end{figure}
-
-At $\sigma=1.50$, the critical level of AI efficiency is about $1{,}237$.
-With an upper bound of $1{,}000$, output per worker and wages both grow at $\gamma=1\%$ per year in the long run.
-At the benchmark upper bound of approximately $1{,}361$, output per worker grows at $3.13\%$ and wages at $2.42\%$.
-Raising the bound to $1{,}500$ increases these rates to $5.78\%$ and $4.19\%$, respectively.
-
-\phantomsection
-\label{subsec:rewrite-interpreting-simulations}
-An increase in $\sigma$ lowers the critical level of AI efficiency and raises the limiting return to capital in the AI-dominated regime.
-At $\sigma=1.48$, the threshold is approximately $1{,}499$, above the benchmark upper bound.
-At $\sigma=1.52$, it falls to approximately $1{,}036$, below that bound.
-Long-run growth in output per worker under the benchmark bound is therefore $1\%$ in the first case and $8.39\%$ in the second.
-
-With $\overline B$ fixed at its benchmark value, long-run growth in output per worker is strictly between $1\%$ and $10\%$ only for elasticities between approximately $1.490$ and $1.525$.
-At $\sigma=1.60$, it reaches $48.65\%$ per year.
-Since the capital-output ratio converges to a positive constant, sustaining this rate would require capital per worker to double roughly every 17 months.
-
-\paragraph{Sensitivity to the CES specification.}
-
-In panel A of Figure~\ref{fig:rewrite-ces-sensitivity}, I vary the weight on AI services,
-$\omega_X$, with $\omega_L=1-\omega_X$.
-At $\sigma=1.50$ and the benchmark upper bound on AI efficiency,
-long-run growth in output per worker lies between $1\%$ and $10\%$
-for values of $\omega_X$ between approximately $0.0969$ and $0.1076$.
-
-To assess whether the sensitivity of growth to $\sigma$ reflects differences
-in initial conditions, I normalize the CES aggregator so that the initial
-competitive allocation and factor prices are identical across elasticities
-\citep{klumpmcadamwillman2012}.
-At the benchmark upper bound, increasing $\sigma$ from $1.48$ to $1.52$
-raises long-run growth in output per worker from $1\%$ to $7.73\%$ per year,
-compared with an increase from $1\%$ to $8.39\%$ under the original
-specification (Figure~\ref{fig:rewrite-ces-sensitivity}, panel B).
-
-\begin{figure}[H]
- \centering
- \includegraphics[width=\textwidth]{figures_rewrite/ces_sensitivity.pdf}
- \caption{Long-run growth of output per worker under monopoly at the
- benchmark upper bound on AI efficiency. Panel A varies the AI weight at
- $\sigma=1.50$. Panel B compares the original CES ($\omega_X=0.10$) with the
- \href{https://github.com/oliverpardo1979/ai-growth-and-labor/blob/main/REPLICATION.md\#ces-normalization}{normalized CES},
- which uses the initial competitive allocation at $\sigma=1.50$ as its reference point.
- The dots mark the reference case. Both vertical axes use a logarithmic scale.}
- \label{fig:rewrite-ces-sensitivity}
-\end{figure}

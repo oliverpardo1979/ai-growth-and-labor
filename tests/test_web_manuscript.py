@@ -399,7 +399,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertNotIn('id="sec:rewrite-literature"', self.content)
         numerical_subsections = [h["number"] for h in headings
                                  if h["level"] == 2 and h["number"].startswith("S4.")]
-        self.assertEqual(numerical_subsections, ["S4.1", "S4.2", "S4.3", "S4.4"])
+        self.assertEqual(numerical_subsections, ["S4.1", "S4.2", "S4.3"])
 
     def test_previous_extensions_are_preserved_but_not_rendered(self):
         main = self.meta["source_files"]
@@ -511,7 +511,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
             "subsec:rewrite-sensitivity": "5.3",
             "subsec:rewrite-welfare": "5.4",
             "app:rewrite-grant-pairs": "S3",
-            "app:rewrite-ces-sensitivity": "S4.4",
+            "app:rewrite-ces-sensitivity": "S4.3",
             "sec:rewrite-discussion": "6",
             "subsec:rewrite-monopoly-growth-reversal": "S5",
             "sec:rewrite-conclusion": "7",
@@ -530,9 +530,9 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertNotIn("fig:rewrite-monopoly-growth-reversal-technology", figure_ids)
         self.assertNotIn('id="eq:rewrite-normalized-ces"', self.content)
         self.assertNotIn('href="#eq:rewrite-normalized-ces"', self.content)
-        for key in ("fig:rewrite-growth-sensitivity", "fig:rewrite-ces-sensitivity",
-                    "fig:rewrite-monopoly-growth-reversal-growth"):
-            self.assertIn(key, figure_ids)
+        self.assertIn("fig:rewrite-monopoly-growth-reversal-growth", figure_ids)
+        for key in ("fig:rewrite-growth-sensitivity", "fig:rewrite-ces-sensitivity"):
+            self.assertNotIn(key, figure_ids)
         self.assertEqual({key for key in figure_ids if key.startswith("fig:rewrite-competitive-")},
                          {"fig:rewrite-competitive-thresholds"})
         self.assertEqual(self.content.count('class="theorem corollary"'), 2)
@@ -768,8 +768,10 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertEqual([row[3] for row in more[4::2]], ["0.802", "0.015"])
         self.assertEqual([row[8] for row in more[4:]], ["-10.8", "-7.5", "-6.4", "+23.0"])
         self.assertEqual(table.count(r"\infty"), 12)
+        notes = web.flatten(ROOT / "replication_experiments.tex", ROOT, [])
         for group in "abcd":
-            self.assertIn(f'id="fig:rewrite-grant-paths-{group}"', supplement)
+            self.assertNotIn(f'id="fig:rewrite-grant-paths-{group}"', supplement)
+            self.assertIn(r"\label{fig:rewrite-grant-paths-" + group + "}", notes)
         self.assertIn("unbounded ratio of levels", supplement)
         self.assertNotIn("Experiment B", self.content[start:discussion])
         self.assertNotIn('id="app:rewrite-competitive-transition"', self.content)
@@ -851,7 +853,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
     def test_welfare_comparison_is_in_the_reader(self):
         headings = {item["id"]: item for item in self.meta["sections"]}
         self.assertEqual(headings["subsec:rewrite-welfare"]["number"], "5.4")
-        self.assertEqual(headings["app:rewrite-welfare-numerics"]["number"], "S4.3")
+        self.assertEqual(headings["app:rewrite-welfare-numerics"]["number"], "S4.2")
         for label in ("eq:rewrite-welfare-equivalent", "tab:rewrite-grant-complete-levels",
                       "app:rewrite-welfare-numerics"):
             self.assertIn(f'id="{label}"', self.content)
@@ -940,8 +942,11 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertRegex(grant_table, r"(?s)D_2(?:(?!</tr>).)*\+130\.13")
         bound = self.content.split('id="app:rewrite-welfare-numerics"', 1)[1].split(
             'id="app:rewrite-ces-sensitivity"', 1)[0]
+        notes = web.flatten(ROOT / "replication_experiments.tex", ROOT, [])
+        example = notes.split(r"\label{app:extra-welfare-bound}", 1)[1].split(r"\label{app:extra-sensitivity}", 1)[0]
+        self.assertNotIn("Welfare bound under complementarity", bound)
         for number in ("13.61", "0.65", "73.6", "26.4"):
-            self.assertIn(number, bound)
+            self.assertIn(number, example)
             if number != "13.61":
                 self.assertNotIn(number, welfare)
         self.assertIn("1,450 transitions", bound)
@@ -994,27 +999,28 @@ class GeneratedManuscriptTests(unittest.TestCase):
         for row in refined:
             self.assertLess(abs(float(row["CEV_pct_1440"]) - float(row["CEV_pct_2880"])), 3e-5)
 
-    def test_sensitivity_figures_and_previous_links_in_online_appendix_s44(self):
+    def test_uncited_sensitivity_exercises_are_in_supplementary_material(self):
         appendix = self.content.split('id="app:rewrite-ces-sensitivity"', 1)[1].split(
             'id="subsec:rewrite-monopoly-growth-reversal"', 1)[0]
-        for anchor in ("subsec:rewrite-long-run-growth", "subsec:rewrite-interpreting-simulations",
-                       "fig:rewrite-growth-sensitivity", "fig:rewrite-ces-sensitivity"):
-            self.assertEqual(appendix.count(f'id="{anchor}"'), 1)
-        self.assertLess(appendix.index('id="fig:rewrite-growth-sensitivity"'),
-                        appendix.index('id="fig:rewrite-ces-sensitivity"'))
-        self.assertEqual(appendix.count("<figure "), 2)
-        for key in ("growth-horizons", "bound-sensitivity", "matched-growth"):
+        material = web.flatten(ROOT / "replication_experiments.tex", ROOT, [])
+        extra = material.split(r"\label{app:extra-sensitivity}", 1)[1].split(r"\label{app:extra-grant-paths}", 1)[0]
+        for key in ("subsec:rewrite-long-run-growth", "subsec:rewrite-interpreting-simulations",
+                    "fig:rewrite-growth-sensitivity", "fig:rewrite-ces-sensitivity", "tab:rewrite-matched-growth"):
+            self.assertNotIn(f'id="{key}"', appendix)
+            self.assertEqual(extra.count(r"\label{" + key + "}"), 1)
+        self.assertLess(extra.index(r"\label{fig:rewrite-growth-sensitivity}"),
+                        extra.index(r"\label{fig:rewrite-ces-sensitivity}"))
+        self.assertEqual(extra.count(r"\begin{figure}"), 2)
+        for key in ("growth-horizons", "bound-sensitivity"):
             self.assertIn(f'id="tab:rewrite-{key}"', appendix)
-        self.assertIn("7.41137", appendix)
-        self.assertIn("1.49898", appendix)
+        for detail in ("7.41137", "1.49898", "48.65", "17 months", "7.73",
+                       "factor prices are identical across elasticities", "klumpmcadamwillman2012"):
+            self.assertIn(detail, extra)
         self.assertIn('href="#subsec:rewrite-sensitivity">5.3</a>', appendix)
-        for detail in ("first-decade growth", "4.22", "4.53", "48.65", "17 months", "1.48", "1.52",
-                       "7.73", "8.39", "factor prices are identical across elasticities",
-                       'href="#ref-klumpmcadamwillman2012"'):
+        for detail in ("first-decade growth", "4.22", "4.53", "1.48", "1.52", "8.39"):
             self.assertIn(detail, appendix)
-        self.assertNotIn("The reference bundle need not be an equilibrium", appendix)
-        caption = appendix.split('id="fig:rewrite-ces-sensitivity"', 1)[1].split("</figure>", 1)[0]
-        self.assertIn("REPLICATION.md#ces-normalization", caption)
+        self.assertNotIn("The reference bundle need not be an equilibrium", extra)
+        self.assertIn(r"REPLICATION.md\#ces-normalization", extra)
         guide = (ROOT / "REPLICATION.md").read_text(encoding="utf-8")
         normalization = guide.split("### CES normalization", 1)[1].split("\n### ", 1)[0]
         for detail in ("1.4887", "1.5284", "7.73%", "8.39%"):
@@ -1169,13 +1175,28 @@ class GeneratedManuscriptTests(unittest.TestCase):
     def test_global_research_lemma_and_both_applications(self):
         lemma = "lem:rewrite-global-research"
         self.assertEqual(self.content.count(f'id="{lemma}"'), 1)
-        for start, stop, folder in (
-                ("app:rewrite-wage-verification", "app:rewrite-grant-pairs", "immobile_labor"),
-                ("app:rewrite-accuracy-checks", "app:rewrite-welfare-numerics", "research_optimality")):
-            with self.subTest(application=start):
-                app = self.content.split(f'id="{start}"', 1)[1].split(f'id="{stop}"', 1)[0]
-                self.assertIn(f'href="#{lemma}">S3</a>', app)
-                self.assertIn("replication/" + folder, app)
+        wage_check = self.content.split('id="app:rewrite-wage-verification"', 1)[1].split(
+            'id="app:rewrite-grant-pairs"', 1)[0]
+        self.assertIn(f'href="#{lemma}">S3</a>', wage_check)
+        self.assertIn("replication/immobile_labor", wage_check)
+        notes = web.flatten(ROOT / "replication_experiments.tex", ROOT, [])
+        check = notes.split(r"\label{app:extra-delayed-research}", 1)[1].split(
+            r"\label{app:extra-welfare-bound}", 1)[0]
+        self.assertIn(r"\ref{oa-" + lemma + "}", check)
+        self.assertIn("replication/research_optimality", check)
+        self.assertNotIn('id="app:extra-delayed-research"', self.content)
+
+    def test_each_online_appendix_unit_supports_a_paper_link(self):
+        main = web.flatten(ROOT / "main_rewrite.tex", ROOT, [])
+        targets = {key for key, _, _ in web.APPENDIX_LINK.findall(main)}
+        online = web.flatten(ROOT / "online_appendix.tex", ROOT, [])
+        units = re.split(r"\\(?:sub)?section\{", online)[1:]
+        self.assertTrue(units)
+        for section in units:
+            # Section headings with subsections and the bibliography are not standalone material.
+            if not re.search(r"\\begin\{(?:proof|table|figure)\}|\\label\{app:rewrite-(?:algorithm|welfare-numerics|wage-verification)\}", section):
+                continue
+            self.assertTrue(targets.intersection(re.findall(r"\\label\{([^}]+)\}", section)), section[:80])
 
     def test_propositions_nine_and_ten_in_section_s2(self):
         proof = self.content.split('id="app:rewrite-intermediate-goods"', 1)[1].split(
@@ -1222,7 +1243,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertIn('id="additional-results"', self.content)
         self.assertIn('href="paper/online-appendix.pdf"', self.content)
         self.assertNotIn('href="#paper-', self.content)
-        self.assertEqual(len([f for f in self.meta["figures"] if str(f["number"]).startswith("S")]), 7)
+        self.assertEqual(len([f for f in self.meta["figures"] if str(f["number"]).startswith("S")]), 1)
         self.assertNotIn('id="fig:rewrite-competitive-sigma15-revenue"', self.content)
 
     def test_relocated_proofs_and_numerical_details_are_supplementary(self):
@@ -1252,7 +1273,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
                 "competitive-monopoly-growth", "delayed-adoption", "complements-welfare",
                 "essential-good", "sectoral-wage-growth")},
             "lem:rewrite-monopoly-choice": "Lemma S1",
-            "app:rewrite-welfare-numerics": "S4.3",
+            "app:rewrite-welfare-numerics": "S4.2",
         }.items():
             with self.subTest(key=key):
                 self.assertNotIn(f'id="{key}"', main)
@@ -1260,7 +1281,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
                 text = main.split(f'href="#{key}">', 1)[1].split("</a>", 1)[0]
                 if number in ("online appendix", "Lemma S1"):
                     self.assertEqual(text, number)
-                elif number == "S4.3":
+                elif number == "S4.2":
                     self.assertEqual(text, "consumption-equivalent variation")
                 else:
                     self.assertIn(number, text.split())
@@ -1301,13 +1322,13 @@ class GeneratedManuscriptTests(unittest.TestCase):
                         notes.index(label))
         experiment = self.content.index('id="subsec:rewrite-monopoly-growth-reversal"')
         self.assertIn('href="#subsec:rewrite-monopoly-growth-reversal"', self.content[:experiment])
-        extra = 'paper/additional-numerical-experiments.pdf'
+        extra = 'paper/supplementary-material.pdf'
         self.assertIn(f'href="{extra}"', self.content[:experiment])
         self.assertIn(f'/{extra}#page=2"', self.content[experiment:])
         self.assertIn(extra, supplement)
         self.assertIn('paper/online-appendix.pdf', notes)
         self.assertNotIn('Section R3 of the', supplement)
-        self.assertIn(r'\eta=0.20<m=0.33', supplement)
+        self.assertIn(r'\eta=0.20<\min\{\alpha,1/\sigma\}=0.33', notes)
         self.assertIn(f'href="{extra}#page=7"', (ROOT / 'docs/index.html').read_text(encoding='utf-8'))
 
     def test_accuracy_table_retains_eight_cases_without_mesh_column(self):
@@ -1337,8 +1358,11 @@ class GeneratedManuscriptTests(unittest.TestCase):
 
     def test_textual_endpoints_and_replication_are_retained(self):
         for text in ("Much of the concern about artificial intelligence", "Declaration of AI use",
-                     "Accuracy and equilibrium checks", "Replication files", "Step 6. Optimal research, market clearing and growth."):
+                     "Some goods may be easier to replace", "Replication files", "Step 6. Optimal research, market clearing and growth."):
             self.assertIn(text, self.content)
+        notes = web.flatten(ROOT / "replication_experiments.tex", ROOT, [])
+        self.assertIn("Accuracy and equilibrium checks", notes)
+        self.assertIn("Supplementary Material", notes)
         self.assertIn("ref-romer1990", self.content)
         self.assertIn("Journal of Political Economy", self.content)
 

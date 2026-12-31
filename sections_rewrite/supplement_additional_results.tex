@@ -1,0 +1,208 @@
+\section{Research optimality with delayed adoption}
+\label{app:extra-delayed-research}
+Table~\ref{oa-tab:rewrite-grant-all-design} of the online appendix identifies the four economies in Section~\ref{subsec:rewrite-rsi-dynamics} of the main paper as $A_1$, $A_2$, $B_1$ and $B_2$.
+\input{sections_rewrite/supplement_delayed_research}
+
+\clearpage
+\section{A welfare bound when labor and AI are complements}
+\label{app:extra-welfare-bound}
+To illustrate the bound in the proof of Proposition~\ref{prop:rewrite-complements-welfare} in the \href{https://oliverpardo1979.github.io/ai-growth-and-labor/paper/online-appendix.pdf\#page=23}{online appendix}, consider a competitive balanced growth path with $\xi=0$ and $\sigma=0.90$.
+The household compares continued competition with an unexpected grant of perpetual monopoly rights.
+Let $v=(1-\alpha)[\alpha/(\rho+\gamma+\delta)]^{\alpha/(1-\alpha)}$. At $\sigma=0.90$, the competitive ratio $x^C$ solves $vz'(x^C)=1/B_0$.
+The revenue-maximizing ratio $x^R$ solves $e_X=1$, or equivalently $s(x^R)=(1-\sigma)/(1-\alpha\sigma)$.
+Since $\sigma<1$ and $\xi=0$, $s(x)$ decreases from one to zero as $x$ rises from zero to infinity.
+The argument in Step~3 of that proof therefore applies directly with $\mathcal B^W=1/[vz'(x^W)]$, where $z(x^W)-x^Wz'(x^W)=z(x^R)$.
+Consider the household's problem with interest rate $r^C=\rho+\gamma$
+and an income stream $aH_t$ in addition to the return on capital, where
+$a>0$ is constant. Let $g=n+\gamma$. The optimal paths are
+\[
+ K_t=K_0e^{gt},\qquad
+ C_t(a)=[(\rho-n)K_0+aH_0]e^{gt}.
+\]
+They satisfy $\dot K_t=r^C K_t+aH_t-C_t$, the Euler
+equation~\eqref{eq:rewrite-euler} and the transversality
+condition~\eqref{eq:rewrite-household-tvc}. These conditions are
+sufficient by concavity.
+
+Setting $a=v[1-s(x^C)]z(x^C)$ gives the competitive allocation.
+With $a=vz(x^R)$, the household could follow the monopoly capital path
+and consume strictly more than under monopoly at every date, as shown
+in the proof. Its optimal plan therefore gives strictly higher utility
+than the monopoly path. Since both optimal consumption paths grow
+at the same rate, equation~\eqref{eq:rewrite-welfare-equivalent} implies
+\[
+ 1+\mathrm{CEV}<
+ \frac{(\rho-n)K_0+v z(x^R)H_0}
+      {(\rho-n)K_0+v[1-s(x^C)]z(x^C) H_0}.
+\]
+For illustration, take $B_0=0.01\overline B\simeq13.61$ and the other parameters in Table~\ref{paper-tab:rewrite-rsi-parameters} of the main paper, with $\xi=0$ and $\sigma=0.90$.
+Initial AI efficiency exceeds the threshold
+$\mathcal B^W\simeq0.65$. The right-hand side is approximately
+$0.7363$. Normalizing competitive consumption per person to 100 at
+each date gives an upper bound of approximately 73.6 on the constant
+consumption level, in these units, that yields the same lifetime
+utility as the monopoly path. The implied lower bound on the welfare
+loss is approximately $26.4\%$ of competitive consumption.
+
+\clearpage
+\section{Additional sensitivity analysis}
+\label{app:extra-sensitivity}
+\subsection{Matching first-decade growth rates}
+\begingroup
+\setstretch{1.05}
+In Table~\ref{tab:rewrite-matched-growth}, I set the upper bound on AI efficiency to either $1{,}175$ or $1{,}485$, as in Figure~\ref{fig:rewrite-bound-paths} of the main paper.
+For each economy with the lower bound, I choose $\chi$ and $\sigma_\infty$ in the economy with the higher bound to match average growth in both output per worker and wages over the first decade.
+In each pair, only the economy with the higher bound exhibits AI-dominated growth.
+
+\begin{table}[H]
+\centering
+\caption{Matching first-decade growth in output per worker and wages}
+\label{tab:rewrite-matched-growth}
+\small\setstretch{1.0}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+& & & \multicolumn{2}{c}{First decade} & \multicolumn{2}{c}{Long run}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$\overline B$ & $\chi$ & $\sigma_\infty$ & $g_{Y/N}$ & $g_w$ & $g_{Y/N}$ & $g_w$\\
+\midrule
+1,175 & 7.50000 & 1.50000 & 4.340 & 2.349 & 1.00 & 1.00\\
+1,485 & 7.41137 & 1.49898 & 4.340 & 2.349 & 5.21 & 3.81\\
+\addlinespace[3pt]
+1,175 & 3.50000 & 1.50000 & 2.484 & 1.375 & 1.00 & 1.00\\
+1,485 & 3.48451 & 1.49934 & 2.484 & 1.375 & 5.30 & 3.87\\
+\addlinespace[3pt]
+1,175 & 1.50000 & 1.50000 & 1.544 & 0.998 & 1.00 & 1.00\\
+1,485 & 1.49755 & 1.49893 & 1.544 & 0.998 & 5.19 & 3.80\\
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}
+\parbox{\textwidth}{\footnotesize\emph{Note.} Each pair matches the two average annual log changes over the ten years following the monopoly grant. All rates are in percent per year. The parameters are rounded for display.}
+\end{table}
+
+The matching procedure imposes no restrictions on individual years.
+In the first pair, annual growth rates differ by at most $0.022$ percentage points for output per worker and $0.011$ percentage points for wages over the first ten years.
+Annual growth in consumption per person differs by less than $0.01$ percentage points throughout the decade.
+
+With the benchmark bound of $1{,}361$, I choose two values of $\chi$ to match first-decade growth across the economies with $\sigma_\infty=0.90$ and $\sigma_\infty=1.50$.
+% At $\chi\simeq3.1586$, output per worker grows at $2.33\%$ per year in both economies.
+% At $\chi\simeq4.4197$, wages grow at $1.59\%$ per year in both.
+% These comparisons match decade averages, although the annual growth paths differ.
+%
+% For $\sigma_\infty=1.50$ and $\chi=1.5$, I also compare the two extreme bounds year by year.
+% The largest absolute differences in annual growth over the first decade are $0.00284$ percentage points for output per worker and $0.00129$ for wages.
+%
+% With $\sigma_\infty=1.50$ and $\chi=7.5$, raising $\overline B$ from $5\%$ below the growth threshold to $20\%$ above it raises first-decade growth from $4.34\%$ to $4.39\%$ and long-run growth from $1\%$ to $5.48\%$.
+% The factor $1-B/\overline B$ in equation~\eqref{eq:rewrite-capability-law} is still close to one in year ten ($0.934$ and $0.947$, respectively).
+% The developer uses $8.0\%$ more research compute in year ten under the higher bound.
+% With $\eta=0.20$, that increase alone would raise $\dot B$ by just $1.55\%$ at given $B$ and $\overline B$.
+% By year ten, AI efficiency is only $2.2\%$ higher.
+%
+%
+\par\endgroup
+
+\clearpage
+\subsection{Comparison with the constant-elasticity specification}
+\label{subsec:rewrite-long-run-growth}
+I now set $\xi=0$ and write $\sigma=\sigma_\infty$.
+For $\sigma>1$, the limit of $Z/X$ as $x\to\infty$ is independent of $\xi$.
+The long-run growth formulas in Proposition~\ref{prop:rewrite-equilibrium-regimes} therefore yield the same growth rates in the AI-dominated regime under both specifications.
+Figure~\ref{fig:rewrite-growth-sensitivity} shows how these rates vary with the elasticity of substitution between labor and AI, $\sigma$, and the upper bound on AI efficiency, $\overline B$.
+Other parameters are as in Table~\ref{paper-tab:rewrite-rsi-parameters} of the main paper.
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\textwidth]{figures_rewrite/growth_sensitivity.pdf}
+ \caption{Long-run growth of output per worker and wages under monopoly.
+ Each curve corresponds to a fixed upper bound on AI efficiency. The dots
+ mark the case $\sigma=1.50$ and $\overline B=1.10\mathcal B(1.50)\simeq 1{,}361$.
+ Both vertical axes show annual growth rates in percent on a logarithmic scale.}
+ \label{fig:rewrite-growth-sensitivity}
+\end{figure}
+
+At $\sigma=1.50$, the critical level of AI efficiency is about $1{,}237$.
+With an upper bound of $1{,}000$, output per worker and wages both grow at $\gamma=1\%$ per year in the long run.
+At the benchmark upper bound of approximately $1{,}361$, output per worker grows at $3.13\%$ and wages at $2.42\%$.
+Raising the bound to $1{,}500$ increases these rates to $5.78\%$ and $4.19\%$, respectively.
+
+\phantomsection
+\label{subsec:rewrite-interpreting-simulations}
+An increase in $\sigma$ lowers the critical level of AI efficiency and raises the limiting return to capital in the AI-dominated regime.
+At $\sigma=1.48$, the threshold is approximately $1{,}499$, above the benchmark upper bound.
+At $\sigma=1.52$, it falls to approximately $1{,}036$, below that bound.
+Long-run growth in output per worker under the benchmark bound is therefore $1\%$ in the first case and $8.39\%$ in the second.
+
+With $\overline B$ fixed at its benchmark value, long-run growth in output per worker is strictly between $1\%$ and $10\%$ only for elasticities between approximately $1.490$ and $1.525$.
+At $\sigma=1.60$, it reaches $48.65\%$ per year.
+Since the capital-output ratio converges to a positive constant, sustaining this rate would require capital per worker to double roughly every 17 months.
+
+\paragraph{Sensitivity to the CES specification.}
+
+In panel A of Figure~\ref{fig:rewrite-ces-sensitivity}, I vary the weight on AI services,
+$\omega_X$, with $\omega_L=1-\omega_X$.
+At $\sigma=1.50$ and the benchmark upper bound on AI efficiency,
+long-run growth in output per worker lies between $1\%$ and $10\%$
+for values of $\omega_X$ between approximately $0.0969$ and $0.1076$.
+
+To assess whether the sensitivity of growth to $\sigma$ reflects differences
+in initial conditions, I normalize the CES aggregator so that the initial
+competitive allocation and factor prices are identical across elasticities
+\citep{klumpmcadamwillman2012}.
+At the benchmark upper bound, increasing $\sigma$ from $1.48$ to $1.52$
+raises long-run growth in output per worker from $1\%$ to $7.73\%$ per year,
+compared with an increase from $1\%$ to $8.39\%$ under the original
+specification (Figure~\ref{fig:rewrite-ces-sensitivity}, panel B).
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\textwidth]{figures_rewrite/ces_sensitivity.pdf}
+ \caption{Long-run growth of output per worker under monopoly at the
+ benchmark upper bound on AI efficiency. Panel A varies the AI weight at
+ $\sigma=1.50$. Panel B compares the original CES ($\omega_X=0.10$) with the
+ \href{https://github.com/oliverpardo1979/ai-growth-and-labor/blob/main/REPLICATION.md\#ces-normalization}{normalized CES},
+ which uses the initial competitive allocation at $\sigma=1.50$ as its reference point.
+ The dots mark the reference case. Both vertical axes use a logarithmic scale.}
+ \label{fig:rewrite-ces-sensitivity}
+\end{figure}
+
+\clearpage
+\section{Transition paths before and after AI adoption}
+\label{app:extra-grant-paths}
+\begingroup
+\setstretch{1.0}
+\setlength{\intextsep}{3pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+The four pairs of economies are defined in Table~\ref{oa-tab:rewrite-grant-all-design} of the online appendix.
+
+\medskip\noindent\textbf{Firms do not initially use AI.}
+In Figures~\ref{fig:rewrite-grant-paths-a} and~\ref{fig:rewrite-grant-paths-b}, open circles mark adoption. Dotted lines show competitive rates. Panel C shows the annual interest rate (left) and per capita consumption growth (right).
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.845\textwidth]{figures_rewrite/grant_delayed.pdf}
+\caption{Delayed adoption with a labor bottleneck in $A_1$ and $A_2$.}
+\label{fig:rewrite-grant-paths-a}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.845\textwidth]{figures_rewrite/grant_delayed_ai_dominated_B.pdf}
+\caption{Delayed adoption and AI-dominated growth in $B_1$ and $B_2$. Panel D uses a log scale.}
+\label{fig:rewrite-grant-paths-b}
+\end{figure}
+
+\clearpage
+\noindent\textbf{Firms already use AI.}
+In Figures~\ref{fig:rewrite-grant-paths-c} and~\ref{fig:rewrite-grant-paths-d}, the grant raises the price of AI services and reduces output and wages on impact. Table~\ref{oa-tab:rewrite-grant-complete-levels} of the online appendix reports these initial changes in levels. Panels A and B show growth rates after the grant.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.845\textwidth]{figures_rewrite/grant_bottleneck_C.pdf}
+\caption{Prior adoption with a labor bottleneck in $C_1$ and $C_2$.}
+\label{fig:rewrite-grant-paths-c}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.845\textwidth]{figures_rewrite/grant_ai_dominated_D.pdf}
+\caption{Prior adoption and AI-dominated growth in $D_1$ and $D_2$. Panel D uses a log scale.}
+\label{fig:rewrite-grant-paths-d}
+\end{figure}
+\par\endgroup

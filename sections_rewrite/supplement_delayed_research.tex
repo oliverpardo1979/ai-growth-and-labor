@@ -1,7 +1,5 @@
-\Needspace{9\baselineskip}
-\par\medskip\noindent\textit{Global optimality of research in Section~\ref{subsec:rewrite-rsi-dynamics}.}
 In each of the four economies $A_1,A_2,B_1,B_2$, the developer initially earns no revenue. A different research plan could bring forward the first sale, delay it or prevent adoption altogether.
-I apply Lemma~\ref{lem:rewrite-global-research} to compare all such plans, holding fixed the paths of capital and the net interest rate. For each environment defined below, the developer has a unique globally optimal research plan. A separate calculation bounds the difference in value between this optimum and the simulated plan.
+I apply Lemma~\ref{oa-lem:rewrite-global-research} to compare all such plans, holding fixed the paths of capital and the net interest rate. For each environment defined below, the developer has a unique globally optimal research plan. A separate calculation bounds the difference in value between this optimum and the simulated plan.
 
 \par\medskip\noindent\textit{Environment.}
 Let $H=AN=e^{ht}$, $h=0.013$, $k=K/H$ and $x=X/H$. I use the unrounded parameters in Table~\ref{tab:rewrite-rsi-parameters}, including $\overline B=1.1\mathcal B(1.50)$ and $\eta=1/5$.
@@ -13,13 +11,13 @@ Throughout, $0.045<r<0.11$ and $r-\dot K/K>0.031$.
 
 \par\medskip\noindent\textit{Sales and research.}
 Set $\theta=\log b+\alpha\log k_t$ and let $x^*(\theta)$ maximize $[P(x)-e^{-\theta}]x$, where $P(x)=(1-\alpha)z'(x)z(x)^{-\alpha}$ is the inverse demand at $k=1$.
-By Lemma~\ref{lem:rewrite-monopoly-choice}, sales are unique and continuous at adoption. In the notation of Lemma~\ref{lem:rewrite-global-research}, at $b=b(y)$,
+By Lemma~\ref{oa-lem:rewrite-monopoly-choice}, sales are unique and continuous at adoption. In the notation of Lemma~\ref{oa-lem:rewrite-global-research}, at $b=b(y)$,
 \[
  R'_t(y)=H_t\chi b^{-1.8}(1-b/\overline B)x^*(\theta).
 \]
 For positive sales let $\ell=\log(1+x/\xi)$ and $\Theta(\ell)=-\log[P(x)+xP'(x)]$.
 Then $\theta=\Theta(\ell)$ and $\partial_\theta x^*=(x+\xi)/\Theta'(\ell)$.
-The following bounds use a date $T$ after adoption, a lower bound $b_*$ on $b(u_T^*)$ and an interval for the initial speed $V_0$. Here $T$ is measured in years. The last column is a lower bound on the margin in Lemma~\ref{lem:rewrite-global-research}, rounded down.
+The following bounds use a date $T$ after adoption, a lower bound $b_*$ on $b(u_T^*)$ and an interval for the initial speed $V_0$. Here $T$ is measured in years. The last column is a lower bound on the margin in Lemma~\ref{oa-lem:rewrite-global-research}, rounded down.
 \[
 \begin{array}{c|cccccclc}
  &T&m_T&\underline V&\overline V&b_*&C_R&\quad V_0&\Gamma-a\\ \hline
@@ -68,12 +66,12 @@ The right-hand side bounds $\int_t^\infty(D_s/D_t)R'_s(u_s^*)\dd s$ because $x^*
 In A, marginal revenue turns negative before $x=2.5$ and $k>4.5$. In B, $x\ge10^4 k$ implies $z\ge0.001x$ and $k^\alpha P(x)<1/\overline B$ even at $k=4.85$, the lower bound on capital per unit of effective labor.
 
 The initial speeds for which $p$ reaches zero form an open set because $\dot p<0$ at the crossing. Those for which $D_tp_t$ has a positive limit also form an open set by continuous dependence on initial conditions and the uniform discounted tail bound. These sets are disjoint. Connectedness therefore gives a positive solution with $D_tp_t\to0$.
-Integration gives $p_t=O(K_t)$. If progress were bounded, both $x^*$ and $f(b)/b^2$ would be bounded away from zero after $T$. Integrating the costate equation over one year would give $p_t\ge cH_t$ for some $c>0$, contradicting bounded progress. Thus $u_t^*\to\infty$. Since $5(h+r_\infty-0.05)/4<r_\infty$ and operating profit is uniformly $O(K_t)$, discounted expenditure and the discounted upper bound on profit are finite. Lemma~\ref{lem:rewrite-global-research} applies.
+Integration gives $p_t=O(K_t)$. If progress were bounded, both $x^*$ and $f(b)/b^2$ would be bounded away from zero after $T$. Integrating the costate equation over one year would give $p_t\ge cH_t$ for some $c>0$, contradicting bounded progress. Thus $u_t^*\to\infty$. Since $5(h+r_\infty-0.05)/4<r_\infty$ and operating profit is uniformly $O(K_t)$, discounted expenditure and the discounted upper bound on profit are finite. Lemma~\ref{oa-lem:rewrite-global-research} applies.
 
 \Needspace{9\baselineskip}
 \par\medskip\noindent\textit{Accuracy of the simulated plan.}
 The initial speed interval alone does not measure how closely the simulated plan approximates optimal profits.
 I reconstruct expenditure from the simulated shadow price $q_t$ and efficiency $\widehat B_t$ as $[q_t f(\widehat B_t)/5]^{5/4}$ and integrate the research law under this expenditure.
-The \href{https://github.com/oliverpardo1979/ai-growth-and-labor/blob/52d5f37c1eac685aa0b872cab831026d0c7e2a75/replication/research_optimality/VALUE_BOUND.md}{error calculation} retains the residuals in the proof of Lemma~\ref{lem:rewrite-global-research} and bounds the discounted tail.
+The \href{https://github.com/oliverpardo1979/ai-growth-and-labor/blob/52d5f37c1eac685aa0b872cab831026d0c7e2a75/replication/research_optimality/VALUE_BOUND.md}{error calculation} retains the residuals in the proof of Lemma~\ref{oa-lem:rewrite-global-research} and bounds the discounted tail.
 In each economy, changing the entire research plan could increase discounted profit by less than $2.4\times10^{-8}$ of its value under the reconstructed plan.
 This bound concerns the developer's response to the specified paths. It does not establish existence of an exact general equilibrium from the initial stocks or cover the sensitivity and welfare grids.

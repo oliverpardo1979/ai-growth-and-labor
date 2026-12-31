@@ -1020,7 +1020,7 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
               + bib_html + "\n</section>\n"
               + '<section class="supplementary-results" id="additional-results"><h1>Online appendix</h1>'
               + '<p>Proofs, additional simulations and numerical methods. '
-                '<a href="paper/online-appendix.pdf">Online appendix (PDF) ↗</a> · <a href="paper/additional-numerical-experiments.pdf">Additional numerical experiments (PDF) ↗</a></p>'
+                '<a href="paper/online-appendix.pdf">Online appendix (PDF) ↗</a> · <a href="paper/supplementary-material.pdf">Supplementary material (PDF) ↗</a></p>'
               + supplement["fragment"] + "\n</section>\n")
     try:
         from bs4 import BeautifulSoup

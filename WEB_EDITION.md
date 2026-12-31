@@ -7,7 +7,7 @@ and [supplementary PDF](https://oliverpardo1979.github.io/ai-growth-and-labor/pa
 are published together. Additional proofs, supplementary simulations, and
 numerical implementation details can also be read directly
 in the [digital edition](https://oliverpardo1979.github.io/ai-growth-and-labor/#additional-results).
-The [additional numerical experiments](https://oliverpardo1979.github.io/ai-growth-and-labor/paper/additional-numerical-experiments.pdf) are available separately from the appendix cover and reader.
+The [supplementary material](https://oliverpardo1979.github.io/ai-growth-and-labor/paper/supplementary-material.pdf) is available separately from the appendix cover and reader.
 The [replication guide](REPLICATION.md) describes how to solve the model and reproduce its figures.
 
 ## One manuscript, two reading formats
@@ -32,13 +32,13 @@ appendix after the main paper and its references.
   compares monopoly grants before and after AI adoption.
 - [S4](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-numerical-details)
   covers numerical methods, accuracy checks, welfare and sensitivity analysis.
-  [S4.2](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-accuracy-checks) applies Lemma S3 to the four Section 5.2 economies. The [replication files](replication/research_optimality/README.md) verify the response and bound the possible gain from changing the simulated research plan.
+  [R4 of the supplementary material](https://oliverpardo1979.github.io/ai-growth-and-labor/paper/supplementary-material.pdf#page=21) applies Lemma S3 to the four Section 5.2 economies. The [replication files](replication/research_optimality/README.md) verify the response and bound the possible gain from changing the simulated research plan.
 - [S5](https://oliverpardo1979.github.io/ai-growth-and-labor/#subsec:rewrite-monopoly-growth-reversal)
   illustrates the loss of AI-dominated growth following a monopoly grant.
 
-The [replication notes](replication/experiments.pdf) include the full results for S5 (R1),
+The [supplementary material](replication/experiments.pdf) includes the full results for S5 (R1),
 the eight paths from the [explorer](https://oliverpardo1979.github.io/ai-growth-and-labor/#explore) under an existing monopoly (R2, formerly S6)
-and the numerical methods for these experiments (R3).
+and the numerical methods for these experiments (R3). R4–R7 cover the research checks, welfare bound, additional sensitivity analysis and transition plots for the eight economies in Table S1.
 The earlier constant-elasticity grant experiment is preserved in the
 [replication files](REPLICATION.md#constant-elasticity-experiment-and-archived-comparisons).
 
@@ -155,7 +155,7 @@ If the PDF/AUX/BBL files are under `output/pdf`, use
 `--build-dir output/pdf` instead. For the local PDF link, copy the compiled PDF
 to `docs/paper/the-future-of-growth-and-human-labor-under-recursive-ai-self-improvement.pdf`.
 Also copy `online_appendix.pdf` to `docs/paper/online-appendix.pdf`.
-Compile `replication_experiments.tex` after the appendix, retaining both AUX files. Copy its PDF to `replication/experiments.pdf` and `docs/paper/additional-numerical-experiments.pdf`. Check the links to R1 and R2 if pagination changes. This third PDF travels with the approved snapshot.
+Compile `replication_experiments.tex` after the appendix, retaining both AUX files. Copy its PDF to `replication/experiments.pdf`, `docs/paper/supplementary-material.pdf` and the legacy URL `docs/paper/additional-numerical-experiments.pdf`. Check the links to R1 and R2 if pagination changes. This third PDF travels with the approved snapshot.
 The CI build instead overlays both new PDFs on the pinned site snapshot,
 without changing any HTML.
 

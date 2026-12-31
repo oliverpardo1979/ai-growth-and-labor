@@ -30,7 +30,7 @@ See the [replication guide](REPLICATION.md) for those experiments.
 Section 5 compares research productivities **7.5** and **1.5** and limiting
 elasticities **0.90** and **1.50**. The [online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-grant-pairs)
 adds four economies with prior AI adoption. [Section S4](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-numerical-details)
-explains the algorithm and the numerical checks. The eight paths in the
+describes the numerical method, welfare calculation and sensitivity analysis. [Supplementary material](replication/experiments.pdf) includes the research optimality checks for Section 5.2, the welfare bound and further sensitivity exercises. The eight paths in the
 [interactive explorer](https://oliverpardo1979.github.io/ai-growth-and-labor/#explore) illustrate the
 [introduction of RSI under an existing monopoly](replication/experiments.pdf#page=7).
 

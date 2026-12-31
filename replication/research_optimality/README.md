@@ -1,6 +1,6 @@
 # Global optimality of research in Section 5.2
 
-[Section S4.2 of the online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-accuracy-checks) applies Lemma S3 to the four delayed-adoption economies. This directory reproduces two separate results for the developer facing the specified paths of aggregate capital, effective labor and the net interest rate.
+[Section R4 of the supplementary material](https://oliverpardo1979.github.io/ai-growth-and-labor/paper/supplementary-material.pdf#page=21) applies Lemma S3 to the four delayed-adoption economies. This directory reproduces two separate results for the developer facing the specified paths of aggregate capital, effective labor and the net interest rate.
 
 1. There is exactly one globally optimal research path in continuous time, up to changes in the control on sets of measure zero. The comparison allows different adoption dates and terminal efficiencies, including plans that stop research.
 2. The [error bound](VALUE_BOUND.md) compares that optimum with the feasible spending path reconstructed from the simulated shadow price. It bounds the gain from any change in spending relative to the discounted profit from following that path.

@@ -1,6 +1,6 @@
 # Bounding the value of a change in the simulated research plan
 
-This note documents `gap.py`. It uses the notation and comparison argument of Lemma S3. S4.2 constructs the exact optimizer for each given environment. This calculation separately bounds how much the developer could gain by departing from the simulated control. It does not infer a bound on the entire path from the bracket for the initial speed.
+This note documents `gap.py`. It uses the notation and comparison argument of Lemma S3. R4 constructs the exact optimizer for each given environment. This calculation separately bounds how much the developer could gain by departing from the simulated control. It does not infer a bound on the entire path from the bracket for the initial speed.
 
 ## Two feasible ways to reconstruct expenditure
 
@@ -33,7 +33,7 @@ $$
 P_0=\int_0^S e^{-0.045t}10\max(\widehat V,\widehat v)^3(\widehat v-\widehat V)^2\,dt .
 $$
 
-Use the speed bounds and $C_R$ from S4.2, which also hold for the two reference speeds through $T$. Define
+Use the speed bounds and $C_R$ from R4, which also hold for the two reference speeds through $T$. Define
 
 $$
 C_0=4e^{-0.07T}\underline V^3,\quad
@@ -89,4 +89,4 @@ D_S\widehat p_Sd(S)+
 \int_0^S D_t\left[|\varepsilon_t|d(t)+C_td(t)^2/2\right]dt.
 $$
 
-The convex cost remainder favors $\widehat V$. Through $T$ the program verifies $|R''|\le100$ and takes $C_t=100$. Thereafter both efficiencies exceed the lower bound $b_*$ in S4.2. Otherwise $b(T)^{0.8}\ge B_0^{0.8}+0.8\chi\underline V(1-b_*/\overline B)T>b_*^{0.8}$. For $a_*=8\chi b_*^{-0.8}$ the sales derivative bound gives $|\partial_y\log R'_t|\le a_*$. Hence $C_t=a_*R'_t(\widehat U_t)e^{a_*d(t)}$ suffices. Add the tail allowance again. Add this loss to the gain bound and subtract it from the certified lower bound on reference profit before forming the ratio. The denominator is positive in all four cases.
+The convex cost remainder favors $\widehat V$. Through $T$ the program verifies $|R''|\le100$ and takes $C_t=100$. Thereafter both efficiencies exceed the lower bound $b_*$ in R4. Otherwise $b(T)^{0.8}\ge B_0^{0.8}+0.8\chi\underline V(1-b_*/\overline B)T>b_*^{0.8}$. For $a_*=8\chi b_*^{-0.8}$ the sales derivative bound gives $|\partial_y\log R'_t|\le a_*$. Hence $C_t=a_*R'_t(\widehat U_t)e^{a_*d(t)}$ suffices. Add the tail allowance again. Add this loss to the gain bound and subtract it from the certified lower bound on reference profit before forming the ratio. The denominator is positive in all four cases.

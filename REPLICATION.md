@@ -9,7 +9,7 @@ For **Section 5 and S3**, start with [the current task model](replication/README
 After installation, `python replication/replicate.py --figures` computes the statistics
 and redraws Figures 6–9 plus the archived consumption and interest rate example. The additional options `--solve` and `--welfare` run the solvers.
 
-For **the four economies in Section 5.2**, the [research optimality check](replication/research_optimality/README.md) reproduces the continuous-time comparison in S4.2. It uses Lemma S3 and bounds the possible gain from changing the simulated spending path.
+For **the four economies in Section 5.2**, the [research optimality check](replication/research_optimality/README.md) reproduces the continuous-time comparison in R4. It uses Lemma S3 and bounds the possible gain from changing the simulated spending path.
 
 For **Figure 10 and Section 6.3**, use the [two-activity solver and continuous-time verification](replication/immobile_labor/README.md). The interval check in S2.3 requires python-flint in addition to the dependencies for Section 5.
 
@@ -18,9 +18,9 @@ constant-elasticity experiments and the interactive explorer.
 
 ## Reading the constant-elasticity experiments
 
-[Replication notes (PDF)](replication/experiments.pdf) collects two experiments with zero shift. R1 expands the illustration in Section S5 of the online appendix. [R2](replication/experiments.pdf#page=7) documents the eight paths in the [interactive explorer](https://oliverpardo1979.github.io/ai-growth-and-labor/#explore), previously in S6. R3 gives the numerical methods, equilibrium checks and the calculation of welfare for R1.
+[Supplementary Material (PDF)](replication/experiments.pdf) opens with two experiments with zero shift. R1 expands the illustration in Section S5 of the online appendix. [R2](replication/experiments.pdf#page=7) documents the eight paths in the [interactive explorer](https://oliverpardo1979.github.io/ai-growth-and-labor/#explore), previously in S6. R3 gives the numerical methods, equilibrium checks and the calculation of welfare for R1. R4 verifies research optimality for the four delayed-adoption economies, R5 illustrates the welfare bound, R6 reports additional sensitivity exercises and R7 plots the eight transition paths.
 
-The source files are in `replication/constant_elasticity/` and `sections_rewrite/supplement_rsi_paths.tex`. To rebuild the notes from the saved results, run the following commands from the root, keeping the auxiliary files for cross-references.
+The source files are in `replication/constant_elasticity/` and `sections_rewrite/`. To rebuild the supplementary material from the saved results, run the following commands from the root, keeping the auxiliary files for cross-references.
 
 ```sh
 tectonic -X compile --keep-intermediates main_rewrite.tex
@@ -122,7 +122,7 @@ python scripts/report_rewrite_growth_sensitivity.py
 python -m unittest discover -s tests -p "test_growth_sensitivity.py"
 ```
 
-The first-decade table in [Section R2 of the replication notes](replication/experiments.pdf#page=7) uses the log change between the stored observations
+The first-decade table in [Section R2 of the supplementary material](replication/experiments.pdf#page=7) uses the log change between the stored observations
 at years 0 and 10, divided by ten. For each series measured per unit of
 effective labor, the script adds the growth rate of labor efficiency to recover
 growth in output per worker and in the real wage. For each of the eight paths,
@@ -133,7 +133,7 @@ between the shares at years 10 and 0.
 
 ### CES normalization
 
-Panel B of [Figure S6](https://oliverpardo1979.github.io/ai-growth-and-labor/#fig:rewrite-ces-sensitivity) in [Section S4.4 of the online appendix](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-ces-sensitivity)
+Panel B of [Figure R12 in Section R6.2 of the supplementary material](replication/experiments.pdf#page=27)
 compares two ways of varying the
 elasticity of substitution between labor and AI. Both use the upper bound
 on AI efficiency in Table 2, $\overline B=1360.992139\ldots$. Panel A varies
@@ -290,10 +290,10 @@ limiting expenditure shares using `C/Y = 1 - I/Y - U/Y - M/Y`. The labor share
 then gives the real wage per unit of labor productivity. In the two economies
 with higher long-run growth under monopoly, the three level ratios diverge.
 The script also checks the initial AI efficiency threshold and the welfare
-bound under complementarity at sigma=0.90 (Sections S1.3 and S4.3 of the online appendix).
+bound under complementarity at sigma=0.90 (Section S1.3 of the online appendix and Section R5 of the supplementary material).
 
 Run `python scripts/report_section5_comparisons.py` for the two original
-RSI figures in [Section R2 of the replication notes](replication/experiments.pdf#page=7) and the archived consumption comparison
+RSI figures in [Section R2 of the supplementary material](replication/experiments.pdf#page=7) and the archived consumption comparison
 from Section 5.3. The R2 paths start at a monopoly balanced growth path. Their
 initial stocks come from `pre_rsi_reference.json`, so output and the
 price of AI services are continuous at the introduction of RSI.
@@ -339,7 +339,7 @@ The solver does not mechanically continue from zero AI weight or zero research
 productivity. It starts near each analytical long-run regime and moves the
 initial stocks to the prescribed pre-RSI BGP. The jump variables are solved,
 not fixed at their pre-event levels. See
-[Section R3.1 of the replication notes](replication/experiments.pdf#page=17).
+[Section R3.1 of the supplementary material](replication/experiments.pdf#page=17).
 
 ## 4. Data, audits, and figures
 
@@ -366,8 +366,8 @@ Numerical admission is not an interval-arithmetic proof of existence.
 ### Numerical implementation and tolerances
 
 These implementation details complement the numerical solution and checks in
-[Sections R3.1 and R3.2 of the replication notes](replication/experiments.pdf#page=17).
-[Section S4.3](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-welfare-numerics) explains how the CEV is computed.
+[Sections R3.1 and R3.2 of the supplementary material](replication/experiments.pdf#page=17).
+[Section S4.2](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-welfare-numerics) explains how the CEV is computed.
 
 For each RSI-activation configuration, the solver starts near the analytical
 limiting point and moves the initial stocks to the prescribed values in 32
@@ -406,9 +406,9 @@ These diagnostics and the recorded admission procedure are retained for
 reproducibility. For the constant-elasticity cases with positive sales,
 the sufficient condition in Lemma S2 follows from
 `eta * (1 - B0/Bbar) <= min(alpha, 1/sigma)`, as explained in R3
-of the replication notes. With delayed adoption and a positive shift,
+of the supplementary material. With delayed adoption and a positive shift,
 this scalar test does not establish global optimality. For the four
-baseline paths use Lemma S3 and the calculation in S4.2. The sensitivity
+baseline paths use Lemma S3 and the calculation in R4. The sensitivity
 and welfare grids have separate numerical checks.
 The asymptotic decay rate of both transversality expressions is `n - rho < 0`.
 

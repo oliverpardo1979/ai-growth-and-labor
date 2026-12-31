@@ -21,31 +21,6 @@ I impose the limiting consumption--capital and shadow price--capital ratios at t
 In pairs A and B, sales remain zero until the marginal willingness to pay for the first unit exceeds its marginal cost.
 I extend the horizon and tighten the solver tolerance to check the paths and the date of adoption.
 
-For the experiment in Section~\ref{subsec:rewrite-monopoly-growth-reversal}, I first solve for the competitive transition.
-I take $K_0$, $A_0$ and $N_0$ from the first whole year in which the growth rates of output per worker and wages and the interest rate all lie within 0.1 percentage point of their long-run limits.
-Starting from these stocks, I solve for the two monopoly paths and for continued competition.
 I use the collocation solver in SciPy \citep{virtanenetal2020}, which controls residuals following \citet{kierzenkashampine2001}.
-
-\subsection{Accuracy and equilibrium checks}
-\label{app:rewrite-accuracy-checks}
-
-For each monopoly path in Section~\ref{subsec:rewrite-monopoly-growth-reversal}, I extend the horizon twice by 500 years and tighten the collocation tolerance from $2\times10^{-6}$ to $10^{-8}$ and then $10^{-9}$.
-I compare five-point finite differences with the four differential equations and separately check the first-order conditions for sales and research.
-I require dynamic residuals below $10^{-6}$ per year and both first-order residuals below $10^{-9}$.
-
-\phantomsection\label{app:rewrite-numerical-support-checks}
-To check the monotonicity condition in Lemma~\ref{lem:rewrite-developer-verification}, recall that $\xi=0$ and sales are positive in this experiment.
-Let $m=\min\{\alpha,1/\sigma\}$. Then $e_X=(1-s_X)/\sigma+\alpha s_X\geq m$.
-With $\theta(x)=1/\sigma$, equation~\eqref{eq:rewrite-monopoly-proof-curvature} implies $-XR''(X)/P(X)\geq m(1-e_X)$ at the optimum.
-Differentiating $R'(X_t^*(b))=1/b$ therefore gives
-\[
- \frac{\partial\ln X_t^*(b)}{\partial\ln b}
- =\frac{1-e_X}{-XR''(X)/P(X)}\leq\frac{1}{m}.
-\]
-Since $1+v=1/\eta$ and $\eta=0.20<m=0.33$, the ratio $X_t^*(b)/b^{1+v}$ decreases with $b$.
-The other term in brackets in equation~\eqref{eq:rewrite-research-optimality-condition} is nonnegative and independent of $b$. As $\psi(b)=1-b/\overline B$ also decreases, $\Phi_t(b)$ is decreasing on $[B_0,\overline B)$.
-This sales elasticity bound need not hold in Section~\ref{sec:rewrite-quantitative}, where $\xi>0$ and sales can start at zero.
-
-\input{sections_rewrite/supplement_delayed_research}
 
 \input{sections_rewrite/appendix_rsi_illustrative}

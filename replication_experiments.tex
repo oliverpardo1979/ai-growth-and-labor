@@ -40,7 +40,7 @@
 \@for\repkey:=eq:rewrite-monopoly-proof-curvature,lem:rewrite-developer-verification,eq:rewrite-research-optimality-condition,proof:rewrite-equilibrium-regimes,eq:rewrite-competitive-normalized,eq:rewrite-competitive-capital-growth\do{%
  \csletcs{r@\repkey}{r@oa-\repkey}}
 \makeatother
-\title{Additional Numerical Experiments\\[0.5em]\large The Upside of Being Replaceable:\\AI, Market Structure, and Growth}
+\title{Supplementary Material\\[0.5em]\large The Upside of Being Replaceable:\\AI, Market Structure, and Growth}
 \author{Oliver Pardo}
 \date{December 2026}
 \begin{document}
@@ -53,17 +53,18 @@
 \quad\textbar\quad
 \href{https://oliverpardo1979.github.io/ai-growth-and-labor/\#explore}{Interactive simulations}
 \end{center}
-\noindent Both experiments set $\xi=0$, so the elasticity of substitution between labor and AI is constant.
+\noindent The experiments in Sections R1 and R2 set $\xi=0$, so the elasticity of substitution between labor and AI is constant.
 Section~\ref{subsec:rewrite-monopoly-growth-reversal} reports the full transition paths for the example in Section~S5 of the online appendix. A developer receives monopoly rights in an economy approaching AI-dominated growth under competition.
 Section~\ref{app:rewrite-rsi-paths} examines an existing monopolist that gains access to recursive AI self-improvement. The interactive simulations display the eight paths from this experiment.
-Section~R3 describes the numerical methods and verification checks.
+Section~R3 describes the numerical methods and verification checks for those experiments.
+Sections~R4--R7 report further results on research optimality, welfare, growth and the transition to monopoly.
 
 \medskip
 \noindent Unprefixed equation and proposition numbers refer to the article. Numbers prefixed by S refer to the online appendix.
 \begingroup
 \singlespacing
 \small
-\setcounter{tocdepth}{2}
+\setcounter{tocdepth}{1}
 \renewcommand{\numberline}[1]{\makebox[3.2em][l]{#1}}
 \tableofcontents
 \endgroup
@@ -74,6 +75,8 @@ Section~R3 describes the numerical methods and verification checks.
 \input{sections_rewrite/supplement_rsi_paths}
 \clearpage
 \input{replication/constant_elasticity/methods}
+\clearpage
+\input{sections_rewrite/supplement_additional_results}
 \bibliographystyle{apalike}
 \phantomsection
 \addcontentsline{toc}{section}{References}
