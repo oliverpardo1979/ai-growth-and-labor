@@ -788,36 +788,29 @@ This decline, together with capital accumulation, can help wages recover.
 
 The AI developer purchases computational resources, or \emph{compute}, to train and run AI models \citep{sastryetal2024}.
 %The variables $U$ and $M$ are rates of compute use rather than stocks of processors or data centers.
-Compute use is a flow that can be measured in floating-point operations per unit of time.
+Compute use is a flow measured in floating-point operations per unit of time.
 I assume that each unit of compute requires one unit of the final good, which could otherwise be consumed or invested in physical capital.
 
-I use $B$ to denote an index of algorithmic efficiency.
-Consider a law firm. Suppose that all contracts are equally complex and that each draft must meet the same quality standards.
-If a new algorithm halves the amount of compute required per draft, the developer can draft twice as many contracts with the same amount of compute.
-In this example, $B$ doubles.
-This interpretation of $B$ parallels measures of algorithmic efficiency based on the compute required to achieve a given level of performance \citep{hernandezbrown2020,erdilbesiroglu2022}.
-
-I classify compute according to its economic use \citep[see also][]{korinekmckelvey2026}.
-The developer uses inference compute $U$ to supply AI services to final-good firms and research compute $M$ to improve its models.
+The developer uses inference compute $U$ to supply AI services to final-good firms and research compute $M$ to improve its models \citep[see also][]{korinekmckelvey2026}.
 Research compute includes the resources used to write and run the code that trains and tests new models.
-
 %The distinction between $U$ and $M$ therefore concerns their economic use, not a strict separation between inference and training.
-As in \citet{trammellkorinek2023}, I distinguish between the automation of research and the automation of production.
-AI research is fully automated, whereas human labor remains an input in final-good production.
+I assume that AI research is fully automated while final-good firms continue to employ workers (see \citet{trammellkorinek2023} on this distinction).
 
-As the developer improves its models, each unit of inference compute allows it to supply more AI services to firms.
-At the same time, each unit of research compute allows it to conduct more research on the next generation of models.
-I assume that these productivity gains are the same in percentage terms.
+I measure AI efficiency $B$ by the quantity of AI services the developer can supply per unit of inference compute.
+Consider a law firm that uses AI to draft contracts of equal complexity.
+If a new algorithm halves the compute required per draft while maintaining the same quality, $B$ doubles.
+This interpretation parallels measures of algorithmic efficiency based on the compute required to achieve a given level of performance \citep{hernandezbrown2020,erdilbesiroglu2022}.
 
+A more efficient AI model also allows the developer to conduct more research with a given amount of compute.
+I assume that improvements in AI efficiency raise the productivity of inference and research compute by the same percentage.
 Just as $AL$ measures effective labor, $BU$ and $BM$ measure effective inference compute and effective research compute, respectively.
-I measure the flow of AI services supplied to final-good firms in units of effective inference compute, so that
+As Figure~\ref{fig:rewrite-model-flow} illustrates, the flow of AI services supplied to final-good firms is
 \begin{equation}
  X=BU.
  \label{eq:rewrite-ai-service}
 \end{equation}
 
 %In practice, AI research also uses human researchers, data, and complementary infrastructure. The benchmark does not treat $M$ as a complete measure of R\&D. It isolates its computational component and assumes that human research is no longer the binding input.
-Figure~\ref{fig:rewrite-model-flow} shows how firms combine AI services with labor and physical capital to produce the final good.
 
 \begin{figure}[H]
  \centering
