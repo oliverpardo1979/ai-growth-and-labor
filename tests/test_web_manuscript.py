@@ -1252,7 +1252,6 @@ class GeneratedManuscriptTests(unittest.TestCase):
                 "competitive-monopoly-growth", "delayed-adoption", "complements-welfare",
                 "essential-good", "sectoral-wage-growth")},
             "lem:rewrite-monopoly-choice": "Lemma S1",
-            "lem:rewrite-developer-verification": "online appendix",
             "app:rewrite-welfare-numerics": "S4.3",
         }.items():
             with self.subTest(key=key):
@@ -1265,6 +1264,10 @@ class GeneratedManuscriptTests(unittest.TestCase):
                     self.assertEqual(text, "consumption-equivalent variation")
                 else:
                     self.assertIn(number, text.split())
+        # Lemma S2 is cited in the proofs in the online appendix.
+        self.assertNotIn('href="#lem:rewrite-developer-verification"', main)
+        self.assertIn('id="lem:rewrite-developer-verification"', supplement)
+        self.assertIn('href="#lem:rewrite-developer-verification">S2</a>', supplement)
         design = main.split('id="subsec:rewrite-rsi-activation"', 1)[1].split(
             'id="subsec:rewrite-rsi-dynamics"', 1)[0]
         self.assertIn('href="#app:rewrite-algorithm">online appendix</a>', design)
