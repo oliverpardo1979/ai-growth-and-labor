@@ -1,4 +1,4 @@
-"""Plot the numerical series for Figures 6–10. Run replicate.py --figures."""
+"""Plot Figures 6–9 and the archived consumption example. Run replicate.py --figures."""
 import subprocess
 import sys
 
@@ -144,4 +144,5 @@ def plot_all(out):
     sensitivity(out)
     welfare(out)
     subprocess.run([sys.executable,str(WELFARE/'plot_consumption_and_interest.py'),str(out)],check=True)
-    print('Figures 6–10 plotted.')
+    print('Figures 6–9 and the archived consumption example plotted.')
+    print('For Figure 10, run python replication/immobile_labor/figure.py.')

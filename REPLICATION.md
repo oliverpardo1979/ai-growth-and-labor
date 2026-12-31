@@ -5,7 +5,7 @@ Companion code for Oliver Pardo's [working paper](https://oliverpardo1979.github
 
 ## Which replication files should I use?
 
-For **Section 5 and S3**, start with [the current task model](replication/README.md).
+For **Section 5 and Sections S3–S4**, start with [the current task model](replication/README.md).
 After installation, `python replication/replicate.py --figures` computes the statistics
 and redraws Figures 6–9 plus the archived consumption and interest rate example. The additional options `--solve` and `--welfare` run the solvers.
 
@@ -13,12 +13,22 @@ For **the four economies in Section 5.2**, the [research optimality check](repli
 
 For **Figure 10 and Section 6.3**, use the [two-activity solver and continuous-time verification](replication/immobile_labor/README.md). The interval check in S2.3 requires python-flint in addition to the dependencies for Section 5.
 
+<a id="section-64"></a>
+
+### Section 6.4
+
+[Proposition 11](sections_rewrite/17_discussion_and_extensions.tex#L188) compares a monopoly grant with continued competition, starting from the same competitive path without AI. Both economies have the same lower bound $m$ on the productivity of AI relative to workers. The comparison assumes that both equilibria exist.
+
+[Section S6](sections_rewrite/appendix_productivity_floor.tex) gives the analytical derivation. Steps 2 and 5 derive long-run wage growth under competition and monopoly. Step 6 shows that the wage ratio converges to $m^*/m$, where equation (51) defines $m^*$. The ratio is one at the threshold. The four simulations in Section 5.2 use the baseline technology and do not supply observations for this comparison.
+
+### Archived experiments
+
 The commands in Section 2 below and the related historical manifests cover the
 constant-elasticity experiments and the interactive explorer.
 
 ## Reading the constant-elasticity experiments
 
-[Supplementary Material (PDF)](replication/experiments.pdf) opens with two experiments with zero shift. R1 expands the illustration in Section S5 of the online appendix. [R2](replication/experiments.pdf#page=7) documents the eight paths in the [interactive explorer](https://oliverpardo1979.github.io/ai-growth-and-labor/#explore), previously in S6. R3 gives the numerical methods, equilibrium checks and the calculation of welfare for R1. R4 verifies research optimality for the four delayed-adoption economies, R5 illustrates the welfare bound, R6 reports additional sensitivity exercises and R7 plots the eight transition paths.
+[Supplementary Material (PDF)](replication/experiments.pdf) opens with two experiments with zero shift. R1 expands the illustration in Section S5 of the online appendix. [R2](replication/experiments.pdf#page=7) documents the eight paths in the [interactive explorer](https://oliverpardo1979.github.io/ai-growth-and-labor/#explore). R3 gives the numerical methods, equilibrium checks and the calculation of welfare for R1. R4 verifies research optimality for the four delayed-adoption economies, R5 illustrates the welfare bound, R6 reports additional sensitivity exercises and R7 plots the eight transition paths.
 
 The source files are in `replication/constant_elasticity/` and `sections_rewrite/`. To rebuild the supplementary material from the saved results, run the following commands from the root, keeping the auxiliary files for cross-references.
 
@@ -204,7 +214,7 @@ $$
 For the regimes in Proposition 2, annual growth in output per worker is
 $\gamma$ if $\mathcal R(\overline B)<\rho+\gamma$ and
 $\mathcal R(\overline B)-\rho$ if $\mathcal R(\overline B)>\rho+\gamma$.
-Figure S6 joins the branches by continuity at equality.
+Figure R12 joins the branches by continuity at equality.
 
 | Elasticity | Original CES | Normalized CES |
 |---:|---:|---:|
@@ -226,7 +236,7 @@ reports the results for these economies alongside four with prior adoption.
 The main welfare grid, indifference curves and horizon checks are in
 [numerical_rewrite/welfare_initial_efficiency/](numerical_rewrite/welfare_initial_efficiency/).
 The [welfare calculation](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-welfare-numerics)
-describes the numerical checks for Figure 9. To reproduce the archived example (former Figure 10) from its
+describes the numerical checks for Figure 9. To reproduce the archived consumption example from its
 stored consumption and interest rate series, run
 
 ```sh
@@ -480,7 +490,7 @@ the AI-dominated growth formula. No new equilibrium is solved for this extension
 The archived constant-elasticity welfare figure (formerly Figure 6) includes the eight baseline consumption-equivalent variations (CEVs)
 from `welfare_results.json`. The source of the former Table 4, `sections_rewrite/grant_consumption_welfare.tex`,
 is regenerated for comparison with the eight matching cells in the archived figure.
-The two growth-reversal cases appear in [online Appendix S5](https://oliverpardo1979.github.io/ai-growth-and-labor/#subsec:rewrite-monopoly-growth-reversal).
+[Section S5](https://oliverpardo1979.github.io/ai-growth-and-labor/#subsec:rewrite-monopoly-growth-reversal) illustrates the growth reversal. [Section R1](replication/experiments.pdf#page=2) gives the full comparison.
 
 The archived heatmap extends Experiment A to the approved grid
 sigma={0.9,1.0,1.1,1.2,1.3,1.4,1.5} and chi={1.5,3.0,4.5,6.0,7.5}.

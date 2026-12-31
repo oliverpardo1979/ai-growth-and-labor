@@ -196,11 +196,31 @@ def sensitivity(out, refit):
     save(out/'table_5.csv',[v for v in base if v['chi'] in (1.5,7.5)])
     save(out/'table_S4.csv',[v for v in computed if v['chi'] in (1.5,7.5)
           and v['sigma_inf'] in (.9,1.5) and round(v['Bbar']) in (1175,1361,1485)])
+    # The appendix groups five research productivities in each row of Table S5.
+    blocks = {}
+    for row in computed:
+        key = row['sigma_inf'], row['Bbar']
+        blocks.setdefault(key, {})[row['chi']] = row
+    chis = sorted({row['chi'] for row in computed})
+    assert len(blocks) == 14 and len(chis) == 5
+    table_s5 = []
+    for s, bound in sorted(blocks, key=lambda k: (k[0] not in (.90, 1.50), *k)):
+        group = blocks[s, bound]
+        record = dict(sigma_inf=s, Bbar=bound)
+        for chi in chis:
+            for field in ('gY_10', 'gw_10'):
+                record[f'{field}_chi_{chi}'] = group[chi][field]
+        for field in ('gY_limit', 'gw_limit'):
+            rates = {v[field] for v in group.values()}
+            assert len(rates) == 1, (s, bound, field)
+            record[field] = rates.pop()
+        table_s5.append(record)
+    save(out/'table_S5.csv', table_s5)
     pairs=read(DATA / 'matches.csv')
     for i in range(0,6,2):
         for k in ('gY_10','gw_10'):
             np.testing.assert_allclose(pairs[i][k],pairs[i+1][k],atol=1e-6)
-    save(out/'table_S5.csv',pairs)
+    save(out/'table_R4.csv',pairs)
     print('Sensitivity grid checked (70 cases). Re-solved:', refit)
 
 
