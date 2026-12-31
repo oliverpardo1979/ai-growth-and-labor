@@ -1,0 +1,226 @@
+\section{AI productivity and long-run wages}
+\label{app:rewrite-productivity-floor}
+
+\begin{proof}[Proof of Proposition~\ref{prop:rewrite-productivity-floor}]
+\phantomsection
+\label{proof:rewrite-productivity-floor}
+I compare two monopoly economies with the same initial stocks.
+In the original economy the distribution of task productivities is the one constructed in Appendix~\ref{app:rewrite-task-aggregation}, with $a_i=1$.
+In the modified economy I replace $b_i$ by $\max\{b_i,m\}$.
+The balanced growth path without AI serves only as a benchmark for wages.
+
+\par\medskip\noindent\textit{Step 1. Aggregation across tasks.}
+Let $H=AL$, $x=X/H$ and $Z_0(H,X)=Hz(x)$ as in equation~\eqref{eq:rewrite-ces}.
+The modified technology satisfies
+\[
+ Z_m(H,X)=\max_{0\leq u\leq X}Z_0(H+mu,X-u).
+\]
+Indeed, let $u$ be the AI services assigned to tasks with original productivity $b_i<m$ in an allocation under the modified technology.
+Under the original technology, $mu$ units of effective labor can reproduce the output of those services.
+Conversely, given any allocation of $H+mu$ and $X-u$ under the original technology, replace $mu$ units of effective labor by $u$ units of AI services on the same tasks.
+Since the modified productivity is at least $m$ everywhere, this replacement weakly increases every task's output.
+
+By equation~\eqref{eq:rewrite-task-relative-price}, the original marginal rate of technical substitution
+\[
+ p(x)=\frac{z'(x)}{z(x)-xz'(x)}
+ =\frac{1}{\xi+(\omega_L/\omega_X)(x+\xi)^{1/\sigma_\infty}}
+\]
+decreases strictly from $p_0$ to zero.
+Let $x_m$ solve $p(x_m)=m$.
+The derivative with respect to $u$ has the sign of $m-p((X-u)/(H+mu))$, so the maximizer is
+$u^*=\max\{0,(X-x_mH)/(1+mx_m)\}$.
+Writing $d_m=z'(x_m)$ and using $z(x_m)=d_m(x_m+1/m)$ gives
+\begin{equation}
+ Z_m(H,X)=
+ \begin{cases}
+ H z(x),& x\leq x_m,\\
+ d_m(X+H/m),&x\geq x_m .
+ \end{cases}
+ \label{eq:rewrite-floor-technology}
+\end{equation}
+The two branches are tangent.
+The technology is concave and homogeneous of degree one, and it agrees with $Z_0$ near $X=0$.
+In particular, the adoption threshold in~\eqref{eq:rewrite-adoption-threshold} is unchanged.
+Let $\varphi=1-1/\sigma_\infty$ and $d_0=\omega_X^{1/\varphi}$.
+Since $z'(x)$ decreases strictly to $d_0$, we have $d_m>d_0$.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textit{Step 2. Global optimality of sales.}
+Use $Z_m$ in~\eqref{eq:rewrite-eq-z}, $s_X=XZ_{m,X}/Z_m$ in~\eqref{eq:rewrite-eq-sx} and $P(X)=\partial Y/\partial X$ in the developer's problem~\eqref{eq:rewrite-service-choice}.
+On the linear branch, $s_X=X/(X+H/m)$ and $e_X=\alpha s_X$.
+At $X=x_mH$ inverse demand is continuous, but by~\eqref{eq:rewrite-inverse-demand-elasticity} marginal revenue jumps up by $P(X)(1-s_X)/\sigma(x_m)$, with $\sigma$ evaluated under the original technology.
+An interior solution on either branch must therefore be compared with sales on the other branch.
+
+Set $h=(H/K)^\varphi$, $\ell=H/K=h^{1/\varphi}$ and $j=X/K$.
+Write $f=Y/K$. Equation~\eqref{eq:rewrite-compact-output} and Step~1 give
+\[
+ \begin{aligned}
+ f_0(h,j)&=[\omega_L h+\omega_X(j+\xi\ell)^\varphi]^{(1-\alpha)/\varphi},\\
+ f_m(h,j)&=[d_m(j+\ell/m)]^{1-\alpha}\quad\text{for }j\geq x_m\ell,
+ \end{aligned}
+\]
+with $f_m=f_0$ for $j<x_m\ell$.
+At any proposed efficiency $b$, operating profit per unit of capital is $jf_j(h,j)-j/b$.
+At $h=0$, with $d=d_0$ or $d_m$, this becomes
+\[
+ (1-\alpha)(dj)^{1-\alpha}-j/b.
+\]
+Its unique maximizer $j_*(b)=[(1-\alpha)^2 b\,d^{1-\alpha}]^{1/\alpha}$ yields strictly positive profit.
+
+At $(h,b,j)=(0,\overline B,j_*(\overline B))$, the derivative of $f_j+jf_{jj}$ with respect to $j$ is strictly negative.
+Extend $\ell$ as $\max\{h,0\}^{1/\varphi}$ across zero.
+The implicit-function theorem gives a unique local $C^1$ solution $j(h,b)$ to $f_j+jf_{jj}=1/b$.
+To verify global optimality, let $D=Z(1,1)$ for the technology in question.
+Monotonicity and homogeneity imply $Z(H,X)\leq D(H+X)$.
+Since $XP(X)\leq(1-\alpha)Y$, for $b\leq\overline B$,
+\[
+ jf_j(h,j)-j/b\leq(1-\alpha)[D(\ell+j)]^{1-\alpha}-j/\overline B .
+\]
+As $(h,b)\to(0,\overline B)$, this bound excludes maximizing sequences with $j\to0$ or $j\to\infty$, since the profit at $j_*(\overline B)$ has a strictly positive limit.
+On compact subintervals of $j>0$ profit converges uniformly to the limiting objective.
+Every maximizer must therefore converge to $j_*(\overline B)$ and coincide locally with $j(h,b)$.
+For some $h_1,\zeta>0$, this holds throughout $0\leq h\leq h_1$, $\overline B-\zeta\leq b\leq\overline B$ in both economies.
+In the modified economy $j(h,b)>x_m\ell$ throughout this rectangle.
+
+\Needspace{7\baselineskip}
+\par\medskip\noindent\textit{Step 3. Equilibrium paths near the limiting allocations.}
+For either economy, write $j_*=j_*(\overline B)$, $y_*=f(0,j_*)$ and $r_*=\alpha y_*-\delta$.
+Then
+\[
+ j_*=(1-\alpha)^2\overline B y_*,
+ \qquad y_*=\big[(1-\alpha)^2\overline B d\big]^{(1-\alpha)/\alpha}.
+\]
+Since $d_m>d_0$ and $\overline B>\mathcal B(\sigma_\infty)$, equations~\eqref{eq:rewrite-ai-terminal-ratio} and~\eqref{eq:rewrite-critical-frontier} imply $r_*>\rho+\gamma$ for both technologies.
+Let $G_*=n+r_*-\rho$ and $g_H=n+\gamma$.
+
+As in Step~4 of the proof of Proposition~\ref{prop:rewrite-equilibrium-regimes}, let $H=AN$, $\varepsilon=1/K$, $\Delta=(\overline B-B)K$, $c=C/K$ and $G=\dot K/K$.
+Replace $\widehat q=q/K$ by $\Gamma=\widehat q\Delta=q(\overline B-B)$.
+With $B=\overline B-\varepsilon\Delta$, $j=j(h,B)$, $y=f(h,j)$, $r=\alpha y-\delta$ and $a=\chi(BM)^\eta/\overline B$, equation~\eqref{eq:rewrite-labor-proof-dynamics} becomes
+\begin{equation}
+\begin{aligned}
+ M&=\left(\eta\chi B^\eta\Gamma/\overline B\right)^{1/(1-\eta)},
+ &G&=y-c-j/B-\delta-\varepsilon M,\\
+ \dot\varepsilon&=-G\varepsilon, &\dot h&=\varphi h(g_H-G),\\
+ \dot c/c&=n+r-\rho-G, &\dot\Delta/\Delta&=G-a,\\
+ \dot\Gamma&=r\Gamma-j\Delta/B^2-\eta a\varepsilon\Delta\Gamma/B .
+\end{aligned}
+\label{eq:rewrite-floor-dynamics}
+\end{equation}
+At $\varepsilon=h=0$ the stationary values are
+\[
+ \begin{aligned}
+ c_*&=\alpha(1-\alpha)y_*+\rho-n>0,
+ & M_*&=(G_*\overline B^{1-\eta}/\chi)^{1/\eta},\\
+ \Gamma_*&=M_*/(\eta G_*),
+ & \Delta_*&=r_*\overline B^2\Gamma_*/j_* .
+ \end{aligned}
+\]
+In particular, $a_*=G_*>g_H$.
+The system extends to a $C^1$ vector field near this point.
+In the order $(\varepsilon,h,\ln c,\ln\Delta,\ln\Gamma)$, the Jacobian is block lower triangular.
+Its first three diagonal entries are $-G_*<0$, $\varphi(g_H-G_*)<0$ and $c_*>0$.
+With $v=(1-\eta)/\eta$, the last block is
+\[
+ J_R=\begin{pmatrix}0&-G_*/v\\-r_*&r_*\end{pmatrix},
+ \qquad \det J_R=-G_*r_*/v<0 .
+\]
+There are three stable directions.
+A stable perturbation with zero initial deviations in $\varepsilon,h,\Delta$ must vanish.
+The first two deviations stay zero, the positive eigenvalue $c_*$ rules out a deviation in consumption, and the stable eigenvector of $J_R$ has a nonzero $\Delta$ component.
+The stable-manifold and inverse-function theorems therefore give a local graph for $(c,\Gamma)$ over $(\varepsilon,h,\Delta)$.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textit{Step 4. Common initial conditions.}
+The two stationary values of $\Delta$ need not coincide.
+I show that each graph can be continued to a neighborhood of $(0,0,\Delta^\circ)$ for any fixed $\Delta^\circ>0$.
+
+The set $\varepsilon=h=0$, $c=c_*$ is invariant.
+On this set, write $u=\Delta/\Delta_*$ and $z_R=\Gamma/\Gamma_*$.
+Equation~\eqref{eq:rewrite-floor-dynamics} reduces to
+\[
+ \dot u=G_*u(1-z_R^{1/v}),\qquad
+ \dot z_R=r_*(z_R-u).
+\]
+At $(1,1)$ the stable curve has slope $r_*/(r_*-\lambda_-)\in(0,1)$, where $\lambda_-<0$ is the stable eigenvalue of $J_R$.
+Its two branches enter the regions $1<z_R<u$ and $u<z_R<1$.
+Both are invariant in backward time.
+On $z_R=1$ the reversed vector field points into the corresponding region, and on $z_R=u$ the reversed derivative of $z_R$ vanishes while $u$ moves away from one.
+Following the first branch backward, both coordinates increase.
+On the second, both decrease.
+Starting off the stationary point on either local branch, $G_*|1-z_R^{1/v}|$ stays bounded away from zero.
+This is the absolute derivative of $\ln u$, so every finite positive target for $u$ farther along that branch is reached in finite backward time.
+The two branches and the stationary point thus cover every $u>0$.
+
+Carry a neighborhood on the local stable manifold back by the finite flow to the point with $\Delta=\Delta^\circ$.
+The resulting manifold still projects invertibly onto $(\varepsilon,h,\Delta)$ locally.
+Indeed, take a tangent vector with zero components in these three coordinates.
+Along the reference orbit the linearized $\varepsilon$ and $h$ remain zero.
+The consumption deviation then grows at rate $c_*>0$, so it must vanish for a vector tangent to the stable manifold.
+The remaining vector is tangent to the stable curve above.
+That curve has a nonzero $\Delta$ component since $\dot u\ne0$ off the stationary point, and by Step~3 at the stationary point.
+The vector must therefore be zero.
+
+Choose the same $\Delta^\circ$ for both technologies and intersect the two neighborhoods.
+By continuous dependence over the finite initial segments and local stability thereafter, the selected paths can be kept inside the rectangle of Step~2 in $(h,B)$, with $c,\Delta,\Gamma$ positive and bounded away from zero and infinity.
+Restrict the intersection to $\varepsilon_0,h_0>0$ and set
+\[
+ K_0=1/\varepsilon_0,\qquad B_0=\overline B-\varepsilon_0\Delta_0,\qquad
+ A_0N_0=K_0h_0^{1/\varphi}.
+\]
+These restrictions give a nonempty open set of positive initial stocks for each fixed $m$.
+The dynamics preserve positivity, imply $\dot H/H=g_H$ and give $B_t\uparrow\overline B$.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textit{Step 5. Optimal research and market clearing.}
+Fix the constructed paths of $K,H,r$ in either economy.
+Choose $B_0>\overline B-\zeta$.
+By~\eqref{eq:rewrite-cap-gap}, any alternative research plan keeps efficiency in $[B_0,\overline B)$ at every finite date.
+Step~2 therefore gives $X_t^*(b)=K_tj(h_t,b)$ and, by the envelope theorem, $\pi_t'(b)=X_t^*(b)/b^2$ for all such $b$.
+This derivative is the only implication of Lemma~\ref{lem:rewrite-monopoly-choice} used in the proof of Lemma~\ref{lem:rewrite-developer-verification}.
+
+The elasticity of $j(0,b)=j_*(b)$ with respect to $b$ is $1/\alpha$.
+By continuity this elasticity is at most $2/\alpha$ on a sufficiently small rectangle in Step~2.
+Taking $\varepsilon_0$ sufficiently small gives
+\[
+ \frac{\partial}{\partial\ln b}\ln\left[\psi(b)\frac{X_t^*(b)}{b^{1+v}}\right]
+ \leq\frac{2}{\alpha}-\frac1\eta-\frac{B_0}{\overline B-B_0}<0 .
+\]
+The other term in~\eqref{eq:rewrite-research-optimality-condition}, $\psi(b)v^2 M_t/B_t^v$, is nonincreasing in $b$.
+
+Let $D_t=\exp(-\int_0^t r_s\dd s)$.
+Since $G-r\to n-\rho<0$, $D_tK_t$ decays exponentially.
+Net profit per unit of capital is bounded, so its discounted aggregate flow is absolutely integrable.
+The shadow price $q=K\Gamma/\Delta>0$ satisfies~\eqref{eq:rewrite-research-foc} and~\eqref{eq:rewrite-costate} by construction, and $D_tq_tB_t\to0$.
+Lemma~\ref{lem:rewrite-developer-verification} establishes global optimality of the research plan.
+
+Set $L=N$, $X=jK$, $U=X/B$ and $C=cK$.
+Marginal product pricing supports the allocation because final-good production is concave and homogeneous of degree one.
+The resource constraint gives the household budget after distributing the developer's net profits.
+Since $c\to c_*>0$, the household's transversality condition follows from~\eqref{eq:rewrite-finite-existence-tvcs}.
+The Euler equation and the concavity argument in Step~5 of the proof of Proposition~\ref{prop:rewrite-equilibrium-regimes} establish household optimality.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textit{Step 6. Growth rates and wages relative to the economy without AI.}
+The normalized variables converge to a stationary point of a $C^1$ system, so their derivatives tend to zero.
+In each economy $g_{Y/N}=G-n+\dot y/y$ converges to
+\[
+ g(d)=\alpha\big[(1-\alpha)^2\overline B d\big]^{(1-\alpha)/\alpha}-\delta-\rho .
+\]
+Thus $g(d_m)>g(d_0)=\mathcal R(\overline B)-\rho>\gamma$.
+In the original economy, equation~\eqref{eq:rewrite-wage-growth-premium} gives limiting wage growth $\gamma+[g(d_0)-\gamma]/\sigma_\infty$.
+
+In the modified economy the path lies on the linear branch of~\eqref{eq:rewrite-floor-technology}.
+The marginal product of a unit of effective labor is $1/m$ times that of a unit of AI services.
+Since $p_X=f_j(h,j(h,B))$ is $C^1$ near the limiting allocation, $\dot p_X\to0$.
+The limiting sales condition gives $p_X\to1/[(1-\alpha)\overline B]$.
+Consequently,
+\[
+ \frac{w}{A}=\frac{p_X}{m}\longrightarrow\frac{1}{m(1-\alpha)\overline B},
+ \qquad g_w=\gamma+\frac{\dot p_X}{p_X}\longrightarrow\gamma .
+\]
+
+On the balanced growth path without AI, $p_0w_t^{\mathrm{no\,AI}}/A_t=P(0)=1/\mathcal B^{\mathrm{ad}}$ by Section~\ref{subsec:rewrite-adoption-threshold}.
+Dividing the wage limit above by $1/(p_0\mathcal B^{\mathrm{ad}})$ gives~\eqref{eq:rewrite-floor-wage-ratio}.
+By~\eqref{eq:rewrite-marginal-cost-threshold}, $0<\mathcal B^{\mathrm{ad}}<(1-\alpha)\mathcal B(\sigma_\infty)<(1-\alpha)\overline B$.
+Thus $0<m^*<p_0$, so both wage rankings are possible.
+\end{proof}

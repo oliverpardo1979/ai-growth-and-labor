@@ -35,6 +35,8 @@ appendix after the main paper and its references.
   [R4 of the supplementary material](https://oliverpardo1979.github.io/ai-growth-and-labor/paper/supplementary-material.pdf#page=21) applies Lemma S3 to the four Section 5.2 economies. The [replication files](replication/research_optimality/README.md) verify the response and bound the possible gain from changing the simulated research plan.
 - [S5](https://oliverpardo1979.github.io/ai-growth-and-labor/#subsec:rewrite-monopoly-growth-reversal)
   illustrates the loss of AI-dominated growth following a monopoly grant.
+- [S6](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-productivity-floor)
+  proves Proposition 11 on wages when AI improves at the tasks where workers have the greatest comparative advantage.
 
 The [supplementary material](replication/experiments.pdf) includes the full results for S5 (R1),
 the eight paths from the [explorer](https://oliverpardo1979.github.io/ai-growth-and-labor/#explore) under an existing monopoly (R2, formerly S6)

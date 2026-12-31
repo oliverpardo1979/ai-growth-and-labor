@@ -954,7 +954,10 @@ class GeneratedManuscriptTests(unittest.TestCase):
         conclusion = self.content.split('id="sec:rewrite-conclusion"', 1)[1].split(
             'id="app:rewrite-task-aggregation"', 1)[0]
         self.assertIn("monopoly pricing restricts its use immediately", conclusion)
-        self.assertIn("consumption may come too late to justify granting monopoly rights", conclusion)
+        self.assertIn("the benefits of research may take years to materialize", conclusion)
+        self.assertIn("the household prefers competition, however productive AI research may be", conclusion)
+        self.assertIn('href="#ref-buenodemesquitaetal2026"', conclusion)
+        self.assertIn('href="#ref-gan2026"', conclusion)
         supplement = self.content.index('id="subsec:rewrite-monopoly-growth-reversal"')
         end = len(self.content)
         for number in ("60.7", "65.0"):
@@ -1116,6 +1119,8 @@ class GeneratedManuscriptTests(unittest.TestCase):
             ("subsec:rewrite-goods-growth", "6.1", "Multiple intermediate goods"),
             ("subsec:rewrite-labor-mobility", "6.2", "Labor mobility frictions"),
             ("subsec:rewrite-wage-transition", "6.3", "Wages during the transition"),
+            ("subsec:rewrite-productivity-floor", "6.4", "AI productivity and long-run wages"),
+            ("app:rewrite-productivity-floor", "S6", "AI productivity and long-run wages"),
             ("app:rewrite-wage-verification", "S2.3", "Research optimality during the wage transition"),
             ("app:rewrite-mobile-labor", "S2.1", "Aggregate growth with mobile labor"),
             ("app:rewrite-fixed-labor", "S2.2", "Wage growth with immobile labor"),
@@ -1125,9 +1130,9 @@ class GeneratedManuscriptTests(unittest.TestCase):
                 self.assertEqual(headings[key]["number"], number)
                 self.assertEqual(headings[key]["title"], title)
         self.assertEqual({h["number"] for h in headings.values()
-                          if h["number"].startswith(("6.", "S2."))}, {"6.1", "6.2", "6.3", "S2.1", "S2.2", "S2.3"})
+                          if h["number"].startswith(("6.", "S2."))}, {"6.1", "6.2", "6.3", "6.4", "S2.1", "S2.2", "S2.3"})
         goods = self.content.split('id="sec:rewrite-discussion"', 1)[1].split(
-            'id="sec:rewrite-conclusion"', 1)[0]
+            'id="subsec:rewrite-productivity-floor"', 1)[0]
         self.assertEqual(goods.count('class="theorem proposition"'), 2)
         wages = html.unescape(goods.split('id="subsec:rewrite-labor-mobility"', 1)[1])
         for phrase in ('Proposition 10 (Wage growth across activities)',
@@ -1163,7 +1168,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
 
     def test_wage_transition_and_verification(self):
         section = self.content.split('id="subsec:rewrite-wage-transition"', 1)[1].split(
-            'id="sec:rewrite-conclusion"', 1)[0]
+            'id="subsec:rewrite-productivity-floor"', 1)[0]
         for detail in ('id="fig:rewrite-wage-transition"', 'Figure 10:',
                        'href="#app:rewrite-wage-verification"', '4.9', '13.7'):
             self.assertIn(detail, section)
@@ -1171,6 +1176,21 @@ class GeneratedManuscriptTests(unittest.TestCase):
             'id="app:rewrite-grant-pairs"', 1)[0]
         self.assertIn('replication/immobile_labor', app)
         self.assertIn('href="#subsec:rewrite-wage-transition"', app)
+
+    def test_productivity_floor_and_online_proof(self):
+        intro = self.content.split('id="sec:rewrite-introduction"', 1)[1].split(
+            'id="sec:rewrite-model"', 1)[0]
+        self.assertIn('href="#subsec:rewrite-productivity-floor">6.4</a>', intro)
+        self.assertIn("still leave workers earning less than they would without AI", intro)
+        section = self.content.split('id="subsec:rewrite-productivity-floor"', 1)[1].split(
+            'id="sec:rewrite-conclusion"', 1)[0]
+        for detail in ("Proposition 11 (AI adoption and the cost of replacing workers)",
+                       'id="prop:rewrite-productivity-floor"', 'id="eq:rewrite-floor-wage-ratio"',
+                       r"\tag{51}", 'href="#proof:rewrite-productivity-floor">online appendix</a>'):
+            self.assertIn(detail, section)
+        proof = self.content.split('id="app:rewrite-productivity-floor"', 1)[1]
+        self.assertIn('href="#prop:rewrite-productivity-floor">11</a>', proof)
+        self.assertIn('href="#eq:rewrite-floor-wage-ratio">(51)</a>', proof)
 
     def test_global_research_lemma_and_both_applications(self):
         lemma = "lem:rewrite-global-research"
@@ -1271,7 +1291,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
                 "limiting-return", "equilibrium-regimes", "adoption-wages", "wage-growth-maximizer",
                 "competitive-equilibrium", "monopoly-threshold", "monopoly-bottleneck",
                 "competitive-monopoly-growth", "delayed-adoption", "complements-welfare",
-                "essential-good", "sectoral-wage-growth")},
+                "essential-good", "sectoral-wage-growth", "productivity-floor")},
             "lem:rewrite-monopoly-choice": "Lemma S1",
             "app:rewrite-welfare-numerics": "S4.2",
         }.items():
