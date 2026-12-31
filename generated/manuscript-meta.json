@@ -336,7 +336,7 @@
       "number": "S5"
     }
   ],
-  "source_sha256": "8049dad29d3381fb1d156e9ce9b1b69b85fd95cb939055a82a71f020f734ad3c",
+  "source_sha256": "198b7ee83e77e32de1c8393da57b3f14107c0dbb1851f9a4c1079acfa0062d0a",
   "supplement": {
     "source": "online_appendix.tex",
     "source_sha256": "1b3b44cd7b87c196a887403396c6058e43c5d2d480306f9c4ae80fc9ca6757e8",
@@ -360,7 +360,7 @@
     "build_inputs": {
       "aux": "832a3b2b45a5d9e2323ed6d62d262a177e9d53bfea7aaa31bc9b7f3d2ff1613d",
       "bbl": "99117c2cf8e62a9977a63e3d24d241b48cfde510e17f638f11afa72d83717063",
-      "pdf": "b0347c547336f005d62d36ef7cfce47ef1d5284602c55b182e660e19d70aec34"
+      "pdf": "0867f0275145192149af7818af0d04735fe6a30786d022d8533fab7aabaa1c62"
     }
   },
   "source_files": [
@@ -422,9 +422,9 @@
       "pdf_page": 20,
       "crop": [
         94.49835205078125,
-        419.18536376953125,
+        163.91148376464844,
         513.37939453125,
-        602.84912109375
+        347.5752258300781
       ]
     },
     {
@@ -432,12 +432,12 @@
       "number": "5",
       "asset": "generated/assets/fig-rewrite-competitive-thresholds.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 26,
+      "pdf_page": 25,
       "crop": [
-        88.76856994628906,
-        67.16532897949219,
+        88.76853942871094,
+        126.19316101074219,
         521.6707763671875,
-        281.68505859375
+        340.712890625
       ]
     },
     {
@@ -547,13 +547,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 28587,
+    "visible_text_tokens_verified": 28442,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "e9a95d78902f0626d24db99f5f728adafd5eeb5929f1134b4a1c843fb013617a",
+    "aux": "2d0f70b6a0eb098e82a80e71975ddb3250bd00ed1f8a32f17985319d05e449d2",
     "bbl": "d2fc2ba6b6cad94e9d1b1922e71c99bb8791408f7b088a2c6e6856ddd0877937",
-    "pdf": "96d2a0827e95df56f5b2ac9612013ddc2f8e8c3f373bf601163b3906cc50bb29"
+    "pdf": "706c41bb4788e2d3674f1642088ce823127dd579e2a547fa7bff35ad52ae4965"
   }
 }
