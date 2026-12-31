@@ -3,7 +3,7 @@ I apply Lemma~\ref{oa-lem:rewrite-global-research} to compare all such plans, ho
 
 \par\medskip\noindent\textit{Environment.}
 Let $H=AN=e^{ht}$, $h=0.013$, $k=K/H$ and $x=X/H$. I use the unrounded parameters in Table~\ref{tab:rewrite-rsi-parameters}, including $\overline B=1.1\mathcal B(1.50)$ and $\eta=1/5$.
-The \href{https://github.com/oliverpardo1979/ai-growth-and-labor/tree/52d5f37c1eac685aa0b872cab831026d0c7e2a75/replication/research_optimality}{replication files} give the interval calculations.
+The \href{https://github.com/oliverpardo1979/ai-growth-and-labor/tree/bee14cf7de9a2a821cb266322b884bc18290b87a/replication/research_optimality}{replication files} give the interval calculations.
 I use the stored cubic polynomials for $\log k$, $\log[B/(\overline B-B)]$ and the log shadow price per unit of effective labor, imposing the exact initial stocks and continuity at each knot by corrections below $10^{-12}$ in these coordinates.
 The net rental rate is $r=\alpha(z/k)^{1-\alpha}-\delta$ at the sales implied by the stored efficiency path. The developer takes this rate as given when varying research and reoptimizes sales at the resulting efficiency.
 Beyond the last knot (year 7,800 in A and 5,200 in B), I set $r=r_\infty$ and $\dot k/k=r_\infty-0.05$, using the limiting rate in Proposition~\ref{prop:rewrite-equilibrium-regimes}.
@@ -72,6 +72,6 @@ Integration gives $p_t=O(K_t)$. If progress were bounded, both $x^*$ and $f(b)/b
 \par\medskip\noindent\textit{Accuracy of the simulated plan.}
 The initial speed interval alone does not measure how closely the simulated plan approximates optimal profits.
 I reconstruct expenditure from the simulated shadow price $q_t$ and efficiency $\widehat B_t$ as $[q_t f(\widehat B_t)/5]^{5/4}$ and integrate the research law under this expenditure.
-The \href{https://github.com/oliverpardo1979/ai-growth-and-labor/blob/52d5f37c1eac685aa0b872cab831026d0c7e2a75/replication/research_optimality/VALUE_BOUND.md}{error calculation} retains the residuals in the proof of Lemma~\ref{oa-lem:rewrite-global-research} and bounds the discounted tail.
+The \href{https://github.com/oliverpardo1979/ai-growth-and-labor/blob/bee14cf7de9a2a821cb266322b884bc18290b87a/replication/research_optimality/VALUE_BOUND.md}{error calculation} retains the residuals in the proof of Lemma~\ref{oa-lem:rewrite-global-research} and bounds the discounted tail.
 In each economy, changing the entire research plan could increase discounted profit by less than $2.4\times10^{-8}$ of its value under the reconstructed plan.
 This bound concerns the developer's response to the specified paths. It does not establish existence of an exact general equilibrium from the initial stocks or cover the sensitivity and welfare grids.
