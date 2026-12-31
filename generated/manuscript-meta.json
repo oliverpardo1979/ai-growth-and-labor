@@ -186,6 +186,12 @@
       "number": "6.3"
     },
     {
+      "id": "subsec:rewrite-productivity-floor",
+      "title": "AI productivity and long-run wages",
+      "level": 2,
+      "number": "6.4"
+    },
+    {
       "id": "sec:rewrite-conclusion",
       "title": "Conclusion",
       "level": 1,
@@ -310,12 +316,18 @@
       "title": "The loss of AI-dominated growth",
       "level": 1,
       "number": "S5"
+    },
+    {
+      "id": "app:rewrite-productivity-floor",
+      "title": "AI productivity and long-run wages",
+      "level": 1,
+      "number": "S6"
     }
   ],
-  "source_sha256": "13194b83e9e3e18c593566cf7fc1370804f5e7eae74211194ca49aa678c7dba5",
+  "source_sha256": "7982aa72a91aafec16447cf9279cb314ac7fde91144a3fea81ec398636ffba5a",
   "supplement": {
     "source": "online_appendix.tex",
-    "source_sha256": "16a0752f38f701c529e5637b6176c870ecdbd0d2c9547d93734764bb0fb3097c",
+    "source_sha256": "b30e50562e9e6b9ab88f463b3df05af6ea40f8fce22687bbc5d9559b5778b2fb",
     "source_files": [
       "online_appendix.tex",
       "sections_rewrite/appendix.tex",
@@ -330,12 +342,13 @@
       "sections_rewrite/supplement_numerical_details.tex",
       "sections_rewrite/appendix_rsi_illustrative.tex",
       "sections_rewrite/appendix_ces_sensitivity.tex",
-      "sections_rewrite/15_monopoly_growth_reversal.tex"
+      "sections_rewrite/15_monopoly_growth_reversal.tex",
+      "sections_rewrite/appendix_productivity_floor.tex"
     ],
     "build_inputs": {
-      "aux": "d88f7417cfb869330a242eac2e4ae0d20a49f87eb7f256537934d3a83ceb6356",
+      "aux": "4b3f2b4d473a53e486ac5aed64b369453f637f1441135b989d310bc53fe04f55",
       "bbl": "3a1a9a038bac5fbb9169ef1185745012e98571e67c9990767bbe01ea31406ad1",
-      "pdf": "3b307902c68ead67d10a537d27d53de185a2c352ce1d5a7c2817595d7c6da6fc"
+      "pdf": "3f8da2f22f9d6bf7fd779a9bb673a2315ce857b9cef93a8068222e5ced202944"
     }
   },
   "source_files": [
@@ -466,13 +479,13 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 209,
-    "numbered_equation_rows": 98,
-    "display_math": 241,
+    "labels": 216,
+    "numbered_equation_rows": 101,
+    "display_math": 257,
     "figures": 11,
     "tables": 10,
-    "bibliography_entries": 36,
-    "citation_keys": 36
+    "bibliography_entries": 39,
+    "citation_keys": 39
   },
   "validation": {
     "all_active_labels_present": true,
@@ -480,13 +493,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 26281,
+    "visible_text_tokens_verified": 27687,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "83ad5b349c57ccbb6705518c005fa3f4894f77fd0bda1c501e85e8fceee2d2b6",
-    "bbl": "d2fc2ba6b6cad94e9d1b1922e71c99bb8791408f7b088a2c6e6856ddd0877937",
-    "pdf": "48c345d090fda721396ffa6174ce0b5baebd4af1de906daa4dc330bcffca7112"
+    "aux": "e450366be525d86caf222b11cd3a821577363749e910db2ef0936bc21de85dcd",
+    "bbl": "ecff70f02b2e7143ee14ad4d75d51dd689d1a4a4e0ea6a2aeb8816f17bb5f0fc",
+    "pdf": "f5fcb39b093873e4143081712a0dd25b202cecb04f89b098debbc774c6f7d3cb"
   }
 }
