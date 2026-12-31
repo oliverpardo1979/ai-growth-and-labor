@@ -703,28 +703,28 @@ For a firm producing positive output, the first-order conditions are
  \label{eq:rewrite-capital-return}\\
  w&=(1-\alpha)(1-s_X)\frac{Y}{L},
  \label{eq:rewrite-wage}\\
- p_X&\geq(1-\alpha)
+ p_X&\geq P(X)\equiv(1-\alpha)
  \frac{Y/(AL)}{x+\xi+(\omega_L/\omega_X)(x+\xi)^{1/\sigma_\infty}},
  \label{eq:rewrite-ai-price}
 \end{align}
-with equality in~\eqref{eq:rewrite-ai-price} whenever $X>0$.
+where $P(X)$ denotes the marginal product of AI services for given $K$, $A$, and $L$.
+Equality holds in~\eqref{eq:rewrite-ai-price} whenever $X>0$.
 
-Equations~\eqref{eq:rewrite-sx} and~\eqref{eq:rewrite-ai-price} imply that AI revenue accounts for a fraction $(1-\alpha)s_X$ of output.
-The elasticity $s_X$ is therefore also the share of AI services in the cost of producing $Z$.
-Labor's income share is $(1-\alpha)(1-s_X)$, while payments for capital account for the remaining fraction $\alpha$.
+Equations~\eqref{eq:rewrite-sx}, \eqref{eq:rewrite-wage}, and~\eqref{eq:rewrite-ai-price} imply that final-good firms spend a fraction $1-\alpha$ of their revenue on labor and AI services to produce $Z$.
+Of this expenditure, a fraction $s_X$ goes to AI services and the remaining fraction $1-s_X$ to labor.
+Thus, the elasticity of $Z$ with respect to $X$ also measures the share of AI services in the cost of producing $Z$.
+By equation~\eqref{eq:rewrite-capital-return}, payments for capital account for the remaining fraction $\alpha$ of revenue.
 Final-good firms therefore earn zero profits.
 \begin{equation}
- Y=(r+\delta)K+wL+p_XX.
+ Y=\underbrace{(r+\delta)K}_{\alpha Y}
+   +\underbrace{wL}_{(1-\alpha)(1-s_X)Y}
+   +\underbrace{p_XX}_{(1-\alpha)s_XY}.
  \label{eq:rewrite-final-zero-profit}
 \end{equation}
 
 At each date, the aggregate capital stock is predetermined and labor supply is inelastic.
-Given $K$, $A$, and $L=N$, let $P(X)$ denote the marginal product of AI services on the right-hand side of equation~\eqref{eq:rewrite-ai-price}.
-This function gives the inverse demand schedule faced by the AI developer.
-Since workers can perform every task, firms can produce the final good without purchasing AI services.
-Moreover, since $\xi>0$, the marginal product of AI services is finite at $X=0$.
-At $X=0$, firms are willing to pay up to $P(0)=(w/A)p_0$ for the first unit of AI services, the value of the effective labor it saves.
-Firms therefore purchase no AI services at any price $p_X\geq P(0)$.
+Given $K$, $A$, and $L=N$, the AI developer faces the inverse demand curve $p_X=P(X)$ for $X>0$.
+As shown in Section~\ref{subsec:rewrite-task-aggregation}, firms purchase no AI services at prices above or equal to $P(0)=(w/A)p_0$, where $w$ is the wage in the absence of AI.
 
 For $X>0$, the absolute elasticity of inverse demand is
 \begin{equation}
@@ -733,41 +733,52 @@ For $X>0$, the absolute elasticity of inverse demand is
  =\frac{1-s_X}{\sigma(x)}+\alpha s_X.
  \label{eq:rewrite-inverse-demand-elasticity}
 \end{equation}
-The two terms in equation~\eqref{eq:rewrite-inverse-demand-elasticity} explain why the inverse demand for AI services slopes downward.
-With effective labor fixed, each additional unit of AI services contributes less to $Z$.
-With physical capital fixed, each additional unit of $Z$ contributes less to final output.
+The first term in equation~\eqref{eq:rewrite-inverse-demand-elasticity} captures the decline in the marginal product of AI services in the production of $Z$ as firms use more AI services.
+The second captures the decline in the marginal product of $Z$ in final-good production as firms combine more $Z$ with the same stock of physical capital.
 
-Recall from Proposition~\ref{prop:rewrite-task-aggregation} that the elasticity of substitution between labor and AI approaches infinity as $x$ approaches zero and decreases monotonically toward $\sigma_\infty$ as $x$ increases.
-Whether labor and AI are substitutes or complements depends on whether this elasticity exceeds one.
-The effect of AI use on the marginal product of labor depends on a different threshold, $1/\alpha$.
+As firms expand their use of AI, both physical capital and AI services per unit of effective labor change.
+The following decomposition helps distinguish their respective effects on wages.
 
 \Needspace{12\baselineskip}
 \begin{remark}[Wage growth decomposition]
 \label{rem:rewrite-ai-marginal-product}
 For $x>0$, changes in the wage per unit of effective labor can be decomposed as
 \[
+ \boxed{
  \mathrm{d}\ln\frac{w}{A}
  =
- \underbrace{\alpha\,\mathrm{d}\ln\frac{K}{AL}}_{\text{Capital intensity}}
+ \alpha\,\mathrm{d}\ln\frac{K}{AL}
  +
- \underbrace{s_X\left(\frac{1}{\sigma(x)}-\alpha\right)\mathrm{d}\ln x}_{\text{AI intensity}}.
+ s_X\left(\frac{1}{\sigma(x)}-\alpha\right)\mathrm{d}\ln x.
+ }
 \]
-An increase in AI intensity contributes positively to wage growth if and only if $\sigma(x)<1/\alpha$.
+Holding $K$, $A$, and $L$ constant, an increase in the use of AI services raises the marginal product of labor if and only if $\sigma(x)<1/\alpha$.
 \end{remark}
 \begin{proof}
-Since $Z=ALz(x)$, the wage equation implies that, for any given $x$, the wage per unit of effective labor is proportional to $[K/(AL)]^\alpha$.
-For $x>0$, holding $K,A,L$ constant, equation~\eqref{eq:rewrite-task-elasticity} implies
+Equations~\eqref{eq:rewrite-output} and~\eqref{eq:rewrite-wage} imply that, for a given $x$, the wage per unit of effective labor is proportional to $[K/(AL)]^\alpha$.
+Now hold $K$, $A$, and $L$ constant.
+From the definition of the elasticity of substitution in equation~\eqref{eq:rewrite-task-elasticity},
 \[
- \frac{1}{\sigma(x)}=e_X+\frac{\mathrm{d}\ln w}{\mathrm{d}\ln x}.
+ \mathrm{d}\ln\frac{w}{A}
+ =\mathrm{d}\ln p_X+\frac{1}{\sigma(x)}\mathrm{d}\ln x.
 \]
-Substituting the expression for $e_X$ yields the decomposition.
+Since $\mathrm{d}\ln x=\mathrm{d}\ln X$, equation~\eqref{eq:rewrite-inverse-demand-elasticity} implies that
+\[
+ \mathrm{d}\ln\frac{w}{A}
+ =\left(\frac{1}{\sigma(x)}-e_X\right)\mathrm{d}\ln x
+ =s_X\left(\frac{1}{\sigma(x)}-\alpha\right)\mathrm{d}\ln x.
+\]
+Combining the two elasticities yields the decomposition.
 \end{proof}
 
-Greater use of AI can therefore raise wages even when labor and AI are substitutes.
-Consider, for instance, the three economies in Figure~\ref{fig:rewrite-task-elasticity}.
-At $x=0.2$, the elasticity of substitution exceeds one in all three economies.
-Yet, for $\alpha=0.33$, it falls below $1/\alpha$ in all three.
-Consequently, an increase in AI use raises the marginal product of labor in each of them.
+With capital and labor held fixed, greater use of AI always reduces the marginal product of AI services.
+Its effect on wages is ambiguous.
+Greater use of AI raises the marginal product of labor in the production of the composite input.
+However, as the composite input becomes more abundant relative to physical capital, its marginal product in final-good production declines.
+
+When firms first adopt AI, they can substitute it for labor so readily that wages may fall even as output per worker rises.
+As firms use more AI services per unit of effective labor, however, the elasticity of substitution declines.
+This decline, together with capital accumulation, can help wages recover.
 
 \subsection{The AI developer}
 \label{subsec:rewrite-developer}

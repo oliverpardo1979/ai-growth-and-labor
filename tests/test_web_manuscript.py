@@ -541,8 +541,10 @@ class GeneratedManuscriptTests(unittest.TestCase):
         title = self.content.index("Wage growth decomposition")
         text = self.content[title:].split('<div class="proof">', 1)[0]
         self.assertIn('id="rem:rewrite-ai-marginal-product"', text)
-        self.assertEqual(text.count(r"\underbrace"), 2)
-        for term in (r"\frac{K}{AL}", r"\text{Capital intensity}", r"\text{AI intensity}",
+        self.assertNotIn(r"\underbrace", text)
+        for term in (r"\boxed{", r"\mathrm{d}\ln\frac{w}{A}",
+                     r"\alpha\,\mathrm{d}\ln\frac{K}{AL}",
+                     r"s_X\left(\frac{1}{\sigma(x)}-\alpha\right)\mathrm{d}\ln x",
                      r"\sigma(x)&lt;1/\alpha"):
             self.assertIn(term, text)
 
