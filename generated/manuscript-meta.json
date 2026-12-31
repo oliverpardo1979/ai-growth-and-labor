@@ -276,22 +276,10 @@
       "number": "S4.1"
     },
     {
-      "id": "app:rewrite-accuracy-checks",
-      "title": "Accuracy and equilibrium checks",
-      "level": 2,
-      "number": "S4.2"
-    },
-    {
       "id": "app:rewrite-welfare-numerics",
       "title": "Welfare calculation",
       "level": 2,
-      "number": "S4.3"
-    },
-    {
-      "id": "welfare-bound-under-complementarity.",
-      "title": "Welfare bound under complementarity.",
-      "level": 4,
-      "number": ""
+      "number": "S4.2"
     },
     {
       "id": "replication-files.",
@@ -303,17 +291,11 @@
       "id": "app:rewrite-ces-sensitivity",
       "title": "Sensitivity of long-run growth rates",
       "level": 2,
-      "number": "S4.4"
+      "number": "S4.3"
     },
     {
       "id": "the-upper-bound-on-ai-efficiency.",
       "title": "The upper bound on AI efficiency.",
-      "level": 4,
-      "number": ""
-    },
-    {
-      "id": "matching-both-growth-rates.",
-      "title": "Matching both growth rates.",
       "level": 4,
       "number": ""
     },
@@ -324,22 +306,16 @@
       "number": ""
     },
     {
-      "id": "sensitivity-to-the-ces-specification.",
-      "title": "Sensitivity to the CES specification.",
-      "level": 4,
-      "number": ""
-    },
-    {
       "id": "subsec:rewrite-monopoly-growth-reversal",
       "title": "The loss of AI-dominated growth",
       "level": 1,
       "number": "S5"
     }
   ],
-  "source_sha256": "ff9c4343cd8355ec5ddb96d6a5e41c45f7fbc8aa8bf4a0734efd9d138f02fa8b",
+  "source_sha256": "13194b83e9e3e18c593566cf7fc1370804f5e7eae74211194ca49aa678c7dba5",
   "supplement": {
     "source": "online_appendix.tex",
-    "source_sha256": "1b3b44cd7b87c196a887403396c6058e43c5d2d480306f9c4ae80fc9ca6757e8",
+    "source_sha256": "16a0752f38f701c529e5637b6176c870ecdbd0d2c9547d93734764bb0fb3097c",
     "source_files": [
       "online_appendix.tex",
       "sections_rewrite/appendix.tex",
@@ -352,15 +328,14 @@
       "sections_rewrite/grant_all_levels.tex",
       "sections_rewrite/grant_transition_comparison.tex",
       "sections_rewrite/supplement_numerical_details.tex",
-      "sections_rewrite/supplement_delayed_research.tex",
       "sections_rewrite/appendix_rsi_illustrative.tex",
       "sections_rewrite/appendix_ces_sensitivity.tex",
       "sections_rewrite/15_monopoly_growth_reversal.tex"
     ],
     "build_inputs": {
-      "aux": "832a3b2b45a5d9e2323ed6d62d262a177e9d53bfea7aaa31bc9b7f3d2ff1613d",
-      "bbl": "99117c2cf8e62a9977a63e3d24d241b48cfde510e17f638f11afa72d83717063",
-      "pdf": "c401d660c292f867b60bf486be05fe33e5f8c84436f31f52479648785f47d3f4"
+      "aux": "d88f7417cfb869330a242eac2e4ae0d20a49f87eb7f256537934d3a83ceb6356",
+      "bbl": "3a1a9a038bac5fbb9169ef1185745012e98571e67c9990767bbe01ea31406ad1",
+      "pdf": "3b307902c68ead67d10a537d27d53de185a2c352ce1d5a7c2817595d7c6da6fc"
     }
   },
   "source_files": [
@@ -476,50 +451,8 @@
       "source": "figures_rewrite/wage_transition.pdf"
     },
     {
-      "id": "fig:rewrite-grant-paths-a",
-      "number": "S1",
-      "asset": "generated/assets/fig-rewrite-grant-paths-a.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/grant_delayed.pdf"
-    },
-    {
-      "id": "fig:rewrite-grant-paths-b",
-      "number": "S2",
-      "asset": "generated/assets/fig-rewrite-grant-paths-b.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/grant_delayed_ai_dominated_B.pdf"
-    },
-    {
-      "id": "fig:rewrite-grant-paths-c",
-      "number": "S3",
-      "asset": "generated/assets/fig-rewrite-grant-paths-c.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/grant_bottleneck_C.pdf"
-    },
-    {
-      "id": "fig:rewrite-grant-paths-d",
-      "number": "S4",
-      "asset": "generated/assets/fig-rewrite-grant-paths-d.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/grant_ai_dominated_D.pdf"
-    },
-    {
-      "id": "fig:rewrite-growth-sensitivity",
-      "number": "S5",
-      "asset": "generated/assets/fig-rewrite-growth-sensitivity.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/growth_sensitivity.pdf"
-    },
-    {
-      "id": "fig:rewrite-ces-sensitivity",
-      "number": "S6",
-      "asset": "generated/assets/fig-rewrite-ces-sensitivity.svg",
-      "kind": "pdf-figure",
-      "source": "figures_rewrite/ces_sensitivity.pdf"
-    },
-    {
       "id": "fig:rewrite-monopoly-growth-reversal-growth",
-      "number": "S7",
+      "number": "S1",
       "asset": "generated/assets/fig-rewrite-monopoly-growth-reversal-growth.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/monopoly_growth_reversal_burnin/monopoly_growth_reversal_growth.pdf"
@@ -533,13 +466,13 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 220,
+    "labels": 209,
     "numbered_equation_rows": 98,
-    "display_math": 252,
-    "figures": 17,
-    "tables": 11,
-    "bibliography_entries": 37,
-    "citation_keys": 37
+    "display_math": 241,
+    "figures": 11,
+    "tables": 10,
+    "bibliography_entries": 36,
+    "citation_keys": 36
   },
   "validation": {
     "all_active_labels_present": true,
@@ -547,13 +480,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 28385,
+    "visible_text_tokens_verified": 26281,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "eecb6fe5c71d412406260ddd5bad082c25e44650283eb8503139c22187c62f80",
+    "aux": "83ad5b349c57ccbb6705518c005fa3f4894f77fd0bda1c501e85e8fceee2d2b6",
     "bbl": "d2fc2ba6b6cad94e9d1b1922e71c99bb8791408f7b088a2c6e6856ddd0877937",
-    "pdf": "6354e7b4d3aa362e2cd1325e29af811def79bd195435d571a67107d1e8a06024"
+    "pdf": "48c345d090fda721396ffa6174ce0b5baebd4af1de906daa4dc330bcffca7112"
   }
 }
