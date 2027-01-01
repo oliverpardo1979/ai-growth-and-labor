@@ -2,7 +2,7 @@
   "title": "The Upside of Being Replaceable:\nAI, Market Structure, and Growth",
   "author": "Oliver Pardo\nDepartamento de Administración\nPontificia Universidad Javeriana",
   "date": "December 2026",
-  "abstract": "I develop an endogenous-growth model in which a monopolistic AI developer supplies AI services to firms and invests in recursive AI self-improvement. Firms combine physical capital with a continuum of tasks to produce a single good. Workers can perform every task, whereas AI can perform some or all of them. I characterize two long-run growth regimes. The labor-bottleneck regime arises when some tasks require human labor. In this regime, AI adoption raises the long-run level of wages and lowers labor’s income share without affecting long-run wage growth. The AI-dominated regime becomes possible when AI can perform every task and attain a sufficiently high level of efficiency. In this regime, wages grow permanently faster than labor-augmenting technology even as the fraction of tasks performed by workers approaches zero. Output per worker grows even faster, so labor’s income share converges to zero. Market structure can determine which regime prevails. The monopolist may develop more efficient AI yet charge more for its services than competitive suppliers would. The same economy can therefore sustain AI-dominated growth under competition while labor remains a bottleneck under monopoly. Which market structure the household prefers depends in part on initial AI efficiency. If firms would never adopt AI under competition, the household may prefer monopoly because it encourages research that makes adoption profitable. By contrast, if some tasks require human labor and AI is already sufficiently efficient, the household prefers competition, however productive AI research may be.",
+  "abstract": "I develop an endogenous growth model to study the effect of AI on wages. A monopolistic AI developer supplies AI services to firms and invests in recursive AI self-improvement. Firms combine physical capital with a continuum of complementary tasks to produce a single good. Workers can perform every task, whereas AI can perform some or all of them. If some tasks remain beyond AI’s reach, AI adoption raises long-run wages but does not permanently accelerate wage growth. If AI can perform every task, wages can grow permanently faster than they would without AI, even as the fraction of tasks performed by workers approaches zero. For this to happen, however, firms must always find it cheaper to assign some tasks to workers, no matter how cheap AI services become relative to labor. If this condition fails, workers may even end up earning less than they would have earned without AI, despite a permanent increase in the growth rate of output per worker.",
   "schema_version": 2,
   "sections": [
     {
@@ -204,8 +204,8 @@
       "number": "A"
     },
     {
-      "id": "declaration-of-ai-use",
-      "title": "Declaration of AI use",
+      "id": "use-of-artificial-intelligence",
+      "title": "Use of artificial intelligence",
       "level": 1,
       "number": ""
     },
@@ -324,10 +324,10 @@
       "number": "S6"
     }
   ],
-  "source_sha256": "5a973ca5c3257a538e0a13dd4cc39aed733bb98a45e5997c35c36f54fe33ba7f",
+  "source_sha256": "6402a1c9d8f443e0b08c771299f9c131c5360d074cd584e14fb45bdd25cd7390",
   "supplement": {
     "source": "online_appendix.tex",
-    "source_sha256": "d962f5acfbb7992eb5d9915ee83f0716d989e7196a702226a70a2f43b11b15e9",
+    "source_sha256": "9fdc1140533deb491fc770d740ba263a1001f69f567ba95aeb971c94221f570a",
     "source_files": [
       "online_appendix.tex",
       "sections_rewrite/appendix.tex",
@@ -348,7 +348,7 @@
     "build_inputs": {
       "aux": "6adcd93ef3dd122c3d82ce67c14196bf26c422570eb896991c1e0b4cd6dba691",
       "bbl": "3a1a9a038bac5fbb9169ef1185745012e98571e67c9990767bbe01ea31406ad1",
-      "pdf": "aec3d49a88f2e25d604d72725d26a3ff9b9985872f2e40f326b036ef37dc4e8c"
+      "pdf": "7741380fb186666ecfe04d361fb74a123286a1ef537f3178b1fd5e4c6bdfad43"
     }
   },
   "source_files": [
@@ -384,9 +384,9 @@
       "pdf_page": 12,
       "crop": [
         104.10615539550781,
-        317.12396240234375,
+        479.1455993652344,
         507.8898620605469,
-        462.85235595703125
+        624.8740234375
       ]
     },
     {
@@ -397,9 +397,9 @@
       "pdf_page": 13,
       "crop": [
         132.209716796875,
-        66.70048522949219,
+        262.6618347167969,
         479.688720703125,
-        180.80148315429688
+        376.7628173828125
       ]
     },
     {
@@ -410,9 +410,9 @@
       "pdf_page": 20,
       "crop": [
         94.49835205078125,
-        71.6711196899414,
+        163.91148376464844,
         513.37939453125,
-        255.33485412597656
+        347.5752258300781
       ]
     },
     {
@@ -481,7 +481,7 @@
   "counts": {
     "labels": 215,
     "numbered_equation_rows": 100,
-    "display_math": 259,
+    "display_math": 262,
     "figures": 11,
     "tables": 10,
     "bibliography_entries": 39,
@@ -493,13 +493,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 27448,
+    "visible_text_tokens_verified": 27473,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "a563bf5343dcab0324600c63f633cb0633a60f3e0ba64ddd3dee40c5a8dec0fa",
+    "aux": "50e9cf255d5d778dc481b68e67b7b214167454b31d9da4dabdc91c0c233a5483",
     "bbl": "ecff70f02b2e7143ee14ad4d75d51dd689d1a4a4e0ea6a2aeb8816f17bb5f0fc",
-    "pdf": "95397465156427eda45919bbec834554c30b24374b4110cdd9a6f72a43a4f670"
+    "pdf": "4605234fe58fbb89d75290ac183ccf39742bdad5a6b947c7e071619a6ed03272"
   }
 }
