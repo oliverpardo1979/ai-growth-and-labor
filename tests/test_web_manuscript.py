@@ -1378,7 +1378,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
         self.assertEqual(self.content.count('href="mailto:pardoo@javeriana.edu.co"'), 1)
         for text in ("Work in Progress Seminar", "two anonymous referees", "solely responsible"):
             self.assertIn(text, self.content[note:intro])
-        declaration = self.content.index("Declaration of AI use")
+        declaration = self.content.index("Use of artificial intelligence")
         references = self.content.index('id="references"')
         self.assertLess(self.content.index('id="app:rewrite-task-aggregation"'), declaration)
         self.assertLess(references, self.content.index('id="proof:rewrite-complements-welfare"'))
@@ -1387,7 +1387,7 @@ class GeneratedManuscriptTests(unittest.TestCase):
             self.assertIn(text, self.content[declaration:references])
 
     def test_textual_endpoints_and_replication_are_retained(self):
-        for text in ("Much of the concern about artificial intelligence", "Declaration of AI use",
+        for text in ("Much of the concern about artificial intelligence", "Use of artificial intelligence",
                      "Some goods may be easier to replace", "Replication files", "Step 6. Optimal research, market clearing and growth."):
             self.assertIn(text, self.content)
         notes = web.flatten(ROOT / "replication_experiments.tex", ROOT, [])

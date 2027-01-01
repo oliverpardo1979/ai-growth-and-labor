@@ -21,58 +21,58 @@ Logarithmic differentiation gives equation~\eqref{eq:rewrite-task-elasticity}.
 Both factors multiplying $\sigma_\infty$ in that equation decrease strictly to one as $x\to\infty$, and the first diverges as $x$ tends to zero.
 Thus $\sigma(x)$ crosses one exactly once if $\sigma_\infty<1$ and exceeds one at every finite $x>0$ otherwise.
 
-Set $a_i=1$ for every task and let $F(b)$ denote the measure of tasks with $b_i\leq b$.
-A firm assigns tasks with $b_i\leq p$ to workers and the remaining tasks to AI.
-Since task outputs enter $Z$ with elasticity $\tau$, the cost per unit of $Z$ raised to the power $1-\tau$ is
+Set the scale factor in the task aggregator equal to $z(0)$ from equation~\eqref{eq:rewrite-ces}.
+Let $F(b)$ denote the fraction of tasks with $b_i\leq b$.
+In units of effective labor, a unit of task output costs one for $b_i\leq p$ and $p/b_i$ for $b_i>p$.
+The CES aggregator over tasks yields the target unit cost $c(p)$ if
 \begin{equation}
- F(p)+p^{1-\tau}\int_{(p,\infty)}b^{\tau-1}\dd F(b).
+ [z(0)c(p)]^{1-\tau}=F(p)+p^{1-\tau}\int_{(p,\infty)}b^{\tau-1}\dd F(b).
  \label{eq:rewrite-task-unit-cost}
 \end{equation}
-To match $c(p)^{1-\tau}$, define the cumulative measure at each productivity threshold $b>0$ by
+For each productivity threshold $b>0$, define
 \begin{equation}
- F(b)=\frac{c(b)^{1-\tau}}{1+b x(b)}
-     =\frac{1}{z(x(b))^{1-\tau}[1+b x(b)]^\tau}.
+ F(b)=\frac{[z(0)c(b)]^{1-\tau}}{1+b x(b)}
+     =\left[\frac{z(0)}{z(x(b))}\right]^{1-\tau}\frac{1}{[1+b x(b)]^\tau}.
  \label{eq:rewrite-task-measure}
 \end{equation}
 Set $F(0)=\lim_{b\downarrow0}F(b)$.
 This construction fixes the distribution independently of the prevailing input prices.
 
-To verify that $F$ is a cumulative measure, I use the envelope condition $c'(p)/c(p)=x(p)/[1+px(p)]$.
+To verify that $F$ is a distribution function, I use the envelope condition $c'(p)/c(p)=x(p)/[1+px(p)]$.
 For $0<p<p_0$, differentiating~\eqref{eq:rewrite-task-measure} yields
 \[
  \frac{\mathrm d\log F(p)}{\mathrm d\log p}
  =\frac{px(p)}{1+px(p)}\bigl[\sigma(x(p))-\tau\bigr]>0,
 \]
 since $\sigma(x)>\sigma_\infty>\tau$.
-The function $F$ is continuous at $p_0$ and constant thereafter, with total mass $z(0)^{\tau-1}<\infty$.
-Thus workers alone can produce a unit of $Z$ with $1/z(0)$ units of effective labor.
+The function $F$ is continuous at $p_0$ and equals one for $p\geq p_0$, since $x(p)=0$ and $c(p)=1/z(0)$ there.
 
-To verify the cost identity, let $D(p)=p^\tau x(p)F(p)$.
+To verify~\eqref{eq:rewrite-task-unit-cost}, let $D(p)=p^\tau x(p)F(p)$.
 By construction,
 \[
- c(p)^{1-\tau}=F(p)+p^{1-\tau}D(p).
+ [z(0)c(p)]^{1-\tau}=F(p)+p^{1-\tau}D(p).
 \]
 Differentiating both sides and using the envelope condition gives $D'(p)=-p^{\tau-1}F'(p)$ for $0<p<p_0$.
 Since $D(p)=0$ for $p\geq p_0$, integration gives
 \[
  D(p)=\int_{(p,\infty)}b^{\tau-1}\dd F(b).
 \]
-Hence~\eqref{eq:rewrite-task-unit-cost} equals $c(p)^{1-\tau}$ for every $p>0$.
+Thus~\eqref{eq:rewrite-task-unit-cost} holds for every $p>0$.
 By duality, the optimal allocation of tasks yields equation~\eqref{eq:rewrite-ces}, including the allocation with $X=0$.
 
 Finally, as $p$ falls to zero, $x(p)$ tends to infinity.
 If $\sigma_\infty<1$, then $px(p)\to0$ and $z(x(p))\to\omega_L^{\sigma_\infty/(\sigma_\infty-1)}$.
 If $\sigma_\infty\geq1$, then $z(x(p))$ grows without bound.
-It follows from~\eqref{eq:rewrite-task-measure} that the measure of tasks only workers can perform is
+It follows from~\eqref{eq:rewrite-task-measure} that the fraction of tasks only workers can perform is
 \[
  F(0)=
  \begin{cases}
- \omega_L^{\sigma_\infty(1-\tau)/(1-\sigma_\infty)},&\sigma_\infty<1,\\
+ z(0)^{1-\tau}\omega_L^{\sigma_\infty(1-\tau)/(1-\sigma_\infty)},&\sigma_\infty<1,\\
  0,&\sigma_\infty\geq1.
  \end{cases}
 \]
 
-To assign these productivities to a continuum of tasks, index tasks by $i\in(0,F(p_0)]$ with Lebesgue measure and set
+For each task $i\in(0,1]$, set
 \[
  b_i=\inf\{b\in[0,p_0]:F(b)\geq i\}.
 \]

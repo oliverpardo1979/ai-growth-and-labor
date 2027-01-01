@@ -486,39 +486,39 @@ Like them, I assume that tasks are complements and that inputs are perfect subst
 In my model, workers can perform every task, whereas AI can perform some or all of them.
 I extend their CES benchmarks by deriving an aggregate production function in which the elasticity of substitution between labor and AI declines as firms use more AI services per unit of effective labor.
 
-Producing the composite input $Z$ requires a continuum of tasks indexed by $i$, with a finite measure $\nu$.
+Producing the composite input $Z$ requires a continuum of tasks indexed by $i\in(0,1]$.
+I measure the output of each task in units of the effective labor needed to produce it without AI.
+The production function for task $i$ is
+\[
+ z_i=h_i+b_i x_i,\qquad b_i\geq0,
+\]
+where $h_i$ and $x_i$ denote effective labor and AI services allocated to task $i$, respectively.
+Thus, $b_i$ measures how many units of effective labor one unit of AI services can replace in task $i$.
+If $b_i=0$, only workers can perform the task.
+
 Task outputs are combined according to
 \[
- Z=\left[\int z_i^{(\tau-1)/\tau}\dd\nu(i)\right]^{\tau/(\tau-1)},
+ Z=z(0)\left[\int_0^1 z_i^{(\tau-1)/\tau}\dd i\right]^{\tau/(\tau-1)},
  \qquad 0<\tau<1,
 \]
 where $\tau$ is the elasticity of substitution across tasks.
-Each task is produced according to
-\[
- z_i=a_i h_i+b_i x_i,
- \qquad a_i>0,\quad b_i\geq0,
-\]
-where $h_i$ and $x_i$ denote effective labor and AI services allocated to task $i$, respectively.
-Workers and AI are perfect substitutes within any task that both can perform.
-If $b_i=0$, only workers can perform task $i$.
-I assume that producing one unit of $Z$ without AI requires a finite amount of labor.
+Without AI, firms allocate labor equally across tasks, so $z(0)$ is the quantity of $Z$ produced per unit of effective labor.
 
 Let $X$ denote the flow of AI services sold to competitive final-good firms.
 These firms allocate $AL$ and $X$ across tasks to maximize $Z$ subject to
 \[
- \int h_i\dd\nu(i)=AL,
+ \int_0^1 h_i\dd i=AL,
  \qquad
- \int x_i\dd\nu(i)=X.
+ \int_0^1 x_i\dd i=X.
 \]
 
 Let $p_X$ denote the price of AI services.
-Since a unit of effective labor costs $w/A$ and produces $a_i$ units of task $i$, the labor cost per unit of the task is $(w/A)/a_i$.
-If AI can perform the task, the corresponding cost is $p_X/b_i$.
-The firm assigns task $i$ to AI whenever $b_i/a_i>p_X/(w/A)$.
-Since $b_i/a_i$ measures the units of effective labor that one unit of AI services can replace, firms adopt AI first in the tasks where it saves the most labor.
+Producing one unit of task $i$ costs $w/A$ with labor and, if $b_i>0$, $p_X/b_i$ with AI.
+The firm therefore assigns task $i$ to AI whenever $b_i>p_X/(w/A)$.
+Firms first automate the tasks in which each unit of AI services saves the most labor.
 
 Even if workers can perform every task, AI could be arbitrarily productive relative to workers on some tasks.
-I consider distributions of task productivities for which $b_i/a_i$ has a finite upper bound.
+I assume that $b_i$ has a finite upper bound.
 When the relative price exceeds this bound, the firm assigns every task to workers.
 
 Let $x\equiv X/(AL)$ denote AI services per unit of effective labor.
@@ -530,7 +530,7 @@ Proposition~\ref{prop:rewrite-task-aggregation} relates the limiting elasticity,
 \label{prop:rewrite-task-aggregation}
 \label{lem:rewrite-task-aggregation}% Preserve the original link to this result.
 Fix $0<\tau<1$, $\sigma_\infty>\tau$, $\xi>0$, and positive weights $\omega_L$ and $\omega_X$ that sum to one.
-There exists a distribution of task productivities under which the optimal allocation of labor and AI services across tasks yields
+There exist a scale factor $z(0)>0$ and a distribution of AI productivities $b_i$ such that the optimal allocation of labor and AI services across tasks yields
 \begin{equation}
  \boxed{
  Z=\left[
@@ -573,7 +573,7 @@ The firm therefore adopts AI if and only if
  \boxed{\frac{p_X}{w/A}<p_0.}
 \]
 
-Since firms first automate the tasks in which AI has the greatest comparative advantage over workers, $p_0$ is also the upper bound on $b_i/a_i$ in the distribution constructed in Appendix~\ref{app:rewrite-task-aggregation}.
+Since firms first automate the tasks in which AI has the greatest comparative advantage over workers, $p_0$ is also the upper bound on $b_i$ in the distribution constructed in Appendix~\ref{app:rewrite-task-aggregation}.
 
 A higher $\xi$ allows firms to produce more $Z$ with the same workforce in the absence of AI.
 It also reduces the amount of labor AI can replace even in the tasks in which it has the greatest comparative advantage.
@@ -584,7 +584,7 @@ Equation~\eqref{eq:rewrite-ces} would then reduce to a standard CES production f
 A familiar property of the CES production function is that both inputs are essential when the elasticity of substitution is less than or equal to one.
 Thus, for $\sigma_\infty\leq1$, firms could not produce without AI, even though workers can perform every task.
 If $\sigma_\infty>1$, firms could produce with labor alone, but the marginal product of AI services at $X=0$ would be infinite.
-Firms would therefore use AI at any finite relative price, contradicting the assumption that $b_i/a_i$ is bounded above.
+Firms would therefore use AI at any finite relative price, contradicting the assumption that $b_i$ is bounded above.
 
 When the relative price of AI services falls below $p_0$, firms use both labor and AI.
 This is true even when AI can perform every task.
@@ -755,30 +755,49 @@ For $x>0$, changes in the wage per unit of effective labor can be decomposed as
 Holding $K$, $A$, and $L$ constant, an increase in the use of AI services raises the marginal product of labor if and only if $\sigma(x)<1/\alpha$.
 \end{remark}
 \begin{proof}
-Equations~\eqref{eq:rewrite-output} and~\eqref{eq:rewrite-wage} imply that, for a given $x$, the wage per unit of effective labor is proportional to $[K/(AL)]^\alpha$.
-Now hold $K$, $A$, and $L$ constant.
-From the definition of the elasticity of substitution in equation~\eqref{eq:rewrite-task-elasticity},
+Equations~\eqref{eq:rewrite-output} and~\eqref{eq:rewrite-wage} imply that
+\[
+ \frac{w}{A}=(1-\alpha)(1-s_X)
+ \left(\frac{K}{AL}\right)^\alpha z(x)^{1-\alpha}.
+\]
+Since $s_X=xz'(x)/z(x)$, logarithmic differentiation gives
 \[
  \mathrm{d}\ln\frac{w}{A}
- =\mathrm{d}\ln p_X+\frac{1}{\sigma(x)}\mathrm{d}\ln x.
+ =\alpha\,\mathrm{d}\ln\frac{K}{AL}
+ +(1-\alpha)s_X\,\mathrm{d}\ln x
+ +\mathrm{d}\ln(1-s_X).
 \]
-Since $\mathrm{d}\ln x=\mathrm{d}\ln X$, equation~\eqref{eq:rewrite-inverse-demand-elasticity} implies that
+Moreover, since $s_X$ is the share of AI services in the cost of producing $Z$,
+\[
+ \frac{s_X}{1-s_X}
+ =\frac{p_X X}{wL}
+ =\frac{p_X}{w/A}x.
+\]
+Logarithmic differentiation and the definition of the elasticity of substitution in equation~\eqref{eq:rewrite-task-elasticity} yield
+\[
+ \mathrm{d}\ln(1-s_X)
+ =s_X\left(\frac{1}{\sigma(x)}-1\right)\mathrm{d}\ln x.
+\]
+Substituting into the expression for wage growth gives
 \[
  \mathrm{d}\ln\frac{w}{A}
- =\left(\frac{1}{\sigma(x)}-e_X\right)\mathrm{d}\ln x
- =s_X\left(\frac{1}{\sigma(x)}-\alpha\right)\mathrm{d}\ln x.
+ =\alpha\,\mathrm{d}\ln\frac{K}{AL}
+ +s_X\left(\frac{1}{\sigma(x)}-\alpha\right)\mathrm{d}\ln x.
 \]
-Combining the two elasticities yields the decomposition.
+The second result follows immediately since $s_X>0$ for $x>0$.
 \end{proof}
 
-With capital and labor held fixed, greater use of AI always reduces the marginal product of AI services.
+With $K$, $A$, and $L$ held fixed, greater use of AI always reduces the marginal product of AI services.
 Its effect on wages is ambiguous.
-Greater use of AI raises the marginal product of labor in the production of the composite input.
-However, as the composite input becomes more abundant relative to physical capital, its marginal product in final-good production declines.
+To see why, recall from equation~\eqref{eq:rewrite-wage} that the wage equals output per worker times labor's share of income.
+Greater use of AI always raises output per worker.
+When labor and AI are substitutes, however, it also reduces labor's share of income.
+Wages rise whenever the increase in output per worker more than offsets the decline in labor's share.
 
 When firms first adopt AI, they can substitute it for labor so readily that wages may fall even as output per worker rises.
 As firms use more AI services per unit of effective labor, however, the elasticity of substitution declines.
-This decline, together with capital accumulation, can help wages recover.
+If it falls below $1/\alpha$, further increases in AI use raise wages even while labor and AI remain substitutes.
+Capital accumulation can also help wages recover.
 
 \subsection{The AI developer}
 \label{subsec:rewrite-developer}
