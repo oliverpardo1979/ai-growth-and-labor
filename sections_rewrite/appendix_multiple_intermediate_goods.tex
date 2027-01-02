@@ -569,7 +569,7 @@ and only on the side of $u_t^*=y_z(t)$ where the deviation moves toward $y_z(t)$
 This gives (ii) with $a=0.228<\Gamma$, including the gain from a change in the date of the sales jump.
 
 \par\medskip\noindent\textit{Verification for the simulation.}
-The \href{https://github.com/oliverpardo1979/ai-growth-and-labor/tree/40f57aa4b034e4edec4787f4636c35da6a663b70/replication/immobile_labor}{replication files} provide the inputs, interval calculations in Arb and figure code.
+The \href{https://github.com/oliverpardo1979/ai-growth-and-labor/tree/930e4e7211b37b978e773126d757f39b285b1c8c/replication/immobile_labor}{replication files} provide the inputs, interval calculations in Arb and figure code.
 
 \smallskip\noindent\emph{Sales.}
 Use $\ell=\log(1+x_j/\xi)$ with $j=C$ on the first branch and $j=S$ on the second. Recover the other activity's input from its marginal product when active. Write $e=-xP'(x)/P(x)$. On each branch the argument supporting the volume is $\theta=-\log[P(x)(1-e)]$. Interval differentiation verifies $e<1$ and $\dd\theta/\dd\ell>0$, using $e^{-\ell/3}$ near infinity. Comparing profits brackets the switch between $1.838136464030$ and $1.838136464033$. Summing upper bounds on $\max(\dd q/\dd\ell,0)$ times interval lengths and adding the full jump gives positive variation below $0.084$ up to $4.2$. The upper bound on $q$ over the full early range is $0.063$.
