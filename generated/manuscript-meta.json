@@ -19,7 +19,7 @@
     },
     {
       "id": "subsec:rewrite-population",
-      "title": "Population and labor-augmenting technology",
+      "title": "Population and labor efficiency",
       "level": 2,
       "number": "2.1"
     },
@@ -324,10 +324,10 @@
       "number": "S6"
     }
   ],
-  "source_sha256": "6402a1c9d8f443e0b08c771299f9c131c5360d074cd584e14fb45bdd25cd7390",
+  "source_sha256": "573422c628e7e19a6c4405da61e8d8ad942ffec2ec9dfdaca0503536793d9443",
   "supplement": {
     "source": "online_appendix.tex",
-    "source_sha256": "9fdc1140533deb491fc770d740ba263a1001f69f567ba95aeb971c94221f570a",
+    "source_sha256": "2893e180f3e69282e0517191ff65e0045b9a94b0cf98ef473728cd7ff4be8c97",
     "source_files": [
       "online_appendix.tex",
       "sections_rewrite/appendix.tex",
@@ -348,7 +348,7 @@
     "build_inputs": {
       "aux": "6adcd93ef3dd122c3d82ce67c14196bf26c422570eb896991c1e0b4cd6dba691",
       "bbl": "3a1a9a038bac5fbb9169ef1185745012e98571e67c9990767bbe01ea31406ad1",
-      "pdf": "7741380fb186666ecfe04d361fb74a123286a1ef537f3178b1fd5e4c6bdfad43"
+      "pdf": "0d0e2bacaa361432554d7f3e3995303788629833638f60f4461ed47366701b5b"
     }
   },
   "source_files": [
@@ -370,95 +370,102 @@
   "source": "main_rewrite.tex",
   "figures": [
     {
-      "id": "fig:rewrite-task-elasticity",
+      "id": "fig:tasks",
       "number": "1",
+      "asset": "generated/assets/fig-tasks.svg",
+      "kind": "pdf-figure",
+      "source": "figures_rewrite/task_allocation.pdf"
+    },
+    {
+      "id": "fig:rewrite-task-elasticity",
+      "number": "2",
       "asset": "generated/assets/fig-rewrite-task-elasticity.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/task_allocation_elasticity.pdf"
     },
     {
       "id": "fig:rewrite-model-flow",
-      "number": "2",
+      "number": "3",
       "asset": "generated/assets/fig-rewrite-model-flow.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 12,
+      "pdf_page": 13,
       "crop": [
         104.10615539550781,
-        479.1455993652344,
+        66.67852020263672,
         507.8898620605469,
-        624.8740234375
+        212.40692138671875
       ]
     },
     {
       "id": "fig:rewrite-capability-flow",
-      "number": "3",
+      "number": "4",
       "asset": "generated/assets/fig-rewrite-capability-flow.svg",
       "kind": "tikz-pdf-crop",
       "pdf_page": 13,
       "crop": [
         132.209716796875,
-        262.6618347167969,
+        457.8009033203125,
         479.688720703125,
-        376.7628173828125
+        571.9019165039062
       ]
     },
     {
       "id": "fig:rewrite-frontier-regimes",
-      "number": "4",
+      "number": "5",
       "asset": "generated/assets/fig-rewrite-frontier-regimes.svg",
       "kind": "tikz-pdf-crop",
       "pdf_page": 20,
       "crop": [
         94.49835205078125,
-        163.91148376464844,
+        402.750244140625,
         513.37939453125,
-        347.5752258300781
+        586.4140014648438
       ]
     },
     {
       "id": "fig:rewrite-competitive-thresholds",
-      "number": "5",
+      "number": "6",
       "asset": "generated/assets/fig-rewrite-competitive-thresholds.svg",
       "kind": "tikz-pdf-crop",
-      "pdf_page": 25,
+      "pdf_page": 26,
       "crop": [
-        88.76853942871094,
-        126.19316101074219,
+        88.76856994628906,
+        67.16532897949219,
         521.6707763671875,
-        340.712890625
+        281.68505859375
       ]
     },
     {
       "id": "fig:rewrite-grant-late",
-      "number": "6",
+      "number": "7",
       "asset": "generated/assets/fig-rewrite-grant-late.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/grant_labor_bottleneck.pdf"
     },
     {
       "id": "fig:rewrite-grant-delayed-growth",
-      "number": "7",
+      "number": "8",
       "asset": "generated/assets/fig-rewrite-grant-delayed-growth.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/grant_ai_dominated_growth.pdf"
     },
     {
       "id": "fig:rewrite-bound-paths",
-      "number": "8",
+      "number": "9",
       "asset": "generated/assets/fig-rewrite-bound-paths.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/grant_bound_sensitivity.pdf"
     },
     {
       "id": "fig:rewrite-welfare-grid",
-      "number": "9",
+      "number": "10",
       "asset": "generated/assets/fig-rewrite-welfare-grid.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/welfare_grid/welfare_initial_efficiency.pdf"
     },
     {
       "id": "fig:rewrite-wage-transition",
-      "number": "10",
+      "number": "11",
       "asset": "generated/assets/fig-rewrite-wage-transition.svg",
       "kind": "pdf-figure",
       "source": "figures_rewrite/wage_transition.pdf"
@@ -479,10 +486,10 @@
     "tags": "none"
   },
   "counts": {
-    "labels": 215,
+    "labels": 216,
     "numbered_equation_rows": 100,
-    "display_math": 262,
-    "figures": 11,
+    "display_math": 265,
+    "figures": 12,
     "tables": 10,
     "bibliography_entries": 39,
     "citation_keys": 39
@@ -493,13 +500,13 @@
     "numbering_checked_against_aux": true,
     "compiled_inputs_fresh": true,
     "display_math_inventory_matches": true,
-    "visible_text_tokens_verified": 27473,
+    "visible_text_tokens_verified": 27647,
     "unsupported_tex": [],
     "pandoc_warnings": []
   },
   "build_inputs": {
-    "aux": "50e9cf255d5d778dc481b68e67b7b214167454b31d9da4dabdc91c0c233a5483",
+    "aux": "f5b654bc9dcf0705e3afe1d866ad6eb95c4ebb81988e37203a5f944b4533e9d8",
     "bbl": "ecff70f02b2e7143ee14ad4d75d51dd689d1a4a4e0ea6a2aeb8816f17bb5f0fc",
-    "pdf": "4605234fe58fbb89d75290ac183ccf39742bdad5a6b947c7e071619a6ed03272"
+    "pdf": "c95e0782b67ed38d2f42e0ea1d881eb56cfe36f6131714b5c54005c04622437f"
   }
 }
