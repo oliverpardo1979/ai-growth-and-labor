@@ -1,6 +1,6 @@
 """Two fixed groups, mobile capital, one AI monopoly, perfect substitutes.
 Parameters from Table 2 with its underlying precision, labor weights 1/2.
-Use figure.py to solve the two-activity benchmark and reproduce Figure 10."""
+Use figure.py to solve the two-activity benchmark and reproduce Figure 11."""
 from pathlib import Path
 import numpy as np
 from scipy.special import expit

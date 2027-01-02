@@ -1,4 +1,4 @@
-"""Solve the two-activity transition, compare trajectories, and plot Figure 10."""
+"""Solve the two-activity transition, compare trajectories, and plot Figure 11."""
 from pathlib import Path
 import numpy as np
 from model import check, gam, rootdate, Bmax, h, d, a, rho

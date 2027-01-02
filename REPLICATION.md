@@ -5,13 +5,25 @@ Companion code for Oliver Pardo's [working paper](https://oliverpardo1979.github
 
 ## Which replication files should I use?
 
+For **Figures 1 and 2 in Section 2.3**, run the following from the project root.
+
+```sh
+python -m pip install -r requirements-rewrite.txt
+python scripts/plot_task_allocation.py
+python scripts/plot_task_elasticity.py
+```
+
+Figure 1 evaluates the task distribution in (A3) at a common relative price of 0.01
+and an illustrative task elasticity of 0.50. Figure 2 plots (8). Both scripts write
+PDFs to `figures_rewrite/` without solving for equilibrium paths.
+
 For **Section 5 and Sections S3–S4**, start with [the current task model](replication/README.md).
 After installation, `python replication/replicate.py --figures` computes the statistics
-and redraws Figures 6–9 plus the archived consumption and interest rate example. The additional options `--solve` and `--welfare` run the solvers.
+and redraws Figures 7–10 plus the archived consumption and interest rate example. The additional options `--solve` and `--welfare` run the solvers.
 
 For **the four economies in Section 5.2**, the [research optimality check](replication/research_optimality/README.md) reproduces the continuous-time comparison in R4. It uses Lemma S3 and bounds the possible gain from changing the simulated spending path.
 
-For **Figure 10 and Section 6.3**, use the [two-activity solver and continuous-time verification](replication/immobile_labor/README.md). The interval check in S2.3 requires python-flint in addition to the dependencies for Section 5.
+For **Figure 11 and Section 6.3**, use the [two-activity solver and continuous-time verification](replication/immobile_labor/README.md). The interval check in S2.3 requires python-flint in addition to the dependencies for Section 5.
 
 <a id="section-64"></a>
 
@@ -236,7 +248,7 @@ reports the results for these economies alongside four with prior adoption.
 The main welfare grid, indifference curves and horizon checks are in
 [numerical_rewrite/welfare_initial_efficiency/](numerical_rewrite/welfare_initial_efficiency/).
 The [welfare calculation](https://oliverpardo1979.github.io/ai-growth-and-labor/#app:rewrite-welfare-numerics)
-describes the numerical checks for Figure 9. To reproduce the archived consumption example from its
+describes the numerical checks for Figure 10. To reproduce the archived consumption example from its
 stored consumption and interest rate series, run
 
 ```sh

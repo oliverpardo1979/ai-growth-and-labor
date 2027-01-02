@@ -22,10 +22,10 @@ I assume that each generation of AI models can develop a more efficient successo
  rewrite-dynamics/.style={->, semithick, dashed}
 }
 
-\subsection{Population and labor-augmenting technology}
+\subsection{Population and labor efficiency}
 \label{subsec:rewrite-population}
 
-Population grows at the exogenous rate $n\geq0$:
+Population grows at the exogenous rate $n\geq0$.
 \begin{equation}
  \dot N=nN,
  \qquad n\geq0.
@@ -35,7 +35,7 @@ Each person supplies one unit of homogeneous labor inelastically, so aggregate l
 Let $L$ denote employment in final-good production.
 Since only final-good firms hire workers, labor market clearing requires $L=N$.
 
-The variable $A$ measures the level of labor-augmenting technology. One unit of labor supplies $A$ efficiency units, so effective labor is $AL$. Labor-augmenting technology evolves according to
+Let $A$ denote labor efficiency. Each worker supplies $A$ units of effective labor, so aggregate effective labor is $AL$. Labor-augmenting technological progress raises $A$ at the exogenous rate $\gamma$.
 \begin{equation}
  \dot A=\gamma A,
  \qquad \gamma>0.
@@ -487,43 +487,49 @@ In my model, workers can perform every task, whereas AI can perform some or all 
 I extend their CES benchmarks by deriving an aggregate production function in which the elasticity of substitution between labor and AI declines as firms use more AI services per unit of effective labor.
 
 Producing the composite input $Z$ requires a continuum of tasks indexed by $i\in(0,1]$.
-I measure the output of each task in units of the effective labor needed to produce it without AI.
-The production function for task $i$ is
+The output of task $i$, denoted by $z_i$, depends on the amounts of effective labor $h_i$ and AI services $x_i$ allocated to that task.
+I assume that
 \[
- z_i=h_i+b_i x_i,\qquad b_i\geq0,
+ z_i=h_i+b_ix_i,\qquad b_i\geq0.
 \]
-where $h_i$ and $x_i$ denote effective labor and AI services allocated to task $i$, respectively.
-Thus, $b_i$ measures how many units of effective labor one unit of AI services can replace in task $i$.
+
+I normalize the productivity of effective labor to one in every task by measuring task output in units of effective labor.
+The productivity of AI services, $b_i$, varies across tasks.
+Under this normalization, $b_i$ also measures how many units of effective labor one unit of AI services can replace in task $i$.
 If $b_i=0$, only workers can perform the task.
 
-Task outputs are combined according to
+Firms combine task outputs using a CES technology,
 \[
- Z=z(0)\left[\int_0^1 z_i^{(\tau-1)/\tau}\dd i\right]^{\tau/(\tau-1)},
- \qquad 0<\tau<1,
+ Z=z(0)\left[\int_0^1 z_i^{(\tau-1)/\tau}\dd i\right]^{\tau/(\tau-1)},\qquad 0<\tau<1,
 \]
 where $\tau$ is the elasticity of substitution across tasks.
-Without AI, firms allocate labor equally across tasks, so $z(0)$ is the quantity of $Z$ produced per unit of effective labor.
+In the absence of AI, firms maximize $Z$ by allocating effective labor equally across tasks.
+This yields $Z=z(0)AL$.
+Thus, the scale factor $z(0)$ measures the productivity of effective labor in the production of the composite input without AI.
 
-Let $X$ denote the flow of AI services sold to competitive final-good firms.
-These firms allocate $AL$ and $X$ across tasks to maximize $Z$ subject to
+Let $X$ denote the flow of AI services purchased by final-good firms.
+To derive the aggregate production function, I first consider how firms allocate given quantities of effective labor and AI services across tasks.
+Firms choose $h_i$ and $x_i$ to maximize $Z$ subject to
 \[
- \int_0^1 h_i\dd i=AL,
- \qquad
- \int_0^1 x_i\dd i=X.
+ \int_0^1 h_i\dd i=AL,\qquad \int_0^1 x_i\dd i=X.
 \]
 
+Consider the dual problem of minimizing the cost of producing a given quantity of $Z$.
 Let $p_X$ denote the price of AI services.
-Producing one unit of task $i$ costs $w/A$ with labor and, if $b_i>0$, $p_X/b_i$ with AI.
-The firm therefore assigns task $i$ to AI whenever $b_i>p_X/(w/A)$.
-Firms first automate the tasks in which each unit of AI services saves the most labor.
+The relative price of AI services is
+\[
+ p\equiv\frac{p_X}{w/A}.
+\]
+One unit of AI services costs $p$ units of effective labor and can replace $b_i$ units in task $i$.
+Firms therefore automate task $i$ whenever $b_i>p$.
 
-Even if workers can perform every task, AI could be arbitrarily productive relative to workers on some tasks.
 I assume that $b_i$ has a finite upper bound.
-When the relative price exceeds this bound, the firm assigns every task to workers.
+Otherwise, firms would find it profitable to automate some tasks no matter how expensive AI services were relative to labor.
+When $p$ exceeds this bound, firms find it too costly to use AI for any task, even if AI can perform them all.
 
 Let $x\equiv X/(AL)$ denote AI services per unit of effective labor.
-For $x>0$, let $\sigma(x)$ denote the elasticity of substitution between effective labor and AI services.
-Proposition~\ref{prop:rewrite-task-aggregation} relates the limiting elasticity, $\sigma_\infty\equiv\lim_{x\to\infty}\sigma(x)$, to the set of tasks AI can perform.
+For $x>0$, let $\sigma(x)$ denote the elasticity of substitution between effective labor and AI services, and let $\sigma_\infty\equiv\lim_{x\to\infty}\sigma(x)$ denote its limiting value.
+Proposition~\ref{prop:rewrite-task-aggregation} derives the aggregate production function and relates the limiting elasticity of substitution to whether AI can perform every task.
 
 \Needspace{19\baselineskip}
 \begin{proposition}[Task aggregation and substitution between labor and AI]
@@ -542,11 +548,11 @@ There exist a scale factor $z(0)>0$ and a distribution of AI productivities $b_i
 \end{equation}
 for all $AL>0$ and $X\geq0$.
 Under this distribution, $\sigma(x)$ decreases strictly from infinity to $\sigma_\infty$ as $x$ increases.
-Whether it falls below one depends on the set of tasks AI can perform.
 \begin{enumerate}[label=(\roman*),ref=\theproposition(\roman*),leftmargin=*,itemsep=0.35em]
  \item \label{prop:rewrite-human-tasks}A positive measure of tasks requires human labor if and only if $\sigma_\infty<1$.
  There is then a unique threshold for $x$ below which labor and AI are substitutes and above which they are complements.
  \item \label{prop:rewrite-all-tasks}AI can perform every task if and only if $\sigma_\infty\geq1$.
+ In this case, $b_i>0$ for every task, yet $\inf_i b_i=0$.
  Labor and AI are then substitutes at every finite $x>0$.
 \end{enumerate}
 \end{proposition}
@@ -554,56 +560,78 @@ Whether it falls below one depends on the set of tasks AI can perform.
 See Appendix~\ref{app:rewrite-task-aggregation}.
 \end{proof}
 
-Let $z(x)\equiv Z(1,x)$ denote the quantity of the composite input per unit of effective labor.
-Since the technology in equation~\eqref{eq:rewrite-ces} exhibits constant returns to scale, $Z(AL,X)=AL\,z(x)$.
-
-Consider a firm that initially uses no AI.
-Each unit of effective labor produces $z(0)$ units of $Z$.
-The marginal product of AI services at $X=0$ is $z'(0)$.
-The marginal rate of technical substitution between AI services and effective labor at adoption is therefore
+Since the production function in equation~\eqref{eq:rewrite-ces} exhibits constant returns to scale, $Z(AL,X)=AL\,z(x)$, where $z(x)\equiv Z(1,x)$ denotes the quantity of the composite input per unit of effective labor.
+Differentiating with respect to effective labor and AI services yields their respective marginal products,
 \[
- p_0\equiv\frac{z'(0)}{z(0)}
- =\frac{1}{\xi+(\omega_L/\omega_X)\xi^{1/\sigma_\infty}}.
+ \frac{\partial Z}{\partial(AL)}=z(x)-xz'(x),\qquad \frac{\partial Z}{\partial X}=z'(x).
 \]
 
-Thus, $p_0$ measures how much effective labor the firm can save per unit of AI services as it begins to use AI, holding $Z$ constant.
-Since a unit of effective labor costs $w/A$, the firm is willing to pay at most $(w/A)p_0$ for the first unit of AI services.
-The firm therefore adopts AI if and only if
+To derive the relative price threshold for AI adoption, consider a firm that initially uses no AI.
+At $x=0$, the marginal products of effective labor and AI services are $z(0)$ and $z'(0)$, respectively.
+The marginal rate of technical substitution of AI services for effective labor at adoption is therefore
 \[
- \boxed{\frac{p_X}{w/A}<p_0.}
+ p_0\equiv\frac{z'(0)}{z(0)}=\frac{1}{\xi+(\omega_L/\omega_X)\xi^{1/\sigma_\infty}}.
 \]
 
-Since firms first automate the tasks in which AI has the greatest comparative advantage over workers, $p_0$ is also the upper bound on $b_i$ in the distribution constructed in Appendix~\ref{app:rewrite-task-aggregation}.
+As the firm begins to use AI, it can save $p_0$ units of effective labor per unit of AI services.
+The firm is therefore willing to pay up to $(w/A)p_0$ for the first unit and adopts AI if and only if
+\[
+ \boxed{p<p_0.}
+\]
 
-A higher $\xi$ allows firms to produce more $Z$ with the same workforce in the absence of AI.
-It also reduces the amount of labor AI can replace even in the tasks in which it has the greatest comparative advantage.
-Consequently, a higher $\xi$ lowers the relative price threshold for AI adoption.
+As $p$ falls, firms first automate the tasks in which a unit of AI services saves the most effective labor.
+The adoption threshold is therefore
+\[
+ p_0=\max_i b_i.
+\]
 
-To see why a positive $\xi$ matters, suppose instead that $\xi=0$.
-Equation~\eqref{eq:rewrite-ces} would then reduce to a standard CES production function in effective labor and AI services.
-A familiar property of the CES production function is that both inputs are essential when the elasticity of substitution is less than or equal to one.
-Thus, for $\sigma_\infty\leq1$, firms could not produce without AI, even though workers can perform every task.
-If $\sigma_\infty>1$, firms could produce with labor alone, but the marginal product of AI services at $X=0$ would be infinite.
+Figure~\ref{fig:tasks} illustrates the distinction between the tasks AI can perform and those firms find profitable to automate.
+It compares the two cases considered in Proposition~\ref{prop:rewrite-task-aggregation} at the same relative price of AI services.
+In panel A, some tasks require human labor ($\sigma_\infty<1$), whereas in panel B, AI can perform every task ($\sigma_\infty>1$).
+
+The figure ranks tasks in increasing order of AI productivity.
+The height of each curve at its right endpoint gives the adoption threshold $p_0$.
+As $p$ falls below $p_0$, firms automate tasks from right to left.
+
+\begin{figure}[H]
+ \centering
+ \small\setstretch{1.0}
+ \setlength{\abovecaptionskip}{3pt}
+ \includegraphics[width=\textwidth]{figures_rewrite/task_allocation.pdf}
+ \caption{AI productivity and task allocation.
+ The dashed line shows the relative price of AI services, $p=0.01$.
+ Shading indicates which tasks firms assign to workers and which they automate.
+ Both panels use the distribution in equation~\eqref{eq:rewrite-task-measure} with $\tau=0.50$, $\xi=0.10$, $\omega_L=0.90$, and $\omega_X=0.10$.
+ The vertical axis uses an eighth-root scale to distinguish zero from small positive values.}
+ \label{fig:tasks}
+\end{figure}
+
+At the relative price $p=0.01$, workers perform more than half of all tasks in both panels.
+In panel A, firms use labor for some tasks out of necessity ($b_i=0$) and for others because it is cheaper than AI ($0<b_i<p$).
+In panel B, AI can perform every task, yet workers can perform more than half of them at a lower cost.
+
+As the relative price of AI services approaches zero, the fraction of tasks performed by workers falls to 54.7\% in panel A and approaches zero in panel B.
+In panel B, however, no matter how cheap AI services become relative to labor, firms always find it cheaper to assign some tasks to workers.
+As in \citet{jonestonetti2026}, automation in this case is asymptotic.
+
+The parameter $\xi$ can be interpreted as a measure of workers' ability to perform tasks that AI can also perform.
+A higher $\xi$ allows firms to produce more $Z$ with the same amount of effective labor in the absence of AI.
+It also reduces the amount of effective labor saved by the first unit of AI services.
+
+Setting $\xi=0$ in equation~\eqref{eq:rewrite-ces} would yield a standard CES production function.
+For $\sigma_\infty\leq1$, firms could not produce without AI, even though workers can perform every task.
+For $\sigma_\infty>1$, firms could produce without AI, but the marginal product of AI services at $X=0$ would be infinite.
 Firms would therefore use AI at any finite relative price, contradicting the assumption that $b_i$ is bounded above.
 
-When the relative price of AI services falls below $p_0$, firms use both labor and AI.
-This is true even when AI can perform every task.
-The key assumption is that AI productivity can be arbitrarily low relative to human productivity on some tasks.
-For any given task, a sufficiently low relative price of AI services makes automation profitable.
-Yet, no matter how inexpensive AI services become, there are always tasks that workers can perform at a lower cost.
-As in \citet{jonestonetti2026}, automation is asymptotic.
-The fraction of tasks performed by workers vanishes as the relative price of AI services approaches zero.
-
 The relative price of AI services determines both which tasks firms automate and how much AI they use per unit of effective labor.
-Differentiating $Z=AL\,z(x)$ with respect to $X$ and $AL$ gives the marginal products $z'(x)$ and $z(x)-xz'(x)$, respectively.
-For $x>0$, cost minimization equates the relative price of AI services to the marginal rate of technical substitution between AI services and effective labor,
+For $0<p<p_0$, cost minimization requires that $p$ equal the marginal rate of technical substitution of AI services for effective labor,
 \[
- \frac{p_X}{w/A}=\frac{z'(x)}{z(x)-xz'(x)}
+ p=\frac{z'(x)}{z(x)-xz'(x)}
  =\frac{1}{\xi+(\omega_L/\omega_X)(x+\xi)^{1/\sigma_\infty}}.
 \]
-Logarithmic differentiation gives the elasticity of substitution $\sigma(x)$ at each level of AI use per unit of effective labor,
+Logarithmic differentiation yields the elasticity of substitution between effective labor and AI services,
 \begin{equation}
- \sigma(x)\equiv-\frac{\mathrm d\log x}{\mathrm d\log[p_X/(w/A)]}
+ \sigma(x)\equiv-\frac{\mathrm d\log x}{\mathrm d\log p}
  =\sigma_\infty\left(1+\frac{\xi}{x}\right)
  \left[1+\frac{\omega_X}{\omega_L}
  \frac{\xi}{(x+\xi)^{1/\sigma_\infty}}\right].

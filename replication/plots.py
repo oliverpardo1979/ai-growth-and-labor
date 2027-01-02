@@ -1,4 +1,4 @@
-"""Plot Figures 6–9 and the archived consumption example. Run replicate.py --figures."""
+"""Plot Figures 7–10 and the archived consumption example. Run replicate.py --figures."""
 import subprocess
 import sys
 
@@ -99,7 +99,7 @@ def sensitivity(out):
                    color=color,ls=ls,label=rf'$\overline{{B}}={b:,.0f}$')
     axes[0,0].legend(frameon=False)
     fig.supxlabel('Years since the monopoly grant')
-    save(fig,out,8)
+    save(fig,out,9)
 
 
 def welfare(out):
@@ -134,15 +134,15 @@ def welfare(out):
     ticks = [-30,-15,-8,-3,0,3,8,15,30,60,140]
     cb = fig.colorbar(im, ax=axes, label='CEV (%)', ticks=ticks)
     cb.set_ticklabels([str(t) for t in ticks])
-    save(fig,out,9)
+    save(fig,out,10)
 
 
 def plot_all(out):
     mpl.rcParams.update({'axes.spines.top':False,'font.size':10,'pdf.fonttype':42})
-    transitions(out,.9,6)
-    transitions(out,1.5,7)
+    transitions(out,.9,7)
+    transitions(out,1.5,8)
     sensitivity(out)
     welfare(out)
     subprocess.run([sys.executable,str(WELFARE/'plot_consumption_and_interest.py'),str(out)],check=True)
-    print('Figures 6–9 and the archived consumption example plotted.')
-    print('For Figure 10, run python replication/immobile_labor/figure.py.')
+    print('Figures 7–10 and the archived consumption example plotted.')
+    print('For Figure 11, run python replication/immobile_labor/figure.py.')

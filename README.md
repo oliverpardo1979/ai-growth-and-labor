@@ -9,13 +9,13 @@ recursive self-improvement.
 - [Read the paper](https://oliverpardo1979.github.io/ai-growth-and-labor/paper/the-future-of-growth-and-human-labor-under-recursive-ai-self-improvement.pdf)
 - [Online appendix with proofs, numerical methods and supplementary simulations](https://oliverpardo1979.github.io/ai-growth-and-labor/#additional-results) · [PDF download](https://oliverpardo1979.github.io/ai-growth-and-labor/paper/online-appendix.pdf)
 - [Digital edition and simulation explorer](https://oliverpardo1979.github.io/ai-growth-and-labor/)
-- [Replication guide](REPLICATION.md) · [Section 5](replication/README.md) · [Figure 10](replication/immobile_labor/README.md) · [Proposition 11](REPLICATION.md#section-64)
+- [Replication guide](REPLICATION.md) · [Section 5](replication/README.md) · [Figure 11](replication/immobile_labor/README.md) · [Proposition 11](REPLICATION.md#section-64)
 - [Manuscript source](main_rewrite.tex)
 - [Web-edition build and update guide](WEB_EDITION.md)
 
 ## Start here
 
-This package accompanies the December 31, 2026 revision. Tables and figures without a prefix appear in the paper. An S prefix refers to the online appendix and an R prefix to the supplementary material.
+This package accompanies the January 1, 2027 revision. Tables and figures without a prefix appear in the paper. An S prefix refers to the online appendix and an R prefix to the supplementary material.
 
 For the [Section 5 replication package](replication/README.md), use Python 3.12.
 
@@ -41,7 +41,7 @@ describes the numerical method, welfare calculation and sensitivity analysis. [S
 | Location | Contents |
 | --- | --- |
 | `main_rewrite.tex`, `online_appendix.tex`, `sections_rewrite/`, `references.bib` | Paper, online appendix and bibliography |
-| `replication/` | Current simulations, archived inputs, Figure 10, research checks and supplementary material |
+| `replication/` | Current simulations, archived inputs, Figure 11, research checks and supplementary material |
 | `scripts/` | Solver, numerical checks, and figure generation |
 | `numerical_rewrite/rsi_chi_7_5/` | Higher-productivity scenario, paths, and audits |
 | `numerical_rewrite/rsi_chi_1_5/` | Lower-productivity scenario, paths, and audits |
